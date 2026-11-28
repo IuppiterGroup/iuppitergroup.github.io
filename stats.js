@@ -14,6 +14,7 @@
     ['/papers/antimatter-report', 'Antimatter Report', 'Research'],
     ['/papers/stellar-centrifuge-study', 'Gravitational Centrifuge', 'Research'],
     ['/papers/housewife-tax-policy', 'The Maternal Investment Act', 'Research'],
+    ['/papers/the-smaller-slice', 'The Smaller Slice', 'Research'],
     ['/tools', 'Finance Tools', 'Tools'],
     ['/software', 'Software', 'Software'],
     ['/writer', 'luppiter Writer', 'Software'],

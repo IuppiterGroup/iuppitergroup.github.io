@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Smaller Slice | luppiter Group</title>
+  <meta name="description" content="How mass immigration shrinks the native-born worker's share of the pie: the supply and demand logic, the record on wages, jobs, and housing, the low-immigration postwar decades as a control, and the remedy.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:     #0a0f1a;
+      --bg-card:     #0f1623;
+      --bg-raised:   #141d2e;
+      --gold:        #c4a44a;
+      --gold-dim:    #8a7135;
+      --gold-light:  #e8c97a;
+      --text:        #d4cfc5;
+      --text-dim:    #8a8880;
+      --text-bright: #f0ece0;
+      --accent-red:  #8b2020;
+      --border:      rgba(196,164,74,0.18);
+      --border-dim:  rgba(196,164,74,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,15,26,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); text-decoration: none; letter-spacing: 0.12em; }
+    .nav-logo span { color: var(--text-dim); font-weight: 400; }
+    .nav-back { font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--text-dim); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+    .paper-hero {
+      overflow: hidden;
+      padding: 120px 24px 64px; text-align: center;
+      max-width: 900px; margin: 0 auto; position: relative;
+    }
+    .paper-hero::before {
+      content: ''; position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(196,164,74,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .paper-label {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: 0.7rem;
+      letter-spacing: 0.28em; color: var(--gold-dim); text-transform: uppercase;
+      border: 1px solid var(--border); padding: 5px 18px; margin-bottom: 28px;
+    }
+    .paper-title {
+      font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700; color: var(--gold-light); line-height: 1.2;
+      letter-spacing: 0.02em; margin-bottom: 16px;
+    }
+    .paper-subtitle {
+      font-family: 'Crimson Text', serif; font-size: 1.25rem;
+      color: var(--text-dim); font-style: italic; margin-bottom: 40px;
+    }
+    .paper-meta {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.1em;
+      color: var(--text-dim); border-top: 1px solid var(--border-dim); padding-top: 24px;
+    }
+    .paper-meta span { color: var(--gold-dim); }
+    .gold-rule {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+    }
+    .paper-wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .abstract-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); padding: 36px 40px;
+      margin-bottom: 60px; position: relative;
+    }
+    .abstract-box::before {
+      content: 'EXECUTIVE SUMMARY'; position: absolute; top: -10px; left: 20px;
+      font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em;
+      background: var(--bg-card); padding: 0 10px; color: var(--gold);
+    }
+    .section-header { margin: 64px 0 28px; }
+    .section-number { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.3em; color: var(--gold-dim); display: block; margin-bottom: 8px; }
+    h2.section-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.04em; line-height: 1.3; border-bottom: 1px solid var(--border-dim); padding-bottom: 12px; }
+    h3.sub-title { font-family: 'Cinzel', serif; font-size: 1.0rem; font-weight: 600; color: var(--gold); margin: 36px 0 14px; letter-spacing: 0.06em; }
+    h4.sub-sub-title { font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600; color: var(--gold-dim); margin: 28px 0 10px; letter-spacing: 0.05em; }
+    p { margin-bottom: 1.3em; color: var(--text); }
+    p strong { color: var(--text-bright); font-weight: 600; }
+    em { color: var(--text-dim); }
+    table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 0.9rem; overflow-x: auto; display: block; }
+    th { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--gold); border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border-dim); color: var(--text); }
+    tr:hover td { background: var(--bg-card); }
+    ul, ol { margin: 0 0 1.3em 1.6em; }
+    li { margin-bottom: 0.5em; color: var(--text); }
+    .references-section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .references-section h2 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold-dim); letter-spacing: 0.15em; margin-bottom: 28px; }
+    .ref-list { list-style: none; counter-reset: ref-counter; margin-left: 0; }
+    .ref-list li { counter-increment: ref-counter; position: relative; padding: 10px 0 10px 42px; border-bottom: 1px solid var(--border-dim); font-size: 0.9rem; line-height: 1.6; color: var(--text-dim); }
+    .ref-list li::before { content: '[' counter(ref-counter) ']'; position: absolute; left: 0; font-family: 'Cinzel', serif; font-size: 0.72rem; color: var(--gold-dim); top: 12px; }
+    .paper-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-dim); }
+    .paper-footer a { color: var(--gold-dim); text-decoration: none; margin: 0 12px; }
+    .paper-footer a:hover { color: var(--gold); }
+    sup { font-size: 0.7em; vertical-align: super; color: var(--gold-dim); }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .paper-hero { padding: 100px 20px 48px; }
+      .paper-wrap { padding: 0 20px 60px; }
+      .abstract-box { padding: 28px 22px; }
+      h2.section-title { font-size: 1.3rem; }
+      table { font-size: 0.78rem; }
+    }
+    .brand-l { font-family: Arial, Helvetica, sans-serif; font-style: normal; letter-spacing: inherit; }
+    .paper-wrap a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .paper-wrap a:hover { color: var(--gold-light); }
+    .toc { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 26px 32px 18px; margin-bottom: 20px; }
+    .toc .toc-label { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 14px; }
+    .toc ol { margin: 0 0 0 1.4em; }
+    .toc li { margin-bottom: 0.35em; font-size: 0.98rem; }
+    .toc a { border-bottom: none; color: var(--text); }
+    .toc a:hover { color: var(--gold-light); }
+    .pull-quote { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; margin: 40px 0; text-align: center; }
+    .pull-quote p { font-family: 'Crimson Text', serif; font-size: 1.4rem; font-style: italic; color: var(--gold-light); line-height: 1.5; margin: 0; }
+    .note-box { background: var(--bg-raised); border-left: 3px solid var(--gold-dim); padding: 20px 26px; margin: 30px 0; }
+    .note-box p { margin: 0; font-size: 0.96rem; color: var(--text); }
+    .note-box p strong { color: var(--gold-light); }
+    .figure { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 22px 22px 16px; margin: 36px 0; }
+    .figure .fig-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; line-height: 1.6; }
+    .figure svg { width: 100%; max-width: 660px; height: auto; display: block; margin: 0 auto; }
+    .figure svg text { font-family: 'Crimson Text', Georgia, serif; }
+    .figure figcaption { font-size: 0.88rem; color: var(--text-dim); margin-top: 12px; line-height: 1.55; }
+    table.dt { display: table; width: 100%; margin-top: 14px; }
+    .table-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-top: 40px; line-height: 1.6; }
+    .table-note { font-size: 0.88rem; color: var(--text-dim); margin-top: -12px; line-height: 1.55; }
+    h2.section-title { scroll-margin-top: 110px; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.per { white-space: nowrap; }
+    td.neg { color: #d9604d; }
+    td.pos { color: var(--gold-light); }
+    .var { font-style: italic; color: var(--text-bright); }
+    .steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 1.1em; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border: 1px solid var(--border); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) {
+      .figure { padding: 14px 10px 10px; margin: 28px -8px; }
+      .toc { padding: 22px 20px 14px; }
+      .pull-quote p { font-size: 1.2rem; }
+      .paper-meta { gap: 14px 24px; }
+      table.dt th, table.dt td { padding: 9px 8px; }
+    }
+
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="brand-l">l</span>UPPITER <span>GROUP</span></a>
+    <a href="../research.html" class="nav-back">&larr; Research</a>
+  </div>
+</nav>
+
+<header class="paper-hero">
+  <div class="paper-label">Policy Paper &middot; Economics &amp; Labor</div>
+  <h1 class="paper-title">The Smaller Slice</h1>
+  <p class="paper-subtitle">How Mass Immigration Shrinks the Native-Born Worker&#x27;s Share of the Pie</p>
+  <div class="gold-rule"></div>
+  <div class="paper-meta">
+    <div>Author <span>John &amp; <span class="brand-l">l</span>uppiter Group</span></div>
+    <div>Published <span>November 2026</span></div>
+    <div>Category <span>Policy &middot; Economics &middot; Labor</span></div>
+    <div>References <span>29 Citations</span></div>
+  </div>
+</header>
+
+<main class="paper-wrap">
+
+  <div class="abstract-box" id="executive-summary">
+<p>Two claims dominate the immigration debate. One says immigration is a free lunch that makes everyone richer. The other blames it for every problem in the economy. The truth sits closer to the middle, and the middle is uncomfortable: <strong>immigration makes the economy bigger and makes the native-born worker&#x27;s share of it smaller.</strong></p>
+<p>The foreign-born population of the United States rose from 9.6 million in 1970 to 50.4 million in 2025, from 4.7% of the country to 14.7%. Foreign-born workers are now 19.1% of the labor force. The effect on any one paycheck is modest, because the same inflow that trims the slice also grows the pie. But it is steady, it compounds, and it lands on the people who sell labor, while the gains go to the immigrants themselves and to the people who buy labor.</p>
+<p>This paper lays out the logic with supply and demand, then checks it against the record on pay, jobs, and housing. It uses the low-immigration decades after the Second World War as a rough control: technology and inflation were at work then too, and the paycheck kept pace with the economy. It counts the costs that never show up in a paycheck, grants where immigration does help (high skill, ready assimilation, and the second and third generations), answers the strongest objection, and states the remedy, which is simple: stop the mass inflow.</p>
+  </div>
+
+  <div class="toc">
+    <div class="toc-label">CONTENTS</div>
+    <ol>
+      <li><a href="#middle">The Truth Is in the Middle</a></li>
+      <li><a href="#logic">The Logic: Supply and Demand</a></li>
+      <li><a href="#slice">The Pie Grows, the Slice Shrinks</a></li>
+      <li><a href="#record">What the Record Shows</a></li>
+      <li><a href="#control">A Rough Control: The Low-Immigration Decades</a></li>
+      <li><a href="#intangible">Costs That Do Not Show Up in a Paycheck</a></li>
+      <li><a href="#helps">Where Immigration Helps</a></li>
+      <li><a href="#objection">The Best Objection</a></li>
+      <li><a href="#remedy">The Remedy</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+  </div>
+
+  <div class="section-header"><span class="section-number">SECTION I</span><h2 class="section-title" id="middle">The Truth Is in the Middle</h2></div>
+<p>Start with what each side gets right.</p>
+<p>The optimists are right that immigration grows the economy. More workers produce more output. The Congressional Budget Office estimates that the immigration surge of 2021 to 2026, about 8.7 million people above the prior trend, will add $8.9 trillion to nominal GDP over 2024 to 2034.&#8288;<sup>[1]</sup> Nobody serious disputes that the pie gets bigger.</p>
+<p>The skeptics are right about something that matters more to a person who works for a living: a bigger pie says nothing about the size of your slice. GDP counts the newcomer&#x27;s paycheck as growth. It does not ask whether the people who were already here are better off.</p>
+<p>That is the question this paper asks. The answer from standard economics is that native-born Americans as a group come out ahead by a fraction of one percent, while inside that group a very large sum moves from the people who earn wages to the people who own businesses and capital. The worker is told the country got richer. He is not told that the gain went to someone else.</p>
+<p>Scale matters, because the effect grows with the size of the inflow. In 1970 the United States had 9.6 million foreign-born residents, 4.7% of the population, the lowest share in records going back to 1850.&#8288;<sup>[2]</sup> In 2025 it had 50.4 million, or 14.7%.&#8288;<sup>[3]</sup> The 2024 share of 14.8% tied the high set in 1890.&#8288;<sup>[4]</sup> Pew Research Center, working from a different federal survey, put the count at 53.3 million and 15.8% in January 2025, the highest share ever recorded.&#8288;<sup>[5]</sup> In the labor market the share is higher still: foreign-born workers were 19.1% of the civilian labor force in 2025.&#8288;<sup>[6]</sup></p>
+
+<figure class="figure"><div class="fig-title">Figure 1. Foreign-Born Share of the U.S. Population, 1850 to 2025</div><svg viewBox="0 0 640 390" role="img" aria-label="Foreign-born share of the U.S. population, 1850 to 2025" xmlns="http://www.w3.org/2000/svg"><line x1="56.0" y1="350.0" x2="574.0" y2="350.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="355.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">0%</text><line x1="56.0" y1="268.0" x2="574.0" y2="268.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="273.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">4%</text><line x1="56.0" y1="186.0" x2="574.0" y2="186.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="191.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">8%</text><line x1="56.0" y1="104.0" x2="574.0" y2="104.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="109.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">12%</text><line x1="56.0" y1="22.0" x2="574.0" y2="22.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="27.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">16%</text><text x="56.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1850</text><line x1="56.0" y1="350.0" x2="56.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="174.4" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1890</text><line x1="174.4" y1="350.0" x2="174.4" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="292.8" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1930</text><line x1="292.8" y1="350.0" x2="292.8" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="411.2" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1970</text><line x1="411.2" y1="350.0" x2="411.2" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="529.6" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2010</text><line x1="529.6" y1="350.0" x2="529.6" y2="355.0" stroke="#8a8880" stroke-width="1"/><line x1="56.0" y1="350.0" x2="574.0" y2="350.0" stroke="#8a8880" stroke-width="1"/><polyline points="56.0,151.2 85.6,79.4 115.2,54.8 144.8,77.3 174.4,46.6 204.0,71.2 233.6,48.7 263.2,79.4 292.8,112.2 322.4,169.6 352.0,208.5 381.6,239.3 411.2,253.7 440.8,222.9 470.4,188.0 500.0,122.5 529.6,85.5 571.0,46.6 574.0,48.7" fill="none" stroke="#e8c97a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="56.0" cy="151.2" r="3.2" fill="#e8c97a"/><circle cx="85.6" cy="79.4" r="3.2" fill="#e8c97a"/><circle cx="115.2" cy="54.8" r="3.2" fill="#e8c97a"/><circle cx="144.8" cy="77.3" r="3.2" fill="#e8c97a"/><circle cx="174.4" cy="46.6" r="3.2" fill="#e8c97a"/><circle cx="204.0" cy="71.2" r="3.2" fill="#e8c97a"/><circle cx="233.6" cy="48.7" r="3.2" fill="#e8c97a"/><circle cx="263.2" cy="79.4" r="3.2" fill="#e8c97a"/><circle cx="292.8" cy="112.2" r="3.2" fill="#e8c97a"/><circle cx="322.4" cy="169.6" r="3.2" fill="#e8c97a"/><circle cx="352.0" cy="208.5" r="3.2" fill="#e8c97a"/><circle cx="381.6" cy="239.3" r="3.2" fill="#e8c97a"/><circle cx="411.2" cy="253.7" r="3.2" fill="#e8c97a"/><circle cx="440.8" cy="222.9" r="3.2" fill="#e8c97a"/><circle cx="470.4" cy="188.0" r="3.2" fill="#e8c97a"/><circle cx="500.0" cy="122.5" r="3.2" fill="#e8c97a"/><circle cx="529.6" cy="85.5" r="3.2" fill="#e8c97a"/><circle cx="571.0" cy="46.6" r="3.2" fill="#e8c97a"/><circle cx="574.0" cy="48.7" r="3.2" fill="#e8c97a"/><circle cx="574.0" cy="48.7" r="4" fill="#e8c97a"/><text x="584.0" y="46.7" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#e8c97a" text-anchor="start" font-weight="600">2025</text><text x="584.0" y="65.7" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">14.7%</text><text x="174.4" y="33.3" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#d4cfc5" text-anchor="middle">1890: 14.8%</text><text x="411.2" y="286.4" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#d4cfc5" text-anchor="middle">1970: 4.7%</text></svg><figcaption>Decennial census through 2010, American Community Survey for 2024 and 2025. Source: U.S. Census Bureau.&#8288;<sup>[2]</sup>&#8288;<sup>[3]</sup>&#8288;<sup>[4]</sup></figcaption></figure>
+
+<p>An increase of more than 40 million people in 55 years is not a marginal adjustment. It is one of the largest changes to the supply of labor in the country&#x27;s history, and it was a choice made in law.</p>
+<p>One more point belongs up front. The effect is not large in any single year, and this paper does not claim that it is. The same inflow that trims the slice also grows the pie, and the two partly offset. Over the long run the economy is bigger with immigration than without it. What changes is the division: each person, and the native-born worker above all, holds a somewhat smaller share of a larger total. A wage a few percent lower than it would have been is easy to deny and hard to feel in any one year. It shows clearly only over decades, which is where this paper looks.</p>
+
+  <div class="section-header"><span class="section-number">SECTION II</span><h2 class="section-title" id="logic">The Logic: Supply and Demand</h2></div>
+<p>The core argument needs no statistics. It needs one idea that every economics student learns in the first month: when the supply of something rises and nothing else changes, its price falls.</p>
+<p>Labor is not exempt. The wage is the price of labor. Figure 2 shows the whole labor market. Immigration shifts the supply curve to the right, from <span class="var">S</span> to <span class="var">S&prime;</span>. Total employment rises from <span class="var">L<sub>0</sub></span> to <span class="var">L<sub>1</sub></span>. That is the bigger pie. The wage falls from <span class="var">W<sub>0</sub></span> to <span class="var">W<sub>1</sub></span>. That is the smaller slice. Both happen in the same picture at the same moment.</p>
+
+<figure class="figure"><div class="fig-title">Figure 2. The Whole Labor Market: Supply Shifts Right</div><svg viewBox="0 0 640 450" role="img" aria-label="Supply and demand in the total labor market: supply shifts right and the wage falls" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ara" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9604d"/></marker></defs><line x1="84.0" y1="396.0" x2="84.0" y2="34.0" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round"/><line x1="84.0" y1="396.0" x2="610.0" y2="396.0" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round"/><line x1="136.6" y1="70.2" x2="557.4" y2="359.8" stroke="#d4cfc5" stroke-width="2.4" stroke-linecap="round"/><line x1="136.6" y1="359.8" x2="520.6" y2="95.5" stroke="#d4cfc5" stroke-width="2.4" stroke-linecap="round"/><line x1="241.8" y1="359.8" x2="599.5" y2="113.6" stroke="#e8c97a" stroke-width="2.4" stroke-linecap="round"/><line x1="84.0" y1="215.0" x2="347.0" y2="215.0" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="347.0" y1="396.0" x2="347.0" y2="215.0" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="84.0" y1="251.2" x2="399.6" y2="251.2" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="399.6" y1="396.0" x2="399.6" y2="251.2" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><circle cx="347.0" cy="215.0" r="4.5" fill="#f0ece0"/><circle cx="399.6" cy="251.2" r="4.5" fill="#e8c97a"/><text x="347.0" y="195.1" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="middle">E</text><text x="431.2" y="257.4" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="start">E&#8242;</text><text x="112.9" y="64.8" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="start">D</text><text x="523.2" y="86.5" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="start">S</text><text x="581.1" y="102.8" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="start">S&#8242;</text><text x="70.8" y="220.4" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="end" font-style="italic">W&#8320;</text><text x="70.8" y="258.4" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="end" font-style="italic">W&#8321;</text><text x="347.0" y="426.8" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="middle" font-style="italic">L&#8320;</text><text x="399.6" y="426.8" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="middle" font-style="italic">L&#8321;</text><text x="94.5" y="39.4" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="start">Wage</text><text x="610.0" y="426.8" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">Workers</text><line x1="470.6" y1="142.6" x2="541.6" y2="142.6" stroke="#d9604d" stroke-width="2.6" marker-end="url(#ara)"/><text x="433.8" y="147.3" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#d9604d" text-anchor="end">supply rises</text><line x1="28.8" y1="222.2" x2="28.8" y2="245.8" stroke="#d9604d" stroke-width="2.6" marker-end="url(#ara)"/></svg><figcaption>More workers at every wage moves supply from S to S&prime;. Employment rises and the wage falls.</figcaption></figure>
+
+<p>Figure 3 shows the same event from the native-born worker&#x27;s side. The number of native workers is fixed in the short run, so their supply curve is a vertical line. When an immigrant can do the same job, he is a <strong>substitute</strong> for the native worker, and every job he fills is one that employers no longer need a native to fill. Demand for native labor shifts left, from <span class="var">D</span> to <span class="var">D&prime;</span>, and the native wage falls.</p>
+
+<figure class="figure"><div class="fig-title">Figure 3. The Market for Native Labor When Immigrants Are Substitutes</div><svg viewBox="0 0 640 450" role="img" aria-label="The market for native labor when immigrants are substitutes: demand shifts left and the native wage falls" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9604d"/></marker></defs><line x1="84.0" y1="396.0" x2="84.0" y2="34.0" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round"/><line x1="84.0" y1="396.0" x2="610.0" y2="396.0" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round"/><line x1="347.0" y1="396.0" x2="347.0" y2="59.3" stroke="#d4cfc5" stroke-width="2.4" stroke-linecap="round"/><text x="347.0" y="50.3" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="middle">S</text><line x1="189.2" y1="70.2" x2="504.8" y2="359.8" stroke="#d4cfc5" stroke-width="2.4" stroke-linecap="round"/><text x="197.1" y="66.6" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="start">D</text><line x1="110.3" y1="70.2" x2="425.9" y2="359.8" stroke="#e8c97a" stroke-width="2.4" stroke-linecap="round"/><text x="118.2" y="66.6" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="start">D&#8242;</text><line x1="444.3" y1="312.7" x2="389.1" y2="312.7" stroke="#d9604d" stroke-width="2.6" marker-end="url(#arb)"/><text x="475.9" y="317.4" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#d9604d" text-anchor="start">demand falls</text><text x="336.5" y="312.7" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="end">E&#8242;</text><line x1="28.8" y1="222.2" x2="28.8" y2="280.2" stroke="#d9604d" stroke-width="2.6" marker-end="url(#arb)"/><line x1="84.0" y1="215.0" x2="347.0" y2="215.0" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="84.0" y1="287.4" x2="347.0" y2="287.4" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><circle cx="347.0" cy="215.0" r="4.5" fill="#f0ece0"/><circle cx="347.0" cy="287.4" r="4.5" fill="#e8c97a"/><text x="360.1" y="205.9" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="start">E</text><text x="70.8" y="220.4" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="end" font-style="italic">W&#8320;</text><text x="70.8" y="292.8" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="end" font-style="italic">W&#8321;</text><text x="347.0" y="426.8" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="middle" font-style="italic">L&#8320;</text><text x="94.5" y="39.4" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="start">Native wage</text><text x="610.0" y="426.8" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">Native workers</text></svg><figcaption>The same number of native workers now faces less demand for their labor. The wage falls from W<sub>0</sub> to W<sub>1</sub>.</figcaption></figure>
+
+<p>The standard reply is that immigrants also spend money, and their spending raises the demand for labor. It does, and that is why the long-run effect is smaller than the short-run effect. But the offset is complete only if two conditions hold. Businesses must first build enough new plants, equipment, and housing to match the larger workforce, and the newcomers must arrive with the same mix of skills as the people already here. Neither condition has held. Capital takes years to catch up, and the inflow has not paused to let it. The newcomers are also concentrated in particular kinds of work: service jobs, construction, production, and transportation.&#8288;<sup>[6]</sup> The native workers in those jobs carry the cost.</p>
+<p>How large is the effect? George Borjas of Harvard, a labor economist who has studied the question for decades, told the Senate in 2016 that when immigration raises the number of workers in a skill group by 10%, the wage of that group probably falls by at least 3%.&#8288;<sup>[7]</sup></p>
+<div class="note-box"><p><strong>The argument does not rest on any data set.</strong> If you believe demand curves slope downward, you already believe it. The numbers in Sections IV and V are a check on the logic, not its foundation.</p></div>
+
+  <div class="section-header"><span class="section-number">SECTION III</span><h2 class="section-title" id="slice">The Pie Grows, the Slice Shrinks</h2></div>
+<p>Economists measure the benefit of immigration to the native born with a figure called the <strong>immigration surplus</strong>: the extra income natives earn because immigrants are here. The number is real, and it is small.</p>
+<p>The National Academies of Sciences, in a comprehensive review of the evidence published in 2017, put the surplus from the entire immigrant workforce at $54.2 billion a year, a 0.31% increase in native income, and cautioned that estimates of this kind are best read as upper limits.&#8288;<sup>[8]</sup> In an economy of $17.5 trillion, that is a rounding error.</p>
+<p>The redistribution behind the rounding error is not small. In the same passage the Academies work through a 1% increase in the workforce: natives as a whole gain $199 million, while as much as $39.6 billion that was once paid as wages is now paid as returns to capital. The transfer outweighs the gain by a factor of nearly 200.&#8288;<sup>[8]</sup></p>
+<p>Borjas ran the same arithmetic for the full immigrant workforce in 2015.</p>
+
+<div class="table-title">Table 1. Who Gets What From Immigrant Labor, 2015</div>
+<table class="dt">
+<thead><tr><th>Measure</th><th class="num">Per year</th></tr></thead>
+<tbody>
+<tr><td>Added GDP from immigrant labor</td><td class="num">+$2.1 trillion</td></tr>
+<tr><td>Share of that paid to the immigrants themselves</td><td class="num">about 98%</td></tr>
+<tr><td>Net gain to native-born Americans (the immigration surplus)</td><td class="num pos">+$50.2 billion</td></tr>
+<tr><td>Change in the earnings of native-born workers</td><td class="num neg">&minus;$515.7 billion</td></tr>
+<tr><td>Change in the income of native-born employers</td><td class="num pos">+$565.9 billion</td></tr>
+</tbody>
+</table>
+<p class="table-note">Source: Borjas, Senate testimony, Table 2.&#8288;<sup>[7]</sup> Short-run estimates with immigrants at 16.3% of the workforce and GDP of $18 trillion.</p>
+
+<p>Read the table from the top. Immigrant labor made the economy $2.1 trillion larger, and about 98% of that was paid to the immigrants themselves. Native-born Americans as a group came out $50 billion ahead. That small net figure hides two very large ones. Native workers earned about $516 billion less, and native employers earned about $566 billion more. Half a trillion dollars a year moved from one group of Americans to another.</p>
+
+<div class="pull-quote"><p>The pie got bigger. Nearly all of the new pie went to the newcomers and to the people who hire them.</p></div>
+
+<p>These are short-run figures, and they mark the upper end of the range. As businesses invest to match the larger workforce, the average loss shrinks, and in the textbook long run it approaches zero for native workers as a whole while remaining for those who compete most directly with the newcomers. The realistic figure lies between the two, because the inflow never stops long enough for the long run to arrive. That is the sense in which the truth is in the middle. For the nation as a whole, immigration at this scale is close to a wash. For the worker it is a wage a few percent lower than it would have been, not a collapse, and for the employer it is a raise.</p>
+<p>The loss is not spread evenly. The Academies found that the workers most affected are earlier immigrants, followed by native-born workers without a high school diploma.&#8288;<sup>[9]</sup> Borjas estimates that the immigrants who arrived from 1990 to 2010 lowered the wages of high school dropouts by 6.3% in the short run and 3.1% in the long run.&#8288;<sup>[7]</sup> The Congressional Budget Office, which has no stake in the argument, sees the same mechanism at work in the recent surge: through 2026 it slightly slows average wage growth for the people who were already here, because it slows the growth of wages for people with 12 or fewer years of education, and it raises the rate of return on capital.&#8288;<sup>[1]</sup></p>
+
+  <div class="section-header"><span class="section-number">SECTION IV</span><h2 class="section-title" id="record">What the Record Shows</h2></div>
+<p>The logic predicts three things. Workers&#x27; pay should lag the growth of the economy. Job growth should tilt toward the newcomers. And the price of what workers must buy that is in fixed supply, housing above all, should rise faster than pay. Each can be checked against official data.</p>
+
+<h3 class="sub-title">A. Pay Against the Economy</h3>
+<p>From 1979 to 2025, real output per person in the United States rose 117%.&#8288;<sup>[10]</sup> Over the same years the real median weekly earnings of a full-time worker rose 13%.&#8288;<sup>[11]</sup> The economy more than doubled per head. The typical paycheck barely moved.</p>
+
+<figure class="figure"><div class="fig-title">Figure 4. Output per Person and the Median Paycheck, 1979 = 100</div><svg viewBox="0 0 640 390" role="img" aria-label="Real GDP per person and real median weekly earnings, indexed to 1979" xmlns="http://www.w3.org/2000/svg"><line x1="56.0" y1="306.3" x2="492.0" y2="306.3" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="311.3" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">100</text><line x1="56.0" y1="251.6" x2="492.0" y2="251.6" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="256.6" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">125</text><line x1="56.0" y1="196.9" x2="492.0" y2="196.9" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="201.9" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">150</text><line x1="56.0" y1="142.3" x2="492.0" y2="142.3" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="147.3" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">175</text><line x1="56.0" y1="87.6" x2="492.0" y2="87.6" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="92.6" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">200</text><line x1="56.0" y1="32.9" x2="492.0" y2="32.9" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="37.9" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">225</text><text x="56.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1979</text><line x1="56.0" y1="350.0" x2="56.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="160.3" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1990</text><line x1="160.3" y1="350.0" x2="160.3" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="255.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2000</text><line x1="255.0" y1="350.0" x2="255.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="349.8" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2010</text><line x1="349.8" y1="350.0" x2="349.8" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="444.6" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2020</text><line x1="444.6" y1="350.0" x2="444.6" y2="355.0" stroke="#8a8880" stroke-width="1"/><line x1="56.0" y1="350.0" x2="492.0" y2="350.0" stroke="#8a8880" stroke-width="1"/><polyline points="56.0,306.3 65.5,309.3 75.0,306.1 84.4,312.1 93.9,304.3 103.4,290.4 112.9,282.8 122.3,276.7 131.8,270.4 141.3,262.2 150.8,255.1 160.3,253.0 169.7,256.9 179.2,251.2 188.7,247.2 198.2,239.5 207.7,235.3 217.1,227.9 226.6,218.4 236.1,208.3 245.6,196.9 255.0,187.3 264.5,187.4 274.0,184.9 283.5,178.6 293.0,168.5 302.4,159.5 311.9,152.9 321.4,149.1 330.9,152.1 340.3,164.9 349.8,158.3 359.3,155.5 368.8,150.0 378.3,144.9 387.7,138.4 397.2,130.1 406.7,126.0 416.2,119.0 425.7,109.4 435.1,100.9 444.6,111.4 454.1,86.4 463.6,78.2 473.0,68.9 482.5,59.6 492.0,51.2" fill="none" stroke="#e8c97a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="492.0" cy="51.2" r="4" fill="#e8c97a"/><text x="502.0" y="49.2" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#e8c97a" text-anchor="start" font-weight="600">Output per person</text><text x="502.0" y="68.2" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">+117%</text><polyline points="56.0,306.3 65.5,315.5 75.0,319.5 84.4,318.8 93.9,317.8 103.4,318.1 112.9,314.3 122.3,309.2 131.8,308.2 141.3,310.0 150.8,312.3 160.3,316.6 169.7,318.3 179.2,318.1 188.7,315.5 198.2,317.0 207.7,317.6 217.1,318.6 226.6,317.9 236.1,312.7 245.6,307.6 255.0,304.4 264.5,302.8 274.0,301.8 283.5,302.8 293.0,302.3 302.4,305.1 311.9,305.3 321.4,304.1 330.9,303.8 340.3,297.5 349.8,299.1 359.3,303.1 368.8,304.3 378.3,304.9 387.7,304.4 397.2,299.8 406.7,296.2 416.2,293.5 425.7,292.2 435.1,288.3 444.6,274.3 454.1,282.2 463.6,286.5 473.0,283.5 482.5,281.2 492.0,277.6" fill="none" stroke="#d9604d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="492.0" cy="277.6" r="4" fill="#d9604d"/><text x="502.0" y="275.6" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#d9604d" text-anchor="start" font-weight="600">Median paycheck</text><text x="502.0" y="294.6" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">+13%</text></svg><figcaption>Both adjusted for inflation. Real GDP per capita and real median usual weekly earnings of full-time wage and salary workers, annual averages. Sources: BEA and BLS.&#8288;<sup>[10]</sup>&#8288;<sup>[11]</sup></figcaption></figure>
+
+<p>Labor&#x27;s share of the income produced by American business tells the same story from the other side. The Bureau of Labor Statistics index of the labor share fell 13% over the same period, and the entire decline came after 2001.&#8288;<sup>[12]</sup></p>
+<p>Immigration is not the only cause. Trade, technology, the printing of money, the decline of unions, and the rising cost of benefits all act on the paycheck too. Sorting them out takes a comparison, and history supplies one. Section V takes it up.</p>
+<div class="note-box"><p><strong>A note on inflation.</strong> These figures use the government&#x27;s own price indexes. Many workers believe the official numbers understate what it costs to live. If they are right, the real paycheck has done worse than Figure 4 shows. The argument does not depend on it: the housing comparison below uses raw dollars on both sides, with no inflation adjustment at all.</p></div>
+
+<h3 class="sub-title">B. Jobs</h3>
+<p>The Bureau of Labor Statistics series on employment by place of birth begins in 2007. From 2007 to 2025, foreign-born employment rose 36%, from 23.0 million to 31.3 million. Native-born employment rose 7%, from 123.1 million to 132.2 million.&#8288;<sup>[13]</sup> Foreign-born workers were about one in six of the employed in 2007, and they account for nearly half of the net job growth in the 18 years since. From 2019 to 2024 they account for about nine in ten: 3.4 million net new jobs, against 0.4 million for the native born.</p>
+
+<figure class="figure"><div class="fig-title">Figure 5. Employment by Place of Birth, 2007 = 100</div><svg viewBox="0 0 640 390" role="img" aria-label="Employment of foreign-born and native-born workers, indexed to 2007" xmlns="http://www.w3.org/2000/svg"><line x1="56.0" y1="350.0" x2="522.0" y2="350.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="355.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">90</text><line x1="56.0" y1="284.4" x2="522.0" y2="284.4" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="289.4" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">100</text><line x1="56.0" y1="218.8" x2="522.0" y2="218.8" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="223.8" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">110</text><line x1="56.0" y1="153.2" x2="522.0" y2="153.2" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="158.2" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">120</text><line x1="56.0" y1="87.6" x2="522.0" y2="87.6" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="92.6" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">130</text><line x1="56.0" y1="22.0" x2="522.0" y2="22.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="27.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">140</text><text x="56.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2007</text><line x1="56.0" y1="350.0" x2="56.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="133.7" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2010</text><line x1="133.7" y1="350.0" x2="133.7" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="263.1" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2015</text><line x1="263.1" y1="350.0" x2="263.1" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="392.6" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2020</text><line x1="392.6" y1="350.0" x2="392.6" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="522.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2025</text><line x1="522.0" y1="350.0" x2="522.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><line x1="56.0" y1="350.0" x2="522.0" y2="350.0" stroke="#8a8880" stroke-width="1"/><polyline points="56.0,284.4 81.9,293.2 107.8,323.2 133.7,312.9 159.6,306.8 185.4,283.3 211.3,266.8 237.2,246.8 263.1,227.4 289.0,204.1 314.9,190.5 340.8,163.0 366.7,154.9 392.6,231.8 418.4,185.5 444.3,119.6 470.2,85.4 496.1,57.6 522.0,45.8" fill="none" stroke="#e8c97a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="522.0" cy="45.8" r="4" fill="#e8c97a"/><text x="532.0" y="43.8" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#e8c97a" text-anchor="start" font-weight="600">Foreign born</text><text x="532.0" y="62.8" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">+36%</text><polyline points="56.0,284.4 81.9,286.4 107.8,310.0 133.7,316.3 159.6,313.1 185.4,303.7 211.3,299.0 237.2,290.0 263.1,280.2 289.0,270.7 314.9,263.1 340.8,255.3 366.7,247.3 392.6,284.9 418.4,268.0 444.3,249.9 470.2,241.6 496.1,245.2 522.0,235.9" fill="none" stroke="#d9604d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="522.0" cy="235.9" r="4" fill="#d9604d"/><text x="532.0" y="233.9" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#d9604d" text-anchor="start" font-weight="600">Native born</text><text x="532.0" y="252.9" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">+7%</text></svg><figcaption>Employment level of foreign-born and native-born workers, annual averages. Source: BLS, Current Population Survey.&#8288;<sup>[13]</sup></figcaption></figure>
+
+<p>Two cautions belong here. The native-born population is aging, and retiring baby boomers hold down the native count for reasons that have nothing to do with immigration. The Bureau also updates its population estimates each January without revising earlier years, so changes from one year to the next are approximate. These cautions temper the figures. They do not reverse them.</p>
+
+<h3 class="sub-title">C. Housing</h3>
+<p>A paycheck is worth what it buys, and the largest thing a worker buys is a place to live. From 1987 to 2025, the Case-Shiller national home price index rose to 5.0 times its starting level. The median weekly paycheck, in raw dollars, rose to 3.2 times its starting level.&#8288;<sup>[14]</sup>&#8288;<sup>[11]</sup></p>
+
+<figure class="figure"><div class="fig-title">Figure 6. Home Prices and the Median Paycheck, 1987 = 100</div><svg viewBox="0 0 640 390" role="img" aria-label="Home prices and the median weekly paycheck, indexed to 1987" xmlns="http://www.w3.org/2000/svg"><line x1="56.0" y1="315.1" x2="492.0" y2="315.1" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="320.1" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">100</text><line x1="56.0" y1="245.3" x2="492.0" y2="245.3" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="250.3" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">200</text><line x1="56.0" y1="175.5" x2="492.0" y2="175.5" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="180.5" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">300</text><line x1="56.0" y1="105.7" x2="492.0" y2="105.7" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="110.7" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">400</text><line x1="56.0" y1="36.0" x2="492.0" y2="36.0" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="41.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">500</text><text x="56.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1987</text><line x1="56.0" y1="350.0" x2="56.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="147.8" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1995</text><line x1="147.8" y1="350.0" x2="147.8" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="262.5" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2005</text><line x1="262.5" y1="350.0" x2="262.5" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="377.3" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2015</text><line x1="377.3" y1="350.0" x2="377.3" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="492.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2025</text><line x1="492.0" y1="350.0" x2="492.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><line x1="56.0" y1="350.0" x2="492.0" y2="350.0" stroke="#8a8880" stroke-width="1"/><polyline points="56.0,315.1 67.5,310.1 78.9,305.4 90.4,303.9 101.9,305.0 113.4,304.6 124.8,303.4 136.3,301.2 147.8,299.6 159.3,297.7 170.7,295.1 182.2,290.1 193.7,283.4 205.2,274.6 216.6,265.7 228.1,256.2 239.6,244.2 251.1,226.5 262.5,204.1 274.0,191.7 285.5,195.5 296.9,212.2 308.4,228.5 319.9,232.6 331.4,238.4 342.8,236.5 354.3,222.3 365.8,211.5 377.3,203.7 388.7,194.5 400.2,183.4 411.7,171.8 423.2,164.5 434.6,151.1 446.1,111.2 457.6,70.9 469.1,63.1 480.5,46.7 492.0,39.1" fill="none" stroke="#e8c97a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="492.0" cy="39.1" r="4" fill="#e8c97a"/><text x="502.0" y="37.1" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#e8c97a" text-anchor="start" font-weight="600">Home prices</text><text x="502.0" y="56.1" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">5.0 times</text><polyline points="56.0,315.1 67.5,312.9 78.9,310.1 90.4,307.8 101.9,305.0 113.4,302.6 124.8,299.2 136.3,297.5 147.8,295.3 159.3,293.2 170.7,290.8 182.2,286.9 193.7,282.2 205.2,277.3 216.6,273.4 228.1,271.1 239.6,268.9 251.1,265.5 262.5,263.1 274.0,259.4 285.5,254.9 296.9,249.8 308.4,246.4 319.9,245.1 331.4,243.4 342.8,241.2 354.3,239.5 365.8,236.9 377.3,233.5 388.7,229.0 400.2,224.0 411.7,219.1 423.2,213.3 434.6,200.8 446.1,198.2 457.6,186.9 469.1,176.1 480.5,167.9 492.0,159.6" fill="none" stroke="#d9604d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="492.0" cy="159.6" r="4" fill="#d9604d"/><text x="502.0" y="157.6" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#d9604d" text-anchor="start" font-weight="600">Median paycheck</text><text x="502.0" y="176.6" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">3.2 times</text></svg><figcaption>Neither series is adjusted for inflation. Case-Shiller U.S. National Home Price Index and median usual weekly earnings of full-time workers, annual averages. Sources: S&amp;P Dow Jones Indices and BLS.&#8288;<sup>[14]</sup>&#8288;<sup>[11]</sup></figcaption></figure>
+
+<p>Land near jobs is in fixed supply in the short run, exactly like the vertical line in Figure 3. Add tens of millions of people and the price of that land rises. Albert Saiz, now of MIT, measured it city by city: an immigrant inflow equal to 1% of a city&#x27;s population is associated with a rise of about 1% in rents and home values.&#8288;<sup>[15]</sup> The Congressional Budget Office likewise counts greater demand for residential investment among the effects of the recent surge.&#8288;<sup>[1]</sup> Zoning and interest rates matter too, but neither explains away the demand from 40 million additional residents.</p>
+<p>For the man who already owns a home, this is a windfall. For the worker trying to buy his first one, it is the second half of the squeeze: a lower wage on one side and a higher cost of shelter on the other.</p>
+
+<div class="table-title">Table 2. The Scorecard</div>
+<table class="dt">
+<thead><tr><th>Measure</th><th>Period</th><th class="num">Change</th></tr></thead>
+<tbody>
+<tr><td>Real output per person</td><td class="per">1979 to 2025</td><td class="num pos">+117%</td></tr>
+<tr><td>Real median weekly earnings, full-time workers</td><td class="per">1979 to 2025</td><td class="num">+13%</td></tr>
+<tr><td>Labor share of business income (index)</td><td class="per">1979 to 2025</td><td class="num neg">&minus;13%</td></tr>
+<tr><td>Foreign-born employment</td><td class="per">2007 to 2025</td><td class="num pos">+36%</td></tr>
+<tr><td>Native-born employment</td><td class="per">2007 to 2025</td><td class="num">+7%</td></tr>
+<tr><td>Home prices, raw dollars</td><td class="per">1987 to 2025</td><td class="num pos">5.0 times</td></tr>
+<tr><td>Median weekly paycheck, raw dollars</td><td class="per">1987 to 2025</td><td class="num">3.2 times</td></tr>
+</tbody>
+</table>
+
+  <div class="section-header"><span class="section-number">SECTION V</span><h2 class="section-title" id="control">A Rough Control: The Low-Immigration Decades</h2></div>
+<p>Technology, trade, and the printing of money did not begin in 1970. The quarter century after the Second World War had all of them: rapid automation, a government that ran steady inflation, and a fast-growing economy. What it did not have was mass immigration. Between the quota law of 1924 and the reform of 1965, few immigrants were admitted, and the foreign-born share of the population fell from 6.9% in 1950 to 4.7% in 1970.&#8288;<sup>[2]</sup> That makes those decades a rough control for the ones that followed.</p>
+<p>The difference is plain. From 1947 to 1970, output per hour worked in American business grew 2.7% a year, and real hourly compensation grew 2.6% a year.&#8288;<sup>[16]</sup> The worker got nearly the whole gain. From 1970 to 2025, output per hour grew 1.9% a year and real hourly compensation grew 1.0%. The worker got about half.</p>
+<p>The family tells the same story. From 1953, when the Census Bureau&#x27;s series begins, to 1970, real median family income grew 2.9% a year while real output per person grew 2.1%. The typical family was outrunning the economy, and it stayed ahead until the end of the 1970s. From 1970 to 2025, family income grew 0.9% a year against 1.8% for output per person.&#8288;<sup>[17]</sup>&#8288;<sup>[10]</sup></p>
+
+<figure class="figure"><div class="fig-title">Figure 7. The Economy and the Median Family, 1953 = 100</div><svg viewBox="0 0 640 390" role="img" aria-label="Real GDP per person and real median family income, 1953 to 2025, indexed to 1953" xmlns="http://www.w3.org/2000/svg"><line x1="56.0" y1="330.1" x2="490.0" y2="330.1" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="335.1" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">100</text><line x1="56.0" y1="230.7" x2="490.0" y2="230.7" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="235.7" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">200</text><line x1="56.0" y1="131.3" x2="490.0" y2="131.3" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="136.3" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">300</text><line x1="56.0" y1="31.9" x2="490.0" y2="31.9" stroke="#1f2a3d" stroke-width="1"/><text x="48.0" y="36.9" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="end">400</text><text x="56.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1953</text><line x1="56.0" y1="350.0" x2="56.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="158.5" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1970</text><line x1="158.5" y1="350.0" x2="158.5" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="279.0" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">1990</text><line x1="279.0" y1="350.0" x2="279.0" y2="355.0" stroke="#8a8880" stroke-width="1"/><text x="399.6" y="373.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#8a8880" text-anchor="middle">2010</text><line x1="399.6" y1="350.0" x2="399.6" y2="355.0" stroke="#8a8880" stroke-width="1"/><line x1="56.0" y1="350.0" x2="490.0" y2="350.0" stroke="#8a8880" stroke-width="1"/><line x1="158.5" y1="22.0" x2="158.5" y2="350.0" stroke="#8a8880" stroke-width="1.4" stroke-dasharray="4 5"/><text x="166.5" y="35.0" font-family="'Crimson Text', Georgia, serif" font-size="15" fill="#d4cfc5" text-anchor="start">1970: foreign-born share at its low</text><polyline points="56.0,330.1 62.0,332.4 68.1,327.3 74.1,327.0 80.1,326.7 86.1,329.1 92.2,324.0 98.2,323.4 104.2,322.5 110.2,317.6 116.3,314.4 122.3,309.5 128.3,303.3 134.4,296.5 140.4,294.3 146.4,289.1 152.4,286.1 158.5,287.5 164.5,284.6 170.5,278.7 176.6,271.6 182.6,273.9 188.6,275.8 194.6,269.0 200.7,263.3 206.7,255.9 212.7,252.4 218.8,254.9 224.8,252.2 230.8,257.1 236.8,250.8 242.9,239.6 248.9,233.4 254.9,228.4 260.9,223.3 267.0,216.7 273.0,210.9 279.0,209.3 285.1,212.4 291.1,207.8 297.1,204.6 303.1,198.4 309.2,194.9 315.2,188.9 321.2,181.2 327.2,173.1 333.3,163.9 339.3,156.0 345.3,156.1 351.4,154.1 357.4,149.0 363.4,140.9 369.4,133.6 375.5,128.2 381.5,125.1 387.5,127.6 393.6,137.9 399.6,132.6 405.6,130.3 411.6,125.8 417.7,121.7 423.7,116.4 429.7,109.7 435.8,106.4 441.8,100.8 447.8,93.0 453.8,86.1 459.9,94.6 465.9,74.3 471.9,67.7 477.9,60.1 484.0,52.6 490.0,45.9" fill="none" stroke="#e8c97a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="490.0" cy="45.9" r="4" fill="#e8c97a"/><text x="500.0" y="43.9" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#e8c97a" text-anchor="start" font-weight="600">Output per person</text><text x="500.0" y="62.9" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">3.9 times</text><polyline points="56.0,330.1 62.0,332.9 68.1,326.6 74.1,319.9 80.1,319.3 86.1,319.4 92.2,313.5 98.2,310.9 104.2,309.7 110.2,306.3 116.3,302.1 122.3,296.8 128.3,291.6 134.4,284.3 140.4,281.3 146.4,274.4 152.4,266.9 158.5,267.3 164.5,267.4 170.5,259.9 176.6,256.3 182.6,260.6 188.6,263.7 194.6,258.5 200.7,257.6 206.7,252.2 212.7,249.7 218.8,255.7 224.8,260.6 230.8,262.8 236.8,261.7 242.9,256.2 248.9,253.7 254.9,245.8 260.9,242.7 267.0,242.2 273.0,238.8 279.0,241.6 285.1,245.2 291.1,246.6 297.1,249.1 303.1,244.3 309.2,240.0 315.2,237.2 321.2,231.2 327.2,224.3 333.3,219.5 339.3,218.6 345.3,220.5 351.4,222.0 357.4,222.3 363.4,222.0 369.4,219.9 375.5,217.8 381.5,212.7 387.5,219.8 393.6,223.8 399.6,226.1 405.6,229.8 411.6,229.5 417.7,221.7 423.7,220.9 429.7,208.1 435.8,203.8 441.8,197.2 447.8,194.3 453.8,176.0 459.9,183.4 465.9,182.2 471.9,189.1 477.9,177.9 484.0,173.4 490.0,167.3" fill="none" stroke="#d9604d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="490.0" cy="167.3" r="4" fill="#d9604d"/><text x="500.0" y="165.3" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#d9604d" text-anchor="start" font-weight="600">Family income</text><text x="500.0" y="184.3" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#f0ece0" text-anchor="start">2.6 times</text></svg><figcaption>Both adjusted for inflation. Real GDP per capita and real median family income. The dashed line marks 1970, when the foreign-born share reached its low of 4.7%. Sources: BEA and Census Bureau.&#8288;<sup>[10]</sup>&#8288;<sup>[17]</sup></figcaption></figure>
+
+<div class="table-title">Table 3. Two Eras Compared (average growth per year)</div>
+<table class="dt">
+<thead><tr><th>Measure</th><th class="num">To 1970</th><th class="num">Since 1970</th></tr></thead>
+<tbody>
+<tr><td>Foreign-born share of the population</td><td class="num">6.9% to 4.7%</td><td class="num">4.7% to 14.7%</td></tr>
+<tr><td>Output per hour worked</td><td class="num">+2.7%</td><td class="num">+1.9%</td></tr>
+<tr><td>Real hourly compensation</td><td class="num pos">+2.6%</td><td class="num neg">+1.0%</td></tr>
+<tr><td>Real output per person</td><td class="num">+2.1%</td><td class="num">+1.8%</td></tr>
+<tr><td>Real median family income</td><td class="num pos">+2.9%</td><td class="num neg">+0.9%</td></tr>
+</tbody>
+</table>
+<p class="table-note">The first era is measured from 1947 for productivity and compensation, from 1953 for output per person and family income, and from the 1950 census for the foreign-born share. The second era runs from 1970 to 2025. Compensation is the average for all workers and includes benefits, which flatters the typical worker in both eras. Sources: BLS, BEA, and Census Bureau.&#8288;<sup>[16]</sup>&#8288;<sup>[10]</sup>&#8288;<sup>[17]</sup>&#8288;<sup>[2]</sup>&#8288;<sup>[3]</sup></p>
+
+<p>Labor&#x27;s share of business income barely moved in the first era, slipping 1% from 1947 to 1970. It has fallen 16% since.&#8288;<sup>[12]</sup> Productivity itself grew faster in the low-immigration decades, and Section VI returns to why that may not be a coincidence.</p>
+<p>The comparison is rough, and it cannot prove cause. Other things changed in the 1970s as well: the dollar left gold in 1971, oil prices quadrupled, foreign competitors recovered from the war, and unions began a long decline. No single comparison can pull those apart. But anyone who says technology or inflation alone explains the stalled paycheck has to explain why both were present from 1947 to 1970 and the paycheck kept pace anyway. Mass immigration is one of the few large forces that was absent in the first era and present in the second, and it is the one whose effect on wages follows directly from supply and demand.</p>
+
+  <div class="section-header"><span class="section-number">SECTION VI</span><h2 class="section-title" id="intangible">Costs That Do Not Show Up in a Paycheck</h2></div>
+<p>Wages, jobs, and rent can be counted. Some costs of rapid, large-scale immigration cannot be counted so easily, and they are economic costs all the same.</p>
+
+<h3 class="sub-title">A. Trust</h3>
+<p>An economy runs on trust. Where strangers trust one another, deals need fewer lawyers, fewer locks, and fewer rules, and people are willing to pay for the things they share. Robert Putnam of Harvard, no opponent of immigration, surveyed nearly 30,000 people in 41 American communities and found that in the short run immigration and ethnic diversity tend to reduce social solidarity. In the most diverse communities people trusted their neighbors less, including neighbors of their own background, and they voted, volunteered, and gave to charity less. His phrase for it was that people &quot;hunker down.&quot;&#8288;<sup>[18]</sup></p>
+<p>Alberto Alesina, Reza Baqir, and William Easterly found the same thing in public budgets: American cities and counties that are more ethnically divided spend less on shared goods such as schools, roads, libraries, and sewers.&#8288;<sup>[19]</sup></p>
+
+<h3 class="sub-title">B. Barriers</h3>
+<p>A common language is the cheapest infrastructure a country has. In 2023 about half of immigrants ages five and older, 52%, were proficient in English, and among those born in Central America the share was 31%.&#8288;<sup>[5]</sup> A language barrier raises the cost of every transaction that crosses it, for the newcomer most of all. When the inflow is fast and concentrated, newcomers can live and work entirely among their own, and the barrier lasts longer than it has to. A country divided into groups that cannot easily talk to one another is a smaller market and a weaker community than its population suggests.</p>
+
+<h3 class="sub-title">C. Capital and Technology</h3>
+<p>The least appreciated cost is what cheap labor does to investment. A business buys a machine when labor is scarce and expensive. When labor is plentiful and cheap, it hires instead. Ethan Lewis of Dartmouth found exactly this: in the metropolitan areas that received more less-skilled immigrants in the 1980s and 1990s, manufacturing plants used significantly less automation machinery per unit of output.&#8288;<sup>[20]</sup></p>
+<p>The reverse also holds. When the bracero farm labor program ended in 1964 and removed almost half a million seasonal workers, growers adopted less labor-intensive technology, and innovation in the affected crops rose sharply.&#8288;<sup>[21]</sup>&#8288;<sup>[22]</sup> After the quotas of the 1920s, farmers shifted toward capital-intensive agriculture.&#8288;<sup>[23]</sup></p>
+<p>Machines are how workers become more productive, and productivity is where lasting wage growth comes from. An economy that can always import another pair of hands has less reason to build the machine. It is consistent with this, though it is not proof, that productivity grew 2.7% a year in the low-immigration decades and has grown 1.9% a year since.&#8288;<sup>[16]</sup></p>
+
+  <div class="section-header"><span class="section-number">SECTION VII</span><h2 class="section-title" id="helps">Where Immigration Helps</h2></div>
+<p>The argument of this paper is about scale and mix, not about immigration as such. Some immigration helps the native-born worker, and an honest account says so.</p>
+
+<h3 class="sub-title">A. Skill</h3>
+<p>A newcomer who does work that few natives can do is a <strong>complement</strong> to them, not a substitute. Figure 8 is Figure 3 in reverse: demand for native labor shifts right, and the native wage rises.</p>
+
+<figure class="figure"><div class="fig-title">Figure 8. The Market for Native Labor When Immigrants Are Complements</div><svg viewBox="0 0 640 450" role="img" aria-label="The market for native labor when immigrants are complements: demand shifts right and the native wage rises" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8c97a"/></marker></defs><line x1="84.0" y1="396.0" x2="84.0" y2="34.0" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round"/><line x1="84.0" y1="396.0" x2="610.0" y2="396.0" stroke="#8a8880" stroke-width="1.4" stroke-linecap="round"/><line x1="347.0" y1="396.0" x2="347.0" y2="59.3" stroke="#d4cfc5" stroke-width="2.4" stroke-linecap="round"/><text x="347.0" y="50.3" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="middle">S</text><line x1="189.2" y1="70.2" x2="504.8" y2="359.8" stroke="#d4cfc5" stroke-width="2.4" stroke-linecap="round"/><text x="162.9" y="66.6" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="start">D</text><line x1="268.1" y1="70.2" x2="583.7" y2="359.8" stroke="#e8c97a" stroke-width="2.4" stroke-linecap="round"/><text x="278.6" y="66.6" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="start">D&#8242;</text><line x1="412.8" y1="265.7" x2="470.6" y2="265.7" stroke="#e8c97a" stroke-width="2.6" marker-end="url(#arc)"/><text x="502.2" y="270.4" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#e8c97a" text-anchor="start">demand rises</text><text x="360.1" y="133.6" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="start">E&#8242;</text><line x1="28.8" y1="207.8" x2="28.8" y2="149.8" stroke="#e8c97a" stroke-width="2.6" marker-end="url(#arc)"/><line x1="84.0" y1="215.0" x2="347.0" y2="215.0" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="84.0" y1="142.6" x2="347.0" y2="142.6" stroke="#4a5670" stroke-width="1.2" stroke-dasharray="3 5" stroke-linecap="round"/><circle cx="347.0" cy="215.0" r="4.5" fill="#f0ece0"/><circle cx="347.0" cy="142.6" r="4.5" fill="#e8c97a"/><text x="360.1" y="205.9" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="start">E</text><text x="70.8" y="220.4" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="end" font-style="italic">W&#8320;</text><text x="70.8" y="148.0" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#e8c97a" text-anchor="end" font-style="italic">W&#8321;</text><text x="347.0" y="426.8" font-family="'Crimson Text', Georgia, serif" font-size="19" fill="#d4cfc5" text-anchor="middle" font-style="italic">L&#8320;</text><text x="94.5" y="39.4" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="start">Native wage</text><text x="610.0" y="426.8" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">Native workers</text></svg><figcaption>When newcomers do different work, demand for native labor shifts right and the native wage rises from W<sub>0</sub> to W<sub>1</sub>.</figcaption></figure>
+
+<p>The evidence fits. The National Academies report that several studies find skilled immigration raises the wages and employment of both college-educated and non-college-educated natives.&#8288;<sup>[9]</sup> Giovanni Peri, Kevin Shih, and Chad Sparber find that the arrival of foreign scientists and engineers in American cities brought significant wage gains for college-educated natives and smaller gains for natives without a degree.&#8288;<sup>[24]</sup> Immigrants are 16% of American inventors and produce 23% of the patents.&#8288;<sup>[25]</sup></p>
+<p>The trouble is the mix. In 2023 immigrants were as likely as the native born to hold a bachelor&#x27;s degree, 36% each, but more than three times as likely to have not finished high school, 24% against 7%.&#8288;<sup>[5]</sup> The top of that distribution is not the problem this paper describes.</p>
+
+<h3 class="sub-title">B. Assimilation</h3>
+<p>The costs in Section VI are costs of distance: of language, custom, and trust. Immigrants who arrive speaking English, with skills the economy is short of, close that distance quickly. Putnam&#x27;s own conclusion was that the loss of trust is a short-run effect, and that successful immigrant societies overcome it by building a broader shared identity.&#8288;<sup>[18]</sup></p>
+
+<h3 class="sub-title">C. Time</h3>
+<p>The strongest evidence for immigration is what happens to the children. The National Academies found that the grown children of immigrants pay more in taxes than either their parents or the rest of the native-born population.&#8288;<sup>[9]</sup> Ran Abramitzky, Leah Boustan, and their coauthors followed millions of fathers and sons across more than a century and found that the children of immigrants from nearly every country climb the economic ladder faster than the children of the native born.&#8288;<sup>[26]</sup> By the second and third generation, the immigrant family is no longer competing with the native worker. It is the native worker.</p>
+<p>That point cuts in a direction its advocates rarely notice. Assimilation takes a generation, and it works when the inflow is small enough for it to keep up. The great wave of 1880 to 1920 became American during the four decades of low immigration that followed. A pause is not the opposite of successful immigration. It is how immigration succeeds.</p>
+<p>Speed is only half of it. How fast newcomers assimilate also depends on where they come from: the culture, religion, and language they bring. The closer those are to American norms, the faster the distance closes; the farther they are, the longer it takes, and the smaller the inflow has to be for assimilation to keep up.</p>
+
+  <div class="section-header"><span class="section-number">SECTION VIII</span><h2 class="section-title" id="objection">The Best Objection</h2></div>
+<p>The strongest case against this paper deserves a fair hearing, because serious economists make it.</p>
+<p>David Card studied the 1980 Mariel boatlift, which enlarged Miami&#x27;s labor force by 7% almost overnight, and found no measurable effect on the wages of the workers already there.&#8288;<sup>[27]</sup> Alessandro Caiumi and Giovanni Peri find that immigration from 2000 to 2019 raised the wages of less-educated native workers by 1.7% to 2.6% and had no significant effect on the wages of college graduates.&#8288;<sup>[28]</sup> The National Academies concluded that, measured over ten years or more, the effect of immigration on the wages of the native born overall is very small.&#8288;<sup>[9]</sup> The Congressional Budget Office expects the drag on average wages from the recent surge to reverse after 2026.&#8288;<sup>[1]</sup></p>
+<p>Studies of past restrictions point the same way. When the bracero program ended, farm wages did not rise as its sponsors had hoped. Growers mechanized or changed crops instead.&#8288;<sup>[21]</sup> After the quotas of the 1920s, native-born workers in the places that lost the most immigrants did no better than workers elsewhere.&#8288;<sup>[23]</sup></p>
+<p>The objection is partly right. It does not rescue the present system, for four reasons.</p>
+<ol class="steps">
+<li><strong>The evidence is contested.</strong> Borjas went back to the Mariel data and found that the wages of low-skill working men in Miami, the workers who competed most directly with the new arrivals, declined substantially.&#8288;<sup>[29]</sup> Who is right depends on which workers you count.</li>
+<li><strong>The best case is small, and it goes to someone else.</strong> A gain of about 2% over two decades came while real output per person rose 26%.&#8288;<sup>[28]</sup>&#8288;<sup>[10]</sup> The Budget Office&#x27;s own reason for the reversal it expects is that less-educated newcomers raise the demand for more-educated people to work with them.&#8288;<sup>[1]</sup> That helps the worker with more schooling, not the one competing for the same job.</li>
+<li><strong>The long run never arrives.</strong> &quot;The long run&quot; assumes the inflow stops long enough for investment to catch up. The foreign-born population has grown in every decade since 1970. An economy that receives a new wave every year lives in the short run permanently.</li>
+<li><strong>Local studies miss a national effect.</strong> Most of this research compares one city or state with another, but workers and employers move. In the 1920s the cities that lost European immigrants filled the gap with migrants from the rest of the country and from Mexico and Canada, which is why the local comparison shows nothing.&#8288;<sup>[23]</sup> A restriction that leaves other doors open, or that is measured one county at a time, cannot show what a national pause does. And where employers answered scarcity by mechanizing, they were making the investment that raises wages over time.</li>
+</ol>
+
+  <div class="section-header"><span class="section-number">SECTION IX</span><h2 class="section-title" id="remedy">The Remedy</h2></div>
+<p>If the problem is a supply of labor that never stops rising, the remedy is not complicated. <strong>Stop the mass inflow.</strong></p>
+<p>Run Figure 2 in reverse. When the supply of labor stops shifting right while the economy keeps investing and growing, employers must compete for the workers who are here. Wages rise as fast as productivity allows, as they did from 1947 to 1970. Machines are bought because hands are scarce. Demand for housing grows only as fast as families form. And the immigrants already here, along with their children, get the time that assimilation requires.</p>
+<p>Three things follow in practice.</p>
+<ol class="steps">
+<li><strong>A pause on mass, low-skill immigration.</strong> This is the inflow that competes directly with the native workers who have lost the most, and the one whose costs in Section VI run highest.</li>
+<li><strong>Enforcement at the employer.</strong> Pew estimates a record 14 million unauthorized immigrants in 2023.&#8288;<sup>[5]</sup> A pause means nothing while hiring outside the law stays profitable. Mandatory verification of work eligibility, with penalties larger than the savings, removes the incentive at its source.</li>
+<li><strong>A narrow door for the exceptions.</strong> Small numbers of people with skills the country is short of, who arrive ready to assimilate, are Figure 8 and not Figure 3. Kept small, that door is consistent with a pause.</li>
+</ol>
+<p>The way the result is judged has to change as well. Total GDP rises whenever the population rises, so it cannot be the test. The test is the median wage, the native employment rate, and the cost of housing. A policy that grows the pie while shrinking the citizen&#x27;s slice is not succeeding.</p>
+
+  <div class="section-header"><span class="section-number">SECTION X</span><h2 class="section-title" id="conclusion">Conclusion</h2></div>
+<p>Immigration at the scale of the last half century has made the American economy larger and the native-born worker&#x27;s share of it smaller. The effect is not a catastrophe, and this paper has not called it one. It is a steady transfer, a few percent at a time, from the people who sell labor to the people who buy it, with further costs in trust, cohesion, and investment that no wage series records.</p>
+<p>That is not a fringe claim. It is what supply and demand predicts, what the National Academies&#x27; own arithmetic shows, and what the record is consistent with: a paycheck that kept pace with the economy when immigration was low and has fallen behind it since.</p>
+<p>Saying so is not hostility toward the people who came. They answered the incentives this country set, as anyone would, and their grandchildren will be as American as anyone&#x27;s. The responsibility lies with the policy, and policy can be changed.</p>
+<p>The truth is in the middle: the pie is bigger, and the worker&#x27;s slice is smaller. Stop the inflow, and the slice can grow with the pie again.</p>
+
+<div class="references-section">
+<h2>REFERENCES</h2>
+<ol class="ref-list">
+<li>Congressional Budget Office. <a href="https://www.cbo.gov/publication/60165">&quot;Effects of the Immigration Surge on the Federal Budget and the Economy.&quot;</a> Washington, DC: CBO, July 2024.</li>
+<li>U.S. Census Bureau, Population Division. <a href="https://www.census.gov/content/dam/Census/library/working-papers/2012/demo/POP-twps0096.pdf">Working Paper No. 96</a>, Figure 1, &quot;Foreign-Born Population and Percent of Total Population, for the United States: 1850 to 2010.&quot; October 2012.</li>
+<li>U.S. Census Bureau. <a href="https://data.census.gov/table/ACSDT1Y2025.B05002">American Community Survey, 2025 1-Year Estimates, Table B05002</a>, &quot;Place of Birth by Nativity and Citizenship Status.&quot; Total population 341,784,859; foreign born 50,409,320.</li>
+<li>U.S. Census Bureau. <a href="https://www.census.gov/library/stories/2026/07/foreign-born-population-250-year-history.html">Feature story on the 250-year history of the foreign-born population</a>. July 2026.</li>
+<li>Pew Research Center. <a href="https://www.pewresearch.org/short-reads/2025/08/21/key-findings-about-us-immigrants/">&quot;Key findings about U.S. immigrants.&quot;</a> August 21, 2025.</li>
+<li>U.S. Bureau of Labor Statistics. <a href="https://www.bls.gov/news.release/archives/forbrn_05192026.htm">&quot;Foreign-Born Workers: Labor Force Characteristics, 2025.&quot;</a> News release, May 19, 2026.</li>
+<li>Borjas, G. J. <a href="https://www.judiciary.senate.gov/download/03-16-16-borjas-testimony?download=1">&quot;Immigration and the Labor Market.&quot;</a> Testimony before the U.S. Senate Committee on the Judiciary, Subcommittee on Immigration and the National Interest, March 16, 2016. Tables 1 and 2.</li>
+<li>National Academies of Sciences, Engineering, and Medicine. <a href="https://www.nationalacademies.org/read/23550/chapter/8">The Economic and Fiscal Consequences of Immigration</a>. Washington, DC: The National Academies Press, 2017. Section 4.2.</li>
+<li>National Academies of Sciences, Engineering, and Medicine. <a href="https://www.nationalacademies.org/news/2016/09/new-report-assesses-the-economic-and-fiscal-consequences-of-immigration">&quot;New Report Assesses the Economic and Fiscal Consequences of Immigration.&quot;</a> News release, September 2016.</li>
+<li>U.S. Bureau of Economic Analysis. <a href="https://fred.stlouisfed.org/series/A939RX0Q048SBEA">Real gross domestic product per capita</a> (series A939RX0Q048SBEA), chained 2017 dollars. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 27, 2026. Annual averages.</li>
+<li>U.S. Bureau of Labor Statistics. Median usual weekly earnings of full-time wage and salary workers, 16 years and over: <a href="https://fred.stlouisfed.org/series/LES1252881600Q">real</a> (series LES1252881600Q) and <a href="https://fred.stlouisfed.org/series/LES1252881500Q">nominal</a> (series LES1252881500Q). Retrieved from FRED, Federal Reserve Bank of St. Louis, November 27, 2026. Annual averages.</li>
+<li>U.S. Bureau of Labor Statistics. <a href="https://fred.stlouisfed.org/series/PRS85006173">Nonfarm business sector: labor share</a> (series PRS85006173), index 2017 = 100. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 27, 2026. Annual averages.</li>
+<li>U.S. Bureau of Labor Statistics. Employment level, <a href="https://fred.stlouisfed.org/series/LNU02073395">foreign born</a> (series LNU02073395) and <a href="https://fred.stlouisfed.org/series/LNU02073413">native born</a> (series LNU02073413). Retrieved from FRED, Federal Reserve Bank of St. Louis, November 27, 2026. Annual averages.</li>
+<li>S&amp;P Dow Jones Indices. <a href="https://fred.stlouisfed.org/series/CSUSHPINSA">Case-Shiller U.S. National Home Price Index</a> (series CSUSHPINSA). Retrieved from FRED, Federal Reserve Bank of St. Louis, November 27, 2026. Annual averages.</li>
+<li>Saiz, A. &quot;Immigration and Housing Rents in American Cities.&quot; <i>Journal of Urban Economics</i> 61, no. 2 (2007): 345-371.</li>
+<li>U.S. Bureau of Labor Statistics. Nonfarm business sector: <a href="https://fred.stlouisfed.org/series/OPHNFB">labor productivity, output per hour</a> (series OPHNFB) and <a href="https://fred.stlouisfed.org/series/COMPRNFB">real hourly compensation</a> (series COMPRNFB), all workers. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 27, 2026. Annual averages.</li>
+<li>U.S. Census Bureau. <a href="https://fred.stlouisfed.org/series/MEFAINUSA672N">Real median family income in the United States</a> (series MEFAINUSA672N), 1953 to 2025. Retrieved from FRED, Federal Reserve Bank of St. Louis, November 27, 2026.</li>
+<li>Putnam, R. D. &quot;E Pluribus Unum: Diversity and Community in the Twenty-first Century. The 2006 Johan Skytte Prize Lecture.&quot; <i>Scandinavian Political Studies</i> 30, no. 2 (2007): 137-174.</li>
+<li>Alesina, A., Baqir, R., and Easterly, W. <a href="https://www.nber.org/papers/w6009">&quot;Public Goods and Ethnic Divisions.&quot;</a> <i>Quarterly Journal of Economics</i> 114, no. 4 (1999): 1243-1284.</li>
+<li>Lewis, E. &quot;Immigration, Skill Mix, and Capital Skill Complementarity.&quot; <i>Quarterly Journal of Economics</i> 126, no. 2 (2011): 1029-1069.</li>
+<li>Clemens, M. A., Lewis, E. G., and Postel, H. M. <a href="https://www.nber.org/papers/w23125">&quot;Immigration Restrictions as Active Labor Market Policy: Evidence from the Mexican Bracero Exclusion.&quot;</a> <i>American Economic Review</i> 108, no. 6 (2018): 1468-1487.</li>
+<li>San, S. &quot;Labor Supply and Directed Technical Change: Evidence from the Termination of the Bracero Program in 1964.&quot; <i>American Economic Journal: Applied Economics</i> 15, no. 1 (2023): 136-163.</li>
+<li>Abramitzky, R., Ager, P., Boustan, L., Cohen, E., and Hansen, C. W. &quot;The Effect of Immigration Restrictions on Local Labor Markets: Lessons from the 1920s Border Closure.&quot; <i>American Economic Journal: Applied Economics</i> 15, no. 1 (2023): 164-191.</li>
+<li>Peri, G., Shih, K., and Sparber, C. &quot;STEM Workers, H-1B Visas, and Productivity in US Cities.&quot; <i>Journal of Labor Economics</i> 33, no. S1 (2015): S225-S255.</li>
+<li>Bernstein, S., Diamond, R., Jiranaphawiboon, A., McQuade, T., and Pousada, B. <a href="https://www.nber.org/papers/w30797">&quot;The Contribution of High-Skilled Immigrants to Innovation in the United States.&quot;</a> NBER Working Paper 30797, 2022.</li>
+<li>Abramitzky, R., Boustan, L., J&aacute;come, E., and P&eacute;rez, S. &quot;Intergenerational Mobility of Immigrants in the United States over Two Centuries.&quot; <i>American Economic Review</i> 111, no. 2 (2021): 580-608.</li>
+<li>Card, D. &quot;The Impact of the Mariel Boatlift on the Miami Labor Market.&quot; <i>Industrial and Labor Relations Review</i> 43, no. 2 (1990): 245-257.</li>
+<li>Caiumi, A., and Peri, G. <a href="https://www.nber.org/papers/w32389">&quot;Immigration&#x27;s Effect on US Wages and Employment Redux.&quot;</a> NBER Working Paper 32389, 2024.</li>
+<li>Borjas, G. J. <a href="https://www.nber.org/papers/w21850">&quot;The Wage Impact of the Marielitos: Additional Evidence.&quot;</a> NBER Working Paper 21850, 2016.</li>
+</ol>
+</div>
+
+</main>
+
+<footer class="paper-footer">
+  <div>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../about.html">About</a>
+  </div>
+  <div style="margin-top:16px;">
+    &copy; 2026 <span class="brand-l">l</span>UPPITER GROUP &middot; ALL RIGHTS RESERVED
+  </div>
+  <div style="margin-top:8px; font-size:0.62rem; color:var(--text-dim);">
+    The views expressed are those of the author and represent independent academic analysis.
+  </div>
+</footer>
+
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
