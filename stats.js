@@ -15,6 +15,7 @@
     ['/papers/stellar-centrifuge-study', 'Gravitational Centrifuge', 'Research'],
     ['/papers/housewife-tax-policy', 'The Maternal Investment Act', 'Research'],
     ['/papers/the-smaller-slice', 'The Smaller Slice', 'Research'],
+    ['/papers/purpose-and-the-nation', 'Purpose and the Nation', 'Research'],
     ['/tools', 'Finance Tools', 'Tools'],
     ['/software', 'Software', 'Software'],
     ['/writer', 'luppiter Writer', 'Software'],

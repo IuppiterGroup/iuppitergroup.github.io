@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purpose and the Nation | luppiter Group</title>
+  <meta name="description" content="A short essay: Rome after Cannae, what the modern West has lost, and why a man and a nation both need something larger than themselves to serve.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:     #0a0f1a;
+      --bg-card:     #0f1623;
+      --bg-raised:   #141d2e;
+      --gold:        #c4a44a;
+      --gold-dim:    #8a7135;
+      --gold-light:  #e8c97a;
+      --text:        #d4cfc5;
+      --text-dim:    #8a8880;
+      --text-bright: #f0ece0;
+      --accent-red:  #8b2020;
+      --border:      rgba(196,164,74,0.18);
+      --border-dim:  rgba(196,164,74,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,15,26,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); text-decoration: none; letter-spacing: 0.12em; }
+    .nav-logo span { color: var(--text-dim); font-weight: 400; }
+    .nav-back { font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--text-dim); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+    .paper-hero {
+      overflow: hidden;
+      padding: 120px 24px 64px; text-align: center;
+      max-width: 900px; margin: 0 auto; position: relative;
+    }
+    .paper-hero::before {
+      content: ''; position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(196,164,74,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .paper-label {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: 0.7rem;
+      letter-spacing: 0.28em; color: var(--gold-dim); text-transform: uppercase;
+      border: 1px solid var(--border); padding: 5px 18px; margin-bottom: 28px;
+    }
+    .paper-title {
+      font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700; color: var(--gold-light); line-height: 1.2;
+      letter-spacing: 0.02em; margin-bottom: 16px;
+    }
+    .paper-subtitle {
+      font-family: 'Crimson Text', serif; font-size: 1.25rem;
+      color: var(--text-dim); font-style: italic; margin-bottom: 40px;
+    }
+    .paper-meta {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.1em;
+      color: var(--text-dim); border-top: 1px solid var(--border-dim); padding-top: 24px;
+    }
+    .paper-meta span { color: var(--gold-dim); }
+    .gold-rule {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+    }
+    .paper-wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .abstract-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); padding: 36px 40px;
+      margin-bottom: 60px; position: relative;
+    }
+    .abstract-box::before {
+      content: 'EXECUTIVE SUMMARY'; position: absolute; top: -10px; left: 20px;
+      font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em;
+      background: var(--bg-card); padding: 0 10px; color: var(--gold);
+    }
+    .section-header { margin: 64px 0 28px; }
+    .section-number { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.3em; color: var(--gold-dim); display: block; margin-bottom: 8px; }
+    h2.section-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.04em; line-height: 1.3; border-bottom: 1px solid var(--border-dim); padding-bottom: 12px; }
+    h3.sub-title { font-family: 'Cinzel', serif; font-size: 1.0rem; font-weight: 600; color: var(--gold); margin: 36px 0 14px; letter-spacing: 0.06em; }
+    h4.sub-sub-title { font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600; color: var(--gold-dim); margin: 28px 0 10px; letter-spacing: 0.05em; }
+    p { margin-bottom: 1.3em; color: var(--text); }
+    p strong { color: var(--text-bright); font-weight: 600; }
+    em { color: var(--text-dim); }
+    table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 0.9rem; overflow-x: auto; display: block; }
+    th { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--gold); border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border-dim); color: var(--text); }
+    tr:hover td { background: var(--bg-card); }
+    ul, ol { margin: 0 0 1.3em 1.6em; }
+    li { margin-bottom: 0.5em; color: var(--text); }
+    .references-section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .references-section h2 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold-dim); letter-spacing: 0.15em; margin-bottom: 28px; }
+    .ref-list { list-style: none; counter-reset: ref-counter; margin-left: 0; }
+    .ref-list li { counter-increment: ref-counter; position: relative; padding: 10px 0 10px 42px; border-bottom: 1px solid var(--border-dim); font-size: 0.9rem; line-height: 1.6; color: var(--text-dim); }
+    .ref-list li::before { content: '[' counter(ref-counter) ']'; position: absolute; left: 0; font-family: 'Cinzel', serif; font-size: 0.72rem; color: var(--gold-dim); top: 12px; }
+    .paper-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-dim); }
+    .paper-footer a { color: var(--gold-dim); text-decoration: none; margin: 0 12px; }
+    .paper-footer a:hover { color: var(--gold); }
+    sup { font-size: 0.7em; vertical-align: super; color: var(--gold-dim); }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .paper-hero { padding: 100px 20px 48px; }
+      .paper-wrap { padding: 0 20px 60px; }
+      .abstract-box { padding: 28px 22px; }
+      h2.section-title { font-size: 1.3rem; }
+      table { font-size: 0.78rem; }
+    }
+    .brand-l { font-family: Arial, Helvetica, sans-serif; font-style: normal; letter-spacing: inherit; }
+    .paper-wrap a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .paper-wrap a:hover { color: var(--gold-light); }
+    .toc { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 26px 32px 18px; margin-bottom: 20px; }
+    .toc .toc-label { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 14px; }
+    .toc ol { margin: 0 0 0 1.4em; }
+    .toc li { margin-bottom: 0.35em; font-size: 0.98rem; }
+    .toc a { border-bottom: none; color: var(--text); }
+    .toc a:hover { color: var(--gold-light); }
+    .pull-quote { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; margin: 40px 0; text-align: center; }
+    .pull-quote p { font-family: 'Crimson Text', serif; font-size: 1.4rem; font-style: italic; color: var(--gold-light); line-height: 1.5; margin: 0; }
+    .note-box { background: var(--bg-raised); border-left: 3px solid var(--gold-dim); padding: 20px 26px; margin: 30px 0; }
+    .note-box p { margin: 0; font-size: 0.96rem; color: var(--text); }
+    .note-box p strong { color: var(--gold-light); }
+    .figure { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 22px 22px 16px; margin: 36px 0; }
+    .figure .fig-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; line-height: 1.6; }
+    .figure svg { width: 100%; max-width: 660px; height: auto; display: block; margin: 0 auto; }
+    .figure svg text { font-family: 'Crimson Text', Georgia, serif; }
+    .figure figcaption { font-size: 0.88rem; color: var(--text-dim); margin-top: 12px; line-height: 1.55; }
+    table.dt { display: table; width: 100%; margin-top: 14px; }
+    .table-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-top: 40px; line-height: 1.6; }
+    .table-note { font-size: 0.88rem; color: var(--text-dim); margin-top: -12px; line-height: 1.55; }
+    h2.section-title { scroll-margin-top: 110px; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.per { white-space: nowrap; }
+    td.neg { color: #d9604d; }
+    td.pos { color: var(--gold-light); }
+    .var { font-style: italic; color: var(--text-bright); }
+    .steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 1.1em; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border: 1px solid var(--border); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) {
+      .figure { padding: 14px 10px 10px; margin: 28px -8px; }
+      .toc { padding: 22px 20px 14px; }
+      .pull-quote p { font-size: 1.2rem; }
+      .paper-meta { gap: 14px 24px; }
+      table.dt th, table.dt td { padding: 9px 8px; }
+    }
+    .epigraph { margin: 0 auto 36px; max-width: 620px; }
+    .epigraph .latin { display: block; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; }
+    .epigraph .gloss { display: block; font-style: italic; color: var(--text-dim); font-size: 1.02rem; }
+    .essay p { font-size: 1.12rem; }
+    .essay p.closing { color: var(--text-bright); }
+    .ref-list.plain li::before { content: ''; }
+    .ref-list.plain li { padding-left: 0; }
+
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="brand-l">l</span>UPPITER <span>GROUP</span></a>
+    <a href="../research.html" class="nav-back">&larr; Research</a>
+  </div>
+</nav>
+
+<header class="paper-hero">
+  <div class="paper-label">Essay &middot; History &amp; Society</div>
+  <h1 class="paper-title">Purpose and the Nation</h1>
+  <p class="paper-subtitle">Why a man and a nation both need something larger than themselves to serve</p>
+  <div class="epigraph">
+    <span class="latin">DVLCE ET DECORVM EST PRO PATRIA MORI</span>
+    <span class="gloss">It is sweet and fitting to die for one&#x27;s country. &middot; Horace, <em>Odes</em> 3.2</span>
+  </div>
+  <div class="gold-rule"></div>
+  <div class="paper-meta">
+    <div>Author <span>John &amp; <span class="brand-l">l</span>uppiter Group</span></div>
+    <div>Published <span>November 2026</span></div>
+    <div>Reading time <span>1 minute</span></div>
+  </div>
+</header>
+
+<main class="paper-wrap essay">
+
+<p>At Cannae, Rome lost tens of thousands of men in a single afternoon. The Senate did not ask for terms. It limited the mourning, refused to ransom its captured soldiers, and raised new legions. Every Roman knew what his country was and what it asked of him.</p>
+<p>We have lost that. The modern West has more comfort than any civilization in history, and yet loneliness and despair keep climbing. Durkheim saw it coming over a century ago: people come apart when a society stops giving them a shared purpose. Sebastian Junger found that many veterans miss war, not for the violence, but for the belonging.</p>
+<p class="closing">It does not have to be war. Apollo gave a whole nation a goal, and every citizen felt a part of it. A man needs something larger than himself to serve, and so does a nation. Rome understood that. We should remember it, and build something worth serving again.</p>
+
+<div class="references-section">
+<h2>SOURCES</h2>
+<ul class="ref-list plain">
+<li>Livy. <em>Ab Urbe Condita</em>, Book 22, chapters 56 to 61.</li>
+<li>Durkheim, &Eacute;. <em>Suicide: A Study in Sociology</em>. 1897.</li>
+<li>Junger, S. <em>Tribe: On Homecoming and Belonging</em>. New York: Twelve, 2016.</li>
+</ul>
+</div>
+
+</main>
+
+<footer class="paper-footer">
+  <div>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../roma.html">Roma</a>
+    <a href="../about.html">About</a>
+  </div>
+  <div style="margin-top:16px;">&copy; 2026 <span class="brand-l">l</span>UPPITER GROUP &middot; CC BY-NC-ND 4.0</div>
+  <div style="margin-top:8px; font-size:0.62rem; color:var(--text-dim);">Independent essay. The views expressed are those of the author.</div>
+</footer>
+
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
