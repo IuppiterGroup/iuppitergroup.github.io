@@ -152,6 +152,8 @@
     if (ei !== state.era) renderEra(ei);
     updateMarkers();
     updateNow();
+    updatePower(y);
+    renderAnnales(y);
     if (!opts.noHash) {
       clearTimeout(hashTimer);
       hashTimer = setTimeout(function () { try { history.replaceState(null, '', '#y=' + norm(state.year)); } catch (e) {} }, 250);
@@ -180,6 +182,237 @@
     var lead = e.year === state.year ? 'This year' : (e.year > state.year ? 'Coming in ' : 'Recently, in ') + fmtYear(e.year);
     if (e.year === state.year) lead = 'This year';
     b.innerHTML = '<small>' + esc(lead) + '</small>' + esc(e.title);
+  }
+
+  /* ---------- annales: who held power and what happened, year by year ---------- */
+  var AN = typeof ROMA_ANNALES !== 'undefined' ? ROMA_ANNALES : null;
+  var annByYear = {}, evByYear = {}, recYears = [];
+  if (AN) AN.annals.forEach(function (a) { (annByYear[a[0]] = annByYear[a[0]] || []).push(a); });
+  D.events.forEach(function (e) { (evByYear[e.year] = evByYear[e.year] || []).push(e); });
+  (function () {
+    var seen = {};
+    Object.keys(annByYear).concat(Object.keys(evByYear)).forEach(function (k) { seen[k] = 1; });
+    recYears = Object.keys(seen).map(Number).sort(function (a, b) { return a - b; });
+  })();
+  function astro(y) { return y < 0 ? y + 1 : y; }
+  function stepYear(y, d) { var a = astro(y) + d; var r = a <= 0 ? a - 1 : a; return Math.max(MIN, Math.min(MAX, r)); }
+  function fmtRange(f, t) {
+    if (f === t) return fmtYear(f);
+    if (f < 0 && t < 0) return (-f) + ' to ' + (-t) + ' BC';
+    if (f < 0) return (-f) + ' BC to AD ' + t;
+    return (t < 600 ? 'AD ' : '') + f + ' to ' + t;
+  }
+  var PRAE = { "M'": 'Manius', 'Mam': 'Mamercus', 'Ser': 'Servius', 'Sex': 'Sextus', 'Ap': 'Appius', 'Cn': 'Gnaeus', 'Sp': 'Spurius', 'Ti': 'Tiberius',
+    'A': 'Aulus', 'C': 'Gaius', 'D': 'Decimus', 'K': 'Kaeso', 'L': 'Lucius', 'M': 'Marcus', 'N': 'Numerius', 'P': 'Publius', 'Q': 'Quintus', 'T': 'Titus' };
+  var PRAE_RE = /(^|[^A-Za-z])(M'|Mam|Ser|Sex|Ap|Cn|Sp|Ti|A|C|D|K|L|M|N|P|Q|T)\.(?= [A-Z])/g;
+  var FULL_PRAE = /^(Agrippa|Opiter|Postumus|Proculus|Vopiscus|Lars|Hostus|Licinus|Volero|Imperator)$/;
+  var ITER = / (II|III|IV|V|VI|VII)$/;
+  var ITER_N = { II: '2nd', III: '3rd', IV: '4th', V: '5th', VI: '6th', VII: '7th' };
+  function expand(s) { return String(s || '').replace(PRAE_RE, function (m, pre, ab) { return pre + PRAE[ab]; }); }
+  function fullName(n) {
+    var m = ITER.exec(n), base = m ? n.slice(0, m.index) : n;
+    return esc(expand(base)) + (m ? ' <span class="iter" title="for the ' + ITER_N[m[1]] + ' time">' + m[1] + '</span>' : '');
+  }
+  function abbrName(n) {
+    var m = ITER.exec(n), base = m ? n.slice(0, m.index) : n;
+    return esc(base) + (m ? ' <span class="iter" title="for the ' + ITER_N[m[1]] + ' time">' + m[1] + '</span>' : '');
+  }
+  function shortName(n) {
+    var w = n.replace(ITER, '').split(/\s+/);
+    if (w.length > 1 && (/\.$/.test(w[0]) || FULL_PRAE.test(w[0]))) w.shift();
+    return w.slice(0, 2).join(' ');
+  }
+  function listJoin(a) { return a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1]; }
+  var KIND = { C: 'Consuls', T: 'Consular tribunes', X: 'Decemvirs', D: 'Dictator, no consuls', A: 'No consuls' };
+  var PRIMARY = /^(King|Emperor|Emperors|Empress|Senior emperor|Interreges|Dictator|Triumvirs|First man of the state)$/;
+  function powerFor(y) {
+    var out = { fasti: AN && AN.fasti[y] ? AN.fasti[y] : null, rulers: [] };
+    if (AN) AN.rulers.forEach(function (r) { if (y >= r[0] && y <= r[1]) out.rulers.push(r); });
+    return out;
+  }
+  function pronoun(r) {
+    if (/s$/.test(r[3]) || / and /.test(r[2])) return 'their';
+    return /Empress|Zoe|Theodora|Irene|Zenobia/.test(r[3] + r[2]) ? 'her' : 'his';
+  }
+  function rulerMeta(r, y) {
+    if (/^(Dictator|Triumvirs|First man of the state|Master of soldiers|Interreges)$/.test(r[3])) return fmtRange(r[0], r[1]);
+    var n = astro(y) - astro(r[0]) + 1;
+    return ordinal(n) + ' year of ' + pronoun(r) + ' reign, ' + fmtRange(r[0], r[1]);
+  }
+  function updatePower(y) {
+    var p = powerFor(y), dt = $('powerLabel'), dd = $('powerText');
+    var prim = p.rulers.filter(function (r) { return PRIMARY.test(r[3]); });
+    if (p.fasti) {
+      var f = p.fasti, names = f[1].map(shortName);
+      var top = prim.filter(function (r) { return r[3] !== 'King'; });
+      if (top.length) { dt.textContent = top[0][3]; dd.textContent = top[0][2] + (f[0] === 'C' ? '; consuls ' + listJoin(names) : ''); return; }
+      if (f[0] === 'C') { dt.textContent = names.length === 1 ? 'Consul' : 'Consuls'; dd.textContent = listJoin(names); }
+      else if (f[0] === 'T') { dt.textContent = 'Consular tribunes'; dd.textContent = names.length + ' tribunes, among them ' + names[0]; }
+      else if (f[0] === 'X') { dt.textContent = 'Decemvirs'; dd.textContent = 'The ten men under ' + names[0]; }
+      else if (f[0] === 'D') { dt.textContent = 'Dictator'; dd.textContent = names[0] + ', with no consuls'; }
+      else { dt.textContent = 'In power'; dd.textContent = 'No consuls; the tribunes block all elections'; }
+      return;
+    }
+    var list = prim.length ? prim : p.rulers;
+    if (!list.length) { dt.textContent = 'In power'; dd.textContent = ''; return; }
+    var roles = {}; list.forEach(function (r) { roles[r[3]] = 1; });
+    var rk = Object.keys(roles);
+    dt.textContent = rk.length === 1 ? (list.length > 1 && !/s$/.test(rk[0]) ? rk[0] + 's' : rk[0]) : 'In power';
+    var nm = list.map(function (r) { return r[2]; });
+    dd.textContent = nm.length > 3 ? nm.slice(0, 3).join(', ') + ', and ' + (nm.length - 3) + ' more' : listJoin(nm);
+  }
+  function renderPowerList(y) {
+    var p = powerFor(y), h = [];
+    if (p.fasti) {
+      var f = p.fasti;
+      h.push('<li class="pw pw-fasti"><span class="pw-role">' + esc(f[0] === 'C' && f[1].length === 1 ? 'Consul' : KIND[f[0]]) + '</span>' +
+        (f[1].length ? '<span class="pw-names">' + f[1].map(function (n) { return '<span class="pw-name">' + fullName(n) + '</span>'; }).join('') + '</span>' : '') +
+        (f[2] ? '<span class="pw-note">' + esc(expand(f[2])) + '</span>' : '') + '</li>');
+    }
+    p.rulers.forEach(function (r) {
+      h.push('<li class="pw"><span class="pw-role">' + esc(r[3]) + '</span><span class="pw-name">' + esc(r[2]) + '</span>' +
+        '<span class="pw-meta">' + esc(rulerMeta(r, y)) + '</span>' + (r[4] ? '<span class="pw-note">' + esc(r[4]) + '</span>' : '') + '</li>');
+    });
+    $('annRulers').innerHTML = h.join('');
+    var note = $('annNote');
+    if (y < -509) { note.hidden = false; note.textContent = 'The reigns of the kings are dated as Roman tradition reckoned them, following Livy and Varro.'; }
+    else if (y < -300) { note.hidden = false; note.textContent = 'Names and dates before about 300 BC follow the traditional record of Livy and the Capitoline Fasti.'; }
+    else note.hidden = true;
+  }
+  function nearestRec(y, dir) {
+    var i;
+    if (dir < 0) { for (i = recYears.length - 1; i >= 0; i--) if (recYears[i] < y) return recYears[i]; }
+    else { for (i = 0; i < recYears.length; i++) if (recYears[i] > y) return recYears[i]; }
+    return null;
+  }
+  function approxYear(y) { var a = annByYear[y]; return !!a && !evByYear[y] && a.every(function (x) { return x[2]; }); }
+  function firstText(y) {
+    var a = annByYear[y], e = evByYear[y];
+    var t = a ? a[0][1] : (e ? e[0].title + '.' : '');
+    return t.length > 110 ? t.slice(0, 107).replace(/\s+\S*$/, '') + '...' : t;
+  }
+  function renderYearList(y) {
+    var h = [], a = annByYear[y] || [], ev = evByYear[y] || [];
+    a.forEach(function (x) {
+      h.push('<li class="an"><p>' + esc(x[1]) + '</p>' + (x[2] ? '<span class="an-c">Date approximate, by tradition</span>' : '') + '</li>');
+    });
+    ev.forEach(function (e) {
+      h.push('<li class="an an-ev"><button type="button" class="an-link" data-ev="' + e.id + '"><small>From the chronicle</small>' + esc(e.title) + '</button></li>');
+    });
+    D.events.forEach(function (e) {
+      if (e.yearEnd && e.year < y && y <= e.yearEnd) {
+        h.push('<li class="an an-ev an-on"><button type="button" class="an-link" data-ev="' + e.id + '"><small>Under way, ' + esc(fmtRange(e.year, e.yearEnd)) + '</small>' + esc(e.title) + '</button></li>');
+      }
+    });
+    if (!a.length && !ev.length) {
+      var pv = nearestRec(y, -1), nx = nearestRec(y, 1);
+      h.unshift('<li class="an an-empty"><p>Our annals record no event for this year.</p></li>');
+      if (pv != null) h.push('<li class="an an-near"><button type="button" class="an-link" data-y="' + pv + '"><small>Before, ' + (approxYear(pv) ? 'about ' : 'in ') + esc(fmtYear(pv)) + '</small>' + esc(firstText(pv)) + '</button></li>');
+      if (nx != null) h.push('<li class="an an-near"><button type="button" class="an-link" data-y="' + nx + '"><small>After, ' + (approxYear(nx) ? 'about ' : 'in ') + esc(fmtYear(nx)) + '</small>' + esc(firstText(nx)) + '</button></li>');
+    }
+    var list = $('annList');
+    list.innerHTML = h.join('');
+    list.querySelectorAll('.an-link').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.userMoved = true;
+        if (b.dataset.ev) { selectEvent(b.dataset.ev, { scroll: true }); }
+        else { stopPlay(); state.sel = null; setYear(+b.dataset.y); }
+      });
+    });
+  }
+  function renderStrip(y) {
+    var h = [], a = astro(y), from = Math.max(astro(MIN), Math.min(a - 5, astro(MAX) - 10));
+    for (var k = from; k <= from + 10; k++) {
+      var yy = k <= 0 ? k - 1 : k;
+      var rec = annByYear[yy] || evByYear[yy];
+      h.push('<button type="button" class="yr' + (yy === y ? ' cur' : '') + (rec ? ' rec' : '') + '" data-y="' + yy + '"' + (yy === y ? ' aria-current="true"' : '') +
+        ' title="' + esc(fmtYear(yy)) + (rec ? ', recorded' : '') + '">' + esc(fmtShort(yy)) + '</button>');
+    }
+    var strip = $('yearStrip');
+    strip.innerHTML = h.join('');
+    if (strip.scrollWidth > strip.clientWidth + 2) {
+      var cur = strip.querySelector('.cur');
+      if (cur) strip.scrollLeft = cur.offsetLeft - strip.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
+    }
+  }
+  function renderAnnales(y) {
+    if (!AN) return;
+    var a = auc(y);
+    $('annYear').textContent = fmtYear(y);
+    $('annSub').textContent = 'Year ' + roman(a) + ' from the founding of the City';
+    renderStrip(y);
+    renderPowerList(y);
+    renderYearList(y);
+    $('annPrevRec').disabled = nearestRec(y, -1) == null;
+    $('annNextRec').disabled = nearestRec(y, 1) == null;
+    $('annPrev').disabled = y <= MIN;
+    $('annNext').disabled = y >= MAX;
+    updateFastiCurrent(y);
+  }
+
+  /* ---------- fasti: the rulers of each age ---------- */
+  var fastiRows = {}, fastiBox = null, fastiCards = [];
+  function eraBounds(i) {
+    var era = D.eras[i], next = D.eras[i + 1];
+    return [era.start, next ? (next.start - 1 === 0 ? -1 : next.start - 1) : MAX];
+  }
+  function renderFasti(i) {
+    var intro = $('fastiIntro'), body = $('fastiBody');
+    if (!AN) return;
+    var b = eraBounds(i), s = b[0], e = b[1], h = [];
+    fastiRows = {}; fastiCards = [];
+    var rs = AN.rulers.filter(function (r) { return r[0] <= e && r[1] >= s; });
+    var inRepublic = s < -27 && e > -509 && s >= -509;
+    if (inRepublic) rs = rs.filter(function (r) { return r[3] !== 'King'; });
+    if (rs.length) {
+      h.push('<ul class="fasti-cards">');
+      rs.forEach(function (r, k) {
+        h.push('<li><button type="button" class="fc" data-k="' + k + '" data-y="' + Math.max(r[0], s) + '">' +
+          '<span class="fc-name">' + esc(r[2]) + '</span><span class="fc-role">' + esc(r[3]) + ', ' + esc(fmtRange(r[0], r[1])) + '</span>' +
+          (r[4] ? '<span class="fc-note">' + esc(r[4]) + '</span>' : '') + '</button></li>');
+      });
+      h.push('</ul>');
+    }
+    if (inRepublic) {
+      intro.textContent = 'Each year of the Republic took its name from its two consuls. Here is every year of this age; choose one to open it above.';
+      h.push('<div class="fasti-table-wrap" id="fastiWrap"><table class="fasti-table"><thead><tr><th scope="col">Year</th><th scope="col">Chief magistrates</th></tr></thead><tbody>');
+      for (var y = s; y <= Math.min(e, -27); y++) {
+        var f = AN.fasti[y]; if (!f) continue;
+        var who = f[0] === 'A' ? 'No consuls elected' : f[1].map(abbrName).join(', ');
+        var tag = f[0] === 'C' ? '' : '<span class="ft-kind">' + esc(KIND[f[0]]) + '</span> ';
+        h.push('<tr data-y="' + y + '" tabindex="0"><th scope="row">' + esc(fmtYear(y)) + '</th><td>' + tag + who + '</td></tr>');
+      }
+      h.push('</tbody></table></div>');
+    } else {
+      intro.textContent = rs.length ? 'Everyone who held supreme power in this age, with co-rulers, rivals, and the men who ruled behind the throne. Choose one to open their first year above.' : '';
+    }
+    body.innerHTML = h.join('');
+    fastiBox = $('fastiWrap');
+    body.querySelectorAll('tr[data-y]').forEach(function (tr) {
+      fastiRows[tr.dataset.y] = tr;
+      var go = function () { state.userMoved = true; stopPlay(); state.sel = null; setYear(+tr.dataset.y); $('annales').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); };
+      tr.addEventListener('click', go);
+      tr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+    });
+    body.querySelectorAll('.fc').forEach(function (btn) {
+      fastiCards.push([btn, rs[+btn.dataset.k]]);
+      btn.addEventListener('click', function () { state.userMoved = true; stopPlay(); state.sel = null; setYear(+btn.dataset.y); $('annales').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); });
+    });
+    updateFastiCurrent(state.year);
+  }
+  var lastFastiRow = null;
+  function updateFastiCurrent(y) {
+    fastiCards.forEach(function (c) { c[0].classList.toggle('cur', y >= c[1][0] && y <= c[1][1]); });
+    var row = fastiRows[y];
+    if (lastFastiRow && lastFastiRow !== row) lastFastiRow.classList.remove('cur');
+    if (row) {
+      row.classList.add('cur');
+      if (fastiBox) {
+        var top = row.offsetTop, bh = fastiBox.clientHeight;
+        if (top < fastiBox.scrollTop + 30 || top > fastiBox.scrollTop + bh - 40) fastiBox.scrollTop = top - bh / 2;
+      }
+    }
+    lastFastiRow = row || null;
   }
 
   /* ---------- bands ---------- */
@@ -240,6 +473,7 @@
     list.querySelectorAll('.chip').forEach(function (c) { c.addEventListener('click', function () { openFigure(c.getAttribute('data-fig')); }); });
 
     renderFigures(era);
+    renderFasti(i);
     renderTrial(era, false);
   }
 
@@ -461,8 +695,18 @@
     $('eraPrev').addEventListener('click', function () { state.userMoved = true; if (state.era > 0) { state.sel = null; setYear(D.eras[state.era - 1].start); } });
     $('eraNext').addEventListener('click', function () { state.userMoved = true; if (state.era < D.eras.length - 1) { state.sel = null; setYear(D.eras[state.era + 1].start); } });
     $('nowEvent').addEventListener('click', function () { state.userMoved = true; selectEvent($('nowEvent').dataset.id, { scroll: true }); });
+    function jump(y) { state.userMoved = true; stopPlay(); state.sel = null; setYear(y); }
+    $('annPrev').addEventListener('click', function () { jump(stepYear(state.year, -1)); });
+    $('annNext').addEventListener('click', function () { jump(stepYear(state.year, 1)); });
+    $('annPrevRec').addEventListener('click', function () { var y = nearestRec(state.year, -1); if (y != null) jump(y); });
+    $('annNextRec').addEventListener('click', function () { var y = nearestRec(state.year, 1); if (y != null) jump(y); });
+    $('yearStrip').addEventListener('click', function (ev) { var b = ev.target.closest('.yr'); if (b) jump(+b.dataset.y); });
     ['bands', 'eventList', 'figList', 'trial'].forEach(function (id) { $(id).addEventListener('pointerdown', function () { state.userMoved = true; }); });
 
+    window.addEventListener('hashchange', function () {
+      var h = /#y=(-?\d+)/.exec(location.hash);
+      if (h && +h[1] !== norm(state.year)) { state.userMoved = true; stopPlay(); state.sel = null; setYear(+h[1], { noHash: true }); }
+    });
     var m = /#y=(-?\d+)/.exec(location.hash);
     setYear(MIN, { noHash: true });
     if (m) { state.userMoved = true; setYear(+m[1], { noHash: true }); }

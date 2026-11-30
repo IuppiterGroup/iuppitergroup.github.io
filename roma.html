@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roma: Ab Urbe Condita | luppiter Group</title>
-  <meta name="description" content="Walk all of Roman history, from Romulus in 753 BC to the last stand at Constantinople in 1453: a living map of Roman rule, the great Romans, and a cursus honorum to climb.">
+  <meta name="description" content="Walk all of Roman history, year by year, from Romulus in 753 BC to the last stand at Constantinople in 1453: who held power in every year, the annals of what happened, a living map of Roman rule, the great Romans, and a cursus honorum to climb.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,6 +46,7 @@
     </div>
     <div class="insc insc-side">
       <dl class="insc-facts">
+        <div class="fact-power"><dt id="powerLabel">In power</dt><dd id="powerText"></dd></div>
         <div><dt>Seat of empire</dt><dd id="capText">Roma</dd></div>
         <div><dt>Lands under Roman rule</dt><dd id="landText">Latium</dd></div>
       </dl>
@@ -68,6 +69,36 @@
     </div>
   </div>
 
+</section>
+
+<section class="annales" id="annales" aria-labelledby="annTitle">
+  <div class="roma-container">
+    <header class="ann-head">
+      <div class="ann-title">
+        <p class="ann-kicker">Annales: the year in Rome</p>
+        <h2 id="annTitle"><span id="annYear">753 BC</span></h2>
+        <p class="ann-sub" id="annSub"></p>
+      </div>
+      <div class="ann-nav" role="group" aria-label="Move through the years">
+        <button type="button" id="annPrevRec" title="Go to the previous year with an entry">&laquo; Recorded</button>
+        <button type="button" id="annPrev" aria-label="Previous year">&lsaquo; Year</button>
+        <button type="button" id="annNext" aria-label="Next year">Year &rsaquo;</button>
+        <button type="button" id="annNextRec" title="Go to the next year with an entry">Recorded &raquo;</button>
+      </div>
+    </header>
+    <div class="years" id="yearStrip" role="group" aria-label="Nearby years"></div>
+    <div class="ann-grid">
+      <div class="ann-power">
+        <h3 class="col-title">Who held power</h3>
+        <ul class="power-list" id="annRulers"></ul>
+        <p class="ann-note" id="annNote" hidden></p>
+      </div>
+      <div class="ann-events">
+        <h3 class="col-title">What happened this year</h3>
+        <ul class="ann-list" id="annList" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="roma-support" aria-label="Support our work">
@@ -99,6 +130,14 @@
       <h3 class="col-title">The chronicle of this age</h3>
       <ol class="events" id="eventList"></ol>
     </div>
+  </div>
+</section>
+
+<section class="fasti" id="fasti" aria-labelledby="fastiTitle">
+  <div class="roma-container">
+    <h2 class="sec-title" id="fastiTitle">The rulers of this age</h2>
+    <p class="fasti-intro" id="fastiIntro"></p>
+    <div id="fastiBody"></div>
   </div>
 </section>
 
@@ -139,6 +178,7 @@
 </footer>
 
 <script src="roma-data.js"></script>
+<script src="roma-annales.js"></script>
 <script src="main.js"></script>
 <script src="roma.js"></script>
 <script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
