@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roma: Ab Urbe Condita | luppiter Group</title>
-  <meta name="description" content="Walk all of Roman history, from Romulus in 753 BC to the last stand at Constantinople in 1453: a living map of Roman rule, the great Romans, and a cursus honorum to climb.">
+  <meta name="description" content="Walk all of Roman history, year by year, from Romulus in 753 BC to the last stand at Constantinople in 1453: who held power in every year, the annals of what happened, a living map of Roman rule, the great Romans, and a cursus honorum to climb.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,6 +46,7 @@
     </div>
     <div class="insc insc-side">
       <dl class="insc-facts">
+        <div class="fact-power"><dt id="powerLabel">In power</dt><dd id="powerText"></dd></div>
         <div><dt>Seat of empire</dt><dd id="capText">Roma</dd></div>
         <div><dt>Lands under Roman rule</dt><dd id="landText">Latium</dd></div>
       </dl>
@@ -59,7 +60,7 @@
       <div class="bands" id="bands" role="group" aria-label="Ages of Rome"></div>
       <label class="visually-hidden" for="year">Year</label>
       <input type="range" id="year" min="-753" max="1453" step="1" value="-753">
-      <div class="scrub-ends" aria-hidden="true"><span>753 BC</span><span>AD 1453</span></div>
+      <div class="scrub-ends"><span aria-hidden="true">753 BC</span><a href="#legacy" class="to-legacy">AD 1453, and after</a></div>
       <div class="scrub-controls">
         <button type="button" id="prevEv">Previous event</button>
         <button type="button" id="play" class="primary" aria-pressed="false">March through history</button>
@@ -68,6 +69,36 @@
     </div>
   </div>
 
+</section>
+
+<section class="annales" id="annales" aria-labelledby="annTitle">
+  <div class="roma-container">
+    <header class="ann-head">
+      <div class="ann-title">
+        <p class="ann-kicker">Annales: the year in Rome</p>
+        <h2 id="annTitle"><span id="annYear">753 BC</span></h2>
+        <p class="ann-sub" id="annSub"></p>
+      </div>
+      <div class="ann-nav" role="group" aria-label="Move through the years">
+        <button type="button" id="annPrevRec" title="Go to the previous year with an entry">&laquo; Recorded</button>
+        <button type="button" id="annPrev" aria-label="Previous year">&lsaquo; Year</button>
+        <button type="button" id="annNext" aria-label="Next year">Year &rsaquo;</button>
+        <button type="button" id="annNextRec" title="Go to the next year with an entry">Recorded &raquo;</button>
+      </div>
+    </header>
+    <div class="years" id="yearStrip" role="group" aria-label="Nearby years"></div>
+    <div class="ann-grid">
+      <div class="ann-power">
+        <h3 class="col-title">Who held power</h3>
+        <ul class="power-list" id="annRulers"></ul>
+        <p class="ann-note" id="annNote" hidden></p>
+      </div>
+      <div class="ann-events">
+        <h3 class="col-title">What happened this year</h3>
+        <ul class="ann-list" id="annList" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="roma-support" aria-label="Support our work">
@@ -102,6 +133,14 @@
   </div>
 </section>
 
+<section class="fasti" id="fasti" aria-labelledby="fastiTitle">
+  <div class="roma-container">
+    <h2 class="sec-title" id="fastiTitle">The rulers of this age</h2>
+    <p class="fasti-intro" id="fastiIntro"></p>
+    <div id="fastiBody"></div>
+  </div>
+</section>
+
 <section class="romans" aria-labelledby="romansTitle">
   <div class="roma-container">
     <h2 class="sec-title" id="romansTitle">The great Romans of this age</h2>
@@ -115,6 +154,78 @@
     <p class="cursus-intro">Every age ends in a trial of six questions. Answer four correctly to pass it and rise one rank, from citizen to Father of the Fatherland. Your rank is kept in this browser.</p>
     <ol class="ranks" id="ranks"></ol>
     <div class="trial" id="trial" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="legacy" id="legacy" aria-labelledby="legacyTitle">
+  <div class="roma-container">
+    <p class="ann-kicker">After 1453</p>
+    <h2 class="sec-title" id="legacyTitle">Rome endures</h2>
+    <p class="legacy-intro">The City fell, but Rome did not end. Its name was claimed by heirs east and west, and its faith, tongue, law, and works still order much of the world.</p>
+    <div class="legacy-grid">
+
+      <div class="legacy-group legacy-wide">
+        <h3>Heirs and claimants to Rome</h3>
+        <ul>
+          <li><b>The Empire of Trebizond, to 1461.</b> Komnenian emperors of the Romans on the Black Sea, the last Roman imperial throne to fall, to Mehmed II.</li>
+          <li><b>The Despotate of the Morea, to 1460.</b> Thomas Palaiologos, brother of Constantine XI, held Mystras until 1460 and carried the family's claim to Rome itself.</li>
+          <li><b>The Principality of Theodoro, to 1475.</b> An Orthodox stronghold of Greeks and Goths at Mangup in the Crimea, the last remnant of the Roman world to fall.</li>
+          <li><b>Andreas Palaiologos and the Catholic Monarchs.</b> The nephew of Constantine XI sold his imperial rights to Charles VIII of France in 1494, and in his will of 1502 left them to Ferdinand and Isabella of Spain. The kings of France styled themselves emperors of Constantinople until 1566.</li>
+          <li><b>Moscow, the Third Rome.</b> Ivan III married Sophia Palaiologina, niece of Constantine XI, in 1472 and took up the double-headed eagle. The monk Philotheus of Pskov wrote that two Romes had fallen, the third stood, and there would be no fourth. Ivan IV was crowned tsar, from Caesar, in 1547, and Peter the Great took the title of emperor in 1721.</li>
+          <li><b>The Holy Roman Empire, 800 to 1806.</b> The western claim, begun when the pope crowned Charlemagne and renewed by Otto I in 962. New Rome never accepted it as Roman; it lasted until Francis II laid down the crown in 1806.</li>
+          <li><b>The tsars of Bulgaria and Serbia.</b> Symeon of Bulgaria claimed to be emperor of the Romans and Bulgarians, Tarnovo was hailed as a new Constantinople, and Stefan Dusan was crowned emperor of the Serbs and Greeks in 1346.</li>
+          <li><b>The Ottoman sultans.</b> After taking the City, Mehmed II styled himself Kayser-i Rum, Caesar of Rome, and the Ottomans called their Balkan lands Rumelia, the land of the Romans.</li>
+          <li><b>Napoleon.</b> First Consul in 1799 and Emperor of the French in 1804, with eagles on his standards and a civil code built on Roman law.</li>
+          <li><b>Italy, the Third Rome of the Risorgimento.</b> Rome became the capital of united Italy in 1871. Mazzini called it the Third Rome, after the Rome of the Caesars and the Rome of the popes; Mussolini's regime took up the name and proclaimed an empire in 1936.</li>
+        </ul>
+      </div>
+
+      <div class="legacy-group">
+        <h3>Churches and faith</h3>
+        <ul>
+          <li><b>The Catholic Church.</b> The see of Peter in Rome, the Latin liturgy, and dioceses and vicars named after Diocletian's divisions of the empire.</li>
+          <li><b>The Orthodox Churches.</b> The Ecumenical Patriarch still sits in Constantinople, and the Orthodox of the East are still called Rum, Romans.</li>
+          <li><b>The Creed.</b> The faith defined at Nicaea in 325 and Constantinople in 381, recited in churches across the world.</li>
+          <li><b>The basilica.</b> The Roman hall of justice became the shape of the Christian church.</li>
+          <li><b>Hagia Sophia.</b> Justinian's church, the model for domed churches across the Orthodox world and for the great mosques of Istanbul.</li>
+        </ul>
+      </div>
+
+      <div class="legacy-group">
+        <h3>Languages and letters</h3>
+        <ul>
+          <li><b>Latin.</b> The tongue of the Church, of law, and of science, which still names every living species.</li>
+          <li><b>The Romance languages.</b> Italian, Spanish, Portuguese, French, Romanian, Catalan, and their kin, all descended from the Latin of soldiers and settlers. Romania's very name means the land of the Romans.</li>
+          <li><b>English.</b> Most of its vocabulary comes from Latin, directly or through French.</li>
+          <li><b>The Latin alphabet.</b> The most widely used writing system on earth.</li>
+          <li><b>The Romans of the East.</b> The Greeks called themselves Romioi, Romans, into the nineteenth century.</li>
+          <li><b>Roman numerals.</b> Still on clocks, monuments, and the names of popes and kings.</li>
+        </ul>
+      </div>
+
+      <div class="legacy-group">
+        <h3>Law and government</h3>
+        <ul>
+          <li><b>Roman law.</b> Justinian's Body of Civil Law underlies the law of continental Europe, Latin America, Louisiana, and Quebec, and the canon law of the Church.</li>
+          <li><b>The American Republic.</b> A Senate, a Capitol on its hill, the eagle, the fasces in the House chamber, and Washington hailed as a new Cincinnatus.</li>
+          <li><b>The words of the state.</b> Republic, senate, consul, census, citizen, province, veto, and dictator.</li>
+          <li><b>Caesar's name.</b> It became the title Kaiser in German lands and Tsar in Slavic ones, as imperator became emperor.</li>
+        </ul>
+      </div>
+
+      <div class="legacy-group">
+        <h3>Time, money, and works</h3>
+        <ul>
+          <li><b>The calendar.</b> Caesar's Julian calendar, reformed in 1582 as the Gregorian, runs the world; July and August bear the names of Caesar and Augustus, and the years are counted from Christ's birth as Dionysius reckoned them in 525.</li>
+          <li><b>Money.</b> Rome's mint stood by the temple of Juno Moneta, which gave us the word; the gold solidus lives on in the word soldier, and the pound sign is an L for libra.</li>
+          <li><b>Roads, arches, and domes.</b> The Via Appia is still walked, Roman concrete still stands, and the arch and dome shaped building for two thousand years.</li>
+          <li><b>Cities.</b> London, Paris, Vienna, Cologne, and hundreds more began as Roman towns and forts.</li>
+          <li><b>The eagle.</b> The legions' standard, and the double-headed eagle of the Palaiologoi, still in the arms of Russia, Serbia, and Montenegro and on the flag of Albania.</li>
+          <li><b>SPQR.</b> The Senate and People of Rome still mark the City's buildings and its manhole covers.</li>
+        </ul>
+      </div>
+
+    </div>
   </div>
 </section>
 
@@ -139,6 +250,7 @@
 </footer>
 
 <script src="roma-data.js"></script>
+<script src="roma-annales.js"></script>
 <script src="main.js"></script>
 <script src="roma.js"></script>
 <script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
