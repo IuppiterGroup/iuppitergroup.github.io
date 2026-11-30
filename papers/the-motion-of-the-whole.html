@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Motion of the Whole · luppiter Group</title>
+  <meta name="description" content="Destiny and free will are one thing seen from two positions. An essay drawing on quantum physics, the Daoist masters, the Book of Job, and Rome.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:     #0a0f1a;
+      --bg-card:     #0f1623;
+      --bg-raised:   #141d2e;
+      --gold:        #c4a44a;
+      --gold-dim:    #8a7135;
+      --gold-light:  #e8c97a;
+      --text:        #d4cfc5;
+      --text-dim:    #8a8880;
+      --text-bright: #f0ece0;
+      --accent-red:  #8b2020;
+      --red-bright:  #c9503f;
+      --border:      rgba(196,164,74,0.18);
+      --border-dim:  rgba(196,164,74,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: var(--gold); }
+    .brand-l { font-family: Arial, Helvetica, sans-serif; font-style: normal; letter-spacing: inherit; }
+
+    /* Navigation */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,15,26,0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700;
+      color: var(--gold); text-decoration: none; letter-spacing: 0.12em;
+    }
+    .nav-logo span:not(.brand-l) { color: var(--text-dim); font-weight: 400; }
+    .nav-back {
+      font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--text-dim);
+      text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--gold); }
+    .progress {
+      position: fixed; top: 56px; left: 0; height: 2px; width: 0; z-index: 101;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold-light));
+      box-shadow: 0 0 8px rgba(232,201,122,0.5);
+    }
+
+    /* Hero: free parts, one motion */
+    .paper-hero {
+      position: relative; overflow: hidden;
+      padding: 150px 24px 84px; text-align: center;
+      background: radial-gradient(ellipse at 50% 115%, #1d1a1a 0%, #0f1220 45%, var(--bg-deep) 75%);
+      border-bottom: 1px solid var(--border-dim);
+    }
+    #flow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .paper-hero::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(10,15,26,0.82) 0%, rgba(10,15,26,0.45) 60%, rgba(10,15,26,0) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+    .paper-label {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: 0.7rem;
+      letter-spacing: 0.28em; color: var(--gold-dim); text-transform: uppercase;
+      border: 1px solid var(--border); padding: 5px 18px; margin-bottom: 28px;
+      background: rgba(10,15,26,0.6);
+    }
+    .paper-title {
+      font-family: 'Cinzel', serif; font-size: clamp(2.3rem, 6.5vw, 4.4rem); font-weight: 700;
+      color: var(--gold-light); line-height: 1.1; letter-spacing: 0.03em; margin-bottom: 18px;
+      text-shadow: 0 0 44px rgba(232,201,122,0.22);
+    }
+    .paper-subtitle {
+      font-size: 1.3rem; color: var(--text); font-style: italic;
+      max-width: 680px; margin: 0 auto 38px; line-height: 1.5;
+    }
+    .epigraph { margin: 0 auto 36px; max-width: 640px; }
+    .epigraph .latin {
+      display: block; font-family: 'Cinzel', serif; font-size: clamp(0.78rem, 1.8vw, 0.95rem);
+      letter-spacing: 0.24em; color: var(--gold); line-height: 1.7;
+    }
+    .epigraph .gloss { display: block; margin-top: 6px; font-size: 1rem; font-style: italic; color: var(--text-dim); }
+    .gold-rule {
+      width: 80px; height: 1px; margin: 0 auto 32px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .paper-meta {
+      display: flex; gap: 14px 32px; justify-content: center; flex-wrap: wrap;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.1em;
+      color: var(--text-dim); border-top: 1px solid var(--border-dim); padding-top: 24px;
+    }
+    .paper-meta span { color: var(--gold-dim); }
+
+    /* Layout */
+    .paper-layout { max-width: 1180px; margin: 0 auto; padding: 56px 24px 80px; }
+    .paper-wrap { max-width: 780px; margin: 0 auto; min-width: 0; }
+    .toc { margin: 0 auto 40px; max-width: 780px; }
+    .toc details { border: 1px solid var(--border); background: var(--bg-card); padding: 14px 20px; }
+    .toc summary {
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.25em;
+      color: var(--gold); cursor: pointer; list-style: none;
+    }
+    .toc summary::-webkit-details-marker { display: none; }
+    .toc summary::after { content: ' +'; color: var(--gold-dim); }
+    .toc details[open] summary::after { content: ' \2212'; }
+    .toc ol { list-style: none; margin-top: 10px; }
+    .toc li a {
+      display: flex; gap: 12px; padding: 5px 0 5px 10px; text-decoration: none;
+      color: var(--text-dim); font-size: 0.95rem; line-height: 1.35;
+      border-left: 1px solid var(--border-dim); transition: color .2s, border-color .2s;
+    }
+    .toc li a .n { font-family: 'Cinzel', serif; font-size: 0.68rem; color: var(--gold-dim); min-width: 26px; padding-top: 3px; }
+    .toc li a:hover { color: var(--text-bright); }
+    .toc li a.active { color: var(--gold-light); border-left: 2px solid var(--gold); }
+    @media (min-width: 1100px) {
+      .paper-layout { display: grid; grid-template-columns: 230px minmax(0, 780px); gap: 64px; justify-content: center; }
+      .paper-wrap { margin: 0; }
+      .toc { margin: 0; }
+      .toc details { position: sticky; top: 84px; background: transparent; border: none; padding: 0; }
+      .toc summary { pointer-events: none; }
+      .toc summary::after { content: ''; }
+      .toc details[open] summary::after { content: ''; }
+    }
+
+    /* Sections */
+    section { scroll-margin-top: 80px; }
+    .section-header { margin: 72px 0 28px; }
+    main section:first-child .section-header { margin-top: 0; }
+    .section-number {
+      font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.3em;
+      color: var(--gold-dim); display: block; margin-bottom: 8px;
+    }
+    h2.section-title {
+      font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-light);
+      letter-spacing: 0.04em; line-height: 1.3; border-bottom: 1px solid var(--border-dim); padding-bottom: 12px;
+    }
+    p { margin-bottom: 1.3em; }
+    p strong, li strong { color: var(--text-bright); font-weight: 600; }
+    p a { text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color .2s; }
+    p a:hover { border-color: var(--gold); }
+    .lead { font-size: 1.12em; color: var(--text-bright); }
+    .lead::first-letter {
+      font-family: 'Cinzel', serif; float: left; font-size: 3.4em; line-height: 0.9;
+      padding: 6px 10px 0 0; color: var(--gold-light);
+    }
+    .la { font-style: italic; color: var(--text-bright); }
+    .zh {
+      font-family: 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'PMingLiU', 'MingLiU', serif;
+      font-style: normal; color: var(--text-bright); letter-spacing: 0.04em;
+    }
+
+    /* Figure: open parts, lawful whole */
+    .figure { margin: 34px 0 44px; }
+    .figure-title { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.24em; color: var(--gold-dim); margin-bottom: 18px; }
+    .decay {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      background: var(--bg-card); border: 1px solid var(--border-dim); border-top: 2px solid var(--gold-dim);
+      padding: 20px;
+    }
+    .decay canvas { display: block; width: 100%; height: 230px; }
+    .decay-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: var(--bg-raised); border: 1px solid var(--border-dim); border-top: none; padding: 12px 20px;
+    }
+    .decay-read { font-family: 'Cinzel', serif; font-size: 0.66rem; letter-spacing: 0.14em; color: var(--text-dim); line-height: 1.7; }
+    .decay-read b { color: var(--gold-light); font-weight: 600; }
+    .decay-run {
+      font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.2em; color: var(--gold-light);
+      background: rgba(196,164,74,0.06); border: 1px solid var(--border); padding: 6px 14px; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .decay-run:hover { border-color: var(--gold); background: rgba(196,164,74,0.12); }
+    .figure-note { font-size: 0.95rem; font-style: italic; color: var(--text-dim); margin: 14px 0 0; line-height: 1.6; }
+
+    /* Pull quote */
+    .pull-quote { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 32px 10px; margin: 44px 0; text-align: center; }
+    .pull-quote p { font-size: 1.35rem; font-style: italic; color: var(--gold-light); line-height: 1.55; margin: 0 0 12px; }
+    .pull-quote cite { font-family: 'Cinzel', serif; font-style: normal; font-size: 0.66rem; letter-spacing: 0.22em; color: var(--gold-dim); }
+
+    /* One event, two descriptions */
+    .pairs { margin: 10px 0 40px; border: 1px solid var(--border-dim); border-top: 2px solid var(--gold-dim); background: var(--bg-card); }
+    .pair { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: center; border-bottom: 1px solid var(--border-dim); }
+    .pair:last-child { border-bottom: none; }
+    .pair > div { padding: 14px 20px; font-size: 0.98rem; line-height: 1.5; }
+    .pair .part { color: var(--text); }
+    .pair .whole { color: var(--text-bright); }
+    .pair .is { padding: 0; text-align: center; color: var(--gold-dim); font-size: 0.62rem; }
+    .pair.head > div { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.22em; color: var(--gold-dim); padding-top: 12px; padding-bottom: 10px; }
+    .pair.head { background: var(--bg-raised); }
+
+    /* Objections */
+    .obj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 20px; }
+    .obj { background: var(--bg-card); border: 1px solid var(--border-dim); border-left: 2px solid var(--accent-red); padding: 20px 20px 8px; }
+    .obj h3 { font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 0.1em; color: var(--gold-light); margin-bottom: 8px; font-weight: 600; }
+    .obj p { font-size: 0.97rem; line-height: 1.65; }
+
+    .closing {
+      font-size: 1.22em; color: var(--text-bright); text-align: center; line-height: 1.6;
+      padding: 26px 10px 0; margin-top: 10px;
+    }
+    .closing::before {
+      content: '\2726'; display: block; color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 0.4em;
+    }
+
+    /* References */
+    .references-section { margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .references-section h2 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold-dim); letter-spacing: 0.15em; margin-bottom: 20px; }
+    .references-section h3 { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.22em; color: var(--gold); margin: 28px 0 8px; }
+    .ref-list { list-style: none; }
+    .ref-list li { padding: 9px 0 9px 28px; text-indent: -28px; border-bottom: 1px solid var(--border-dim); font-size: 0.92rem; line-height: 1.6; color: var(--text-dim); }
+    .ref-list li em { color: var(--text); }
+    .ref-list li a { color: var(--gold-dim); text-decoration: none; }
+    .ref-list li a:hover { color: var(--gold); }
+    .ref-note { font-size: 0.88rem; font-style: italic; color: var(--text-dim); margin-top: 22px; line-height: 1.6; }
+
+    /* Footer */
+    .paper-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-dim); }
+    .paper-footer a { color: var(--gold-dim); text-decoration: none; margin: 0 12px; }
+    .paper-footer a:hover { color: var(--gold); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .obj-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      body { font-size: 17.5px; }
+      .paper-hero { padding: 112px 18px 58px; }
+      .paper-layout { padding: 36px 18px 60px; }
+      h2.section-title { font-size: 1.32rem; }
+      .decay { grid-template-columns: 1fr; padding: 14px; }
+      .decay canvas { height: 200px; }
+      .decay-foot { padding: 12px 14px; }
+      .pair { grid-template-columns: 1fr 22px 1fr; }
+      .pair > div { padding: 12px 12px; font-size: 0.92rem; }
+      .pull-quote p { font-size: 1.18rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="brand-l">l</span>UPPITER <span>GROUP</span></a>
+    <a href="../research.html" class="nav-back">&larr; Research</a>
+  </div>
+</nav>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="paper-hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="paper-label">Essay &middot; Philosophy &amp; Theology</div>
+    <h1 class="paper-title">The Motion of the Whole</h1>
+    <p class="paper-subtitle">Why destiny and free will are the same thing</p>
+    <div class="epigraph">
+      <span class="latin">DVCVNT VOLENTEM FATA, NOLENTEM TRAHVNT</span>
+      <span class="gloss">The fates lead the willing and drag the unwilling. &middot; Seneca, Letters 107</span>
+    </div>
+    <div class="gold-rule"></div>
+    <div class="paper-meta">
+      <div>Author <span>John &amp; <span class="brand-l">l</span>uppiter Group</span></div>
+      <div>Published <span>November 2026</span></div>
+      <div>Reading time <span>7 minutes</span></div>
+      <div>Sources <span>11</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="paper-layout">
+
+  <aside class="toc" aria-label="Contents">
+    <details id="toc" open>
+      <summary>CONTENTS</summary>
+      <ol>
+        <li><a href="#s1"><span class="n">I</span>The Claim</a></li>
+        <li><a href="#s2"><span class="n">II</span>The Argument from the Whole</a></li>
+        <li><a href="#s3"><span class="n">III</span>The Open Part and the Lawful Whole</a></li>
+        <li><a href="#s4"><span class="n">IV</span>The Dao</a></li>
+        <li><a href="#s5"><span class="n">V</span>The Whirlwind</a></li>
+        <li><a href="#s6"><span class="n">VI</span>Rome</a></li>
+        <li><a href="#s7"><span class="n">VII</span>Objections</a></li>
+        <li><a href="#s8"><span class="n">VIII</span>Conclusion</a></li>
+        <li><a href="#refs"><span class="n">&#x2726;</span>References</a></li>
+      </ol>
+    </details>
+  </aside>
+
+  <main class="paper-wrap">
+
+    <section id="s1">
+      <div class="section-header">
+        <span class="section-number">I</span>
+        <h2 class="section-title">The Claim</h2>
+      </div>
+      <p class="lead">Destiny and free will are usually set against each other. Either the future is fixed and choice is an illusion, or choice is real and nothing is fixed. This paper argues that the quarrel is a mistake: they are one thing seen from two positions. Free will is what the motion of the whole looks like from inside a part, and destiny is what the choices of the parts look like from the whole.</p>
+      <p>Swing an arm, and somewhere in it a muscle fiber twitches on its own. The twitch is real, and it belongs to the fiber. It also changes nothing about where the arm is going, because the motion of the arm already includes it. A human choice stands to the motion of the universe as the twitch stands to the arm: independent, and already accounted for.</p>
+      <p>The case rests on one argument and three witnesses: modern physics, the Daoist masters, and the Book of Job. Rome, as usual, had already worked out the practical side.</p>
+    </section>
+
+    <section id="s2">
+      <div class="section-header">
+        <span class="section-number">II</span>
+        <h2 class="section-title">The Argument from the Whole</h2>
+      </div>
+      <p>Nothing happens outside of everything. A man making a choice is not an outsider acting on the universe. He is a part of it, and his choice is the universe moving at that point. Christianity sharpens the point: God infinitely exceeds creation and yet holds all of it in being, and Paul told the Athenians that we live, move, and exist in Him (Acts 17:28).</p>
+      <p>So every free act is, at the same moment, an act within the whole. The whole never needs to override a choice to stay on course, because the choice was never outside it. And the choice needs no gap in the whole in order to be free, because a free act is simply one that comes from within the one who acts.</p>
+      <p>This holds whether every moment already exists, as some readings of relativity suggest, or the future is still being made. Either way, no part moves except as part of the whole.</p>
+    </section>
+
+    <section id="s3">
+      <div class="section-header">
+        <span class="section-number">III</span>
+        <h2 class="section-title">The Open Part and the Lawful Whole</h2>
+      </div>
+      <p>Classical physics seemed to side with fate: a clockwork universe with choice as one more gear. Quantum mechanics broke the clock. In the standard theory the single event is open. Nothing says when a given atom will decay or where a given electron will land. The theory supplies only the odds.</p>
+      <p>The odds, however, are exact, and large numbers of open events add up to near certainty. No one can say when a single atom of carbon-14 will decay. Half of any sample will be gone in about 5,730 years, reliably enough to date the wood from a pharaoh's tomb.</p>
+
+      <div class="figure reveal" id="decay-fig">
+        <div class="figure-title">1,600 ATOMS, EACH FREE TO DECAY AT ANY MOMENT</div>
+        <div class="decay">
+          <canvas id="atoms" role="img" aria-label="A grid of 1,600 atoms going dark one at a time, in no predictable order"></canvas>
+          <canvas id="curve" role="img" aria-label="The number of atoms left over three half-lives, tracking the curve the law predicts"></canvas>
+        </div>
+        <div class="decay-foot">
+          <div class="decay-read" id="decay-read">HALF-LIVES <b>0.0</b> &middot; ATOMS LEFT <b>1,600</b> &middot; THE LAW SAYS <b>1,600</b></div>
+          <button class="decay-run" id="decay-run" type="button">RUN AGAIN</button>
+        </div>
+        <p class="figure-note">Which atom goes next is open. When half are gone is not. Every run differs atom by atom and matches in outline, and the match tightens as the numbers grow.</p>
+      </div>
+
+      <p>In 2006 the mathematicians John Conway and Simon Kochen proved their Free Will Theorem: on three physical axioms, if an experimenter's choice of what to measure is not fixed by the past, then neither is the particle's response (<a href="https://arxiv.org/abs/quant-ph/0604079" target="_blank" rel="noopener">Conway and Kochen, 2006</a>). John Wheeler added that observers are not spectators of the universe but parts of it. Through them, the universe observes itself.</p>
+      <p>Physics does not prove destiny. It supplies the structure: open parts, a lawful whole, and observers standing inside the system. Randomness in the part does not disturb the order of the whole. It is how the order is carried out.</p>
+    </section>
+
+    <section id="s4">
+      <div class="section-header">
+        <span class="section-number">IV</span>
+        <h2 class="section-title">The Dao</h2>
+      </div>
+      <p>The Daoists described this structure long before anyone measured it. The <em>Dao De Jing</em> says that the Dao never acts, yet nothing is left undone (chapter 37), and that the sage only helps the ten thousand things be what they are of themselves (chapter 64). Its two key terms are <span class="la">wuwei</span> (<span class="zh">無為</span>), action without forcing, and <span class="la">ziran</span> (<span class="zh">自然</span>), what is so of itself. A thing is most itself exactly when it moves with the Way.</p>
+      <p>Zhuangzi supplies the images. He describes wind passing through the hollows of a forest, each one sounding its own note, and then asks about the piping of heaven behind all of it.</p>
+
+      <blockquote class="pull-quote reveal">
+        <p>Each takes what it takes for itself. But who is it that rouses them?</p>
+        <cite>ZHUANGZI, CHAPTER 2</cite>
+      </blockquote>
+
+      <p>Every hollow sings as itself, and there is one wind. His Cook Ding carves oxen for nineteen years without dulling his blade, because he follows the natural grain and passes the knife through the gaps that are already there (chapter 3). His skill is the freest thing in the kitchen, and it consists entirely of following.</p>
+      <p>A dying man in chapter 6 makes the same point about himself. Metal that leapt up in the forge and demanded to become a famous sword would be bad metal. Heaven and earth are the furnace, the maker of things is the smith, and wherever he is sent is right. Chapter 4 gives the summary: to know what cannot be helped, and to rest in it as destiny, is the height of virtue (<span class="zh">知其不可奈何而安之若命，德之至也</span>).</p>
+    </section>
+
+    <section id="s5">
+      <div class="section-header">
+        <span class="section-number">V</span>
+        <h2 class="section-title">The Whirlwind</h2>
+      </div>
+      <p>The Daoists saw the motion. Job met the Mover. The translators of the Chinese Bible built the bridge: the Chinese Union Version opens John's Gospel with <span class="zh">太初有道</span>, "In the beginning was the Dao." The order the Daoists traced without a name, John names: the Word, who was with God and was God.</p>
+      <p>The Book of Job holds the whole structure. Satan acts freely and with malice, but only inside limits that God sets (Job 1:12, 2:6). Job demands an explanation and receives none. He receives the whirlwind.</p>
+
+      <blockquote class="pull-quote reveal">
+        <p>Where were you when I laid the foundations of the earth? Declare, if you have understanding.</p>
+        <cite>JOB 38:4</cite>
+      </blockquote>
+
+      <p>God does not explain the plan. He shows Job the scale of the whole, and Job's answer is the thesis of this paper: "I know that you can do all things, and that no purpose of yours can be restrained" (42:2). Job's choices were his own throughout, which is why his faithfulness counted, and none of them restrained God's purpose.</p>
+      <p>Scripture says both things in one breath elsewhere. Joseph tells the brothers who sold him, "you meant evil against me, but God meant it for good" (Genesis 50:20). Peter says Christ was "delivered up by the determined counsel and foreknowledge of God" and killed "by the hand of lawless men" (Acts 2:23): the central event of history, at once the free deed of men and the plan of God. Even chance is covered: "The lot is cast into the lap, but its every decision is from the LORD" (Proverbs 16:33).</p>
+      <p>None of this makes God the author of sin. John of Damascus drew the line the Orthodox Church still holds: God knows all things beforehand but does not predetermine what lies in our power, since He neither wills wickedness nor compels virtue (<em>Exact Exposition</em> 2.30, 4.19). The plan includes our choices as choices. Evil is permitted and turned to good, never willed.</p>
+    </section>
+
+    <section id="s6">
+      <div class="section-header">
+        <span class="section-number">VI</span>
+        <h2 class="section-title">Rome</h2>
+      </div>
+      <p>Rome supplied the working version. The Stoics, whose school Rome made its own, held that fate is the rational order of the whole and that a man's assent remains his. Chrysippus used a cylinder: a push starts it rolling, but it rolls because of its own shape (Cicero, <em>De Fato</em> 42 to 43). Seneca, translating Cleanthes, gave the Roman summary: <span class="la">ducunt volentem fata, nolentem trahunt</span>.</p>
+      <p>Virgil built it into the national epic. In the first book of the <em>Aeneid</em> Jupiter grants Rome empire without end, <span class="la">imperium sine fine</span>, and the same book states the cost: <span class="la">tantae molis erat Romanam condere gentem</span>, so great a labor it was to found the Roman race. The destiny was given, and every mile of it still had to be marched, fought, and built.</p>
+      <p>Boethius, a Roman senator and a Christian, finished the argument from a prison cell around 524: God does not look forward at the future but sees all of time at once, and seeing a man walk does not force him to walk (<em>Consolation of Philosophy</em> 5.6).</p>
+    </section>
+
+    <section id="s7">
+      <div class="section-header">
+        <span class="section-number">VII</span>
+        <h2 class="section-title">Objections</h2>
+      </div>
+      <p>Three objections deserve an answer.</p>
+      <div class="obj-grid">
+        <div class="obj reveal">
+          <h3>It Is a Tautology</h3>
+          <p>If destiny means only "whatever happens," the claim is empty. Agreed: logic alone gives unity, not purpose. The whole is a destiny and not a mere total because it has an Author with a will. That comes from revelation, not physics.</p>
+        </div>
+        <div class="obj reveal">
+          <h3>Then Why Act?</h3>
+          <p>The old "lazy argument" says that if recovery is fated, calling the doctor is pointless. Chrysippus answered that outcomes are fated together with the acts that produce them (<em>De Fato</em> 28 to 30). Effort is not a rival to destiny. It is how destiny arrives.</p>
+        </div>
+        <div class="obj reveal">
+          <h3>Then Who Is to Blame?</h3>
+          <p>The one who chose. Joseph's brothers and the men who crucified Christ acted from their own wills and answer for it. That God turned their acts to good does not make the acts good, and Scripture never says it does.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s8">
+      <div class="section-header">
+        <span class="section-number">VIII</span>
+        <h2 class="section-title">Conclusion</h2>
+      </div>
+      <p>Every case in this paper has the same shape: one event under two descriptions.</p>
+
+      <div class="pairs reveal">
+        <div class="pair head"><div>SEEN FROM THE PART</div><div class="is"></div><div>SEEN FROM THE WHOLE</div></div>
+        <div class="pair"><div class="part">A fiber twitches on its own</div><div class="is">&#x2726;</div><div class="whole">The arm completes its swing</div></div>
+        <div class="pair"><div class="part">One atom decays at a moment no one can predict</div><div class="is">&#x2726;</div><div class="whole">Half the sample is gone on schedule</div></div>
+        <div class="pair"><div class="part">The cook chooses each stroke</div><div class="is">&#x2726;</div><div class="whole">The knife follows the grain of the ox</div></div>
+        <div class="pair"><div class="part">Joseph's brothers sell him out of envy</div><div class="is">&#x2726;</div><div class="whole">A nation is saved from famine</div></div>
+        <div class="pair"><div class="part">Lawless men crucify Christ</div><div class="is">&#x2726;</div><div class="whole">The world is redeemed, as God had determined</div></div>
+      </div>
+
+      <p>The practical consequence is the one the Stoics, the Daoists, and Job all reached. A man is not asked to choose between acting and trusting. He acts with everything he has, because his acts are the means. He trusts the outcome, because the whole is not his to carry.</p>
+      <p class="closing">Free will is destiny seen from within. Destiny is every free act seen at once, from above. The fiber twitches, the arm completes its swing, and no purpose of God is restrained.</p>
+    </section>
+
+    <section id="refs" class="references-section">
+      <h2>REFERENCES</h2>
+      <h3>CLASSICAL AND PATRISTIC SOURCES</h3>
+      <ul class="ref-list">
+        <li>Boethius. <em>De Consolatione Philosophiae</em>, 5.6.</li>
+        <li>Cicero. <em>De Fato</em>, 28 to 30 and 41 to 43.</li>
+        <li>John of Damascus. <em>An Exact Exposition of the Orthodox Faith</em>, 2.29 to 2.30 and 4.19.</li>
+        <li>Laozi. <em>Dao De Jing</em>, chapters 37 and 64.</li>
+        <li>Seneca. <em>Epistulae Morales</em>, 107.11.</li>
+        <li>Virgil. <em>Aeneid</em>, 1.33 and 1.279.</li>
+        <li>Zhuangzi. <em>Zhuangzi</em>, chapters 2, 3, 4, and 6.</li>
+      </ul>
+      <h3>SCRIPTURE</h3>
+      <ul class="ref-list">
+        <li>Genesis 50:20; Job 1 to 2 and 38 to 42; Proverbs 16:33; John 1:1; Acts 2:23 and 17:28. English quotations are from the <em>World English Bible</em>, British Edition (public domain). John 1:1 in Chinese is from the <em>Chinese Union Version</em> (1919).</li>
+      </ul>
+      <h3>MODERN WORKS</h3>
+      <ul class="ref-list">
+        <li>Conway, J., and Kochen, S. (2006). <a href="https://arxiv.org/abs/quant-ph/0604079" target="_blank" rel="noopener">The Free Will Theorem</a>. <em>Foundations of Physics</em> 36(10), 1441-1473.</li>
+        <li>Godwin, H. (1962). Half-life of radiocarbon. <em>Nature</em> 195, 984.</li>
+        <li>Wheeler, J. A. (1983). Law without law. In J. A. Wheeler and W. H. Zurek (eds.), <em>Quantum Theory and Measurement</em>. Princeton University Press, 182-213.</li>
+      </ul>
+      <p class="ref-note">Renderings from the Chinese and the Latin are our own.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="paper-footer">
+  <div>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../roma.html">Roma</a>
+    <a href="../about.html">About</a>
+  </div>
+  <div style="margin-top:16px;">&copy; 2026 <span class="brand-l">l</span>UPPITER GROUP &middot; CC BY-NC-ND 4.0</div>
+  <div style="margin-top:8px; font-size:0.62rem;">Independent essay, not peer reviewed. The views expressed are those of the author.</div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  /* Hero: every point wanders on its own, and together they trace one great turning */
+  var c = document.getElementById('flow');
+  if (c && c.getContext) {
+    var ctx = c.getContext('2d'), w = 0, h = 0, pts = [], rings = [], running = false, visible = true, last = 0, cx = 0, cy = 0, tickN = 0;
+    var KEEP = 42;
+    function init() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = w / 2; cy = h * 1.35;
+      var n = w < 700 ? 110 : 230;
+      var rmin = h * 0.45, rmax = Math.sqrt(cx * cx + cy * cy) + 30;
+      pts = []; rings = [];
+      for (var k = 0; k < 9; k++) rings.push(rmin + (rmax - rmin) * (k + 0.5) / 9);
+      for (var i = 0; i < n; i++) {
+        var r = rnd(rmin, rmax);
+        pts.push({ r: r, a: rnd(0, 6.2832), jr: 0, jv: 0, v: rnd(20, 34) / r, size: rnd(0.7, 1.7), glow: rnd(0.4, 1), hist: [] });
+      }
+      last = 0; tickN = 0;
+    }
+    function step(dt) {
+      tickN++;
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        /* its own wandering */
+        p.jv += -p.jv * 0.08 + rnd(-1, 1) * 0.13;
+        p.jr += p.jv - p.jr * 0.01;
+        /* the common turning */
+        p.a += p.v * dt;
+        var R = p.r + p.jr;
+        p.x = cx + Math.cos(p.a) * R; p.y = cy + Math.sin(p.a) * R;
+        if (tickN % 3 === 0) { p.hist.push(p.x, p.y); if (p.hist.length > KEEP * 2) p.hist.splice(0, 2); }
+      }
+    }
+    function paint() {
+      ctx.clearRect(0, 0, w, h);
+      var i, j, p, q;
+      /* the turning itself, barely visible */
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(196,164,74,0.055)';
+      for (i = 0; i < rings.length; i++) { ctx.beginPath(); ctx.arc(cx, cy, rings[i], 0, 6.2832); ctx.stroke(); }
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i]; q = p.hist;
+        if (p.y < -40 || p.y > h + 40 || p.x < -40 || p.x > w + 40 || q.length < 4) continue;
+        ctx.lineWidth = p.size;
+        ctx.strokeStyle = 'rgba(196,164,74,' + (0.22 * p.glow) + ')';
+        ctx.beginPath(); ctx.moveTo(q[0], q[1]);
+        for (j = 2; j < q.length; j += 2) ctx.lineTo(q[j], q[j + 1]);
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+        var from = Math.max(0, q.length - 24);
+        ctx.strokeStyle = 'rgba(232,201,122,' + (0.5 * p.glow) + ')';
+        ctx.beginPath(); ctx.moveTo(q[from], q[from + 1]);
+        for (j = from + 2; j < q.length; j += 2) ctx.lineTo(q[j], q[j + 1]);
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+        ctx.fillStyle = 'rgba(243,217,140,' + (0.95 * p.glow) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.85, 0, 6.2832); ctx.fill();
+      }
+    }
+    function loop(t) {
+      var dt = last ? Math.min((t - last) / 1000, 0.05) : 0.016;
+      last = t;
+      step(dt); paint();
+      if (!reduce && visible) { requestAnimationFrame(loop); } else { running = false; last = 0; }
+    }
+    function still() { for (var k = 0; k < 160; k++) step(0.016); paint(); }
+    function start() { if (reduce) { still(); return; } if (!running) { running = true; requestAnimationFrame(loop); } }
+    init();
+    if (!reduce) { for (var pre = 0; pre < 130; pre++) step(0.016); }
+    start();
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { init(); if (reduce) { still(); } else { for (var k = 0; k < 130; k++) step(0.016); } }, 150); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !reduce) start(); }).observe(c);
+    }
+  }
+
+  /* Figure: 1,600 atoms decay at random, and the count follows the law */
+  var fig = document.getElementById('decay-fig');
+  var ac = document.getElementById('atoms'), cc = document.getElementById('curve');
+  if (fig && ac && cc && ac.getContext) {
+    var actx = ac.getContext('2d'), cctx = cc.getContext('2d');
+    var N = 1600, COLS = 50, ROWS = 32, SPAN = 3, DUR = 12000;
+    var times = [], sorted = [], t0 = 0, playing = false, tNow = 0, aw = 0, ah = 0, cw = 0, ch = 0;
+    var read = document.getElementById('decay-read'), btn = document.getElementById('decay-run');
+    function sample() {
+      times = [];
+      for (var i = 0; i < N; i++) times.push(-Math.log(1 - Math.random()) / Math.LN2);
+      sorted = times.slice().sort(function (a, b) { return a - b; });
+    }
+    function fit(cv, cx2) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), cwid = cv.clientWidth, chei = cv.clientHeight;
+      cv.width = Math.round(cwid * dpr); cv.height = Math.round(chei * dpr);
+      cx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return [cwid, chei];
+    }
+    function layout() { var a = fit(ac, actx); aw = a[0]; ah = a[1]; var b = fit(cc, cctx); cw = b[0]; ch = b[1]; }
+    function left(t) { var k = 0; while (k < N && sorted[k] <= t) k++; return N - k; }
+    function drawAtoms(t) {
+      actx.clearRect(0, 0, aw, ah);
+      var cell = Math.min(aw / COLS, ah / ROWS), ox = (aw - cell * COLS) / 2, oy = (ah - cell * ROWS) / 2;
+      for (var i = 0; i < N; i++) {
+        var x = ox + (i % COLS + 0.5) * cell, y = oy + (Math.floor(i / COLS) + 0.5) * cell, d = t - times[i];
+        if (d < 0) {
+          actx.fillStyle = 'rgba(232,201,122,0.92)';
+          actx.beginPath(); actx.arc(x, y, cell * 0.3, 0, 6.2832); actx.fill();
+        } else {
+          if (d < 0.07) {
+            actx.fillStyle = 'rgba(255,244,214,' + (0.85 * (1 - d / 0.07)) + ')';
+            actx.beginPath(); actx.arc(x, y, cell * (0.4 + 0.6 * d / 0.07), 0, 6.2832); actx.fill();
+          }
+          actx.fillStyle = 'rgba(196,164,74,0.16)';
+          actx.beginPath(); actx.arc(x, y, cell * 0.2, 0, 6.2832); actx.fill();
+        }
+      }
+    }
+    function drawCurve(t) {
+      var L = 46, R = 12, T = 12, B = 30, pw = cw - L - R, ph = ch - T - B, i, x, y;
+      function X(v) { return L + v / SPAN * pw; }
+      function Y(v) { return T + (1 - v / N) * ph; }
+      cctx.clearRect(0, 0, cw, ch);
+      cctx.font = '10px Cinzel, Georgia, serif'; cctx.textBaseline = 'middle';
+      cctx.lineWidth = 1; cctx.setLineDash([]);
+      [1600, 800, 400, 200].forEach(function (v) {
+        cctx.strokeStyle = 'rgba(196,164,74,0.10)';
+        cctx.beginPath(); cctx.moveTo(L, Y(v)); cctx.lineTo(L + pw, Y(v)); cctx.stroke();
+        cctx.fillStyle = 'rgba(138,113,53,0.95)'; cctx.textAlign = 'right';
+        cctx.fillText(v.toLocaleString('en-US'), L - 7, Y(v));
+      });
+      cctx.strokeStyle = 'rgba(196,164,74,0.30)';
+      cctx.beginPath(); cctx.moveTo(L, T); cctx.lineTo(L, T + ph); cctx.lineTo(L + pw, T + ph); cctx.stroke();
+      cctx.textAlign = 'center'; cctx.fillStyle = 'rgba(138,113,53,0.95)';
+      for (i = 1; i <= SPAN; i++) {
+        cctx.beginPath(); cctx.moveTo(X(i), T + ph); cctx.lineTo(X(i), T + ph + 4); cctx.stroke();
+        cctx.fillText(String(i), X(i), T + ph + 12);
+      }
+      cctx.fillText('HALF-LIVES', L + pw / 2, T + ph + 24);
+      /* what the law predicts */
+      cctx.strokeStyle = 'rgba(212,207,197,0.55)'; cctx.setLineDash([3, 5]); cctx.lineWidth = 1.2;
+      cctx.beginPath();
+      for (i = 0; i <= 80; i++) { x = i / 80 * SPAN; y = N * Math.pow(0.5, x); if (i === 0) cctx.moveTo(X(x), Y(y)); else cctx.lineTo(X(x), Y(y)); }
+      cctx.stroke(); cctx.setLineDash([]);
+      /* what the atoms did */
+      cctx.strokeStyle = '#e8c97a'; cctx.lineWidth = 1.8; cctx.lineJoin = 'round';
+      cctx.beginPath(); cctx.moveTo(X(0), Y(N));
+      var k = 0, steps = Math.max(1, Math.round(t / SPAN * 240));
+      for (i = 1; i <= steps; i++) {
+        x = t * i / steps;
+        while (k < N && sorted[k] <= x) k++;
+        cctx.lineTo(X(x), Y(N - k));
+      }
+      cctx.stroke();
+      cctx.fillStyle = '#f3d98c'; cctx.beginPath(); cctx.arc(X(t), Y(N - k), 3, 0, 6.2832); cctx.fill();
+      /* legend */
+      cctx.textAlign = 'left'; cctx.font = '9px Cinzel, Georgia, serif';
+      var lx = L + pw - 132, ly = T + 10;
+      cctx.strokeStyle = '#e8c97a'; cctx.lineWidth = 1.8; cctx.beginPath(); cctx.moveTo(lx, ly); cctx.lineTo(lx + 20, ly); cctx.stroke();
+      cctx.fillStyle = 'rgba(212,207,197,0.85)'; cctx.fillText('THE ATOMS', lx + 27, ly);
+      cctx.strokeStyle = 'rgba(212,207,197,0.55)'; cctx.lineWidth = 1.2; cctx.setLineDash([3, 5]);
+      cctx.beginPath(); cctx.moveTo(lx, ly + 15); cctx.lineTo(lx + 20, ly + 15); cctx.stroke(); cctx.setLineDash([]);
+      cctx.fillText('THE LAW', lx + 27, ly + 15);
+    }
+    function render(t) {
+      tNow = t;
+      drawAtoms(t); drawCurve(t);
+      read.innerHTML = 'HALF-LIVES <b>' + t.toFixed(1) + '</b> &middot; ATOMS LEFT <b>' + left(t).toLocaleString('en-US') + '</b> &middot; THE LAW SAYS <b>' + Math.round(N * Math.pow(0.5, t)).toLocaleString('en-US') + '</b>';
+    }
+    function tick(now) {
+      if (!playing) return;
+      if (!t0) t0 = now;
+      var t = Math.min(SPAN, (now - t0) / DUR * SPAN);
+      render(t);
+      if (t < SPAN) { requestAnimationFrame(tick); } else { playing = false; }
+    }
+    function run() {
+      sample(); t0 = 0;
+      if (reduce) { render(SPAN); return; }
+      if (!playing) { playing = true; requestAnimationFrame(tick); }
+    }
+    layout(); sample(); render(reduce ? SPAN : 0);
+    btn.addEventListener('click', run);
+    var drt;
+    window.addEventListener('resize', function () { clearTimeout(drt); drt = setTimeout(function () { layout(); render(tNow); }, 150); });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { if (!playing) render(tNow); }); }
+    if (!reduce) {
+      if ('IntersectionObserver' in window) {
+        var dio = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { dio.disconnect(); layout(); run(); }
+        }, { threshold: 0.35 });
+        dio.observe(fig);
+      } else { run(); }
+    }
+  }
+
+  /* Reading progress */
+  var bar = document.getElementById('progress');
+  function prog() {
+    var d = document.documentElement, max = d.scrollHeight - d.clientHeight;
+    bar.style.width = (max > 0 ? (d.scrollTop || document.body.scrollTop) / max * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', prog, { passive: true }); prog();
+
+  /* Contents: open on wide screens, collapsed on phones, highlight the current section */
+  var toc = document.getElementById('toc');
+  function tocMode() { toc.open = window.innerWidth >= 1100; }
+  tocMode();
+  var lastWide = window.innerWidth >= 1100;
+  window.addEventListener('resize', function () { var wide = window.innerWidth >= 1100; if (wide !== lastWide) { lastWide = wide; tocMode(); } });
+  toc.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.innerWidth < 1100) toc.open = false; });
+  });
+  var links = {}; toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  function spy() {
+    var cur = secs[0].id;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= 120) cur = s.id; });
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === cur); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+
+  /* Reveal on scroll */
+  var rev = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rev.forEach(function (el) { io.observe(el); });
+  } else { rev.forEach(function (el) { el.classList.add('in'); }); }
+})();
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
