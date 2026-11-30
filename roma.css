@@ -283,6 +283,21 @@ body.roma {
 .trial .primary:hover { background: var(--r-porph-hi); color: var(--r-marble); }
 .trial .t-result { font-size: 1.15rem; line-height: 1.55; color: var(--r-marble); margin: 0; }
 
+/* ------------------------------------------------------------ legacy: after 1453 */
+.legacy { padding: 52px 0 72px; font-family: var(--r-text); border-top: 1px solid var(--border); background: linear-gradient(180deg, rgba(123,30,63,0.08), transparent 55%); scroll-margin-top: 72px; }
+.legacy .sec-title { margin-bottom: 12px; }
+.legacy-intro { font-size: 1.15rem; line-height: 1.6; color: var(--text); max-width: 42em; margin: 0 0 30px; }
+.legacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 56px; }
+.legacy-wide { grid-column: 1 / -1; }
+.legacy-wide ul { columns: 2; column-gap: 56px; }
+.legacy-group h3 { font-family: var(--r-text); font-style: italic; font-weight: 500; font-size: 1.25rem; color: var(--r-gold); margin: 18px 0 10px; }
+.legacy-group ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--r-line); }
+.legacy-group li { break-inside: avoid; padding: 11px 2px; border-bottom: 1px solid var(--r-line); font-size: 1.08rem; line-height: 1.55; color: var(--text); }
+.legacy-group li b { font-family: var(--r-display); font-weight: 600; font-size: 0.98rem; color: var(--r-marble); margin-right: 4px; }
+.to-legacy { color: var(--r-dust); border-bottom: 1px solid var(--r-line); }
+.to-legacy:hover { color: var(--r-gold-hi); border-color: var(--r-gold); }
+.an-legacy .an-link { border-left-color: var(--r-gold); }
+
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 980px) {
   .stage-inner { grid-template-columns: 1fr; grid-template-areas: "head" "map" "scrub" "side"; grid-template-rows: auto; }
@@ -292,6 +307,8 @@ body.roma {
   .insc-side { margin-top: 18px; }
   .chron-grid { grid-template-columns: 1fr; gap: 28px; }
   .ann-grid { grid-template-columns: 1fr; gap: 28px; }
+  .legacy-grid { grid-template-columns: 1fr; }
+  .legacy-wide ul { columns: 1; }
   .era-head { position: static; }
   .ranks { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 14px; }
 }

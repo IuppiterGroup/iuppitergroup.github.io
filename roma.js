@@ -310,12 +310,14 @@
       if (pv != null) h.push('<li class="an an-near"><button type="button" class="an-link" data-y="' + pv + '"><small>Before, ' + (approxYear(pv) ? 'about ' : 'in ') + esc(fmtYear(pv)) + '</small>' + esc(firstText(pv)) + '</button></li>');
       if (nx != null) h.push('<li class="an an-near"><button type="button" class="an-link" data-y="' + nx + '"><small>After, ' + (approxYear(nx) ? 'about ' : 'in ') + esc(fmtYear(nx)) + '</small>' + esc(firstText(nx)) + '</button></li>');
     }
+    if (y === MAX) h.push('<li class="an an-legacy"><button type="button" class="an-link" data-legacy="1"><small>After 1453</small>Rome endures: the heirs, churches, languages, and laws that carried Rome on</button></li>');
     var list = $('annList');
     list.innerHTML = h.join('');
     list.querySelectorAll('.an-link').forEach(function (b) {
       b.addEventListener('click', function () {
         state.userMoved = true;
-        if (b.dataset.ev) { selectEvent(b.dataset.ev, { scroll: true }); }
+        if (b.dataset.legacy) { $('legacy').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }
+        else if (b.dataset.ev) { selectEvent(b.dataset.ev, { scroll: true }); }
         else { stopPlay(); state.sel = null; setYear(+b.dataset.y); }
       });
     });
