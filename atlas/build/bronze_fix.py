@@ -1,4 +1,4 @@
-"""Redraw the Bronze Age Near East, Egypt, Nubia, Anatolia, the Aegean, and Arabia (to 1201 B.C.) from dated seats of power.
+"""Redraw the Bronze Age Near East, Egypt, Nubia, Anatolia, the Aegean, and Arabia (3500 to 1201 B.C.) from dated seats of power.
 
 Cliopatria is thin here: a few realms in 100 to 300 year slices, Egypt's periods off by up to two
 centuries, Sumer drawn as one strip, and no Ur III, Isin, Larsa, Yamhad, Kerma, Minoan Crete, or
@@ -7,6 +7,8 @@ and draws every realm from dated lists of the cities and districts it held. Each
 within its own reach (a few dozen km for a city-state, more for a capital or a highland district),
 rival seats split the ground along their midlines, and Egypt and Kush are held to the Nile valley.
 Dates follow the middle chronology for Mesopotamia and Shaw's Oxford History for Egypt.
+Before 3100 B.C. the source has nothing here, so the Late Uruk cities, Susa, the Uruk colony at Habuba Kabira,
+Nagar, and the three Upper Egyptian kingdoms of Thinis, Naqada, and Nekhen are drawn the same way.
 
 Usage: python3 bronze_fix.py <in.geojson> <land.geojson> <rivers.geojson> <out.geojson>
 """
@@ -17,7 +19,7 @@ from shapely.validation import make_valid
 from shapely import affinity
 
 SRC, LAND, RIVERS, OUT = sys.argv[1:5]
-A, END = -3400, -1201                      # years redrawn (inclusive)
+A, END = -3500, -1201                      # years redrawn (inclusive)
 REGION = box(19, 12, 61, 43.5)             # source rows whose label point falls here are replaced
 SUM, MYC = '(Sumerian City-States)', '(Mycenaean Greece)'
 
@@ -34,6 +36,7 @@ P = {
  'Ashur': (43.26, 35.46), 'Ekallatum': (43.30, 35.62), 'Nineveh': (43.15, 36.36), 'Arbela': (44.01, 36.19), 'Kalhu': (43.33, 36.10),
  'Arrapha': (44.39, 35.47), 'Nuzi': (44.25, 35.38), 'Mari': (40.89, 34.55), 'Terqa': (40.73, 34.93), 'Tuttul': (39.05, 35.95),
  'Shubat-Enlil': (41.92, 36.96), 'Nagar': (41.06, 36.67), 'Urkesh': (40.99, 37.06), 'Washukanni': (40.07, 36.82),
+ 'Habuba Kabira': (38.07, 36.14),
  'Harran': (39.03, 36.86), 'Dur-Katlimmu': (40.74, 35.64), 'Sabi Abyad': (39.09, 36.50),
  # Syria and the Levant
  'Emar': (38.08, 36.02), 'Carchemish': (38.01, 36.83), 'Aleppo': (37.16, 36.20), 'Alalakh': (36.38, 36.24), 'Ebla': (36.80, 35.80),
@@ -46,6 +49,7 @@ P = {
  'Hattusa': (34.62, 40.02), 'Alaca': (34.69, 40.23), 'Sapinuwa': (35.25, 40.27), 'Kanesh': (35.63, 38.85), 'Purushanda': (33.85, 38.41),
  'Upper Land': (37.02, 39.75), 'Tarsus': (34.90, 36.92), 'Adana': (35.32, 37.00), 'Tarhuntassa': (33.30, 37.20),
  'Malatya': (38.36, 38.38), 'Isuwa': (39.22, 38.67), 'Troy': (26.24, 39.96), 'Apasa': (27.34, 37.94), 'Sardis': (28.04, 38.49),
+ 'Enkomi': (33.88, 35.16), 'Kalavasos': (33.30, 34.77), 'Alassa': (32.93, 34.78),
  'Manisa': (27.43, 38.61), 'Beycesultan': (29.69, 38.25), 'Aphrodisias': (28.72, 37.71),
  # Aegean
  'Knossos': (25.16, 35.30), 'Phaistos': (24.81, 35.05), 'Malia': (25.49, 35.29), 'Zakros': (26.26, 35.10), 'Chania': (24.02, 35.51),
@@ -58,15 +62,17 @@ P = {
  'Faiyum': (30.84, 29.31), 'Herakleopolis': (30.93, 29.09), 'Beni Hasan': (30.88, 27.93), 'Hermopolis': (30.80, 27.78),
  'Asyut': (31.18, 27.18), 'Abydos': (31.92, 26.18), 'Coptos': (32.82, 25.99), 'Thebes': (32.64, 25.70), 'Hierakonpolis': (32.78, 25.10),
  'Edfu': (32.87, 24.98), 'Elephantine': (32.89, 24.09), 'Aniba': (32.03, 22.67), 'Buhen': (31.29, 21.92), 'Semna': (30.96, 21.50),
+ 'Naqada': (32.73, 25.95), 'Tarkhan': (31.13, 29.50),
  'Sai': (30.33, 20.70), 'Kerma': (30.41, 19.60), 'Kawa': (30.53, 19.12), 'Old Dongola': (30.75, 18.22), 'Napata': (31.83, 18.53),
  # Iran and Arabia
  'Susa': (48.26, 32.19), 'Anshan': (52.41, 30.01), 'Huhnur': (49.60, 31.28), 'Haft Tepe': (48.33, 32.08), 'Dur-Untash': (48.52, 32.01),
  'Liyan': (50.83, 28.92), 'Izeh': (49.87, 31.84), 'Deh Luran': (47.37, 32.53),
  'Bahrain': (50.52, 26.23), 'Saar': (50.48, 26.18), 'Failaka': (48.33, 29.44), 'Tarut': (50.06, 26.57),
+ 'Konar Sandal': (57.80, 28.47), 'Tepe Yahya': (56.48, 28.33), 'Shahdad': (57.70, 30.42),
  'Hili': (55.79, 24.28), 'Bat': (56.74, 23.27), 'Umm an-Nar': (54.51, 24.44), 'Ras al-Jinz': (59.83, 22.42), 'Maysar': (57.66, 22.94),
  'Tell Abraq': (55.68, 25.38), 'Kalba': (56.35, 25.07),
 }
-NILE_PLACES = {k for k in ('Buto Sais Mendes Tanis Avaris Bubastis Heliopolis Memphis Itjtawy Faiyum Herakleopolis Beni Hasan '
+NILE_PLACES = {k for k in ('Naqada Tarkhan Buto Sais Mendes Tanis Avaris Bubastis Heliopolis Memphis Itjtawy Faiyum Herakleopolis Beni Hasan '
                'Hermopolis Asyut Abydos Coptos Thebes Hierakonpolis Edfu Elephantine Aniba Buhen Semna Sai Kerma Kawa Old Dongola Napata').split()}
 NILE_PLACES |= {'Beni Hasan', 'Old Dongola'}
 
@@ -88,14 +94,21 @@ def add(name, places, f, t, r, comp=None):
     for p in places: R[name]['seeds'].append((p, f, t, r))
 def ov(name, lord, f, t): R[name]['ov'].append((lord, f, t))
 
+# The Late Uruk age: the first cities, Susa, and the colonies on the Euphrates
+add('Susa', ['Susa'], -3500, -3201, 70)
+add('Habuba Kabira', ['Habuba Kabira'], -3500, -3101, 32)
+add('Nagar', ['Nagar'], -3500, -2255, 60)
+add('Nagar', ['Nagar'], -2192, -2001, 60)
+add('Urkesh', ['Urkesh'], -2400, -2001, 45)
+
 # Sumer: city-states until Sargon's conquest
-add('Ur', ['Ur', 'Eridu'], -3400, -2321, 34, SUM)
-add('Uruk', ['Uruk', 'Larsa'], -3400, -2321, 34, SUM)
+add('Ur', ['Ur', 'Eridu'], -3500, -2321, 34, SUM)
+add('Uruk', ['Uruk', 'Larsa'], -3500, -2321, 34, SUM)
 add('Lagash', ['Girsu', 'Lagash', 'Nigin'], -3000, -2321, 32, SUM)
 add('Umma', ['Umma', 'Zabalam'], -2900, -2321, 30, SUM)
 add('Shuruppak', 'Shuruppak', -3000, -2321, 28, SUM)
 add('Adab', 'Adab', -2900, -2321, 28, SUM)
-add('Nippur', ['Nippur', 'Isin'], -3400, -2321, 30, SUM)
+add('Nippur', ['Nippur', 'Isin'], -3500, -2321, 30, SUM)
 add('Kish', ['Kish', 'Kutha', 'Sippar'], -3000, -2335, 36, SUM)
 add('Mari', ['Mari', 'Terqa'], -2900, -2301, 55)
 add('Ebla', 'Ebla', -2600, -2241, 60)
@@ -208,6 +221,8 @@ add('Hittites', ['Hattusa', 'Alaca', 'Sapinuwa', 'Kanesh', 'Purushanda', 'Upper 
 add('Hittites', ['Tarsus', 'Adana', 'Tarhuntassa'], -1400, -1201, 60)
 add('Hittites', ['Carchemish', 'Aleppo', 'Alalakh', 'Emar', 'Malatya', 'Isuwa'], -1340, -1201, 60)
 add('Kizzuwatna', ['Tarsus', 'Adana'], -1525, -1401, 60)
+add('Troy', 'Troy', -3000, -1501, 45)
+add('Alashiya', ['Enkomi', 'Kalavasos', 'Alassa'], -1700, -1201, 45)
 add('Arzawa', ['Apasa', 'Sardis', 'Manisa', 'Beycesultan', 'Aphrodisias'], -1500, -1321, 70)
 add('Mira', ['Apasa', 'Beycesultan', 'Aphrodisias'], -1320, -1201, 70); ov('Mira', 'Hittites', -1320, -1201)
 add('Seha River Land', ['Sardis', 'Manisa'], -1320, -1201, 60); ov('Seha River Land', 'Hittites', -1320, -1201)
@@ -227,7 +242,12 @@ add('Iolcus', 'Dimini', -1450, -1201, 42, MYC)
 add('Knossos', ['Knossos', 'Phaistos', 'Malia', 'Zakros', 'Gournia', 'Chania'], -1450, -1351, 45, MYC)
 add('Kydonia', 'Chania', -1350, -1201, 50, MYC)
 
-# Egypt
+# Egypt: the three kingdoms of the south, then the Thinite kings of Upper Egypt (Dynasty 0), then the Two Lands
+add('Nekhen', ['Hierakonpolis', 'Edfu', 'Elephantine'], -3500, -3201, 90)
+add('Naqada', ['Naqada', 'Coptos', 'Thebes'], -3500, -3201, 90)
+add('Thinis', ['Abydos', 'Asyut'], -3500, -3201, 90)
+add('Kingdom of Upper Egypt', UPPER + ['Naqada', 'Hermopolis'], -3200, -3101, 90)
+add('Kingdom of Upper Egypt', ['Tarkhan'], -3150, -3101, 70)
 add('Early Dynastic Period of Egypt', DELTA + MIDDLE + UPPER, -3100, -2687, 90)
 add('Old Kingdom of Egypt', DELTA + MIDDLE + UPPER, -2686, -2161, 90)
 add('Old Kingdom of Egypt', ['Buhen'], -2600, -2401, 60)
@@ -260,6 +280,9 @@ add('Dilmun', ['Failaka'], -1950, -1721, 18)
 add('Dilmun', ['Bahrain', 'Saar'], -1450, -1301, 28); ov('Dilmun', 'Babylonia', -1450, -1301)
 add('Magan', ['Hili', 'Bat', 'Umm an-Nar', 'Ras al-Jinz', 'Maysar', 'Tell Abraq', 'Kalba'], -2500, -2001, 55)
 
+# Iran beyond Elam: Marhashi, the kingdom of the Halil Rud and Kerman that fought the kings of Akkad
+add('Marhashi', ['Konar Sandal', 'Tepe Yahya', 'Shahdad'], -2400, -1901, 110)
+
 # ---------------------------------------------------------------- geometry helpers
 def clean(g):
     if g is None or g.is_empty: return None
@@ -278,7 +301,7 @@ def warp(poly):
     poly = poly.segmentize(0.03)
     return Polygon([wobble(*c) for c in poly.exterior.coords], [[wobble(*c) for c in r.coords] for r in poly.interiors])
 
-LINK = {'Elam': 460, 'Hittites': 360, 'Magan': 340, 'Akkadian Empire': 340, 'Third Dynasty of Ur': 340, 'Assyria': 340,
+LINK = {'Marhashi': 260, 'Kingdom of Upper Egypt': 400, 'Elam': 460, 'Hittites': 360, 'Magan': 340, 'Akkadian Empire': 340, 'Third Dynasty of Ur': 340, 'Assyria': 340,
         'Mitanni': 340, 'Arzawa': 300, 'Canaanite city-states': 160, 'Dilmun': 0, 'Mycenaean Greece': 160, 'Minoan Crete': 120}
 
 def km_between(p, q):

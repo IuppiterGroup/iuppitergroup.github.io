@@ -1,5 +1,12 @@
 {
- "_about": "Corrections applied to Cliopatria v0.2.1 before the atlas is built. Years are inclusive; negative years are B.C. Each rule is applied in the order listed: drop, rename, fill, cut, subtract, occupy, contest. Then the automatic passes run (postwar overlaps, nested realms, coastal gaps).",
+ "_about": "Corrections applied to Cliopatria v0.2.1 before the atlas is built. Years are inclusive; negative years are B.C. Each rule is applied in the order listed: drop, rename, fill, cut, subtract, occupy, contest. Then the automatic passes run (postwar overlaps, nested realms, coastal gaps), and last the final renames, so every rule can use the source's names.",
+ "final_rename": [
+  {
+   "name": "Byzantine Empire",
+   "new": "Eastern Roman Empire",
+   "why": "One Roman state in the East from 395 to 1453: its people and emperors called it the Empire of the Romans to the end. \"Byzantine\" is a later name."
+  }
+ ],
  "drop": [
   {
    "name": "Brandenburg-Prussia",

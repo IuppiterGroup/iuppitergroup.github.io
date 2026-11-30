@@ -2,9 +2,12 @@
 import json, re, sys
 cur, raw, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
 feats = json.load(open(cur))['features']
+# the same final renames as curate.py, for the relations read straight from the source
+FINAL = {x['name']: x['new'] for x in json.load(open(sys.argv[4])).get('final_rename', [])} if len(sys.argv) > 4 else {}
+fin = lambda n: FINAL.get(n, n)
 
 def windows():
-    w, y = [], -3400
+    w, y = [], -3500
     while y <= 2024:
         step = 200 if y < -1000 else 100 if y < -500 else 50 if y < 1000 else 25 if y < 1800 else 10
         w.append((y, min(2024, y + step - 1))); y += step
@@ -23,6 +26,7 @@ for f in json.load(open(raw))['features']:
     p = f['properties']
     if p['Type'] != 'RELATION': continue
     name = p['Name'].strip()
+    for k, v in FINAL.items(): name = name.replace(f' {k})', f' {v})').replace(f' of {k} to ', f' of {v} to ').replace(f' of {k} with ', f' of {v} with ')
     m = re.match(r'^\((Allegiance|Vassalage) of (.+) to (.+)\)$', name) or re.match(r'^\((Personal union) of (.+) with (.+)\)$', name) or re.match(r'^\((Alliance) between (.+) and (.+)\)$', name)
     if not m: continue
     kind = {'Allegiance': 'v', 'Vassalage': 'v', 'Personal union': 'u', 'Alliance': 'a'}[m.group(1)]

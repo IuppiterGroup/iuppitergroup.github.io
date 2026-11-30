@@ -70,8 +70,8 @@ const EVENTS = [
 
 // [name, lon, lat, from, to, rank]
 const CITIES = [
-  ['Uruk', 45.64, 31.32, -3100, -300, 2], ['Ur', 46.10, 30.96, -3100, -500, 2], ['Memphis', 31.25, 29.85, -3100, 640, 1],
-  ['Susa', 48.26, 32.19, -3100, -100, 3], ['Thebes', 32.64, 25.70, -2100, -30, 2], ['Mohenjo-daro', 68.14, 27.33, -2600, -1800, 2],
+  ['Uruk', 45.64, 31.32, -3500, -300, 2], ['Ur', 46.10, 30.96, -3500, -500, 2], ['Memphis', 31.25, 29.85, -3100, 640, 1],
+  ['Susa', 48.26, 32.19, -3500, -100, 3], ['Thebes', 32.64, 25.70, -2100, -30, 2], ['Mohenjo-daro', 68.14, 27.33, -2600, -1800, 2],
   ['Harappa', 72.87, 30.63, -2600, -1800, 3], ['Assur', 43.26, 35.46, -2000, -614, 3], ['Babylon', 44.42, 32.54, -1900, -100, 1],
   ['Nineveh', 43.15, 36.36, -1800, -612, 2], ['Hattusa', 34.62, 40.02, -1650, -1180, 2], ['Knossos', 25.16, 35.30, -2000, -1100, 3],
   ['Mycenae', 22.76, 37.73, -1600, -1100, 3], ['Troy', 26.24, 39.96, -1700, -1180, 3], ['Tyre', 35.20, 33.27, -2000, -332, 3],
@@ -104,11 +104,11 @@ const SEAS = [
   ['Baltic Sea', 19.4, 57.6, 2], ['Bay of Bengal', 89.0, 15.0, 2], ['South China Sea', 114.0, 14.0, 2], ['Caspian Sea', 50.8, 42.3, 2],
   ['Gulf of Mexico', -90.0, 25.0, 2], ['Caribbean Sea', -75.0, 15.0, 2], ['Sea of Japan', 134.5, 40.5, 3], ['Yellow Sea', 123.5, 35.5, 3]
 ];
-const ERAS = [[-3100, -1200, 'Bronze Age'], [-1200, -500, 'Iron Age'], [-500, 476, 'Classical Antiquity'], [476, 1453, 'Middle Ages'], [1453, 1789, 'Early Modern'], [1789, 2024, 'Modern Age']];
+const ERAS = [[-3500, -3100, 'Copper Age'], [-3100, -1200, 'Bronze Age'], [-1200, -500, 'Iron Age'], [-500, 476, 'Classical Antiquity'], [476, 1453, 'Middle Ages'], [1453, 1789, 'Early Modern'], [1789, 2024, 'Modern Age']];
 // Camera keyframes: year -> [west, south, east, north]
 // Camera keyframes: year -> [west, south, east, north] for wide screens, then a tighter core for tall phone screens
 const CAM = [
-  [-3100, [24, 17, 72, 40], [27, 21, 60, 38]], [-2200, [10, 14, 78, 46], [20, 19, 66, 42]], [-1650, [10, 13, 92, 47], [18, 19, 72, 44]],
+  [-3500, [24, 17, 72, 40], [27, 21, 60, 38]], [-3100, [24, 17, 72, 40], [27, 21, 60, 38]], [-2200, [10, 14, 78, 46], [20, 19, 66, 42]], [-1650, [10, 13, 92, 47], [18, 19, 72, 44]],
   [-1450, [6, 12, 122, 49], [12, 18, 78, 46]], [-1000, [-12, 6, 124, 54], [4, 20, 72, 48]], [-500, [-14, 4, 128, 56], [-6, 22, 66, 50]],
   [1, [-14, 0, 132, 58], [-10, 22, 60, 55]], [600, [-16, -4, 138, 60], [-10, 16, 68, 58]], [1000, [-22, -18, 148, 64], [-12, 10, 80, 60]],
   [1300, [-24, -30, 150, 66], [-14, 0, 118, 62]], [1460, [-30, -36, 152, 68], [-20, -6, 124, 62]], [1525, [-128, -50, 162, 72], [-110, -40, 40, 62]],
@@ -116,4 +116,7 @@ const CAM = [
 ];
 
 
-const NAME_FIX = { 'Zhoa': 'Zhou', 'Cimerians': 'Cimmerians', 'Bosporian Kingdom': 'Bosporan Kingdom', 'Burgandy': 'Burgundy', 'Britany': 'Brittany', 'Quazaq Khanate': 'Kazakh Khanate', 'Etrurians': 'Etruscans', 'Satavahanihara': 'Satavahanas' };
+const NAME_FIX = { 'Zhoa': 'Zhou', 'Cimerians': 'Cimmerians', 'Bosporian Kingdom': 'Bosporan Kingdom', 'Burgandy': 'Burgundy', 'Britany': 'Brittany', 'Quazaq Khanate': 'Kazakh Khanate', 'Etrurians': 'Etruscans', 'Satavahanihara': 'Satavahanas',
+  'Plateau fichers and hunter gatherers': 'Plateau fishers and hunter-gatherers', 'Mesoamerican hunter-gatherers and maïze farmers': 'Mesoamerican hunter-gatherers and maize farmers',
+  'Hunters-gatherers': 'Hunter-gatherers', 'Dakapeng culture': 'Dapenkeng culture', 'Chinchoros': 'Chinchorro culture', 'Late Jomon culture': 'Late Jōmon culture',
+  'Poverty point culture': 'Poverty Point culture', 'Adena Culture': 'Adena culture', 'Glades Culture': 'Glades culture' };

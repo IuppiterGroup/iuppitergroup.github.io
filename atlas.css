@@ -91,6 +91,36 @@ canvas#map:active { cursor: grabbing; }
 .realms .rn { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .realms .rn small { font-family: var(--f-italic); font-style: italic; font-size: 13.5px; color: var(--ink-soft); }
 .realms .rn small:empty { display: none; }
+.tip .tip-more { pointer-events: auto; display: inline-block; margin-top: 6px; background: none; border: 1px solid #6e1d16; color: #6e1d16; font-family: var(--f-display); font-size: 12px; letter-spacing: .1em; padding: 2px 8px 1px; }
+
+/* Snapshot: one realm in one year */
+.snapshot { border: 1px solid var(--rule); background: var(--chip); padding: 12px 14px 14px; display: grid; gap: 10px; scroll-margin-top: 12px; }
+.snap-hd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.snap-hd .sw { width: 16px; height: 16px; margin-top: 4px; border: 1px solid; }
+.snap-hd .sw.dotted { border-style: dotted; border-width: 2px; }
+.snap-ttl { display: flex; flex-direction: column; min-width: 0; }
+.snap-ttl .eyebrow { font-family: var(--f-display); font-size: 12.5px; letter-spacing: .14em; color: var(--gilt); }
+.snap-ttl h3 { margin: 0; font-family: var(--f-display); font-weight: normal; font-size: 22px; letter-spacing: .04em; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+.snap-span { font-family: var(--f-italic); font-style: italic; color: var(--ink-soft); font-size: 15px; }
+.snap-close { background: none; border: 1px solid var(--rule); width: 30px; height: 30px; line-height: 1; font-size: 20px; padding: 0; color: var(--ink-soft); }
+.snap-close:hover { color: var(--oxblood); border-color: var(--oxblood); }
+.snap-desc { margin: 0; font-size: 15.5px; line-height: 1.42; }
+.snap-facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; font-size: 15.5px; line-height: 1.35; }
+.snap-facts dt { font-family: var(--f-display); font-size: 12.5px; letter-spacing: .12em; color: var(--ink-soft); padding-top: 2px; }
+.snap-facts dd { margin: 0; min-width: 0; }
+.snap-facts .muted, .snap-news .muted { color: var(--ink-soft); font-style: italic; }
+.snap-ref { background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; text-align: left; }
+.snap-ref:hover { color: var(--oxblood); text-decoration-color: currentColor; }
+.snap-news h4 { margin: 2px 0 6px; font-family: var(--f-display); font-weight: normal; font-size: 13px; letter-spacing: .14em; color: var(--gilt); }
+.snap-news p { margin: 0; font-size: 15px; }
+.snap-ev { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--rule); padding: 6px 0 5px; }
+.snap-ev .dt { display: block; font-family: var(--f-display); font-size: 12px; letter-spacing: .12em; color: var(--oxblood); }
+.snap-ev .nm { display: block; font-family: var(--f-italic); font-style: italic; font-size: 17px; line-height: 1.2; }
+.snap-ev:hover .nm { color: var(--oxblood); }
+.snap-ev.ahead { opacity: .7; }
+.snap-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.snap-tools button { background: none; border: 1px solid var(--rule); padding: 3px 10px 2px; font-family: var(--f-display); font-size: 12.5px; letter-spacing: .1em; color: var(--ink); }
+.snap-tools button:hover { border-color: var(--gilt); color: var(--gilt); }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; background: #e4d8bb; color: #4a3a26; font-family: var(--f-italic); font-style: italic; font-size: 20px; }
 
 .timebar { grid-area: time; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-inline: 5px; }
@@ -136,6 +166,7 @@ canvas#map:active { cursor: grabbing; }
   .atlas-app { height: calc(100vh - 65px); height: calc(100dvh - 65px); min-height: 620px; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "top top" "map panel" "time panel" "foot panel"; }
   .mapwrap { height: auto; min-height: 0; }
   .panel { overflow: auto; min-height: 0; }
+  .tip .tip-more { display: none; }
 }
 .era > span .short { display: none; }
 .era > span.is-short .long { display: none; }

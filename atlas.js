@@ -4,7 +4,7 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
-const START = -3100, END = 2024, DATA = 'atlas/data/';
+const START = -3500, END = 2024, DATA = 'atlas/data/';
 
 EVENTS.forEach((e, i) => { e.id = i; e.lvl = e.lvl || 1; });
 // realm cards and the wider chronicle load after the map (atlas/info/)
@@ -12,7 +12,7 @@ const INFO = 'atlas/info/';
 let REALM_INFO = {};
 
 /* ---------- Time scale ---------- */
-const SEG = [[-3100, -1000, 0, .22], [-1000, 500, .22, .53], [500, 1500, .53, .78], [1500, 2024, .78, 1]];
+const SEG = [[-3500, -1000, 0, .27], [-1000, 500, .27, .55], [500, 1500, .55, .78], [1500, 2024, .78, 1]];
 const y2t = y => { for (const [a, b, ta, tb] of SEG) if (y <= b) return ta + (Math.max(y, a) - a) / (b - a) * (tb - ta); return 1; };
 const t2y = t => { for (const [a, b, ta, tb] of SEG) if (t <= tb) return a + (Math.max(t, ta) - ta) / (tb - ta) * (b - a); return END; };
 const fmtYear = y => { y = Math.round(y); if (y === 0) y = 1; return y < 0 ? `${-y} B.C.` : `A.D. ${y}`; };
@@ -20,7 +20,7 @@ const fmtSpan = y => { y = Math.round(y); if (y === 0) y = 1; return y < 0 ? `${
 const auc = y => { y = Math.round(y); if (y === 0) y = -1; if (y < -753 || y > 1453) return ''; return 'A.U.C. ' + (y < 0 ? 754 + y : 753 + y); };
 const eraOf = y => (ERAS.find(e => y < e[1]) || ERAS[ERAS.length - 1])[2];
 // Step sizes follow how finely the borders are recorded in each age.
-const stepFor = y => y < -1200 ? 100 : y < -500 ? 25 : y < 1500 ? 10 : 5;
+const stepFor = y => y < -1200 ? 50 : y < -500 ? 25 : y < 1500 ? 10 : 5;
 const snapYear = y => { const s = stepFor(y); let r = Math.round(y / s) * s; if (r === 0) r = y < 0 ? -1 : 1; return Math.max(START, Math.min(END, r)); };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -156,7 +156,12 @@ function prepFeature(f) {
 const pathOf = f => f.path || (f.path = toPath(f.geo));
 function windowIndexFor(y) { let lo = 0, hi = windows.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (windows[mid][0] <= y) lo = mid; else hi = mid - 1; } return lo; }
 function loadWindow(i) {
-  if (!winCache.has(i)) winCache.set(i, getJSON(DATA + windows[i][2]).then(t => topojson.feature(t, t.objects.s).features.map(prepFeature)));
+  if (!winCache.has(i)) winCache.set(i, getJSON(DATA + windows[i][2]).then(t => {
+    const feats = topojson.feature(t, t.objects.s).features.map(prepFeature);
+    // shapes that share a border in the plate are neighbors (the snapshot lists those in force in its year)
+    try { topojson.neighbors(t.objects.s.geometries).forEach((nb, j) => { feats[j].nb = nb.map(k => feats[k]); }); } catch (e) { feats.forEach(f => { f.nb = []; }); }
+    return feats;
+  }));
   return winCache.get(i);
 }
 function peopleIndexFor(y) { let k = 0; for (let j = 0; j < peopleIdx.length; j++) if (peopleIdx[j][0] <= y) k = j; return k; }
@@ -547,38 +552,182 @@ $('#zout').addEventListener('click', () => { setFollow(false); target.k = Math.m
 
 const fmtArea = a => a >= 1e6 ? `About ${(a / 1e6).toFixed(a >= 1e7 ? 0 : 1)} million sq. km` : a >= 1e4 ? `About ${Math.round(a / 1e3).toLocaleString()} thousand sq. km` : `About ${Math.round(a / 100) * 100 || a} sq. km`;
 function realmSpan(n) { const r = REALMS[n]; return r ? `${fmtSpan(r.f)} to ${r.t >= 2024 ? 'today' : fmtSpan(r.t)}` : ''; }
+const hitCtx = document.createElement('canvas').getContext('2d');
 canvas.addEventListener('click', ev => {
   const tip = $('#tip'); if (!cur) return;
   const r = canvas.getBoundingClientRect(), sx = ev.clientX - r.left, sy = ev.clientY - r.top;
   const px = (sx - W / 2) / cam.k + cam.cx, py = (sy - H / 2) / cam.k + cam.cy;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
   let found = null;
-  for (let i = cur.plain.length - 1; i >= 0; i--) { const f = cur.plain[i]; if (ctx.isPointInPath(pathOf(f), px, py)) { found = f; break; } }
+  for (let i = cur.plain.length - 1; i >= 0; i--) { const f = cur.plain[i]; if (hitCtx.isPointInPath(pathOf(f), px, py)) { found = f; break; } }
   let people = null;
-  if (!found && cur.people) for (const f of cur.people.feats) if (ctx.isPointInPath(pathOf(f), px, py)) { people = f; break; }
+  if (!found && cur.people) for (const f of cur.people.feats) if (hitCtx.isPointInPath(pathOf(f), px, py)) { people = f; break; }
   if (!found && !people) { tip.hidden = true; return; }
   tip.innerHTML = '';
   const line = (tag, text) => { const el = document.createElement(tag); el.textContent = text; tip.appendChild(el); };
   if (found) {
     line('b', found.n);
     const span = realmSpan(found.n); if (span) line('span', span);
-    const c = cardOf(found.n);
-    if (c && c.x) line('p', c.x);
     const ruler = rulerAt(found.n); if (ruler) line('span', `Ruled by ${ruler}`);
     const capital = capitalAt(found.n); if (capital) line('span', `Capital: ${capital}`);
-    if (c && (c.gov || c.faith)) line('span', [c.gov, c.faith].filter(Boolean).join('. '));
-    const rel = [];
-    if (found.cs.length) { const top = found.cs[0], r2 = rulerAt(top.n); rel.push(`Part of the ${bare(top.n)}${r2 ? `, under ${r2.replace(/ \(.*?\)/g, '')}` : ''}`); }
-    if (found.ov) rel.push(`Under ${found.ov}`);
-    if (found.un) rel.push(`In personal union with ${found.un}`);
-    for (const t of rel) line('span', t);
-    line('span', fmtArea(found.a));
-  } else { line('b', people.n); line('span', 'Peoples without a state'); }
+    const top = found.cs.find(c => bare(c.n) !== found.n); if (top) line('span', `Part of the ${bare(top.n)}`);
+    if (found.ov) line('span', `Under ${found.ov}`);
+    openSnapshot(found.n, { people: false });
+  } else {
+    line('b', people.n); line('span', 'Peoples without a state');
+    openSnapshot(people.n, { people: true });
+  }
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'tip-more'; more.textContent = 'Full snapshot below';
+  more.addEventListener('click', e => { e.stopPropagation(); tip.hidden = true; snapEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+  tip.appendChild(more);
   tip.querySelectorAll('span').forEach(s => s.style.display = 'block');
   tip.hidden = false;
   const tw = tip.offsetWidth, th = tip.offsetHeight;
   tip.style.left = Math.min(W - tw - 8, Math.max(8, sx + 12)) + 'px'; tip.style.top = Math.min(H - th - 8, Math.max(8, sy + 12)) + 'px';
 });
+
+/* ---------- Snapshot: one realm (or people) in one year ---------- */
+const snapEl = $('#snapshot');
+let snap = null, lastSnapKey = '', snapFly = false;
+const lately = y => y < -1000 ? 150 : y < 0 ? 75 : y < 1500 ? 40 : y < 1800 ? 20 : 10;
+const fmtReign = r => `${r[0]} (${r[2] >= END ? `from ${fmtSpan(r[1])}` : r[1] === r[2] ? fmtSpan(r[1]) : `${fmtSpan(r[1])} to ${fmtSpan(r[2])}`})`;
+function snapFeats(S = cur) {
+  if (!snap || !S) return [];
+  return snap.people ? (S.people ? S.people.feats.filter(f => f.n === snap.n) : []) : S.plain.filter(f => f.n === snap.n);
+}
+// is a place inside one of these shapes, allowing for coastal sites a little off the simplified shore
+function placeIn(fs, ll) {
+  const p = proj(ll); if (!p) return false;
+  for (const f of fs) if (hitCtx.isPointInPath(pathOf(f), p[0], p[1])) return true;
+  for (const [dx, dy] of [[.3, 0], [-.3, 0], [0, .3], [0, -.3], [.22, .22], [-.22, .22], [.22, -.22], [-.22, -.22]]) {
+    const q = proj([ll[0] + dx, ll[1] + dy]); if (!q) continue;
+    for (const f of fs) if (hitCtx.isPointInPath(pathOf(f), q[0], q[1])) return true;
+  }
+  return false;
+}
+function openSnapshot(n, opt = {}) {
+  snap = { n, people: !!opt.people }; snapFly = !!opt.fly; lastSnapKey = '';
+  renderSnapshot(); writeHash();
+}
+function closeSnapshot() { snap = null; snapEl.hidden = true; lastSnapKey = ''; writeHash(); }
+$('#snapClose').addEventListener('click', () => { closeSnapshot(); $('#tip').hidden = true; });
+$('#snapFly').addEventListener('click', () => {
+  const fs = snapFeats(); if (!fs.length) return;
+  const big = fs.reduce((a, b) => (b.a > a.a ? b : a)); setFollow(false); Object.assign(target, fitBox(big.box, .8)); kick();
+});
+$('#snapLink').addEventListener('click', () => {
+  writeHash(true);
+  const b = $('#snapLink'), done = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy link'; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(() => done('Link copied'), () => done('Copy the address bar'));
+  else done('Copy the address bar');
+});
+function snapButton(name, people, label) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'snap-ref'; b.textContent = label || name;
+  b.addEventListener('click', () => openSnapshot(name, { people, fly: true })); return b;
+}
+function renderSnapshot() {
+  if (!snap) { snapEl.hidden = true; return; }
+  const y = Math.round(year) || 1, fs = snapFeats();
+  const key = `${snap.n}|${snap.people}|${y}|${cur ? cur.key : ''}|${Object.keys(REALM_INFO).length}`;
+  if (key === lastSnapKey) return; lastSnapKey = key;
+  snapEl.hidden = false;
+  const n = snap.n, c = cardOf(n), col = colorFor(fs.length && fs[0].ov ? bare(fs[0].ov) : n);
+  const sw = $('#snapSw'); sw.style.background = snap.people ? 'transparent' : col; sw.style.borderColor = snap.people ? '#9a968e' : shade(col, .3);
+  sw.classList.toggle('dotted', snap.people);
+  $('#snapWhen').textContent = `Snapshot · ${fmtYear(y)}`;
+  $('#snapName').textContent = n;
+  $('#snapSpan').textContent = snap.people ? 'Peoples without a state' : realmSpan(n);
+  const desc = $('#snapDesc'); desc.textContent = c && c.x ? c.x : ''; desc.hidden = !desc.textContent;
+  const dl = $('#snapFacts'); dl.innerHTML = '';
+  const fact = (k, v, cls) => {
+    if (v == null || v === '' || (Array.isArray(v) && !v.length)) return;
+    const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); if (cls) dd.className = cls;
+    if (Array.isArray(v)) v.forEach((x, i) => { if (i) dd.append(', '); dd.append(x); }); else if (v instanceof Node) dd.append(v); else dd.textContent = v;
+    dl.append(dt, dd);
+  };
+  if (!fs.length) {
+    const r = REALMS[n];
+    const msg = document.createElement('span');
+    const when = fmtYear(y) + (fmtYear(y).endsWith('.') ? '' : '.');
+    msg.textContent = snap.people ? `Not drawn on the map in ${when}` : `Not on the map in ${when}`;
+    fact('In this year', msg, 'muted');
+    if (r && !snap.people) {
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'snap-ref';
+      const to = y < r.f ? r.f : r.t; go.textContent = `Go to ${fmtYear(to)}`;
+      go.addEventListener('click', () => { stopPlay(); snapFly = true; setYear(to); renderChron(); }); fact('Its years', go);
+    }
+    $('#snapFly').hidden = true; renderSnapNews([], y); return;
+  }
+  $('#snapFly').hidden = false;
+  if (snapFly) { snapFly = false; const big = fs.reduce((a, b) => (b.a > a.a ? b : a)); setFollow(false); Object.assign(target, fitBox(big.box, .8)); kick(); }
+  if (!snap.people) {
+    const ruler = rulerAt(n, y);
+    fact('In power', ruler || 'No ruler recorded for this year', ruler ? '' : 'muted');
+    if (c && c.rulers) {
+      const rs = c.rulers.slice().sort((a, b) => a[1] - b[1]);
+      const prev = rs.filter(r => r[2] < y).pop(), next = rs.find(r => r[1] > y);
+      if (prev) fact('Before', fmtReign(prev));
+      if (next) fact('After', fmtReign(next));
+    }
+    fact('Capital', capitalAt(n, y));
+    if (c) { fact('Government', c.gov); fact('Faith', c.faith); }
+    const f0 = fs[0], stand = [];
+    const top = (f0.cs || []).find(c => bare(c.n) !== n);
+    if (top) { const r2 = rulerAt(top.n, y); stand.push(`Part of the ${bare(top.n)}${r2 ? `, under ${r2.replace(/ \(.*?\)/g, '')}` : ''}`); }
+    if (f0.ov) stand.push(`Subject to ${f0.ov}`);
+    if (f0.un) stand.push(`In personal union with ${f0.un}`);
+    fact('Standing', stand.join('. '));
+    const vassals = [...new Set(cur.plain.filter(g => g.ov === n).map(g => g.n))].sort();
+    fact('Holds as subjects', vassals.map(v => snapButton(v, false)));
+    const nb = new Map();
+    for (const f of fs) for (const g of (f.nb || [])) if (g.k === 'p' && g.n !== n && g.f <= y && y <= g.t) nb.set(g.n, g);
+    fact('Neighbors', [...nb.values()].sort((a, b) => b.a - a.a).slice(0, 12).map(g => snapButton(g.n, false)));
+    fact('Extent', fmtArea(fs.reduce((s, f) => s + f.a, 0)));
+    if (y < -1000 && c && c.rulers && c.rulers.length) fact('Note', 'Reign dates this early are approximate.', 'muted');
+  } else {
+    fact('Extent', fmtArea(fs.reduce((s, f) => s + f.a, 0)));
+  }
+  renderSnapNews(fs, y);
+}
+function renderSnapNews(fs, y) {
+  const box = $('#snapNews'); box.innerHTML = '';
+  const r = snap.people ? null : REALMS[snap.n];
+  const w = lately(y);
+  const inside = fs.length ? e => placeIn(fs, e.ll) : () => false;
+  let past = fs.length ? EVENTS.filter(e => e.y <= y && y - e.y <= w && inside(e)).sort((a, b) => b.y - a.y || a.lvl - b.lvl).slice(0, 4) : [];
+  let title = 'What is going on';
+  if (!past.length && fs.length) {
+    const from = r ? r.f : y - 4 * w;
+    past = EVENTS.filter(e => e.y <= y && e.y >= from && inside(e)).sort((a, b) => b.y - a.y).slice(0, 3);
+    if (past.length) title = 'Earlier in its history';
+  }
+  const until = r ? Math.min(r.t, y + 3 * w) : y + 3 * w;
+  const ahead = fs.length ? EVENTS.filter(e => e.y > y && e.y <= until && inside(e)).sort((a, b) => a.y - b.y || a.lvl - b.lvl)[0] : null;
+  $('#snapNewsTitle').textContent = title;
+  if (!past.length && !ahead) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'Nothing recorded here in these years.'; box.appendChild(p); return; }
+  for (const [e, isAhead] of [...past.map(e => [e, false]), ...(ahead ? [[ahead, true]] : [])]) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'snap-ev' + (isAhead ? ' ahead' : '');
+    b.innerHTML = '<span class="dt"></span><span class="nm"></span>';
+    b.querySelector('.dt').textContent = isAhead ? `Ahead · ${e.d}` : e.d; b.querySelector('.nm').textContent = e.t;
+    b.addEventListener('click', () => pickEvent(e, true)); box.appendChild(b);
+  }
+}
+// The address carries the year and the open snapshot, so every year and realm has its own link.
+let hashTimer = 0;
+function writeHash(now) {
+  const put = () => {
+    hashTimer = 0; if (playing && !now) return;
+    const parts = [`y=${Math.round(year) || 1}`]; if (snap) parts.push(`${snap.people ? 'p' : 'r'}=${encodeURIComponent(snap.n)}`);
+    const h = '#' + parts.join('&'); if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) {}
+  };
+  if (now) { clearTimeout(hashTimer); put(); return; }
+  if (!hashTimer) hashTimer = setTimeout(put, 300);
+}
+function readHash() {
+  const q = new URLSearchParams(location.hash.slice(1)); let y = parseInt(q.get('y'), 10);
+  if (!isFinite(y)) y = null; else { y = Math.max(START, Math.min(END, y)); if (y === 0) y = 1; }
+  const r = q.get('r'), p = q.get('p');
+  return { y, n: r || p || null, people: !r && !!p };
+}
 
 /* ---------- Timeline ---------- */
 const track = $('#track'), thumb = $('#thumb');
@@ -621,7 +770,7 @@ function setYear(y, fromPlay) {
     userPicked = false; const live = liveEvents(); const nsel = live.length ? live[live.length - 1] : null;
     if (nsel !== selected) { selected = nsel; renderChron(); }
   }
-  updatePanelThrottled(); kick();
+  updatePanelThrottled(); writeHash(); kick();
 }
 let dragging = false;
 function yearFromPointer(ev) { const r = track.getBoundingClientRect(); return snapYear(t2y(Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)))); }
@@ -638,8 +787,8 @@ track.addEventListener('keydown', ev => {
 $('#back').addEventListener('click', () => { stopPlay(); setYear(stepBack()); renderChron(); });
 $('#fwd').addEventListener('click', () => { stopPlay(); setYear(stepFwd()); renderChron(); });
 function setPlayIcon() { $('#playIcon').innerHTML = playing ? '<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>'; $('#play').setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
-function stopPlay() { if (playing) { playing = false; setPlayIcon(); } }
-function togglePlay() { playing = !playing; if (playing) { if (year >= END) setYear(START); userPicked = false; setFollow(true); } setPlayIcon(); kick(); }
+function stopPlay() { if (playing) { playing = false; setPlayIcon(); writeHash(); } }
+function togglePlay() { playing = !playing; if (playing) { if (year >= END) setYear(START); userPicked = false; setFollow(true); } else writeHash(); setPlayIcon(); kick(); }
 $('#play').addEventListener('click', togglePlay);
 $('#fromStart').addEventListener('click', () => { setYear(START); userPicked = false; playing = true; setFollow(true); setPlayIcon(); kick(); });
 
@@ -702,6 +851,7 @@ function viewBounds() {
 function updatePanel() {
   if (!cur) return;
   renderChron();
+  renderSnapshot();
   // the great realms of the age (zoomed out) or of the land in view (zoomed in); a composite counts as one realm
   const local = zoomLvl() > 1, vb = viewBounds(), rev = revealSet(cur);
   const seen = new Map();
@@ -730,7 +880,7 @@ function updatePanel() {
     b.querySelector('.rn > span').textContent = f.n;
     const who = rulerAt(f.n.startsWith('(') ? f.n : (REALM_INFO[`(${f.n})`] ? `(${f.n})` : f.n));
     b.querySelector('small').textContent = who;
-    b.addEventListener('click', () => { setFollow(false); Object.assign(target, fitBox(f.box, .8)); kick(); });
+    b.addEventListener('click', () => { setFollow(false); Object.assign(target, fitBox(f.box, .8)); openSnapshot(f.n, { people: false }); kick(); });
     li.appendChild(b); ul.appendChild(li);
   }
 }
@@ -789,6 +939,12 @@ async function loadInfo() {
     lastRealmKey = ''; renderChron(true); updatePanel(); plate.key = ''; kick();
   } catch (err) { console.error(err); }
 }
+const hash0 = readHash();
+window.addEventListener('hashchange', () => {
+  const h = readHash(); if (h.y == null) return;
+  stopPlay(); setYear(h.y); renderChron();
+  if (h.n) openSnapshot(h.n, { people: h.people, fly: true }); else if (snap) closeSnapshot();
+});
 async function boot() {
   buildTimeline();
   try {
@@ -802,12 +958,16 @@ async function boot() {
     P.riv3 = toPath({ type: 'FeatureCollection', features: rv.filter(f => f.properties.r > 4) });
     P.sphere = toPath({ type: 'Sphere' }); P.grat = toPath(d3.geoGraticule10());
     resize(); Object.assign(cam, target);
+    if (hash0.y != null) year = hash0.y;
+    if (follow) Object.assign(target, fitBox(camBoxFor(year))); Object.assign(cam, target);
     const wi = windowIndexFor(year), pi = peopleIndexFor(year);
     const [feats, people] = await Promise.all([loadWindow(wi), loadPeople(pi)]);
     cur = buildScene(feats, people, year);
     if (document.fonts && document.fonts.load) await Promise.race([Promise.all([document.fonts.load(FONT_SC(20)), document.fonts.load(FONT_IT(20))]), new Promise(r => setTimeout(r, 2500))]);
     $('#loading').hidden = true;
-    selected = EVENTS.find(e => e.y === 117); setYear(117); renderChron(true); updatePanel(); kick();
+    const y0 = hash0.y != null ? hash0.y : 117;
+    selected = EVENTS.find(e => e.y === y0) || null; setYear(y0); renderChron(true); updatePanel(); kick();
+    if (hash0.n) openSnapshot(hash0.n, { people: hash0.people, fly: true });
     loadInfo();
   } catch (err) {
     console.error(err);

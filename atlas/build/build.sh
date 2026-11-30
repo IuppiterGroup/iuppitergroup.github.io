@@ -12,7 +12,7 @@ cd "$WORK"
 mkdir -p src tmp out snaps win simp ppl
 
 echo "== Sources"
-git clone --depth 1 https://github.com/Seshat-Global-History-Databank/cliopatria clio
+git clone --depth 1 --branch v0.2.1 https://github.com/Seshat-Global-History-Databank/cliopatria clio   # pinned: corrections.json is written against v0.2.1
 unzip -q -o clio/cliopatria.geojson.zip -d clio/raw
 CLIO="$(ls clio/raw/*.geojson | head -1)"
 git clone --depth 1 https://github.com/aourednik/historical-basemaps hb
@@ -41,13 +41,15 @@ cp "$BUILD/pack.mjs" "$BUILD/pack_win.mjs" "$BUILD/peoples_extract.mjs" .
 node pack.mjs                      # writes out/base.json and out/snap_*.json (snapshots used only for peoples)
 cp out/snap_*.json out/index.json snaps/
 node peoples_extract.mjs snaps ppl
+python3 "$BUILD/early_peoples.py" ppl tmp/land.geojson tmp/rivers.geojson   # curated peoples of the early ages, with extra snapshots
 
 echo "== Realms (Cliopatria, corrected)"
 python3 "$BUILD/curate.py" "$CLIO" tmp/land.geojson "$BUILD/corrections.json" tmp/curated0.geojson
 python3 "$BUILD/china_fix.py" tmp/curated0.geojson tmp/curated0b.geojson
 python3 "$BUILD/bronze_fix.py" tmp/curated0b.geojson tmp/land.geojson tmp/rivers.geojson tmp/curated0c.geojson
-python3 "$BUILD/despeckle.py" tmp/curated0c.geojson tmp/curated.geojson
-python3 "$BUILD/split2.py" tmp/curated.geojson "$CLIO" win
+python3 "$BUILD/early_realms.py" tmp/curated0c.geojson tmp/land.geojson tmp/curated0d.geojson
+python3 "$BUILD/despeckle.py" tmp/curated0d.geojson tmp/curated.geojson
+python3 "$BUILD/split2.py" tmp/curated.geojson "$CLIO" win "$BUILD/corrections.json"
 python3 "$BUILD/peoples_erase.py" tmp/curated.geojson ppl
 
 echo "== Pack"

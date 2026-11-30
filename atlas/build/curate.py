@@ -400,10 +400,15 @@ rows[:] = alive()
 log('composites rebuilt:', rebuilt)
 
 # ---------- write ----------
+# final renames run last, so every rule above can keep using the source's names
+FINAL = {x['name']: x['new'] for x in C.get('final_rename', [])}
+FINAL.update({f'({k})': f'({v})' for k, v in list(FINAL.items())})
+fin = lambda n: FINAL.get(n, n)
 feats = []
 for r in rows:
-    props = {'Name': r['name'], 'FromYear': r['f'], 'ToYear': r['t'], 'Kind': r['kind'], 'MemberOf': r['m']}
-    if r['ov']: props['Overlord'] = r['ov']
+    props = {'Name': fin(r['name']), 'FromYear': r['f'], 'ToYear': r['t'], 'Kind': r['kind'],
+             'MemberOf': ';'.join(fin(m.strip()) for m in r['m'].split(';')) if r['m'] else r['m']}
+    if r['ov']: props['Overlord'] = fin(r['ov'])
     feats.append({'type': 'Feature', 'properties': props, 'geometry': mapping(r['g'])})
 json.dump({'type': 'FeatureCollection', 'features': feats}, open(OUT, 'w'))
 log('wrote', len(feats), 'rows to', OUT)

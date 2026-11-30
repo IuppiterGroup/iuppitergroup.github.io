@@ -64,7 +64,7 @@
       <svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg>
     </button>
     <button class="tbtn" id="back" aria-label="Back ten years"><svg viewBox="0 0 16 16"><path d="M11 2.5v11L3 8z"/></svg></button>
-    <div class="track" id="track" role="slider" tabindex="0" aria-label="Year" aria-valuemin="-3100" aria-valuemax="2010" aria-valuenow="117" aria-valuetext="A.D. 117">
+    <div class="track" id="track" role="slider" tabindex="0" aria-label="Year" aria-valuemin="-3500" aria-valuemax="2010" aria-valuenow="117" aria-valuetext="A.D. 117">
       <div class="scale" id="scale"></div>
       <div class="eras" id="eras"></div>
       <div class="ticks" id="ticks"></div>
@@ -79,6 +79,24 @@
       <h2 id="ageYear">A.D. 117</h2>
       <span class="from">Drag the timeline, or <button id="fromStart">play from the first cities</button>.</span>
     </div>
+    <section class="snapshot" id="snapshot" hidden aria-label="Snapshot of a realm">
+      <div class="snap-hd">
+        <span class="sw" id="snapSw"></span>
+        <div class="snap-ttl">
+          <span class="eyebrow" id="snapWhen">Snapshot</span>
+          <h3 id="snapName"></h3>
+          <span class="snap-span" id="snapSpan"></span>
+        </div>
+        <button class="snap-close" id="snapClose" aria-label="Close the snapshot">&times;</button>
+      </div>
+      <p class="snap-desc" id="snapDesc"></p>
+      <dl class="snap-facts" id="snapFacts"></dl>
+      <div class="snap-news">
+        <h4 id="snapNewsTitle">What is going on</h4>
+        <div id="snapNews"></div>
+      </div>
+      <div class="snap-tools"><button id="snapFly">Show on the map</button><button id="snapLink">Copy link</button></div>
+    </section>
     <div class="sect">
       <h3 id="realmsTitle">The Great Realms</h3>
       <ul class="realms" id="realms"></ul>
@@ -90,8 +108,8 @@
   </aside>
 
   <footer class="foot">
-    <b>Working proof.</b> Borders change in the year they actually changed, as closely as the sources allow, from a few decades in the Bronze Age to a few years in modern times. Zoom in on a region and the chronicle, the realms, and the cities follow it; click a realm for its rulers and capital in that year.
-    Borders from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener"><i>Cliopatria</i></a> (Seshat Global History Databank, CC BY 4.0), corrected by luppiter Group. Peoples without a state from <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener"><i>historical-basemaps</i></a> by A. Ourednik (GNU GPL v3). Coastlines, rivers, and mountains from Natural Earth (public domain).
+    <b>Working proof.</b> Borders change in the year they actually changed, as closely as the sources allow, from a few decades in the Bronze Age to a few years in modern times. Zoom in on a region and the chronicle, the realms, and the cities follow it; click a realm for a snapshot of it in that year: who rules it, from where, its neighbors, and what is happening there. Every year and realm has its own link.
+    Borders from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener"><i>Cliopatria</i></a> (Seshat Global History Databank, CC BY 4.0), corrected by luppiter Group, which also draws the early realms and peoples the sources leave out from dated lists of their sites. Peoples without a state from <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener"><i>historical-basemaps</i></a> by A. Ourednik (GNU GPL v3). Coastlines, rivers, and mountains from Natural Earth (public domain).
   </footer>
 </main>
 

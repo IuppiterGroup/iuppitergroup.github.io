@@ -11,6 +11,9 @@ spans = [(f['properties']['FromYear'], f['properties']['ToYear']) for f in feats
 tree = STRtree(geoms)
 def sq_km(g): return sum(p.area * 12392.0 * math.cos(math.radians(p.centroid.y)) for p in (g.geoms if g.geom_type == 'MultiPolygon' else [g]))
 idx = json.load(open(f'{pdir}/praw_index.json'))
+# small island peoples drawn by early_peoples.py (Malta, the Cyclades, Lapita) are kept below the usual size floor
+import os
+SMALL = set(json.load(open(f'{pdir}/small_ok.json'))) if os.path.exists(f'{pdir}/small_ok.json') else set()
 # colonies and modern countries that the source lists among peoples; they are not peoples
 NOT_PEOPLES = {'Acadian Peninsula (UK)', 'Antigua and Barbuda', 'Bahamas', 'Barbados (UK)', 'Belize', 'Cayenne', 'Dominica',
                'Grenada', 'Guadeloupe', 'Jamaica (UK)', 'Luisiana', 'Martinique', "Rupert's Land", 'Saint Lucia',
@@ -25,7 +28,8 @@ for y, n in idx:
         cand = [geoms[i] for i in tree.query(g) if spans[i][0] <= y <= spans[i][1]]
         if cand: g = g.difference(unary_union(cand))
         if g.is_empty: continue
-        parts = [p for p in (g.geoms if hasattr(g, 'geoms') else [g]) if p.geom_type == 'Polygon' and sq_km(p) > 2500]
+        floor = 60 if f['properties']['n'] in SMALL else 2500
+        parts = [p for p in (g.geoms if hasattr(g, 'geoms') else [g]) if p.geom_type == 'Polygon' and sq_km(p) > floor]
         if not parts: continue
         g = unary_union(parts)
         res.append({'type': 'Feature', 'properties': {'n': f['properties']['n']}, 'geometry': mapping(g)})
