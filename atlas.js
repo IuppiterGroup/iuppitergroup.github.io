@@ -9,7 +9,7 @@ const START = -3500, END = 2024, DATA = 'atlas/data/';
 EVENTS.forEach((e, i) => { e.id = i; e.lvl = e.lvl || 1; });
 // realm cards and the wider chronicle load after the map (atlas/info/)
 const INFO = 'atlas/info/';
-let REALM_INFO = {};
+let REALM_INFO = {}, PEOPLE = [], POP = {};
 
 /* ---------- Time scale ---------- */
 const SEG = [[-3500, -1000, 0, .27], [-1000, 500, .27, .55], [500, 1500, .55, .78], [1500, 2024, .78, 1]];
@@ -148,7 +148,14 @@ const NO_UNIFY = new Set(['(British Empire)', '(Spanish Empire)', '(Portuguese E
   '(July Monarchy)', '(Kingdom of Holland)']);
 
 const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
+// A few shapes in the border data come wound the wrong way round; on the sphere such a ring encloses
+// the whole world but its own outline, so a click anywhere would land in it. Turn those rings back.
+function fixWinding(f) {
+  const g = f.geometry, polys = !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  for (const p of polys) if (d3.geoArea({ type: 'Polygon', coordinates: p }) > 2 * Math.PI) for (const ring of p) ring.reverse();
+}
 function prepFeature(f) {
+  fixWinding(f);
   const p = f.properties, lp = proj(p.l) || [0, 0], bb = boxPlanar(p.b);
   return { id: p.i, n: p.n, k: p.k, f: p.f, t: p.t, m: p.m ? p.m.split(';').map(s => s.trim()).filter(Boolean) : [], o: p.o || null,
     a: p.a, lx: lp[0], ly: lp[1], bw: bb[2] - bb[0], bh: bb[3] - bb[1], box: p.b, geo: f, path: null };
@@ -569,11 +576,16 @@ canvas.addEventListener('click', ev => {
     const span = realmSpan(found.n); if (span) line('span', span);
     const ruler = rulerAt(found.n); if (ruler) line('span', `Ruled by ${ruler}`);
     const capital = capitalAt(found.n); if (capital) line('span', `Capital: ${capital}`);
+    const pop = fmtPop(popAt(found.n)); if (pop) line('span', `Population: ${pop}`);
+    const fsT = cur.plain.filter(f => f.n === found.n), who = notablesAt(found.n, fsT).slice(0, 3).map(p => p[0]);
+    if (who.length) line('span', `Notable: ${andList(who)}`);
     const top = found.cs.find(c => bare(c.n) !== found.n); if (top) line('span', `Part of the ${bare(top.n)}`);
     if (found.ov) line('span', `Under ${found.ov}`);
     openSnapshot(found.n, { people: false });
   } else {
     line('b', people.n); line('span', 'Peoples without a state');
+    const who = notablesAt(people.n, cur.people.feats.filter(f => f.n === people.n)).slice(0, 3).map(p => p[0]);
+    if (who.length) line('span', `Notable: ${andList(who)}`);
     openSnapshot(people.n, { people: true });
   }
   const more = document.createElement('button'); more.type = 'button'; more.className = 'tip-more'; more.textContent = 'Full snapshot below';
@@ -582,7 +594,10 @@ canvas.addEventListener('click', ev => {
   tip.querySelectorAll('span').forEach(s => s.style.display = 'block');
   tip.hidden = false;
   const tw = tip.offsetWidth, th = tip.offsetHeight;
-  tip.style.left = Math.min(W - tw - 8, Math.max(8, sx + 12)) + 'px'; tip.style.top = Math.min(H - th - 8, Math.max(8, sy + 12)) + 'px';
+  // inside the frame whatever its size: flip to the other side of the pointer before clamping
+  let tx = sx + 12, ty = sy + 12;
+  if (tx + tw > W - 8) tx = sx - 12 - tw; if (ty + th > H - 8) ty = sy - 12 - th;
+  tip.style.left = Math.max(8, Math.min(W - tw - 8, tx)) + 'px'; tip.style.top = Math.max(8, Math.min(H - th - 8, ty)) + 'px';
 });
 
 /* ---------- Snapshot: one realm (or people) in one year ---------- */
@@ -670,6 +685,8 @@ function renderSnapshot() {
     }
     fact('Capital', capitalAt(n, y));
     if (c) { fact('Government', c.gov); fact('Faith', c.faith); }
+    const pop = fmtPop(popAt(n, y)); if (pop) fact('Population', pop[0].toUpperCase() + pop.slice(1) + ' (estimate)');
+    notableFact(fact, n, fs, y);
     const f0 = fs[0], stand = [];
     const top = (f0.cs || []).find(c => bare(c.n) !== n);
     if (top) { const r2 = rulerAt(top.n, y); stand.push(`Part of the ${bare(top.n)}${r2 ? `, under ${r2.replace(/ \(.*?\)/g, '')}` : ''}`); }
@@ -684,9 +701,28 @@ function renderSnapshot() {
     fact('Extent', fmtArea(fs.reduce((s, f) => s + f.a, 0)));
     if (y < -1000 && c && c.rulers && c.rulers.length) fact('Note', 'Reign dates this early are approximate.', 'muted');
   } else {
+    notableFact(fact, n, fs, y);
     fact('Extent', fmtArea(fs.reduce((s, f) => s + f.a, 0)));
   }
   renderSnapNews(fs, y);
+}
+function notableFact(fact, n, fs, y) {
+  const all = notablesAt(n, fs, y); if (!all.length) return;
+  const box = document.createElement('div'); box.className = 'snap-ppl';
+  const show = k => {
+    box.innerHTML = '';
+    for (const p of all.slice(0, k)) {
+      const row = document.createElement('span'); row.className = 'pp';
+      const nm = document.createElement('b'); nm.textContent = p[0];
+      const yr = document.createElement('small'); yr.textContent = ` (${lifeOf(p)})`;
+      row.append(nm, `, ${p[3]}`, yr); box.appendChild(row);
+    }
+    if (all.length > k) {
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'snap-ref';
+      more.textContent = `${all.length - k} more`; more.addEventListener('click', () => show(all.length)); box.appendChild(more);
+    }
+  };
+  show(6); fact('People of note', box);
 }
 function renderSnapNews(fs, y) {
   const box = $('#snapNews'); box.innerHTML = '';
@@ -915,6 +951,51 @@ function capitalAt(n, y = Math.round(year) || 1) {
   const c = cardOf(n); if (!c || !c.cap) return '';
   const now = c.cap.filter(r => r[1] <= y && y <= r[2]); return now.map(r => r[0]).join(' and ');
 }
+// Population: dated estimates per realm, [[year, people], ...], read geometrically between them.
+// The first estimate reaches back three years and the last forward thirty; a 0 ends the series,
+// holding the estimate before it until that year (a realm whose extent then collapsed).
+const popOf = n => POP[n] || POP[bare(n)] || POP[`(${n})`];
+function popAt(n, y = Math.round(year) || 1) {
+  const p = popOf(n); if (!p || !p.length) return 0;
+  const first = p[0], last = p[p.length - 1];
+  if (y < first[0]) return first[0] - y <= 3 ? first[1] : 0;
+  if (y >= last[0]) return !last[1] || y - last[0] > 30 ? 0 : last[1];
+  for (let i = 1; i < p.length; i++) if (y < p[i][0]) {
+    const [y0, v0] = p[i - 1], [y1, v1] = p[i];
+    return v1 ? v0 * Math.pow(v1 / v0, (y - y0) / (y1 - y0)) : v0;
+  }
+  return 0;
+}
+function fmtPop(v) {
+  if (!v) return '';
+  if (v >= 1e9) return `about ${+(v / 1e9).toFixed(2)} billion`;
+  if (v >= 1e6) { const m = v / 1e6; return `about ${m >= 10 ? Math.round(m) : +m.toFixed(1)} million`; }
+  const k = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+  return `about ${(Math.round(v / k) * k).toLocaleString('en-US')}`;
+}
+// People of note: [name, from, to, role, lon, lat, rank, active]. Rank 1 is known to the whole world.
+// A life (active = 0) counts from the age of twenty-five; an active span (1) counts whole.
+// They belong to whatever realm holds the place where they did their work in that year.
+function notablesAt(n, fs, y = Math.round(year) || 1) {
+  if (!PEOPLE.length || !fs.length) return [];
+  // whoever holds power that year already heads the card, so leave them out here
+  const c = cardOf(n), heads = c && c.rulers ? c.rulers.filter(r => r[1] <= y && y <= r[2]).map(r => r[0]) : [];
+  const out = [], inAny = ll => { const q = proj(ll); if (!q) return false;
+    for (const f of cur.plain) if (hitCtx.isPointInPath(pathOf(f), q[0], q[1])) return true;
+    if (cur.people) for (const f of cur.people.feats) if (hitCtx.isPointInPath(pathOf(f), q[0], q[1])) return true;
+    return false; };
+  for (const p of PEOPLE) {
+    if (y > p[2] || y < (p[7] ? p[1] : p[1] + 25)) continue;
+    if (heads.some(h => h === p[0] || h.startsWith(p[0] + ' ('))) continue;
+    const ll = [p[4], p[5]], q = proj(ll); if (!q) continue;
+    // a place inside a realm belongs to it alone; the allowance for coastal sites only applies
+    // to a place that falls in no realm at all on the simplified shores
+    if (fs.some(f => hitCtx.isPointInPath(pathOf(f), q[0], q[1])) || (placeIn(fs, ll) && !inAny(ll))) out.push(p);
+  }
+  return out.sort((a, b) => a[6] - b[6] || a[1] - b[1]);
+}
+const lifeOf = p => `${p[7] ? 'active ' : ''}${p[1] === p[2] ? fmtSpan(p[1]) : `${fmtSpan(p[1])} to ${p[2] >= END ? 'today' : fmtSpan(p[2])}`}`;
+const andList = a => a.length < 3 ? a.join(' and ') : `${a.slice(0, -1).join(', ')}, and ${a[a.length - 1]}`;
 
 /* ---------- Resize & boot ---------- */
 function resize() {
@@ -932,6 +1013,9 @@ async function loadInfo() {
   try {
     const [ev, realms, cities] = await Promise.all(['events.json', 'realms.json', 'cities.json'].map(f => getJSON(INFO + f)));
     REALM_INFO = realms;
+    // people of note and population estimates are extras: the cards stand without them
+    const [ppl, pop] = await Promise.all(['people.json', 'population.json'].map(f => getJSON(INFO + f).catch(e => { console.error(e); return null; })));
+    if (ppl) PEOPLE = ppl; if (pop) POP = pop;
     const have = new Set(EVENTS.map(e => e.y + '|' + e.t));
     for (const e of ev) if (!have.has(e.y + '|' + e.t)) EVENTS.push(e);
     EVENTS.sort((a, b) => a.y - b.y || a.lvl - b.lvl); EVENTS.forEach((e, i) => e.id = i);

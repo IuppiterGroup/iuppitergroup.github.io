@@ -1,0 +1,389 @@
+# name|from|to|role|place|rank|a
+# from/to are birth and death (B.C. negative); with a trailing "a" they are the years of activity instead.
+# Rank 1: known to the whole world. 2: major. 3: notable.
+# Egypt, Mesopotamia, and Israel
+Imhotep|-2667|-2648|vizier of Djoser and builder of the Step Pyramid|saqqara|2|a
+Hemiunu|-2589|-2566|vizier and builder of the Great Pyramid|memphis|3|a
+Ptahhotep|-2414|-2375|vizier, author of the Maxims of Ptahhotep|memphis|3|a
+Enheduanna|-2285|-2250|high priestess of Ur, the first author known by name|ur|2|a
+Senenmut|-1479|-1466|steward and architect of Hatshepsut|thebes_eg|3|a
+Amenhotep son of Hapu|-1390|-1352|architect and scribe of Amenhotep III|thebes_eg|3|a
+Thutmose|-1350|-1336|sculptor of the bust of Nefertiti|amarna|3|a
+Amos|-760|-750|prophet|bethel|3|a
+Isaiah|-740|-700|prophet|jerusalem|2|a
+Jeremiah|-627|-586|prophet|jerusalem|2|a
+Ezekiel|-593|-571|prophet among the exiles|nippur|2|a
+Ezra|-458|-440|scribe who restored the Law|jerusalem|3|a
+Nehemiah|-445|-432|governor who rebuilt the walls of Jerusalem|jerusalem|3|a
+Hillel|-30|10|sage of the Law|jerusalem|3|a
+Manetho|-290|-260|priest and historian of Egypt|alexandria|3|a
+# Greece
+Homer|-750|-700|poet of the Iliad and the Odyssey|smyrna|1|a
+Hesiod|-700|-670|poet of the Theogony and Works and Days|ascra|2|a
+Sappho|-630|-570|lyric poet|mytilene|2
+Solon|-638|-558|lawgiver of Athens|athens|2
+Thales|-624|-546|philosopher|miletus|2
+Anaximander|-610|-546|philosopher|miletus|3
+Pythagoras|-570|-495|philosopher and mathematician|croton|1
+Heraclitus|-535|-475|philosopher|ephesus|2
+Parmenides|-515|-450|philosopher|elea|3
+Miltiades|-550|-489|victor of Marathon|athens|3
+Aeschylus|-525|-456|tragedian|athens|2
+Pindar|-518|-438|lyric poet|thebes_gr|3
+Themistocles|-524|-459|statesman and victor of Salamis|athens|2
+Anaxagoras|-500|-428|philosopher|athens|3
+Pericles|-495|-429|statesman who led Athens in its golden age|athens|1
+Sophocles|-497|-406|tragedian|athens|2
+Empedocles|-494|-434|philosopher|agrigento|3
+Zeno of Elea|-490|-430|philosopher of the paradoxes|elea|3
+Herodotus|-484|-425|historian, the father of history|athens|1
+Phidias|-480|-430|sculptor of the Parthenon|athens|2
+Euripides|-480|-406|tragedian|athens|2
+Socrates|-470|-399|philosopher|athens|1
+Thucydides|-460|-400|historian of the Peloponnesian War|athens|2
+Democritus|-460|-370|philosopher of the atom|abdera|2
+Hippocrates|-460|-370|physician, the father of medicine|cos|1
+Alcibiades|-450|-404|statesman and general|athens|3
+Aristophanes|-446|-386|comic poet|athens|2
+Isocrates|-436|-338|orator and teacher|athens|3
+Xenophon|-430|-354|soldier and historian|athens|2
+Plato|-428|-348|philosopher, founder of the Academy|athens|1
+Epaminondas|-418|-362|general who broke Sparta at Leuctra|thebes_gr|2
+Diogenes|-412|-323|Cynic philosopher|corinth|3
+Aristotle|-384|-322|philosopher, tutor of Alexander|athens|1
+Demosthenes|-384|-322|orator|athens|2
+Theophrastus|-371|-287|philosopher and botanist|athens|3
+Menander|-342|-290|comic poet|athens|3
+Epicurus|-341|-270|philosopher|athens|2
+Zeno of Citium|-334|-262|founder of Stoicism|athens|2
+Euclid|-300|-270|mathematician, author of the Elements|alexandria|1|a
+Aristarchus of Samos|-310|-230|astronomer who set the sun at the center|alexandria|3
+Callimachus|-310|-240|poet and scholar of the Library|alexandria|3
+Archimedes|-287|-212|mathematician and engineer|syracuse|1
+Eratosthenes|-276|-194|geographer who measured the earth|alexandria|2
+Philopoemen|-253|-183|general of the Achaean League|megalopolis|3
+Apollonius of Perga|-240|-190|geometer of the conic sections|alexandria|3
+Hipparchus|-190|-120|astronomer|rhodes|2
+Polybius|-167|-118|historian of Rome's rise|rome|2|a
+Posidonius|-135|-51|Stoic philosopher|rhodes|3
+# Carthage
+Hamilcar Barca|-275|-228|general|carthage|2
+Hannibal|-247|-183|general who crossed the Alps|carthage|1
+Hasdrubal Barca|-245|-207|general in Spain|carthago_nova|3
+# Rome
+Marcus Furius Camillus|-446|-365|general who saved Rome from the Gauls|rome|3
+Appius Claudius Caecus|-340|-273|censor who built the Appian Way|rome|3
+Fabius Maximus Cunctator|-280|-203|dictator who wore Hannibal down|rome|2
+Marcus Claudius Marcellus|-268|-208|general who took Syracuse|rome|3
+Plautus|-254|-184|comic playwright|rome|3
+Ennius|-239|-169|father of Roman poetry|rome|3
+Scipio Africanus|-236|-183|general who defeated Hannibal|rome|1
+Cato the Elder|-234|-149|censor who called for Carthage's destruction|rome|2
+Aemilius Paullus|-229|-160|victor of Pydna|rome|3
+Terence|-195|-159|comic playwright|rome|3
+Scipio Aemilianus|-185|-129|general who destroyed Carthage|rome|2
+Tiberius Gracchus|-163|-133|tribune and land reformer|rome|2
+Gaius Marius|-157|-86|general, seven times consul|rome|1
+Gaius Gracchus|-154|-121|tribune and reformer|rome|3
+Sulla|-138|-78|general and dictator|rome|1
+Lucullus|-118|-57|general and conqueror in the East|rome|3
+Varro|-116|-27|scholar|rome|3
+Crassus|-115|-53|general and the richest man in Rome|rome|2
+Spartacus|-73|-71|gladiator who led the great slave revolt|capua|2|a
+Pompey the Great|-106|-48|general|rome|1
+Cicero|-106|-43|orator and statesman|rome|1
+Julius Caesar|-100|-44|general, conqueror of Gaul, and dictator|rome|1
+Titus Labienus|-100|-45|Caesar's legate in Gaul, who fell at Munda|rome|2
+Lucretius|-99|-55|poet of On the Nature of Things|rome|3
+Cato the Younger|-95|-46|Stoic statesman|rome|2
+Sallust|-86|-35|historian|rome|3
+Brutus|-85|-42|leader of the conspiracy against Caesar|rome|2
+Catullus|-84|-54|poet|rome|3
+Mark Antony|-83|-30|general and triumvir|rome|1
+Vercingetorix|-53|-52|chieftain who led the Gauls against Caesar|gergovia|2|a
+Vitruvius|-80|-15|architect, author of On Architecture|rome|3
+Virgil|-70|-19|poet of the Aeneid|rome|1
+Maecenas|-70|-8|patron of the poets|rome|3
+Horace|-65|-8|poet|rome|2
+Agrippa|-63|-12|general and builder, right hand of Augustus|rome|2
+Livy|-59|17|historian of Rome|rome|2
+Strabo|-63|24|geographer|rome|3
+Ovid|-43|17|poet|rome|2
+Philo of Alexandria|-20|50|philosopher|alexandria|3
+Arminius|-18|21|chieftain who destroyed the legions of Varus|teutoburg|2
+Germanicus|-15|19|general|rome|3
+Seneca|-4|65|Stoic philosopher and statesman|rome|1
+Jesus Christ|-4|33|the Christ, crucified under Pontius Pilate|capernaum|1
+John the Baptist|28|30|prophet who baptized Jesus|jordan_bethany|3|a
+Pontius Pilate|26|36|prefect of Judea who ordered the Crucifixion|caesarea_mar|3|a
+Saint Peter|30|64|apostle, first bishop of Rome|rome|1|a
+Saint Paul|34|64|apostle to the Gentiles|antioch|1|a
+Corbulo|7|67|general in Armenia|rome|3
+Pliny the Elder|23|79|naturalist|rome|2
+Quintilian|35|100|teacher of oratory|rome|3
+Ignatius of Antioch|35|108|bishop and martyr|antioch|3
+Josephus|37|100|historian of the Jews|rome|2
+Lucan|39|65|poet|rome|3
+Martial|40|104|epigrammatist|rome|3
+Boudica|60|61|queen of the Iceni who rose against Rome|colchester|3|a
+Agricola|77|84|governor who conquered northern Britain|london|3|a
+Plutarch|46|120|biographer of the Parallel Lives|chaeronea|2
+Epictetus|50|135|Stoic philosopher|nicopolis|2
+Juvenal|55|127|satirist|rome|3
+Tacitus|56|120|historian|rome|2
+Pliny the Younger|61|113|letter writer and governor|rome|3
+Suetonius|69|122|biographer of the Caesars|rome|3
+Polycarp|69|155|bishop of Smyrna and martyr|smyrna|3
+Apollodorus of Damascus|100|125|architect of Trajan's Forum|rome|3|a
+Justin Martyr|100|165|Christian apologist|rome|3
+Ptolemy|100|170|astronomer and geographer|alexandria|1
+Galen|129|216|physician|rome|2
+Irenaeus|130|202|bishop of Lyon|lyon|3
+Papinian|142|212|jurist|rome|3
+Clement of Alexandria|150|215|theologian|alexandria|3
+Tertullian|155|220|Christian writer|carthage|2
+Cassius Dio|155|235|historian|rome|3
+Ulpian|170|228|jurist|rome|3
+Origen|185|253|theologian|alexandria|2
+Cyprian|200|258|bishop of Carthage and martyr|carthage|3
+Plotinus|204|270|philosopher|rome|2
+Saint Helena|248|330|mother of Constantine, who sought the True Cross|rome|3
+Saint Anthony|251|356|father of monasticism|st_anthony|3
+Arius|256|336|priest whose teaching was condemned at Nicaea|alexandria|3
+Eusebius|260|339|historian of the Church|caesarea_mar|2
+Athanasius|296|373|bishop of Alexandria|alexandria|2
+Saint Martin of Tours|316|397|bishop of Tours|tours|3
+Basil of Caesarea|330|379|bishop and theologian|caesarea_cap|3
+Ammianus Marcellinus|330|400|historian|rome|3
+Ambrose|340|397|bishop of Milan|milan|2
+John Chrysostom|347|407|archbishop of Constantinople|istanbul|2
+Jerome|347|420|translator of the Vulgate|bethlehem|2
+Augustine of Hippo|354|430|bishop and theologian|hippo|1
+Stilicho|359|408|general|milan|2
+Hypatia|360|415|philosopher and mathematician|alexandria|3
+Aetius|391|454|general who stopped Attila|ravenna|2
+Pope Leo the Great|400|461|pope who turned Attila back from Rome|rome|2
+Saint Patrick|432|461|apostle of Ireland|armagh|2|a
+Boethius|477|524|philosopher, author of the Consolation of Philosophy|rome|2
+Narses|478|573|general who won back Italy|istanbul|3
+Benedict of Nursia|480|547|father of Western monasticism|monte_cassino|2
+Cassiodorus|485|585|statesman and scholar|ravenna|3
+Anthemius of Tralles|474|534|architect of Hagia Sophia|istanbul|3
+Belisarius|500|565|general who reconquered Africa and Italy|istanbul|2
+Procopius|500|565|historian|istanbul|3
+Tribonian|500|542|jurist of the Code of Justinian|istanbul|3
+Columba|521|597|missionary to the Picts|iona|3
+Gregory of Tours|538|594|bishop and historian of the Franks|tours|3
+Pope Gregory the Great|540|604|pope who sent the mission to England|rome|2
+Isidore of Seville|560|636|scholar|seville|2
+# Persia and Arabia
+Surena|-84|-53|general who destroyed Crassus at Carrhae|ctesiphon|3
+Mani|216|274|founder of Manichaeism|ctesiphon|3
+Muhammad|570|632|founder of Islam|medina|1
+Amr ibn al-As|573|664|conqueror of Egypt|cairo|3
+Khalid ibn al-Walid|585|642|general who conquered Syria|homs|2
+Uqba ibn Nafi|622|683|conqueror of North Africa|kairouan|3
+Hasan al-Basri|642|728|preacher and ascetic|basra|3
+John of Damascus|675|749|theologian|damascus|3
+Tariq ibn Ziyad|711|720|commander of the Muslim conquest of Spain|toledo|2|a
+Abu Hanifa|699|767|jurist|kufa|3
+Malik ibn Anas|711|795|jurist|medina|3
+al-Shafi'i|767|820|jurist|cairo|3
+Ahmad ibn Hanbal|780|855|jurist|baghdad|3
+al-Khwarizmi|780|850|mathematician whose name gave us the algorithm|baghdad|2
+al-Kindi|801|873|philosopher|baghdad|3
+Hunayn ibn Ishaq|809|873|translator of the Greek physicians|baghdad|3
+al-Tabari|839|923|historian|baghdad|3
+al-Razi|865|925|physician|tehran|2
+al-Farabi|870|950|philosopher|baghdad|3
+Ferdowsi|940|1020|poet of the Shahnameh|mashhad|2
+Ibn al-Haytham|965|1040|scientist of optics|cairo|2
+al-Biruni|973|1050|scholar|ghazni|2
+Ibn Sina|980|1037|physician and philosopher|isfahan|2
+Ibn Hazm|994|1064|scholar and poet|cordoba|3
+Nizam al-Mulk|1018|1092|vizier of the Seljuk sultans|isfahan|2
+Omar Khayyam|1048|1131|mathematician and poet|nishapur|2
+Hassan-i Sabbah|1050|1124|founder of the Assassins|alamut|3
+al-Ghazali|1058|1111|theologian|baghdad|2
+Ibn Rushd|1126|1198|philosopher|cordoba|2
+Maimonides|1138|1204|Jewish philosopher and physician|cairo|2
+Ibn Arabi|1165|1240|mystic|damascus|3
+Nasir al-Din al-Tusi|1201|1274|astronomer|maragheh|3
+Rumi|1207|1273|poet and mystic|konya|2
+Saadi|1210|1291|poet|shiraz|3
+Rashid al-Din|1247|1318|vizier and historian|tabriz|3
+Ibn Taymiyya|1263|1328|theologian|damascus|3
+Ibn Battuta|1304|1369|traveler|tangier|2
+Hafez|1315|1390|poet|shiraz|2
+Ibn Khaldun|1332|1406|historian|tunis|2
+Ali-Shir Nava'i|1441|1501|poet|herat|3
+# The Eastern Roman Empire and the Slavs
+Photios|810|893|patriarch and scholar|istanbul|3
+Cyril|863|869|apostle to the Slavs|velehrad|2|a
+Methodius|863|885|apostle to the Slavs|velehrad|3|a
+Michael Psellos|1018|1078|scholar and statesman|istanbul|3
+Anna Komnene|1083|1153|historian of the Alexiad|istanbul|3
+Sergius of Radonezh|1314|1392|monk|sergiev_posad|2
+Gemistos Plethon|1355|1452|philosopher|mistra|3
+Andrei Rublev|1360|1430|icon painter|moscow|2
+# The Latin West
+Bede|673|735|historian of the English Church|jarrow|2
+Saint Boniface|675|754|apostle of the Germans|fulda|2
+Charles Martel|688|741|mayor of the palace, victor at Tours|paris|2
+Alcuin|735|804|scholar of Charlemagne's court|aachen|2
+Einhard|775|840|biographer of Charlemagne|aachen|3
+Saint Dunstan|909|988|archbishop of Canterbury|canterbury|3
+Erik the Red|985|1003|founder of the Norse settlements in Greenland|brattahlid|3|a
+Leif Erikson|1000|1020|explorer who reached Vinland|brattahlid|2|a
+Guido of Arezzo|991|1033|music theorist|arezzo|3
+El Cid|1043|1099|Castilian warlord|burgos|2
+Lanfranc|1070|1089|archbishop of Canterbury|canterbury|3|a
+Peter Abelard|1079|1142|philosopher|paris|2
+Suger|1081|1151|abbot of Saint-Denis|paris|3
+Bernard of Clairvaux|1090|1153|abbot and preacher of the Second Crusade|clairvaux|2
+Anselm of Canterbury|1093|1109|archbishop and theologian|canterbury|2|a
+Hildegard of Bingen|1098|1179|abbess, mystic, and composer|bingen|2
+Heloise|1101|1164|abbess and scholar|paraclete|3
+Thomas Becket|1119|1170|archbishop of Canterbury and martyr|canterbury|2
+William Marshal|1146|1219|knight and regent of England|london|3
+Chretien de Troyes|1160|1191|poet of the Arthurian romances|troyes|3|a
+Fibonacci|1170|1250|mathematician|pisa|2
+Saint Dominic|1170|1221|founder of the Dominicans|toulouse|2
+Robert Grosseteste|1175|1253|bishop and scholar|oxford|3
+Snorri Sturluson|1179|1241|historian and poet|reykholt|2
+Francis of Assisi|1181|1226|founder of the Franciscans|assisi|1
+Clare of Assisi|1194|1253|founder of the Poor Clares|assisi|3
+Anthony of Padua|1195|1231|preacher|padua|3
+Albertus Magnus|1200|1280|scholar|cologne|2
+Simon de Montfort|1208|1265|baron who summoned the first parliament|london|3
+Roger Bacon|1219|1292|philosopher|oxford|2
+Bonaventure|1221|1274|theologian|paris|3
+Thomas Aquinas|1225|1274|theologian|paris|1
+Ramon Llull|1232|1316|philosopher and missionary|palma|3
+Marco Polo|1254|1324|traveler to the court of Kublai Khan|venice|2
+Meister Eckhart|1260|1328|mystic|cologne|3
+Dante Alighieri|1265|1321|poet of the Divine Comedy|florence|1
+Duns Scotus|1266|1308|philosopher|oxford|3
+Giotto|1267|1337|painter|florence|2
+William Wallace|1270|1305|Scottish patriot|stirling|2
+William of Ockham|1287|1347|philosopher|oxford|2
+Petrarch|1304|1374|poet and humanist|avignon|2
+Boccaccio|1313|1375|author of the Decameron|florence|2
+Bertrand du Guesclin|1320|1380|constable of France|paris|3
+John Wycliffe|1328|1384|reformer|oxford|2
+Edward the Black Prince|1330|1376|victor of Poitiers|london|3
+Jean Froissart|1337|1405|chronicler|valenciennes|3
+Geoffrey Chaucer|1343|1400|poet of The Canterbury Tales|london|2
+Catherine of Siena|1347|1380|mystic and Doctor of the Church|siena|2
+Jan Zizka|1360|1424|Hussite general|prague|3
+Christine de Pizan|1364|1430|writer|paris|3
+Jan Hus|1372|1415|reformer burned at Constance|prague|2
+Filippo Brunelleschi|1377|1446|architect of the dome of Florence|florence|2
+Lorenzo Ghiberti|1378|1455|sculptor|florence|3
+Thomas a Kempis|1380|1471|author of The Imitation of Christ|zwolle|3
+Donatello|1386|1466|sculptor|florence|2
+Cosimo de' Medici|1389|1464|banker and master of Florence|florence|2
+Jan van Eyck|1390|1441|painter|bruges|2
+Henry the Navigator|1394|1460|prince and patron of Portuguese exploration|sagres|2
+Jacques Coeur|1395|1456|merchant and financier of the king|bourges|3
+Fra Angelico|1395|1455|painter|florence|3
+Rogier van der Weyden|1399|1464|painter|brussels|3
+Johannes Gutenberg|1400|1468|inventor of printing with movable type|mainz|1
+Masaccio|1401|1428|painter|florence|3
+Leon Battista Alberti|1404|1472|architect and humanist|florence|3
+Skanderbeg|1405|1468|Albanian lord who held off the Turks|kruje|2
+John Hunyadi|1406|1456|general who held Belgrade against the Turks|budapest|2
+Joan of Arc|1429|1431|the Maid who raised the siege of Orleans|bourges|1|a
+# India
+Mahavira|-599|-527|founder of Jainism|vaishali|2
+Buddha|-563|-483|founder of Buddhism|sravasti|1
+Chanakya|-375|-283|minister of Chandragupta, author of the Arthashastra|pataliputra|2
+Megasthenes|-302|-290|Greek envoy to the Mauryan court|pataliputra|3|a
+Nagarjuna|150|250|Buddhist philosopher|amaravati|3
+Kalidasa|380|415|poet and playwright|ujjain|2|a
+Aryabhata|476|550|mathematician and astronomer|pataliputra|2
+Varahamihira|505|587|astronomer|ujjain|3
+Brahmagupta|598|668|mathematician who set the rules for zero|bhinmal|2
+Adi Shankara|788|820|philosopher of Advaita|kaladi|2
+Ramanuja|1040|1137|philosopher|srirangam|3|a
+Amir Khusrau|1253|1325|poet and musician|delhi|3
+# China
+Guan Zhong|-720|-645|chancellor of Qi|linzi|3
+Confucius|-551|-479|philosopher|qufu|1
+Sun Tzu|-544|-496|general and author of The Art of War|suzhou|2
+Mozi|-470|-391|philosopher|qufu|3
+Wu Qi|-440|-381|general and reformer|jiangling|3
+Shang Yang|-390|-338|reformer who made Qin strong|xianyang|2
+Mencius|-372|-289|philosopher|qufu|2
+Zhuangzi|-369|-286|Daoist philosopher|shangqiu|2
+Qu Yuan|-340|-278|poet|jiangling|2
+Bai Qi|-332|-257|general of Qin|xianyang|3
+Xunzi|-310|-235|philosopher|linzi|3
+Lü Buwei|-291|-235|chancellor of Qin|xianyang|3
+Han Feizi|-280|-233|Legalist philosopher|xinzheng|3
+Li Si|-280|-208|chancellor of the First Emperor|xianyang|2
+Xiao He|-257|-193|chancellor of Han|xian|3
+Zhang Liang|-251|-186|strategist of the founding of Han|xian|3
+Han Xin|-231|-196|general who won the empire for the Han|xian|3
+Dong Zhongshu|-179|-104|Confucian scholar|xian|3
+Sima Qian|-145|-86|the Grand Historian|xian|2
+Zhang Qian|-138|-114|envoy who opened the Silk Road|xian|2|a
+Huo Qubing|-140|-117|general against the Xiongnu|xian|3
+Ban Gu|32|92|historian of the Han|luoyang|3
+Ban Chao|32|102|general who held the Western Regions|kucha|3
+Ban Zhao|45|117|historian and scholar|luoyang|3
+Cai Lun|50|121|official credited with the making of paper|luoyang|2
+Zhang Heng|78|139|astronomer and inventor of the seismoscope|luoyang|2
+Sima Yi|179|251|general and regent of Wei|luoyang|3
+Zhuge Liang|181|234|chancellor of Shu Han|chengdu|2
+Wang Xizhi|303|361|calligrapher|shaoxing|2
+Faxian|337|422|pilgrim to India|xian|3
+Kumarajiva|344|413|translator of the Buddhist scriptures|xian|3
+Tao Yuanming|365|427|poet|jiujiang|3
+Zu Chongzhi|429|500|mathematician|nanjing|3
+Wei Zheng|580|643|chancellor of Taizong|xian|3
+Xuanzang|602|664|pilgrim who brought the Buddhist scriptures from India|xian|2
+Jianzhen|754|763|monk who brought the monastic rule to Japan|nara|3|a
+Guo Ziyi|697|781|general who saved the Tang|xian|3
+Wang Wei|699|759|poet and painter|xian|3
+Li Bai|701|762|poet|xian|2
+Du Fu|712|770|poet|xian|2
+Han Yu|768|824|essayist|xian|3
+Bai Juyi|772|846|poet|luoyang|3
+Fan Zhongyan|989|1052|statesman|kaifeng|3
+Bi Sheng|990|1051|inventor of movable type|hangzhou|3
+Ouyang Xiu|1007|1072|historian and essayist|kaifeng|3
+Sima Guang|1019|1086|historian of the Comprehensive Mirror|kaifeng|2
+Wang Anshi|1021|1086|reforming chancellor|kaifeng|2
+Shen Kuo|1031|1095|scholar and scientist|kaifeng|3
+Su Shi|1037|1101|poet and statesman|kaifeng|2
+Li Qingzhao|1084|1155|poet|hangzhou|3
+Yue Fei|1103|1142|general against the Jurchens|hangzhou|2
+Zhu Xi|1130|1200|Neo-Confucian philosopher|fuzhou|2
+Wen Tianxiang|1236|1283|loyalist of the Song|hangzhou|3
+Guan Hanqing|1241|1320|playwright|beijing|3
+Zheng He|1371|1433|admiral of the treasure fleets|nanjing|2
+Yu Qian|1398|1457|minister who saved Beijing|beijing|3
+# Japan and Korea
+Prince Shotoku|574|622|regent and lawgiver|asuka|2
+Kim Yu-sin|595|673|general who united the Three Kingdoms for Silla|gyeongju|2
+Wonhyo|617|686|Buddhist monk|gyeongju|3
+Kukai|774|835|founder of Shingon Buddhism|kyoto|3
+Sei Shonagon|966|1025|author of The Pillow Book|kyoto|3
+Fujiwara no Michinaga|966|1028|regent|kyoto|2
+Murasaki Shikibu|973|1014|author of The Tale of Genji|kyoto|2
+Taira no Kiyomori|1118|1181|warlord|kyoto|3
+Minamoto no Yoshitsune|1159|1189|general|kyoto|3
+Dogen|1200|1253|Zen master|eiheiji|3
+Nichiren|1222|1282|monk|kamakura|3
+Jeong Mong-ju|1337|1392|loyalist scholar|kaesong|3
+Zeami|1363|1443|master of Noh|kyoto|3
+# Southeast Asia and the steppe
+Subutai|1175|1248|general of Genghis Khan|karakorum|2
+Yelu Chucai|1190|1244|minister of the Mongol khans|karakorum|3
+Tran Hung Dao|1228|1300|general who repelled the Mongols|hanoi|2
+Gajah Mada|1331|1364|chief minister of Majapahit|trowulan|2|a
+Nguyen Trai|1380|1442|scholar and strategist|hanoi|3
+# Africa
+Apuleius|124|170|author of The Golden Ass|carthage|3
+Frumentius|330|380|first bishop of Axum|axum|3|a

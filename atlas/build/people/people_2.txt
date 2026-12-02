@@ -1,0 +1,445 @@
+# name|from|to|role|place|rank|a   (to 2100 = living)
+# Renaissance and Reformation
+Cardinal Cisneros|1436|1517|cardinal and regent of Castile|toledo|3
+Giovanni Bellini|1430|1516|painter|venice|3
+Andrea Mantegna|1431|1506|painter|mantua|3
+Marsilio Ficino|1433|1499|Platonist|florence|3
+Sandro Botticelli|1445|1510|painter|florence|2
+Donato Bramante|1444|1514|architect of Saint Peter's|rome|3
+Lorenzo de' Medici|1449|1492|patron of the Renaissance and master of Florence|florence|2
+Hieronymus Bosch|1450|1516|painter|den_bosch|3
+John Cabot|1450|1498|navigator who reached North America for England|bristol|3
+Bartolomeu Dias|1450|1500|navigator who rounded the Cape of Good Hope|lisbon|2
+Christopher Columbus|1485|1506|navigator who reached the New World|seville|1|a
+Leonardo da Vinci|1452|1519|painter, engineer, and polymath|florence|1
+Girolamo Savonarola|1452|1498|friar and preacher|florence|2
+Afonso de Albuquerque|1453|1515|conqueror of Goa and Malacca|lisbon|2
+Gonzalo Fernandez de Cordoba|1453|1515|the Great Captain|cordoba|3
+Amerigo Vespucci|1492|1512|navigator who gave his name to America|seville|2|a
+Jakob Fugger|1459|1525|banker of the emperors|augsburg|2
+Pico della Mirandola|1463|1494|humanist|florence|3
+Erasmus|1466|1536|humanist scholar|basel|2
+Pedro Alvares Cabral|1467|1520|navigator who reached Brazil|lisbon|3
+Vasco da Gama|1469|1524|navigator who reached India by sea|lisbon|1
+Niccolo Machiavelli|1469|1527|statesman and author of The Prince|florence|1
+Albrecht Durer|1471|1528|painter and engraver|nuremberg|2
+Nicolaus Copernicus|1473|1543|astronomer who set the sun at the center|frombork|1
+Cardinal Wolsey|1473|1530|cardinal and chancellor of England|london|3
+Ludovico Ariosto|1474|1533|poet of Orlando Furioso|ferrara|3
+Juan Ponce de Leon|1474|1521|discoverer of Florida|san_juan|3
+Michelangelo|1475|1564|sculptor, painter, and architect|rome|1
+Vasco Nunez de Balboa|1510|1519|first European to see the Pacific from the Americas|panama|3|a
+Thomas More|1478|1535|statesman and author of Utopia|london|2
+Baldassare Castiglione|1478|1529|author of The Courtier|mantua|3
+Francisco Pizarro|1532|1541|conqueror of Peru|lima|1|a
+Ferdinand Magellan|1517|1521|navigator of the first voyage around the world|seville|1|a
+Martin Luther|1483|1546|leader of the Reformation|wittenberg|1
+Raphael|1483|1520|painter|rome|2
+Francesco Guicciardini|1483|1540|historian|florence|3
+Hernan Cortes|1519|1540|conqueror of Mexico|mexico_city|1|a
+Ulrich Zwingli|1484|1531|reformer|zurich|3
+Thomas Cromwell|1485|1540|chief minister of Henry VIII|london|3
+Juan Sebastian Elcano|1486|1526|first captain to sail around the world|seville|3
+Titian|1488|1576|painter|venice|2
+Thomas Cranmer|1489|1556|archbishop of Canterbury|london|3
+Ignatius of Loyola|1491|1556|founder of the Jesuits|rome|2
+Jacques Cartier|1491|1557|explorer of the Saint Lawrence|st_malo|3
+Paracelsus|1493|1541|physician|basel|3
+William Tyndale|1494|1536|translator of the Bible into English|antwerp|3
+Francois Rabelais|1494|1553|author of Gargantua and Pantagruel|lyon|3
+Hans Holbein the Younger|1497|1543|painter|london|3
+Philip Melanchthon|1497|1560|reformer|wittenberg|3
+Pedro de Valdivia|1541|1553|conqueror of Chile and founder of Santiago|santiago_cl|3|a
+Bernardino de Sahagun|1529|1590|friar and chronicler of the Aztecs|mexico_city|3|a
+Gonzalo Jimenez de Quesada|1538|1579|conqueror of New Granada and founder of Bogota|bogota|3|a
+Bernal Diaz del Castillo|1541|1584|conquistador and chronicler|antigua_gt|3|a
+Mimar Sinan|1489|1588|architect of the Ottoman mosques|istanbul|2
+Hayreddin Barbarossa|1478|1546|admiral of the Ottoman fleet|algiers|2
+Sokollu Mehmed Pasha|1505|1579|grand vizier|istanbul|3
+Francis Xavier|1542|1552|Jesuit missionary to Asia|goa|2|a
+Andreas Vesalius|1514|1564|anatomist|padua|2
+John Calvin|1509|1564|reformer|geneva|2
+Duke of Alba|1507|1582|general|madrid|3
+Gerardus Mercator|1512|1594|cartographer|duisburg|2
+John Knox|1514|1572|reformer of Scotland|edinburgh|3
+Teresa of Avila|1515|1582|mystic and reformer of the Carmelites|avila|2
+William Cecil|1520|1598|chief minister of Elizabeth I|london|2
+Luis de Camoes|1524|1580|poet of The Lusiads|lisbon|2
+Pieter Bruegel the Elder|1525|1569|painter|brussels|2
+Montaigne|1533|1592|essayist|bordeaux|2
+Francis Drake|1540|1596|navigator and admiral|plymouth|2
+El Greco|1577|1614|painter|toledo|2|a
+Tycho Brahe|1546|1601|astronomer|uraniborg|2
+Miguel de Cervantes|1547|1616|author of Don Quixote|madrid|1
+Walter Raleigh|1552|1618|courtier and explorer|london|2
+Matteo Ricci|1583|1610|Jesuit missionary in China|beijing|2|a
+Lope de Vega|1562|1635|playwright|madrid|2
+Francis Bacon|1561|1626|philosopher of the scientific method|london|2
+William Shakespeare|1564|1616|playwright and poet|london|1
+Christopher Marlowe|1564|1593|playwright|london|3
+Galileo Galilei|1564|1642|astronomer and physicist|florence|1
+Claudio Monteverdi|1567|1643|composer|venice|2
+Samuel de Champlain|1608|1635|founder of Quebec|quebec|2|a
+Johannes Kepler|1571|1630|astronomer of the laws of planetary motion|prague|1
+Caravaggio|1571|1610|painter|rome|2
+Ben Jonson|1572|1637|playwright|london|3
+Peter Paul Rubens|1577|1640|painter|antwerp|2
+William Harvey|1578|1657|physician who found the circulation of the blood|london|2
+Frans Hals|1582|1666|painter|haarlem|3
+Hugo Grotius|1583|1645|jurist of the law of nations|the_hague|2
+Albrecht von Wallenstein|1583|1634|imperial general of the Thirty Years' War|prague|2
+Axel Oxenstierna|1583|1654|chancellor of Sweden|stockholm|2
+Cardinal Richelieu|1585|1642|chief minister of Louis XIII|paris|2
+Thomas Hobbes|1588|1679|philosopher of Leviathan|london|2
+Rene Descartes|1628|1649|philosopher and mathematician|amsterdam|1|a
+Gian Lorenzo Bernini|1598|1680|sculptor and architect|rome|2
+Diego Velazquez|1599|1660|painter|madrid|2
+Pedro Calderon de la Barca|1600|1681|playwright|madrid|3
+Cardinal Mazarin|1602|1661|chief minister of France|paris|3
+Rembrandt|1606|1669|painter|amsterdam|1
+Pierre Corneille|1606|1684|tragedian|paris|3
+Michiel de Ruyter|1607|1676|admiral|amsterdam|2
+Pierre de Fermat|1607|1665|mathematician|toulouse|2
+John Milton|1608|1674|poet of Paradise Lost|london|2
+Oliver Cromwell|1599|1658|general of the English Civil War and Lord Protector|london|1
+Turenne|1611|1675|marshal of France|paris|3
+Evliya Celebi|1611|1682|traveler|istanbul|3
+Jean-Baptiste Colbert|1619|1683|finance minister of Louis XIV|paris|2
+Jean de La Fontaine|1621|1695|fabulist|paris|3
+Moliere|1622|1673|playwright|paris|2
+Blaise Pascal|1623|1662|mathematician and philosopher|paris|2
+Robert Boyle|1627|1691|chemist|oxford|2
+John Bunyan|1628|1688|author of The Pilgrim's Progress|bedford|3
+Christiaan Huygens|1629|1695|physicist and astronomer|the_hague|2
+Baruch Spinoza|1632|1677|philosopher|the_hague|2
+John Locke|1632|1704|philosopher|london|2
+Christopher Wren|1632|1723|architect of Saint Paul's|london|2
+Johannes Vermeer|1632|1675|painter|delft|2
+Antonie van Leeuwenhoek|1632|1723|maker of the microscope|delft|2
+Samuel Pepys|1633|1703|diarist|london|3
+Vauban|1633|1707|military engineer|paris|3
+Robert Hooke|1635|1703|scientist|london|3
+Jean Racine|1639|1699|tragedian|paris|3
+Isaac Newton|1643|1727|mathematician and physicist|cambridge|1
+Matsuo Basho|1644|1694|poet of haiku|tokyo|2
+Gottfried Wilhelm Leibniz|1646|1716|philosopher and mathematician|hanover|2
+Juana Ines de la Cruz|1648|1695|nun and poet|mexico_city|2
+Duke of Marlborough|1650|1722|general, victor of Blenheim|london|2
+Chikamatsu Monzaemon|1653|1725|playwright|osaka|3
+Edmond Halley|1656|1742|astronomer|london|2
+Henry Purcell|1659|1695|composer|london|3
+Prince Eugene of Savoy|1663|1736|imperial general|vienna|2
+Jonathan Swift|1667|1745|satirist|dublin|2
+# The eighteenth century
+Antonio Vivaldi|1678|1741|composer|venice|2
+Johann Sebastian Bach|1685|1750|composer|leipzig|1
+George Frideric Handel|1712|1759|composer|london|2|a
+Montesquieu|1689|1755|philosopher of the separation of powers|bordeaux|2
+Voltaire|1694|1778|philosopher and writer|paris|1
+John Wesley|1703|1791|founder of Methodism|london|2
+Jonathan Edwards|1703|1758|preacher of the Great Awakening|northampton_ma|3
+Muhammad ibn Abd al-Wahhab|1703|1792|founder of the Wahhabi movement|diriyah|3
+Benjamin Franklin|1706|1790|printer, scientist, and statesman|philadelphia|1
+Leonhard Euler|1707|1783|mathematician|st_petersburg|2
+Carl Linnaeus|1707|1778|botanist who named the living world|uppsala|2
+William Pitt the Elder|1708|1778|statesman|london|2
+Samuel Johnson|1709|1784|lexicographer|london|2
+David Hume|1711|1776|philosopher and historian|edinburgh|2
+Mikhail Lomonosov|1711|1765|scientist and poet|st_petersburg|2
+Jean-Jacques Rousseau|1712|1778|philosopher|paris|2
+Denis Diderot|1713|1784|editor of the Encyclopedia|paris|2
+Junipero Serra|1769|1784|founder of the California missions|carmel|3|a
+Cao Xueqin|1715|1763|novelist of Dream of the Red Chamber|beijing|2
+Samuel Adams|1722|1803|leader of the Revolution in Boston|boston|3
+Adam Smith|1723|1790|economist, author of The Wealth of Nations|edinburgh|1
+Immanuel Kant|1724|1804|philosopher|konigsberg|1
+Robert Clive|1744|1767|soldier who won Bengal for Britain|kolkata|2|a
+James Cook|1728|1779|navigator who charted the Pacific|london|2
+Edmund Burke|1729|1797|statesman and philosopher|london|2
+Alexander Suvorov|1730|1800|field marshal|st_petersburg|2
+Motoori Norinaga|1730|1801|scholar of ancient Japan|matsusaka|3
+Joseph Haydn|1732|1809|composer|vienna|2
+Richard Arkwright|1732|1792|inventor of the water frame|manchester|3
+Warren Hastings|1750|1785|first governor-general of India|kolkata|3|a
+James Watt|1736|1819|engineer of the steam engine|birmingham|2
+Patrick Henry|1736|1799|orator of the Revolution|richmond|3
+Thomas Paine|1774|1809|pamphleteer of Common Sense|philadelphia|2|a
+Edward Gibbon|1737|1794|historian of the Decline and Fall of the Roman Empire|london|2
+Tupac Amaru II|1738|1781|leader of the Andean revolt|cusco|3
+Grigory Potemkin|1739|1791|statesman of Catherine the Great|st_petersburg|3
+Gebhard von Blucher|1742|1819|field marshal at Waterloo|berlin|3
+Antoine Lavoisier|1743|1794|chemist|paris|2
+Thomas Jefferson|1743|1826|author of the Declaration of Independence|monticello|1
+Toussaint Louverture|1743|1803|leader of the Haitian Revolution|cap_haitien|2
+Alessandro Volta|1745|1827|inventor of the battery|pavia|2
+Mikhail Kutuzov|1745|1813|field marshal who drove Napoleon from Russia|st_petersburg|2
+Francisco Goya|1746|1828|painter|madrid|2
+Jacques-Louis David|1748|1825|painter|paris|2
+Johann Wolfgang von Goethe|1749|1832|poet and statesman|weimar|1
+Pierre-Simon Laplace|1749|1827|mathematician and astronomer|paris|2
+Miguel Hidalgo|1753|1811|priest who began Mexico's war of independence|dolores|2
+Talleyrand|1754|1838|statesman|paris|2
+Alexander Hamilton|1755|1804|first secretary of the treasury|new_york|2
+John Marshall|1755|1835|chief justice|washington|3
+Wolfgang Amadeus Mozart|1762|1780|composer|salzburg|1|a
+Wolfgang Amadeus Mozart|1781|1791|composer|vienna|1|a
+Lafayette|1757|1834|general of two revolutions|paris|2
+Horatio Nelson|1758|1805|admiral, victor of Trafalgar|london|1
+Maximilien Robespierre|1758|1794|leader of the Terror|paris|2
+William Pitt the Younger|1759|1806|prime minister|london|2
+Friedrich Schiller|1759|1805|poet and playwright|weimar|2
+Robert Burns|1759|1796|poet|ayr|3
+Georges Danton|1759|1794|revolutionary|paris|3
+Hokusai|1760|1849|painter of The Great Wave|tokyo|2
+Jeong Yak-yong|1762|1836|scholar|seoul|3
+Nguyen Du|1765|1820|poet of The Tale of Kieu|hue|3
+Duke of Wellington|1769|1852|victor of Waterloo|london|1
+Alexander von Humboldt|1769|1859|naturalist and explorer|berlin|2
+Marshal Ney|1769|1815|marshal of Napoleon|paris|3
+Ludwig van Beethoven|1770|1827|composer|vienna|1
+Georg Wilhelm Friedrich Hegel|1770|1831|philosopher|berlin|2
+William Wordsworth|1770|1850|poet|grasmere|3
+Theodoros Kolokotronis|1770|1843|general of the Greek War of Independence|tripoli_gr|3
+Walter Scott|1771|1832|novelist|edinburgh|3
+Ram Mohan Roy|1772|1833|reformer|kolkata|3
+Klemens von Metternich|1773|1859|chancellor of Austria|vienna|2
+Meriwether Lewis|1803|1809|explorer of the American West|st_louis|3|a
+Jane Austen|1775|1817|novelist|chawton|2
+J. M. W. Turner|1775|1851|painter|london|2
+Daniel O'Connell|1775|1847|leader of Catholic emancipation|dublin|3
+Carl Friedrich Gauss|1777|1855|mathematician|gottingen|2
+Henry Clay|1777|1852|senator, the Great Compromiser|lexington_ky|3
+Jose de San Martin|1778|1850|liberator of Argentina, Chile, and Peru|buenos_aires|2
+Carl von Clausewitz|1780|1831|general and author of On War|berlin|2
+George Stephenson|1781|1848|father of the railways|newcastle|2
+Daniel Webster|1782|1852|senator and orator|boston|3
+John C. Calhoun|1782|1850|statesman of the South|washington|3
+Simon Bolivar|1783|1830|liberator of South America|caracas|1
+Lin Zexu|1785|1850|official who fought the opium trade|guangzhou|2
+Jacob Grimm|1785|1863|philologist and collector of fairy tales|berlin|3
+Diponegoro|1785|1855|prince who led the Java War|yogyakarta|3
+Lord Byron|1788|1824|poet|london|2
+Arthur Schopenhauer|1788|1860|philosopher|frankfurt|3
+Michael Faraday|1791|1867|physicist of electromagnetism|london|2
+Cornelius Vanderbilt|1794|1877|railroad and shipping magnate|new_york|3
+Franz Schubert|1797|1828|composer|vienna|2
+# The nineteenth century
+Alexander Pushkin|1799|1837|poet|st_petersburg|2
+Honore de Balzac|1799|1850|novelist|paris|3
+Helmuth von Moltke the Elder|1800|1891|field marshal|berlin|2
+Victor Hugo|1802|1885|novelist and poet|paris|2
+Alexandre Dumas|1802|1870|novelist|paris|3
+Ralph Waldo Emerson|1803|1882|essayist|concord_ma|2
+Alexis de Tocqueville|1805|1859|author of Democracy in America|paris|2
+Giuseppe Mazzini|1805|1872|prophet of Italian unity|genoa|3
+Hans Christian Andersen|1805|1875|writer of fairy tales|copenhagen|2
+Ferdinand de Lesseps|1805|1894|builder of the Suez Canal|paris|2
+Isambard Kingdom Brunel|1806|1859|engineer|bristol|2
+Giuseppe Garibaldi|1848|1882|general who united Italy|turin|2|a
+Robert E. Lee|1807|1870|general of the Confederate army|richmond|2
+Charles Darwin|1809|1882|naturalist, author of On the Origin of Species|downe|1
+Abraham Lincoln|1809|1865|lawyer and statesman of Illinois|springfield|1
+Alfred Tennyson|1809|1892|poet laureate|london|3
+Edgar Allan Poe|1809|1849|poet and storyteller|baltimore|3
+Frederic Chopin|1810|1849|composer|paris|2
+Count Cavour|1810|1861|statesman who united Italy|turin|2
+Zeng Guofan|1811|1872|general who crushed the Taiping|changsha|3
+Harriet Beecher Stowe|1811|1896|author of Uncle Tom's Cabin|hartford|3
+Charles Dickens|1812|1870|novelist|london|2
+Richard Wagner|1813|1883|composer|bayreuth|2
+Giuseppe Verdi|1813|1901|composer|turin|2
+Soren Kierkegaard|1813|1855|philosopher|copenhagen|2
+David Livingstone|1841|1873|missionary and explorer of Africa|kuruman|2|a
+Otto von Bismarck|1815|1898|chancellor who united Germany|berlin|1
+Werner von Siemens|1816|1892|inventor and industrialist|berlin|3
+Karl Marx|1849|1883|author of The Communist Manifesto and Capital|london|1|a
+Frederick Douglass|1818|1895|abolitionist and orator|washington|2
+Herman Melville|1819|1891|novelist of Moby-Dick|new_york|3
+Florence Nightingale|1820|1910|founder of modern nursing|london|2
+William Tecumseh Sherman|1820|1891|Union general|washington|3
+Fyodor Dostoevsky|1821|1881|novelist|st_petersburg|2
+Gustave Flaubert|1821|1880|novelist|rouen|3
+Ulysses S. Grant|1822|1885|commander of the Union armies|washington|2
+Louis Pasteur|1822|1895|chemist and microbiologist|paris|1
+Gregor Mendel|1822|1884|founder of genetics|brno|2
+Li Hongzhang|1823|1901|statesman|tianjin|2
+Stonewall Jackson|1824|1863|Confederate general|richmond|3
+Lord Kelvin|1824|1907|physicist|glasgow|3
+Johann Strauss II|1825|1899|composer of waltzes|vienna|3
+Joseph Lister|1827|1912|pioneer of antiseptic surgery|glasgow|3
+Leo Tolstoy|1828|1910|novelist of War and Peace|tula|1
+Henrik Ibsen|1828|1906|playwright|oslo|2
+Jules Verne|1828|1905|novelist|amiens|3
+Saigo Takamori|1828|1877|samurai of the Meiji Restoration|kagoshima|2
+Okubo Toshimichi|1830|1878|statesman of the Meiji Restoration|tokyo|3
+Emily Dickinson|1830|1886|poet|amherst|3
+James Clerk Maxwell|1831|1879|physicist|cambridge|2
+Gustave Eiffel|1832|1923|engineer of the Eiffel Tower|paris|2
+Alfred Nobel|1833|1896|inventor of dynamite and founder of the Nobel Prizes|stockholm|2
+Johannes Brahms|1833|1897|composer|vienna|2
+Charles Gordon|1874|1885|general who fell at Khartoum|khartoum|3|a
+Dmitri Mendeleev|1834|1907|chemist of the periodic table|st_petersburg|2
+Mark Twain|1835|1910|novelist|hartford|2
+Andrew Carnegie|1835|1919|steel magnate|pittsburgh|2
+Fukuzawa Yukichi|1835|1901|educator|tokyo|2
+J. P. Morgan|1837|1913|banker|new_york|2
+John D. Rockefeller|1839|1937|founder of Standard Oil|cleveland|2
+Machado de Assis|1839|1908|novelist|rio|3
+Pyotr Tchaikovsky|1840|1893|composer|moscow|2
+Claude Monet|1840|1926|painter|paris|2
+Auguste Rodin|1840|1917|sculptor|paris|2
+Itō Hirobumi|1841|1909|statesman who framed the Meiji constitution|tokyo|3
+Georges Clemenceau|1841|1929|prime minister who led France to victory|paris|2
+Robert Koch|1843|1910|bacteriologist|berlin|2
+Karl Benz|1844|1929|builder of the first motorcar|mannheim|2
+Friedrich Nietzsche|1869|1889|philosopher|basel|2|a
+Wilhelm Rontgen|1845|1923|discoverer of X-rays|wurzburg|2
+Thomas Edison|1847|1931|inventor of the light bulb and the phonograph|menlo_park|1
+Alexander Graham Bell|1847|1922|inventor of the telephone|boston|2
+Togo Heihachiro|1848|1934|admiral, victor of Tsushima|tokyo|2
+Ivan Pavlov|1849|1936|physiologist|st_petersburg|3
+Lord Kitchener|1850|1916|field marshal|london|2
+Ferdinand Foch|1851|1929|supreme Allied commander|paris|2
+Antoni Gaudi|1852|1926|architect of the Sagrada Familia|barcelona|2
+Cecil Rhodes|1853|1902|empire builder and prime minister of the Cape Colony|cape_town|2
+Vincent van Gogh|1886|1890|painter|arles|1|a
+Jose Marti|1868|1895|poet and apostle of Cuban independence|havana|3|a
+Nikola Tesla|1884|1943|inventor of alternating current systems|new_york|2|a
+Sigmund Freud|1881|1938|founder of psychoanalysis|vienna|1|a
+Booker T. Washington|1856|1915|educator|tuskegee|3
+Max Planck|1858|1947|physicist, father of quantum theory|berlin|2
+Kang Youwei|1858|1927|reformer|beijing|3
+Arthur Conan Doyle|1859|1930|author of Sherlock Holmes|london|3
+Anton Chekhov|1860|1904|playwright and writer|moscow|2
+Theodor Herzl|1860|1904|founder of modern Zionism|vienna|2
+John J. Pershing|1860|1948|general of the American army in France|washington|3
+Rabindranath Tagore|1861|1941|poet and Nobel laureate|kolkata|2
+Jose Rizal|1861|1896|Filipino patriot and writer|manila|2
+Claude Debussy|1862|1918|composer|paris|3
+Pyotr Stolypin|1862|1911|prime minister and reformer|st_petersburg|3
+Swami Vivekananda|1863|1902|monk|kolkata|2
+Henry Ford|1863|1947|industrialist of the motorcar|detroit|2
+Rudyard Kipling|1865|1936|poet of the empire|london|2
+W. B. Yeats|1865|1939|poet|dublin|3
+Jean Sibelius|1865|1957|composer|helsinki|3
+Sun Yat-sen|1866|1925|father of the Chinese republic|guangzhou|1
+Wilbur Wright|1867|1912|aviation pioneer|dayton|2
+Marie Curie|1867|1934|physicist and chemist, twice a Nobel laureate|paris|1
+Natsume Soseki|1867|1916|novelist|tokyo|3
+Grigori Rasputin|1869|1916|mystic of the imperial court|st_petersburg|3
+Henri Matisse|1869|1954|painter|nice|3
+Mahatma Gandhi|1893|1914|lawyer leading the Indians of South Africa|durban|1|a
+Mahatma Gandhi|1915|1948|leader of Indian independence|ahmedabad|1|a
+Orville Wright|1871|1948|aviation pioneer|dayton|2
+Ernest Rutherford|1871|1937|physicist who split the atom|cambridge|2
+Roald Amundsen|1872|1928|first to reach the South Pole|oslo|2
+Liang Qichao|1873|1929|reformer and writer|beijing|3
+Guglielmo Marconi|1874|1937|inventor of radio|bologna|2
+Winston Churchill|1874|1965|statesman and war leader|london|1
+Vallabhbhai Patel|1875|1950|statesman who united the princely states of India|ahmedabad|3
+Carl Jung|1875|1961|psychiatrist|zurich|3
+Muhammad Ali Jinnah|1906|1947|leader of the Muslim League|mumbai|2|a
+Pancho Villa|1878|1923|revolutionary general|chihuahua|3
+Albert Einstein|1902|1913|physicist of relativity|bern|1|a
+Albert Einstein|1914|1932|physicist of relativity|berlin|1|a
+Albert Einstein|1933|1955|physicist of relativity|princeton|1|a
+Emiliano Zapata|1879|1919|revolutionary leader|cuernavaca|3
+Leon Trotsky|1917|1928|revolutionary and founder of the Red Army|moscow|2|a
+George C. Marshall|1880|1959|general and secretary of state|washington|2
+Douglas MacArthur|1880|1964|general|washington|2
+Alexander Fleming|1881|1955|discoverer of penicillin|london|2
+Pablo Picasso|1904|1973|painter|paris|1|a
+Ludwig von Mises|1900|1934|economist of the Austrian school|vienna|3|a
+Lu Xun|1881|1936|writer|shanghai|2
+John Maynard Keynes|1883|1946|economist|cambridge|2
+Yamamoto Isoroku|1884|1943|admiral|tokyo|2
+George S. Patton|1885|1945|general|washington|2
+Niels Bohr|1885|1962|physicist|copenhagen|2
+Diego Rivera|1886|1957|muralist|mexico_city|3
+Bernard Montgomery|1887|1976|field marshal, victor of El Alamein|london|2
+Srinivasa Ramanujan|1887|1920|mathematician|chennai|2
+T. E. Lawrence|1916|1918|officer of the Arab Revolt|aqaba|3|a
+T. S. Eliot|1914|1965|poet|london|3|a
+C. V. Raman|1888|1970|physicist and Nobel laureate|bangalore|3
+Dwight D. Eisenhower|1890|1969|supreme Allied commander in Europe|washington|2
+Michael Collins|1890|1922|revolutionary leader|dublin|3
+Erwin Rommel|1891|1944|field marshal|berlin|2
+B. R. Ambedkar|1891|1956|framer of India's constitution|mumbai|3
+J. R. R. Tolkien|1892|1973|author of The Lord of the Rings|oxford|2
+Babe Ruth|1895|1948|baseball player|new_york|3
+Georgy Zhukov|1896|1974|marshal who took Berlin|moscow|2
+Subhas Chandra Bose|1897|1945|nationalist leader|kolkata|3
+Zhou Enlai|1898|1976|premier of China|beijing|2
+C. S. Lewis|1898|1963|writer and Christian apologist|oxford|2
+Friedrich Hayek|1931|1950|economist of the Austrian school|london|3|a
+Jorge Luis Borges|1899|1986|writer|buenos_aires|2
+Ernest Hemingway|1899|1961|novelist|chicago|2
+Enrico Fermi|1921|1938|physicist|rome|2|a
+Enrico Fermi|1939|1954|physicist who built the first nuclear reactor|chicago|2|a
+Walt Disney|1901|1966|filmmaker|los_angeles|2
+Louis Armstrong|1901|1971|jazz trumpeter|new_orleans|3
+Werner Heisenberg|1901|1976|physicist|munich|3
+Charles Lindbergh|1902|1974|aviator who first flew the Atlantic alone|new_york|3
+George Orwell|1903|1950|writer|london|2
+J. Robert Oppenheimer|1904|1967|physicist who directed the atomic bomb|berkeley|2
+Pablo Neruda|1904|1973|poet|santiago_cl|3
+Deng Xiaoping|1904|1997|paramount leader of China|beijing|2
+Dietrich Bonhoeffer|1906|1945|theologian and martyr|berlin|3
+Dmitri Shostakovich|1906|1975|composer|moscow|3
+Sergei Korolev|1907|1966|rocket designer who sent the first man into space|moscow|2
+Homi Bhabha|1909|1966|physicist, father of India's atomic program|mumbai|3
+Akira Kurosawa|1910|1998|filmmaker|tokyo|3
+Mother Teresa|1910|1997|nun who served the poor of Calcutta|kolkata|2
+Vo Nguyen Giap|1911|2013|general|hanoi|2
+Wernher von Braun|1937|1945|rocket engineer|peenemunde|2|a
+Wernher von Braun|1950|1977|rocket engineer of the Saturn V|huntsville|2|a
+Milton Friedman|1912|2006|economist|chicago|2
+Alan Turing|1912|1954|mathematician and codebreaker|cambridge|2
+Albert Camus|1913|1960|writer|paris|3
+Aung San|1915|1947|founder of Burma's independence|rangoon|3
+Aleksandr Solzhenitsyn|1918|2008|writer of The Gulag Archipelago|moscow|2
+Billy Graham|1918|2018|evangelist|charlotte|2
+Nelson Mandela|1918|2013|leader against apartheid|johannesburg|1
+Andrei Sakharov|1921|1989|physicist and dissident|moscow|3
+Yukio Mishima|1925|1970|novelist|tokyo|3
+Gabriel Garcia Marquez|1927|2014|novelist|bogota|2
+Martin Luther King Jr.|1929|1968|civil rights leader|atlanta|2
+Chinua Achebe|1930|2013|novelist|enugu|3
+Warren Buffett|1930|2100|investor|omaha|2
+Neil Armstrong|1930|2012|first man on the Moon|houston|2
+Yuri Gagarin|1934|1968|first man in space|moscow|2
+Elvis Presley|1935|1977|singer|memphis_tn|2
+Pele|1940|2022|footballer|santos|2
+Muhammad Ali|1942|2016|boxer|louisville|3
+Stephen Hawking|1942|2018|physicist|cambridge|2
+Pope John Paul II|1978|2005|pope who stood against communism in Eastern Europe|rome|1|a
+Steve Jobs|1955|2011|founder of Apple|palo_alto|2
+Bill Gates|1955|2100|founder of Microsoft|seattle|2
+Elon Musk|1971|2100|entrepreneur of rockets and electric cars|austin|2
+# Asia, Africa, and the Americas, 1450 to 1900
+Kabir|1440|1518|poet-saint|varanasi|3
+Guru Nanak|1469|1539|founder of Sikhism|lahore|2
+Chaitanya|1486|1534|saint|puri|3
+Tansen|1500|1586|musician of Akbar's court|agra|3
+Abul Fazl|1551|1602|vizier and chronicler of Akbar|agra|3
+Tulsidas|1532|1623|poet of the Ramcharitmanas|varanasi|3
+Wang Yangming|1472|1529|Neo-Confucian philosopher|shaoxing|2
+Li Shizhen|1518|1593|physician and author of the great pharmacopoeia|wuhan|3
+Zhang Juzheng|1525|1582|grand secretary and reformer|beijing|3
+Qi Jiguang|1528|1588|general against the Japanese pirates|ningbo|3
+Xu Guangqi|1562|1633|scholar who translated Euclid with Ricci|shanghai|3
+Yuan Chonghuan|1584|1630|general against the Manchus|xingcheng|3
+Koxinga|1624|1662|Ming loyalist who took Taiwan|xiamen|3
+Wu Sangui|1612|1678|general who opened the pass to the Manchus|kunming|3
+Yi Hwang|1501|1570|Neo-Confucian scholar|andong|3
+Yi I|1536|1584|Neo-Confucian scholar|seoul|3
+Yi Sun-sin|1545|1598|admiral who defeated the Japanese fleets|yeosu|2
+Sesshu|1420|1506|painter|yamaguchi|3
+Oda Nobunaga|1534|1582|warlord who began the unification of Japan|azuchi|2
+Toyotomi Hideyoshi|1537|1598|warlord who unified Japan|osaka|2
+Sen no Rikyu|1522|1591|tea master|kyoto|3
+Miyamoto Musashi|1584|1645|swordsman|kumamoto|3
+Piri Reis|1465|1553|admiral and cartographer|istanbul|3
+Ahmad Baba|1556|1627|scholar of Timbuktu|timbuktu|3
+Usman dan Fodio|1754|1817|founder of the Sokoto Caliphate|sokoto|2
+Yermak|1581|1585|Cossack conqueror of Siberia|tobolsk|3|a

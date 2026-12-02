@@ -1,0 +1,110 @@
+# name|from|to|role|place|rank|a   (further coverage by region)
+# Antiquity and the Middle Ages
+Hero of Alexandria|10|70|engineer|alexandria|3
+Libanius|314|393|orator|antioch|3
+Paul the Deacon|720|799|historian of the Lombards|monte_cassino|3
+Rabanus Maurus|780|856|scholar and abbot|fulda|3
+Leo the Mathematician|790|869|scholar|istanbul|3
+Hrotsvitha|935|973|poet and playwright|gandersheim|3
+Peter Lombard|1096|1160|theologian|paris|3
+Saint Sava|1174|1236|founder of the Serbian Church|zica|3
+Hemachandra|1088|1173|scholar|patan|3
+Walther von der Vogelweide|1170|1230|poet|vienna|3
+Wolfram von Eschenbach|1170|1220|poet of Parzival|nuremberg|3
+Jacques de Molay|1243|1314|last grand master of the Templars|paris|3
+Theodore Metochites|1270|1332|statesman and scholar|istanbul|3
+Cola di Rienzo|1313|1354|tribune of Rome|rome|3
+Owain Glyndwr|1359|1415|Welsh prince who rose against England|machynlleth|3
+Tlacaelel|1397|1487|chief adviser of the Aztec rulers|mexico_city|3
+William Caxton|1422|1491|first printer in England|london|3
+# Early modern Europe
+Francisco de Vitoria|1483|1546|theologian, a founder of international law|salamanca|3
+Turgut Reis|1485|1565|admiral|tripoli|3
+Ebussuud Efendi|1490|1574|chief jurist of Suleiman|istanbul|3
+Ivan Fyodorov|1510|1583|first printer of Moscow|moscow|3
+Jan Zamoyski|1542|1605|chancellor and hetman of Poland|zamosc|3
+Don John of Austria|1547|1578|victor of Lepanto|madrid|2
+Shaykh Bahai|1547|1621|scholar and architect|isfahan|3
+Reza Abbasi|1565|1635|painter|isfahan|3
+Mulla Sadra|1572|1640|philosopher|shiraz|3
+Koprulu Mehmed Pasha|1575|1661|grand vizier|istanbul|3
+Count-Duke of Olivares|1587|1645|chief minister of Philip IV|madrid|3
+John Smith|1607|1609|leader of the Jamestown colony|jamestown|3|a
+William Bradford|1620|1657|governor of Plymouth Colony|plymouth_ma|3|a
+John Winthrop|1630|1649|governor of Massachusetts Bay|boston|3|a
+Abel Tasman|1633|1659|navigator who reached Tasmania and New Zealand|batavia|3|a
+Antonio Vieira|1608|1697|Jesuit preacher|salvador|3
+Bartolome Esteban Murillo|1617|1682|painter|seville|3
+Kara Mustafa Pasha|1634|1683|grand vizier who besieged Vienna|istanbul|3
+Robert de La Salle|1667|1687|explorer of the Mississippi|montreal|3|a
+William Penn|1681|1718|founder of Pennsylvania|philadelphia|3|a
+Alexander Menshikov|1673|1729|general and favorite of Peter the Great|st_petersburg|3
+Ibrahim Muteferrika|1674|1745|first Ottoman printer|istanbul|3
+Robert Walpole|1676|1745|first prime minister of Great Britain|london|2
+Feofan Prokopovich|1681|1736|archbishop and adviser of Peter the Great|st_petersburg|3
+Vitus Bering|1704|1741|navigator who charted the strait between Asia and America|st_petersburg|3|a
+Blas de Lezo|1737|1741|admiral who held Cartagena against the English|cartagena_co|3|a
+Marquis of Pombal|1699|1782|chief minister who rebuilt Lisbon|lisbon|2
+James Wolfe|1727|1759|general who took Quebec|london|3
+Josiah Wedgwood|1730|1795|potter and industrialist|stoke|3
+Aleijadinho|1738|1814|sculptor and architect|ouro_preto|3
+Bernardo de Galvez|1765|1786|governor of Louisiana who fought the British|new_orleans|3|a
+Tadeusz Kosciuszko|1746|1817|general of two continents|warsaw|2
+Antonio Canova|1757|1822|sculptor|rome|3
+William Wilberforce|1759|1833|leader of the campaign against the slave trade|london|2
+Jose Bonifacio|1763|1838|statesman of Brazil's independence|rio|3
+Pyotr Bagration|1765|1812|general|st_petersburg|3
+Mikhail Speransky|1772|1839|statesman and reformer|st_petersburg|3
+Andre-Marie Ampere|1775|1836|physicist of electrodynamics|paris|3
+Thomas Stamford Raffles|1819|1824|founder of Singapore|singapore|3|a
+Louis Daguerre|1787|1851|pioneer of photography|paris|3
+Samuel Morse|1791|1872|inventor of the telegraph|new_york|3
+Istvan Szechenyi|1791|1860|reformer, the greatest Hungarian|budapest|3
+Nikolai Lobachevsky|1792|1856|mathematician|kazan|3
+Sam Houston|1793|1863|general who won Texas independence|houston|3
+Leopold von Ranke|1795|1886|historian|berlin|3
+Antonio Jose de Sucre|1795|1830|victor of Ayacucho|quito|3
+Mirza Ghalib|1797|1869|poet|delhi|3
+Brigham Young|1847|1877|leader of the Mormon settlement of Utah|salt_lake|3|a
+Lajos Kossuth|1802|1894|leader of the Hungarian revolution of 1848|budapest|2
+Amir Kabir|1807|1852|reforming chief minister of Iran|tehran|3
+Jefferson Davis|1808|1889|statesman of the South|richmond|3
+Nikolai Gogol|1809|1852|writer|st_petersburg|3
+Samuel Ajayi Crowther|1809|1891|first African bishop of the Anglican Church|lagos|3
+Baron Haussmann|1809|1891|prefect who rebuilt Paris|paris|3
+Franz Liszt|1811|1886|composer and pianist|weimar|3
+Zuo Zongtang|1812|1885|general who won back Xinjiang|lanzhou|3
+Theodor Mommsen|1817|1903|historian of Rome and Nobel laureate|berlin|2
+Sayyid Ahmad Khan|1817|1898|reformer and founder of Aligarh|aligarh|3
+Ivan Turgenev|1818|1883|novelist|moscow|3
+Walt Whitman|1819|1892|poet|new_york|3
+Midhat Pasha|1822|1884|father of the Ottoman constitution|istanbul|3
+Heinrich Schliemann|1870|1890|excavator of Troy|troy|3|a
+Vasil Levski|1837|1873|apostle of Bulgarian freedom|sofia|3
+Ferdinand von Zeppelin|1838|1917|builder of airships|friedrichshafen|3
+Paul Cezanne|1839|1906|painter|aix|3
+Sakamoto Ryoma|1836|1867|reformer who brought the domains together|kyoto|3
+Shibusawa Eiichi|1840|1931|father of Japanese capitalism|tokyo|3
+Antonin Dvorak|1841|1904|composer|prague|3
+Sergei Witte|1849|1915|finance minister who built the Trans-Siberian Railway|st_petersburg|3
+Bal Gangadhar Tilak|1856|1920|nationalist leader|pune|3
+Max Weber|1864|1920|sociologist|heidelberg|3
+Jozef Pilsudski|1867|1935|marshal who restored Poland|warsaw|2
+Frank Lloyd Wright|1867|1959|architect|chicago|3
+Jan Smuts|1870|1950|general and statesman|pretoria|3
+Kim Gu|1876|1949|leader of the Korean independence movement|seoul|3
+Muhammad Iqbal|1877|1938|poet and philosopher|lahore|3
+Raden Ajeng Kartini|1879|1904|advocate of women's education|jepara|3
+Enver Pasha|1881|1922|war minister|istanbul|3
+Hu Shih|1891|1962|scholar of the New Culture movement|beijing|3
+John von Neumann|1930|1957|mathematician|princeton|2|a
+Richard Feynman|1918|1988|physicist|los_angeles|3
+Su Song|1020|1101|astronomer who built the great astronomical clock|kaifeng|3
+Huang Tingjian|1045|1105|poet and calligrapher|kaifeng|3
+Cai Jing|1047|1126|chancellor|kaifeng|3
+Mi Fu|1051|1107|painter and calligrapher|kaifeng|3
+Li Jie|1065|1110|architect, author of the Treatise on Architectural Methods|kaifeng|3
+Frederick Banting|1891|1941|co-discoverer of insulin|toronto|3
+Donald Bradman|1908|2001|cricketer|adelaide|3
+Duke of Sully|1560|1641|chief minister of Henry IV|paris|3
+Vincent de Paul|1581|1660|priest who served the poor|paris|3
