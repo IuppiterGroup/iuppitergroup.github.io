@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isabella of Castile: The Architect of an Empire | luppiter Group</title>
+  <meta name="description" content="An essay arguing that Isabella of Castile belongs among the greatest rulers in history: she united Spain, finished the Reconquista, opened the New World, and laid the foundations of Plus Ultra and the Golden Century.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:     #0a0f1a;
+      --bg-card:     #0f1623;
+      --bg-raised:   #141d2e;
+      --gold:        #c4a44a;
+      --gold-dim:    #8a7135;
+      --gold-light:  #e8c97a;
+      --text:        #d4cfc5;
+      --text-dim:    #8a8880;
+      --text-bright: #f0ece0;
+      --accent-red:  #8b2020;
+      --border:      rgba(196,164,74,0.18);
+      --border-dim:  rgba(196,164,74,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,15,26,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); text-decoration: none; letter-spacing: 0.12em; }
+    .nav-logo span { color: var(--text-dim); font-weight: 400; }
+    .nav-back { font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--text-dim); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+    .paper-hero {
+      overflow: hidden;
+      padding: 120px 24px 64px; text-align: center;
+      max-width: 900px; margin: 0 auto; position: relative;
+    }
+    .paper-hero::before {
+      content: ''; position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(196,164,74,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .paper-label {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: 0.7rem;
+      letter-spacing: 0.28em; color: var(--gold-dim); text-transform: uppercase;
+      border: 1px solid var(--border); padding: 5px 18px; margin-bottom: 28px;
+    }
+    .paper-title {
+      font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700; color: var(--gold-light); line-height: 1.2;
+      letter-spacing: 0.02em; margin-bottom: 16px;
+    }
+    .paper-subtitle {
+      font-family: 'Crimson Text', serif; font-size: 1.25rem;
+      color: var(--text-dim); font-style: italic; margin-bottom: 40px;
+    }
+    .paper-meta {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.1em;
+      color: var(--text-dim); border-top: 1px solid var(--border-dim); padding-top: 24px;
+    }
+    .paper-meta span { color: var(--gold-dim); }
+    .gold-rule {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+    }
+    .paper-wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .abstract-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); padding: 36px 40px;
+      margin-bottom: 60px; position: relative;
+    }
+    .abstract-box::before {
+      content: 'EXECUTIVE SUMMARY'; position: absolute; top: -10px; left: 20px;
+      font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em;
+      background: var(--bg-card); padding: 0 10px; color: var(--gold);
+    }
+    .section-header { margin: 64px 0 28px; }
+    .section-number { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.3em; color: var(--gold-dim); display: block; margin-bottom: 8px; }
+    h2.section-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.04em; line-height: 1.3; border-bottom: 1px solid var(--border-dim); padding-bottom: 12px; }
+    h3.sub-title { font-family: 'Cinzel', serif; font-size: 1.0rem; font-weight: 600; color: var(--gold); margin: 36px 0 14px; letter-spacing: 0.06em; }
+    h4.sub-sub-title { font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600; color: var(--gold-dim); margin: 28px 0 10px; letter-spacing: 0.05em; }
+    p { margin-bottom: 1.3em; color: var(--text); }
+    p strong { color: var(--text-bright); font-weight: 600; }
+    em { color: var(--text-dim); }
+    table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 0.9rem; overflow-x: auto; display: block; }
+    th { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--gold); border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border-dim); color: var(--text); }
+    tr:hover td { background: var(--bg-card); }
+    ul, ol { margin: 0 0 1.3em 1.6em; }
+    li { margin-bottom: 0.5em; color: var(--text); }
+    .references-section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .references-section h2 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold-dim); letter-spacing: 0.15em; margin-bottom: 28px; }
+    .ref-list { list-style: none; counter-reset: ref-counter; margin-left: 0; }
+    .ref-list li { counter-increment: ref-counter; position: relative; padding: 10px 0 10px 42px; border-bottom: 1px solid var(--border-dim); font-size: 0.9rem; line-height: 1.6; color: var(--text-dim); }
+    .ref-list li::before { content: '[' counter(ref-counter) ']'; position: absolute; left: 0; font-family: 'Cinzel', serif; font-size: 0.72rem; color: var(--gold-dim); top: 12px; }
+    .paper-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-dim); }
+    .paper-footer a { color: var(--gold-dim); text-decoration: none; margin: 0 12px; }
+    .paper-footer a:hover { color: var(--gold); }
+    sup { font-size: 0.7em; vertical-align: super; color: var(--gold-dim); }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .paper-hero { padding: 100px 20px 48px; }
+      .paper-wrap { padding: 0 20px 60px; }
+      .abstract-box { padding: 28px 22px; }
+      h2.section-title { font-size: 1.3rem; }
+      table { font-size: 0.78rem; }
+    }
+    .brand-l { font-family: Arial, Helvetica, sans-serif; font-style: normal; letter-spacing: inherit; }
+    .paper-wrap a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .paper-wrap a:hover { color: var(--gold-light); }
+    .toc { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 26px 32px 18px; margin-bottom: 20px; }
+    .toc .toc-label { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 14px; }
+    .toc ol { margin: 0 0 0 1.4em; }
+    .toc li { margin-bottom: 0.35em; font-size: 0.98rem; }
+    .toc a { border-bottom: none; color: var(--text); }
+    .toc a:hover { color: var(--gold-light); }
+    .pull-quote { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; margin: 40px 0; text-align: center; }
+    .pull-quote p { font-family: 'Crimson Text', serif; font-size: 1.4rem; font-style: italic; color: var(--gold-light); line-height: 1.5; margin: 0; }
+    .note-box { background: var(--bg-raised); border-left: 3px solid var(--gold-dim); padding: 20px 26px; margin: 30px 0; }
+    .note-box p { margin: 0; font-size: 0.96rem; color: var(--text); }
+    .note-box p strong { color: var(--gold-light); }
+    .figure { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 22px 22px 16px; margin: 36px 0; }
+    .figure .fig-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; line-height: 1.6; }
+    .figure svg { width: 100%; max-width: 660px; height: auto; display: block; margin: 0 auto; }
+    .figure svg text { font-family: 'Crimson Text', Georgia, serif; }
+    .figure figcaption { font-size: 0.88rem; color: var(--text-dim); margin-top: 12px; line-height: 1.55; }
+    table.dt { display: table; width: 100%; margin-top: 14px; }
+    .table-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-top: 40px; line-height: 1.6; }
+    .table-note { font-size: 0.88rem; color: var(--text-dim); margin-top: -12px; line-height: 1.55; }
+    h2.section-title { scroll-margin-top: 110px; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.per { white-space: nowrap; }
+    td.neg { color: #d9604d; }
+    td.pos { color: var(--gold-light); }
+    .var { font-style: italic; color: var(--text-bright); }
+    .steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 1.1em; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border: 1px solid var(--border); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) {
+      .figure { padding: 14px 10px 10px; margin: 28px -8px; }
+      .toc { padding: 22px 20px 14px; }
+      .pull-quote p { font-size: 1.2rem; }
+      .paper-meta { gap: 14px 24px; }
+      table.dt th, table.dt td { padding: 9px 8px; }
+    }
+    .epigraph { margin: 0 auto 36px; max-width: 620px; }
+    .epigraph .latin { display: block; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; }
+    .epigraph .gloss { display: block; font-style: italic; color: var(--text-dim); font-size: 1.02rem; }
+    .essay p { font-size: 1.12rem; }
+    .essay p.closing { color: var(--text-bright); }
+    .ref-list.plain li::before { content: ''; }
+    .ref-list.plain li { padding-left: 0; }
+
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="brand-l">l</span>UPPITER <span>GROUP</span></a>
+    <a href="../research.html" class="nav-back">&larr; Research</a>
+  </div>
+</nav>
+
+<header class="paper-hero">
+  <div class="paper-label">Essay &middot; History</div>
+  <h1 class="paper-title">Isabella of Castile</h1>
+  <p class="paper-subtitle">The Architect of an Empire</p>
+  <div class="epigraph">
+    <span class="latin">PLVS VLTRA</span>
+    <span class="gloss">Further beyond. &middot; Motto of Charles V, grandson of Isabella</span>
+  </div>
+  <div class="gold-rule"></div>
+  <div class="paper-meta">
+    <div>Author <span>John &amp; <span class="brand-l">l</span>uppiter Group</span></div>
+    <div>Published <span>December 2026</span></div>
+    <div>Reading time <span>6 minutes</span></div>
+  </div>
+</header>
+
+<main class="paper-wrap essay">
+
+<p>Ask most people to name history's greatest rulers and you will hear the same names: Caesar, Augustus, Alexander, Charlemagne, Napoleon. Isabella of Castile rarely makes the list. She should be near the top of it. In a single reign she took a fractured, lawless kingdom and left behind a united Christian Spain, a finished Reconquista, a New World, and the foundations of the greatest empire of the early modern age. Very few rulers in history, man or woman, can claim a record like that. Hers belongs in the top tier.</p>
+
+<nav class="toc" aria-label="Contents">
+  <div class="toc-label">CONTENTS</div>
+  <ol>
+    <li><a href="#s1">A Kingdom in Chaos</a></li>
+    <li><a href="#s2">Restoring Order</a></li>
+    <li><a href="#s3">Finishing the Reconquista</a></li>
+    <li><a href="#s4">1492: Beyond the Edge of the World</a></li>
+    <li><a href="#s5">The Architect of Plus Ultra</a></li>
+    <li><a href="#s6">The Golden Century</a></li>
+    <li><a href="#s7">Why She Outranks Napoleon</a></li>
+    <li><a href="#s8">Her True Peers</a></li>
+    <li><a href="#s9">Conclusion</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <div class="section-header">
+    <span class="section-number">I</span>
+    <h2 class="section-title">A Kingdom in Chaos</h2>
+  </div>
+  <p>The Castile Isabella inherited in 1474 was barely a functioning state. Her half-brother Henry IV had let royal authority collapse. Nobles waged private wars, bandits controlled the roads, and the crown's revenues had been handed away. Her right to the throne itself was contested, and Portugal invaded to back a rival claimant.</p>
+  <p>Isabella did not flinch. She and her husband Ferdinand won the War of the Castilian Succession, breaking the Portuguese at Toro in 1476 and securing the throne by 1479. That same year Ferdinand became king of Aragon. For the first time, the two great crowns of Iberia were joined under one marriage, the core of what would become Spain.</p>
+</section>
+
+<section id="s2">
+  <div class="section-header">
+    <span class="section-number">II</span>
+    <h2 class="section-title">Restoring Order</h2>
+  </div>
+  <p>Victory on the battlefield meant little without order at home, and Isabella set about restoring it with force and purpose. In 1476 she created the Santa Hermandad, a royal police force that cleared the roads of bandits and brought justice back to the countryside. She took back crown lands and revenues the nobility had seized, reformed the royal councils, and staffed them with trained administrators loyal to the crown rather than to the great families.</p>
+  <p>She also understood that a nation needs a shared faith to hold together. The Inquisition, established in 1478, reinforced that religious unity and gave Spain a cohesion and stability that much of Europe would lack in the century of religious wars that followed.</p>
+  <p>Alongside it came reform of the Church itself. With Cardinal Cisneros, Isabella cleaned up a clergy that had grown lax, raised standards of discipline and learning, and backed the founding of the University of Alcalá. Spain entered the sixteenth century with a reformed, vigorous Church a generation before Europe's other Catholic kingdoms reformed theirs.</p>
+</section>
+
+<section id="s3">
+  <div class="section-header">
+    <span class="section-number">III</span>
+    <h2 class="section-title">Finishing the Reconquista</h2>
+  </div>
+  <p>For nearly eight centuries, since the Muslim invasion of 711, Christian Iberia had been fighting to win back its land. Kingdom by kingdom, the frontier had been pushed south. By Isabella's time, one Muslim state remained: the Emirate of Granada.</p>
+  <p>In 1482 the Catholic Monarchs launched the war to finish the job. It was a grinding ten-year campaign of sieges, raids, and mountain fighting, and Isabella was at the heart of it. She organized supply lines, raised money, procured artillery, and rode among the troops in armor. She set up field hospitals for the wounded, an innovation for armies of the day. When the soldiers saw her in camp, they knew the crown was all in.</p>
+  <p>The war also forged a new kind of army. Under commanders like Gonzalo Fernández de Córdoba, the Great Captain, Castilian infantry learned to combine pike, shot, and sword into a disciplined fighting force. That army would grow into the tercios, the most feared infantry in Europe for more than a century.</p>
+  <p>On January 2, 1492, Granada surrendered. The Reconquista, begun at Covadonga in 722, was complete. Isabella and Ferdinand entered the Alhambra, and the cross was raised over the last stronghold of Muslim rule in Western Europe. It was one of the great achievements of Christendom, and it happened on her watch.</p>
+</section>
+
+<section id="s4">
+  <div class="section-header">
+    <span class="section-number">IV</span>
+    <h2 class="section-title">1492: Beyond the Edge of the World</h2>
+  </div>
+  <p>That same year, at the camp of Santa Fe outside Granada, Isabella agreed to back a Genoese navigator whom other courts had turned away. Christopher Columbus sailed in August 1492 and reached the Americas in October.</p>
+  <p>It is hard to overstate what followed. Isabella's decision opened two continents to Spain, and in 1494 the Treaty of Tordesillas secured most of the New World for the Spanish crown. Isabella also insisted that the native peoples of the Indies be treated as her subjects, not as slaves, and in 1500 she ordered those Columbus had sent back to be returned home. In her final will she again commanded that they be treated justly. She saw the New World as a mission of faith and civilization, not mere plunder.</p>
+</section>
+
+<section id="s5">
+  <div class="section-header">
+    <span class="section-number">V</span>
+    <h2 class="section-title">The Architect of Plus Ultra</h2>
+  </div>
+  <p>Isabella also secured Spain's future through marriage diplomacy. She matched her children to the great houses of Europe: Portugal, England, and the Habsburgs. Her daughter Juana married Philip of Habsburg, and their son was Charles V.</p>
+  <p>Charles inherited Castile and the Americas through Isabella, Aragon and its Italian lands through Ferdinand, and the Low Countries and Habsburg Austria through his father, and he was elected Holy Roman Emperor. It was the largest inheritance in European history, and it was built on the foundations his grandmother laid. His motto, Plus Ultra, “further beyond,” was a direct rebuke of the ancient warning carved at the Pillars of Hercules that nothing lay beyond. Spain had gone further beyond. But it was Isabella who first sent it there. Plus Ultra was Charles's motto, but it was her achievement.</p>
+</section>
+
+<section id="s6">
+  <div class="section-header">
+    <span class="section-number">VI</span>
+    <h2 class="section-title">The Golden Century</h2>
+  </div>
+  <p>What followed was the <em>Siglo de Oro</em>, Spain's Golden Century. Spanish power ran from the Philippines to Peru to the Netherlands, and silver from the Americas made Spain the dominant power of Europe. The tercios dominated the battlefields of Europe for more than a century. The School of Salamanca laid groundwork for international law and economics. Cervantes wrote <em>Don Quixote</em>, Lope de Vega transformed the theater, and El Greco and Velázquez produced some of the greatest painting in the Western tradition.</p>
+  <p>None of it happens without Isabella. The unified crown, the reformed Church, the professional army, the New World, and the dynasty that ruled it all were hers.</p>
+</section>
+
+<section id="s7">
+  <div class="section-header">
+    <span class="section-number">VII</span>
+    <h2 class="section-title">Why She Outranks Napoleon</h2>
+  </div>
+  <p>Napoleon is a fair benchmark: a military genius and a gifted administrator. But measure the two by results. Napoleon took a strong, populous France and spent it on wars that ended with his empire dismantled, France occupied, and its borders pushed back to where they started, all within his own lifetime. His most lasting legacy is a legal code.</p>
+  <p>Isabella took a broken kingdom and left it united, ordered, and on the verge of global empire. Her work outlived her by centuries. Judge a leader by what endures, and it is not close.</p>
+</section>
+
+<section id="s8">
+  <div class="section-header">
+    <span class="section-number">VIII</span>
+    <h2 class="section-title">Her True Peers</h2>
+  </div>
+  <p>Napoleon is not the only great name she outranks. Alexander the Great was a brilliant conqueror, but his empire was a campaign, not a state. When he died in 323 BC, his generals carved it up almost at once, and within a generation it was gone. Isabella conquered less ground, but she built something that lasted.</p>
+  <p>The rulers who truly compare with her are founders. Julius Caesar took a Republic torn apart by civil war, restored order, and laid the foundation his heir Augustus turned into an empire that lasted centuries. Genghis Khan united warring tribes into a single people and set them on the path to the largest land empire in history. A handful of Roman emperors, Augustus first among them, belong in that company too.</p>
+  <p>That is the tier where Isabella belongs. Like Caesar, she inherited chaos and left behind a state built to endure. Like Genghis, she forged a nation out of rival kingdoms and launched it outward. Very few rulers in history did both, and fewer still did it in a single reign.</p>
+</section>
+
+<section id="s9">
+  <div class="section-header">
+    <span class="section-number">IX</span>
+    <h2 class="section-title">Conclusion</h2>
+  </div>
+  <p class="closing">Isabella died at Medina del Campo in 1504. In thirty years she had restored order to Castile, united Spain, completed an eight-hundred-year crusade, reformed the Church, built a world-class army, and opened the New World. Every piece of the empire that followed was something she built or set in motion. She is not just one of the greatest women to rule. She is one of the greatest rulers, full stop, and it is long past time she was recognized as such.</p>
+</section>
+
+<div class="references-section">
+<h2>SOURCES</h2>
+<ul class="ref-list plain">
+<li>Prescott, W. H. <em>History of the Reign of Ferdinand and Isabella the Catholic</em>. 1838.</li>
+<li>Liss, P. K. <em>Isabel the Queen: Life and Times</em>. Oxford University Press, 1992.</li>
+<li>Elliott, J. H. <em>Imperial Spain, 1469 to 1716</em>. London: Edward Arnold, 1963.</li>
+<li>Kamen, H. <em>Empire: How Spain Became a World Power, 1492 to 1763</em>. HarperCollins, 2003.</li>
+<li>Isabella I of Castile. Testament and codicil, Medina del Campo, 1504.</li>
+</ul>
+</div>
+
+</main>
+
+<footer class="paper-footer">
+  <div>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../roma.html">Roma</a>
+    <a href="../about.html">About</a>
+  </div>
+  <div style="margin-top:16px;">&copy; 2026 <span class="brand-l">l</span>UPPITER GROUP &middot; CC BY-NC-ND 4.0</div>
+  <div style="margin-top:8px; font-size:0.62rem; color:var(--text-dim);">Independent essay. The views expressed are those of the author.</div>
+</footer>
+
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
