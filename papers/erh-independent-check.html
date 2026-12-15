@@ -38,6 +38,7 @@ th{font-weight:700}
 footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
 a{color:var(--acc)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
 <style>
@@ -58,7 +59,7 @@ a{color:var(--acc)}
 </div></nav>
 <main>
 <h1>The extended Riemann hypothesis: an independent check, and what it settles</h1>
-<p class="by">Research note, December 15, 2026. Prepared with Claude. Concerns the OpenAI preprint "The extended Riemann hypothesis for Dedekind zeta functions" (December 11, 2026) and its Lean formalization.</p>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Concerns the OpenAI preprint "The extended Riemann hypothesis for Dedekind zeta functions" (December 11, 2026) and its Lean formalization.</p>
 <nav><a href="#check">1. Independent check</a><a href="#ledger">2. What it settles</a><a href="#new">3. A recent conditional theorem</a><a href="#hooley">4. Hooley's densities, tested</a><a href="#limits">5. Limits</a><a href="#formal">6. Formal corollaries</a><a href="#repro">7. Reproducing this</a></nav>
 
 <div class="abstract">
@@ -168,7 +169,7 @@ a{color:var(--acc)}
 <li>Then <code>lake env lean Check.lean</code>, <code>lake env lean Corollaries.lean</code>, and <code>lake env leanchecker --fresh OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures</code>.</li>
 <li>Hooley counts: a sieve to \(10^7\), testing \(a^{(p-1)/r}\not\equiv1\) for each prime \(r\mid p-1\). It takes about two minutes in Python.</li>
 </ul>
-<footer>Everything here is conditional on the soundness of the preprint, or equivalently of its formalization; neither has been peer reviewed. Corrections are welcome. A companion <a href="reading-the-erh-proof.html">reader's guide</a> to the preprint explains its mechanisms interactively.</footer>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude.</p>Everything here is conditional on the soundness of the preprint, or equivalently of its formalization; neither has been peer reviewed. Corrections are welcome. A companion <a href="reading-the-erh-proof.html">reader's guide</a> to the preprint explains its mechanisms interactively.</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>

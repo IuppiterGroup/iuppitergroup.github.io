@@ -65,6 +65,7 @@ ol.risk{padding-left:1.3em}ol.risk li{margin:0 0 .8em;max-width:75ch}
 .gl b{display:block;font-size:16px}
 .gl small{color:var(--mut)}
 footer{padding:36px 0 60px;font-size:15px;color:var(--mut)}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -89,6 +90,7 @@ footer{padding:36px 0 60px;font-size:15px;color:var(--mut)}
 <div class="wrap hero">
 <div>
 <h1>Reading OpenAI's proof of the extended Riemann hypothesis</h1>
+<p class="lead" style="font-size:16px;margin:-4px 0 10px;opacity:.9">A reader's guide by <b><span class="brand-l">l</span>uppiter Group LLC</b>, prepared with Claude.</p>
 <p class="lead">A 145-page preprint dated December 11, 2026 claims that every zero of every Dedekind zeta function in the critical strip lies on \(\Re s = \tfrac12\). It does this by moving Bombieri's proof of the Riemann hypothesis for curves over finite fields to the integers. This guide sets out the idea, lets you run the mechanisms, maps the proof, and marks where checking should start.</p>
 <div class="chips"><span>Claimed, not peer-reviewed</span><span>145 pages, credited to "OpenAI"</span><span>Public Lean formalization, 1,081 files</span><span>Depends on 4 companion preprints</span></div>
 <p class="note" style="color:#fff;opacity:.85">The theorem: for every number field \(K\), every zero of \(\zeta_K(s)\) with \(0&lt;\Re s&lt;1\) has \(\Re s=\tfrac12\). \(K=\mathbb Q\) is the Riemann hypothesis. The corollary covers finite-order Hecke L-functions and the zeros and poles of Artin L-functions; it leaves open poles on the line itself.</p>
@@ -443,7 +445,7 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K]
 <p class="note">Page and theorem numbers refer to the December 11, 2026 edition. This guide summarizes; it does not verify the proof.</p>
 </div></section>
 </main>
-<footer><div class="wrap">Reader's guide prepared December 15, 2026 from a full read of the preprint. Corrections welcome.</div></footer>
+<footer><div class="wrap"><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Reader's guide by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude.</p>Prepared December 15, 2026 from a full read of the preprint. Corrections welcome.</div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
