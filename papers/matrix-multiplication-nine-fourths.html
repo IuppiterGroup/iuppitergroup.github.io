@@ -65,7 +65,7 @@ a{color:var(--acc)}
 <div class="abstract">
 <p><b>Summary.</b> OpenAI claims \(\omega=9/4\) over every field, with a matching lower bound for arithmetic circuits. Its Lean development goes further: it states the dual exponent \(\alpha=1/2\) and an exact formula for every rectangular exponent \(\omega(a,b,c)\), which no paper in the release writes out. We derive consequences that none of the papers state.</p>
 <p><b>A closed form.</b> When \(1/a,1/b,1/c\) are the sides of a triangle, \(\omega(a,b,c)=(ab+bc+ca)^2/(4abc)\), which equals \(s/(4Rr)\) for that triangle. Otherwise it is the sum of the two largest of \(a,b,c\).</p>
-<p><b>Lower bounds.</b> By two classical reductions, matrix inversion and the determinant need \(\Omega(N^{9/4})\) nonscalar operations. No lower bound with exponent above 2 was known for either.</p>
+<p><b>Lower bounds.</b> By two classical reductions, matrix inversion and the determinant need \(\Omega(N^{9/4})\) nonscalar operations. No lower bound with exponent above 2 was known for either. For division-free circuits we have machine-checked this in Lean: every achievable determinant exponent is at least \(9/4\).</p>
 <p><b>Exact exponents for algorithms.</b> Eight classical algorithms whose running times are formulas in \(\omega\) and \(\alpha\) get exact exponents. Examples are \(n^{5/2}\) for Zwick's shortest paths, \(m^{18/13}\) for sparse triangle finding, \(n^{25/8}\) for 4-clique detection and \(n^{9/4}\) for linear programming.</p>
 <p><b>Refutations.</b> Strassen's asymptotic rank conjecture and Cohn–Kleinberg–Szegedy–Umans Conjecture 4.7 are false.</p>
 <p id="status-abstract"><b>Formal checks.</b> We compiled OpenAI's Lean proof of the three exact exponents from source: 592 files, no errors. All three theorems depend only on Lean's three standard axioms, and a from-scratch kernel replay passed. The comparator challenge's definitions, copied verbatim, provably agree with the solution's. The closed forms in §2 are machine-checked on top.</p>
@@ -115,7 +115,13 @@ a{color:var(--acc)}
 <li><b>Conclusion.</b> The restricted circuit computes \(\operatorname{adj}M(A,B)=M(A,B)^{-1}\), and hence \(AB\). So \(L(\mathrm{MM}_n)\le3\,L(\det_{3n})\). The same restriction gives \(L(\mathrm{MM}_n)\le L(\mathrm{Inv}_{3n})\). A characteristic polynomial circuit outputs the determinant as its constant term. Padding with an identity block handles \(N\) not divisible by 3.</li>
 </ul>
 <p>Over infinite fields the classical upper bounds put both problems at exponent \(\omega\). So inversion and the determinant have exponent exactly \(9/4\). As far as we know, no lower bound with exponent above 2 was known for either. The new content is entirely in OpenAI's lower bound. The reductions are textbook.</p>
-<p class="fig">For the division-free model of the Lean statement, the same argument works without the restriction step, since there are no divisions. The Baur–Strassen constant then grows from 3 to a small absolute constant, because additions are counted.</p>
+<div class="status" id="detlean"><p style="margin:0 0 .5em"><b>Machine-checked.</b> For the division-free model of OpenAI's Lean statement, the restriction step is not needed, since there are no divisions. We formalized the whole argument in Lean (<code>DetLower.lean</code>, 892 lines) on top of OpenAI's <code>square_exponent</code>. All three theorems depend only on the three standard axioms:</p>
+<ul style="margin:0 0 .5em">
+<li><code>baur_strassen</code>: for any division-free program and any register, some program computes every partial derivative of that register with at most 5 times the operations. Additions are counted.</li>
+<li><code>mm_le_det</code>: a program with a register holding \(\det\) of a generic \(3N\times3N\) matrix yields a formally correct \(N\times N\) matrix multiplication program with at most 5 times its cost.</li>
+<li><code>det_exponent_lower</code>: if determinant programs of cost \(O(N^{\tau+\varepsilon})\) exist for every \(\varepsilon&gt;0\), then \(\tau\ge9/4\).</li>
+</ul>
+<p style="margin:0">The partial derivatives of \(\det\) are identified with the adjugate through Jacobi's formula, adapted from OpenAI's own Lean. The 9/4 itself is OpenAI's theorem.</p></div>
 
 <h2 id="algos">4. Exact exponents of classical algorithms</h2>
 <p>Many algorithms have running times written as formulas in \(\omega\), \(\alpha\) and \(\omega(a,b,c)\). Substituting the claimed exact values gives the following. Each source formula was checked against the original paper, except where marked.</p>
@@ -183,7 +189,7 @@ a{color:var(--acc)}
 <ul>
 <li>Everything here is conditional on OpenAI's claims, which are not peer reviewed. The square lower bound is the most dramatic part. With \(N=n^2\) inputs, \(n^{9/4}=N^{9/8}\). As far as we know, this would be the first general arithmetic circuit lower bound polynomially above the input size for an explicit problem.</li>
 <li>The exact rectangular formula and \(\alpha=1/2\) appear only in the Lean scope document and the Lean files, not in any paper of the release.</li>
-<li>The reductions in §3 are classical, but we have not formalized them.</li>
+<li>The reductions in §3 are machine-checked for division-free circuits only. The version with division gates and nonscalar counting is the paper argument above.</li>
 <li>The exponents in §4 are for specific algorithms. Better algorithms that do not go through these formulas may exist.</li>
 </ul>
 <footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude.</p>Prepared with Claude as a companion to the note on the <a href="erh-independent-check.html">extended Riemann hypothesis</a>. Corrections are welcome.</footer>
