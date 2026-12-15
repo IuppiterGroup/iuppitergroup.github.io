@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERH: an independent check and what it settles · luppiter Group</title>
+<meta name="claude:search" content="A research note on OpenAI's December 2026 proof of the extended Riemann hypothesis for Dedekind zeta functions: an independent build and statement audit of its public Lean formalization, a ledger of classical conditional theorems it makes unconditional sorted by which hypothesis they need, a numerical test of Hooley's Artin densities, and the limits of the method. Reads like a short preprint or seminar note.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>The extended Riemann hypothesis: an independent check, and what it settles</h1>
+<p class="by">Research note, December 15, 2026. Prepared with Claude. Concerns the OpenAI preprint "The extended Riemann hypothesis for Dedekind zeta functions" (December 11, 2026) and its Lean formalization.</p>
+<nav><a href="#check">1. Independent check</a><a href="#ledger">2. What it settles</a><a href="#new">3. A recent conditional theorem</a><a href="#hooley">4. Hooley's densities, tested</a><a href="#limits">5. Limits</a><a href="#formal">6. Formal corollaries</a><a href="#repro">7. Reproducing this</a></nav>
+
+<div class="abstract">
+<p><b>Summary.</b> The preprint's proof has a public Lean 4 formalization. Its import closure is 1,081 files that depend only on Mathlib and Lean core. Its three headline statements (RH, GRH for primitive Dirichlet characters, ERH for every number field) agree, definition for definition, with an independent challenge file. Restated using only Mathlib definitions, they are not vacuous: the formalization constructs the continuation of every \(\zeta_K\).</p>
+<p id="status-abstract"><b>Independent build: passed.</b> We compiled Mathlib and the whole closure from source, 10,007 build jobs, with no errors. All three headline theorems depend only on Lean's three standard axioms. Restatements written with Mathlib definitions alone typecheck against them, and a from-scratch replay of every declaration through the kernel passed. So unless Lean's kernel or toolchain is unsound, the formal proof is complete and its statements say what they claim.</p>
+<p>If the result stands, a long list of conditional theorems becomes unconditional. Since the competing Alpöge–Claude claim covers only Dirichlet L-functions, we sort the list by which claim each item needs. Several famous items need the non-abelian case, which only the OpenAI theorem supplies: Artin's primitive root conjecture (Hooley), Euclidean rings of integers (Weinberger), Euclidean ideal classes (Lenstra), and the class-group generation bound behind "assuming GRH" tables. So does the odd-degree case of a theorem posted in October 2026. Twelve of Hooley's densities, correction factors included, agree with counts up to \(10^7\) to within \(6\cdot10^{-4}\).</p>
+</div>
+
+<h2 id="check">1. Independent check of the formalization</h2>
+<p>The formalization lives in <code>openai/math</code>, under <code>lean/OAI/NumberTheory/ExtendedRiemannHypothesis/</code> (631 files). The repository ships a 40-package lakefile. Tracing imports from the solution module <code>…ExtendedRiemannHypothesis.FormalConjectures</code> shows that its closure has 1,081 modules, and that outside OpenAI's own files it imports only <code>Mathlib</code> (762 distinct modules) and four <code>Lean</code> core modules for tactics. So it can be built in a minimal project: toolchain <code>leanprover/lean4:v4.34.1</code>, Mathlib pinned at <code>d13f23b723b8…</code>, both copied from the repository.</p>
+<h3>Statements</h3>
+<p>The challenge file <code>ComparatorChallenges/ExtendedRiemannHypothesis.lean</code> (adapted from Google DeepMind's Formal Conjectures) fixes three statements, and the solution module states them identically.</p>
+<ul>
+<li><b>RH</b> is Mathlib's <code>RiemannHypothesis</code>.</li>
+<li><b>GRH</b> covers primitive \(\chi\) mod \(q\). The trivial zeros are written out: \(-2(n+1)\) for \(q=1\), \(-2n-1\) for odd \(\chi\), and \(-2n\) for even \(\chi\neq1\). These are the correct sets for primitive characters.</li>
+<li><b>ERH</b> quantifies over every \(Z\) holomorphic on \(\mathbb C\setminus\{1\}\) that agrees with the Dirichlet series <code>NumberField.dedekindZeta K</code> on \(\Re s&gt;1\). By uniqueness of continuation, any such \(Z\) is \(\zeta_K\).</li>
+</ul>
+<p><b>Vacuity.</b> A universally quantified statement of this shape would be empty if no such \(Z\) existed. That is the objection raised against the formalization of the Alpöge–Claude proof. It does not apply here. The central theorem <code>dedekindZeta_criticalLine</code> constructs, for every number field \(K\), an entire \(g\) with \(g(s)=(s-1)\zeta_K(s)\) on \(\Re s&gt;1\), \(g(1)\neq0\), and every zero in \(0&lt;\Re s&lt;1\) on the line.</p>
+<p><b>Architecture.</b> That theorem is one term, <code>critical_line_of_comparison primeTarget hasDigitPrimes arithmeticBound gainLowerBound</code>. Each input has a short statement that matches a piece of the paper:</p>
+<ul>
+<li><code>PrimeTarget</code>: a zero off the line yields, for a Galois field and every prime \(q\), a frequent prime excess in some Frobenius class (Part I).</li>
+<li><code>ArithmeticBound</code>: there exist one pair \(H,J\) such that, under that excess, the gain of every admissible family is bounded (Thm 5.5).</li>
+<li><code>GainLowerBound</code>: for every \(q\ge10^6\) and every \(H,J\), the gain is unbounded (Thm 5.6).</li>
+</ul>
+<p>The quantifiers carry the paper's requirement that the same \(H,J\) serve both bounds.</p>
+<h3>Hygiene</h3>
+<p>A scan of all 1,081 files finds no <code>sorry</code>, no <code>axiom</code> declaration, no <code>native_decide</code>, no <code>implemented_by</code> or <code>@[extern]</code>, and no option that skips kernel checking. There is one <code>opaque</code> definition, which carries a value and adds no assumption.</p>
+<h3>Build</h3>
+<div class="status" id="buildstatus">
+<p style="margin:0 0 .5em"><b>Passed.</b> On December 15, 2026 we compiled Mathlib at the pinned commit and the 1,081-file closure from source on a Windows 10 machine: 10,007 build jobs in 3 h 24 min, with no errors. Lean's kernel checks each declaration as it is added. The only warnings are the three <code>sorry</code>s in the challenge file, which is the statement template and is meant to contain them; the solution module has none.</p>
+<p style="margin:0 0 .5em"><b>Axioms.</b> <code>#print axioms</code> reports exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> for <code>riemannHypothesis</code>, <code>generalized_riemann_hypothesis</code>, <code>extended_riemann_hypothesis</code>, and the existence theorems <code>exists_heckeLFunction</code> and <code>exists_artinLFunction</code>. These are the standard axioms of classical mathematics in Lean, the same ones Mathlib's own theorems use.</p>
+<p style="margin:0 0 .5em"><b>Restatements.</b> A separate file states four results using Mathlib definitions only and closes each with OpenAI's theorems. All four typecheck:</p>
+<ol style="margin:0 0 .5em">
+<li>Mathlib's <code>RiemannHypothesis</code>.</li>
+<li>ERH with Mathlib's <code>NumberField.dedekindZeta</code>, which Mathlib defines as \(\sum_n a_n n^{-s}\) with \(a_n\) the number of ideals of norm \(n\).</li>
+<li>Non-vacuity: for every \(K\), an entire \(g\) equal to \((s-1)\zeta_K(s)\) on \(\Re s&gt;1\), with every zero in the strip on the line.</li>
+<li>GRH, with the trivial zeros written out by hand rather than taken from OpenAI's definition.</li>
+</ol>
+<p style="margin:0" id="replayline"><b>Kernel replay: passed.</b> <code>leanchecker --fresh</code>, which ships with the toolchain, re-checked every declaration in the closure, Mathlib included, starting from an empty environment. It finished in 54 minutes with no errors. This rules out any declaration having reached the environment without passing the kernel.</p>
+</div>
+<p class="fig">What this does not cover: independent kernels such as nanoda or lean4lean, and the official Lean FRO Comparator, which needs the Linux sandbox <code>landrun</code>. The repository's own catalog marks the review "unchecked". A formal proof also says nothing about whether the paper's prose argument is easy to follow; the companion <a href="reading-the-erh-proof.html">reader's guide</a> addresses that.</p>
+
+<h2 id="ledger">2. What it settles, by hypothesis</h2>
+<p>Two claims are in play: the OpenAI theorem (ERH for every number field, and zeros of finite-order Hecke and Artin L-functions on the line) and the Alpöge–Claude GRH for Dirichlet L-functions. A Dedekind zeta function of an <em>abelian</em> field factors into Dirichlet L-functions. Kummer fields \(\mathbb Q(\zeta_k,a^{1/k})\), and general number fields, do not. The tags below say what each classical proof actually uses.</p>
+<p class="fig"><span class="tag rh">RH</span> \(\zeta\) only. <span class="tag dg">Dirichlet</span> Dirichlet GRH suffices, so either claim does. <span class="tag t11">Non-abelian</span> needs ERH for non-abelian fields, so only the OpenAI theorem.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Result</th><th>Statement</th><th>Needs</th><th>Caveat</th></tr></thead>
+<tbody>
+<tr><td>Artin's conjecture (Hooley 1967)</td><td>For \(a\neq-1\), not a square: primes with \(a\) as primitive root have density \(\delta(a)=A(h)\,c(a)\) (§4); \(A=0.3739558\ldots\)</td><td><span class="tag t11">Non-abelian</span></td><td>No base was previously known to have infinitely many such primes</td></tr>
+<tr><td>Euclidean rings (Weinberger 1973)</td><td>\(\mathcal O_K\) a PID with infinitely many units \(\Rightarrow\) \(\mathcal O_K\) Euclidean</td><td><span class="tag t11">Non-abelian</span></td><td>Unit rank 0 excluded; the Euclidean function is not the norm</td></tr>
+<tr><td>Euclidean ideal classes (Lenstra 1977)</td><td>Cyclic class group, infinitely many units: a class is Euclidean iff it generates</td><td><span class="tag t11">Non-abelian</span></td><td>Necessity was unconditional</td></tr>
+<tr><td>Class group generators (Bach 1990; Grenié–Molteni 2018)</td><td>\(\mathrm{Cl}_K\) is generated by primes of norm \(\le 4.01\log^2|d_K|\)</td><td><span class="tag t11">Non-abelian</span></td><td>PARI/Magma/LMFDB "GRH" data are covered if the software used at least this bound; LMFDB does not say per field</td></tr>
+<tr><td>Effective Chebotarev (Lagarias–Odlyzko; LMO)</td><td>Error \(O(x^{1/2}\log(d_Lx^{n_L}))\); least prime in a class \(\ll(\log d_L)^2\)</td><td><span class="tag t11">Non-abelian</span></td><td>Explicit constants per Bach–Sorenson, Grenié–Molteni</td></tr>
+<tr><td>Serre: elliptic curves mod \(p\)</td><td>Cyclicity density of \(E(\mathbb F_p)\); effective Chebotarev bounds via division fields</td><td><span class="tag t11">Non-abelian</span></td><td>Lang–Trotter asymptotics remain open</td></tr>
+<tr><td>Euler's idoneal numbers (Weinberger 1973)</td><td>The 65 known idoneal numbers are all of them</td><td><span class="tag dg">Dirichlet</span></td><td>Unconditionally, at most two more were possible</td></tr>
+<tr><td>Norm-Euclidean cyclic fields (McGown; Lezowski–McGown)</td><td>Cubic: exactly the 13 fields of conductor 7, 9, 13, 19, 31, 37, 43, 61, 67, 103, 109, 127, 157. Quintic: \(11,31,41\). Septic: \(29,43\)</td><td><span class="tag dg">Dirichlet</span></td><td>Prime degrees 11–89 have only candidate lists, even under GRH</td></tr>
+<tr><td>Class groups of small exponent (Elsenhans–Klüners–Nicolae)</td><td>Complete list of imaginary quadratic fields with exponent dividing 8</td><td><span class="tag dg">Dirichlet</span></td><td>Needs only "no Siegel zeros"</td></tr>
+<tr><td>Grosswald's conjecture (McGown–Treviño–Trudgian)</td><td>Least primitive root \(g(p)&lt;\sqrt p-2\) for all \(p&gt;409\)</td><td><span class="tag dg">Dirichlet</span></td><td>Closes the unconditional gap \(\approx(2.5\cdot10^{15},10^{56})\)</td></tr>
+<tr><td>Least non-residue (Lamzouri–Li–Soundararajan)</td><td>Below \((\log q)^2\) for primes \(q\ge5\); least prime in a progression \(\le(\varphi(q)\log q)^2\)</td><td><span class="tag dg">Dirichlet</span></td><td></td></tr>
+<tr><td>Miller's test (Miller 1976; Bach 1990)</td><td>Bases below \(2\log^2 n\) decide primality deterministically</td><td><span class="tag dg">Dirichlet</span></td><td>AKS was already unconditional</td></tr>
+<tr><td>Robin 1984; Lagarias 2002</td><td>\(\sigma(n)&lt;e^\gamma n\log\log n\) for all \(n&gt;5040\); \(\sigma(n)\le H_n+e^{H_n}\log H_n\)</td><td><span class="tag rh">RH</span></td><td>These are equivalent to RH</td></tr>
+<tr><td>Primes between cubes (Caldwell–Cheng 2005)</td><td>A prime lies between \(n^3\) and \((n+1)^3\) for every \(n\); Mills' constant \(1.3063778838\ldots\) is determined</td><td><span class="tag rh">RH</span></td><td>The published 6,850 digits also rest on probable primes</td></tr>
+</tbody></table>
+</div>
+<p><b>Not settled.</b> Nothing that needs GRH for modular or automorphic L-functions (Ono–Soundararajan on \(x^2+y^2+10z^2\), Mestre–Brumer rank bounds, BSD-type statements). Nothing about infinite-order Hecke characters, or Artin's holomorphy conjecture. Nothing that needs linear independence of zeros (Rubinstein–Sarnak bias). Not twin primes or Goldbach.</p>
+<p class="fig">Statements and hypotheses were checked against the papers or their abstracts where accessible: Moree's survey for Hooley and Lenstra; Lezowski–McGown, McGown–Treviño–Trudgian, Lamzouri–Li–Soundararajan, Caldwell–Cheng and Grenié–Molteni in full text. Weinberger, Hooley, Bach 1990, Robin and Lagarias were checked through secondary sources only.</p>
+
+<h2 id="new">3. A recent conditional theorem whose odd case only the OpenAI result reaches</h2>
+<p>Adajar, McGown, Pollack and Treviño (arXiv:2610.25793, October 2026) prove that for each \(d\ge2\) only finitely many pure orders \(\mathbb Z[m^{1/d}]\) are generalized Euclidean. Their even-\(d\) case is unconditional. Their odd case assumes GRH, and the paper uses it only through Serre's conditional Chebotarev bound for the splitting field \(\mathbb Q(m^{1/p},\zeta_p)\), \(p\) the least prime dividing \(d\). That bound needs RH for \(\zeta\) of this non-abelian field, which Theorem 1.1 provides and a Dirichlet GRH does not. So, if Theorem 1.1 stands, the odd-degree case is unconditional, which the even case already was. The result remains ineffective, and no computation is left to run.</p>
+
+<h2 id="hooley">4. Hooley's densities, tested to \(10^7\)</h2>
+<p>For \(a=\pm a_0^{h}\) with \(h\) maximal and \(d=\operatorname{disc}\mathbb Q(\sqrt a)\), Hooley's density is \(A(h)\) times a correction when \(d\equiv1\pmod 4\), where</p>
+<p>\[A(h)=\prod_{q\nmid h}\Big(1-\tfrac1{q(q-1)}\Big)\prod_{q\mid h}\Big(1-\tfrac1{q-1}\Big),\qquad c(a)=1-\mu(|d|)\prod_{q\mid d,\,q\mid h}\tfrac1{q-2}\prod_{q\mid d,\,q\nmid h}\tfrac1{q^2-q-1}.\]</p>
+<p>We counted, among all 664,579 primes \(p\le10^7\), those for which \(a\) generates \((\mathbb Z/p)^\times\).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>\(a\)</th><th>Case</th><th>Predicted</th><th>Observed</th><th>Difference</th></tr></thead><tbody id="ht"></tbody></table></div>
+<p class="fig">Every correction type appears: \(d\equiv1\pmod4\) with \(\mu=-1\) (5, 13, −3), with \(\mu=+1\) (21), and perfect powers (\(8=2^3\), \(32=2^5\)). Agreement is within \(6\cdot10^{-4}\) in all twelve cases. This checks the formula's arithmetic and is not evidence for ERH.</p>
+
+<h2 id="limits">5. Limits of the method</h2>
+<p>The explicit formula and the Gaussian smoothing in Part I of the preprint apply to any Euler product with a nonnegative prime weight. The restriction is in Part III. At each counted prime, the argument needs a ring congruence, a Frobenius \(h(z)^p\equiv z\) modulo the prime on all of \(\mathcal O_K\). That exists only when the prime weighting comes from a finite Galois group. So the method reaches exactly the factors of Dedekind zeta functions.</p>
+<ul>
+<li><b>Infinite-order Hecke characters are blocked</b>, because their weights are archimedean angles tied to no congruence.</li>
+<li><b>Modular forms are blocked</b>, and their function-field analogue (RH for \(H^2\) of a surface) is beyond Bombieri–Stepanov.</li>
+<li><b>Artin holomorphy is blocked.</b></li>
+<li><b>No explicit zero-density or zero-free constants come out</b>: the argument is non-constructive in four places.</li>
+</ul>
+<p><b>A sanity check the proof passes.</b> Epstein zeta functions of binary forms of class number above one have nonnegative coefficients and a functional equation, and are combinations of Hecke L-functions that each satisfy RH. Yet they have zeros off the line, so a valid proof must fail for them. It does, at the first step: the explicit formula needs an Euler product.</p>
+<p><b>Where the weight comes from.</b> The coefficients of Dwork's \(\exp(\pi(Z-Z^p))\), \(\pi^{p-1}=-p\), have \(p\)-adic order at least \(n(p-1)/p^2\). That is exactly the paper's \(d_p\), and the slope is sharp. We checked this numerically for \(p\le11\) up to degree 500–1,600.</p>
+
+<h2 id="formal">6. Formal corollaries</h2>
+<div class="status" id="corstatus">
+<p style="margin:0 0 .5em"><b>Compiled.</b> Four corollaries, written on top of the formalization in <code>Corollaries.lean</code>, each depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>:</p>
+<ul style="margin:0 0 .5em">
+<li><code>riemannZeta_ne_zero_of_half_lt_re</code>: \(\zeta(s)\neq0\) for \(\Re s&gt;\tfrac12\). It combines Mathlib's \(\Re s\ge1\) result with RH.</li>
+<li><code>LFunction_ne_zero_of_half_lt_re</code>: \(L(s,\chi)\neq0\) for \(\Re s&gt;\tfrac12\) and every primitive \(\chi\). The point \(s=1\) is handled separately: primitivity of \(\chi=1\) forces \(q=1\), where \(L=\zeta\) and \(\zeta(1)\neq0\) in Mathlib's convention.</li>
+<li><code>no_siegel_zero</code>: no primitive Dirichlet L-function vanishes at a real \(\sigma&gt;\tfrac12\). So there are no Landau–Siegel zeros.</li>
+<li><code>dedekindZeta_no_real_zero</code>: no continuation of any \(\zeta_K\) vanishes at real \(\sigma\in(\tfrac12,1)\).</li>
+</ul>
+<p style="margin:0">Logically they are immediate. Their value is that each is now a checked theorem in Mathlib's own language, ready to be used downstream.</p>
+</div>
+
+<h2 id="repro">7. Reproducing this</h2>
+<ul>
+<li>Sparse-checkout <code>openai/math</code> at the commit of December 15, 2026, then trace imports from <code>OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean</code>.</li>
+<li>Copy the 1,081 files into a project whose lakefile requires only <code>mathlib @ d13f23b723b8a846827a245b89c10fc7d3f11612</code>, with toolchain <code>v4.34.1</code> and <code>autoImplicit</code> off.</li>
+<li>Run <code>lake build OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures</code>. <code>lake exe cache get</code> first downloads prebuilt Mathlib; we compiled it from source instead, which took 3 h 24 min in all.</li>
+<li>Then <code>lake env lean Check.lean</code>, <code>lake env lean Corollaries.lean</code>, and <code>lake env leanchecker --fresh OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures</code>.</li>
+<li>Hooley counts: a sieve to \(10^7\), testing \(a^{(p-1)/r}\not\equiv1\) for each prime \(r\mid p-1\). It takes about two minutes in Python.</li>
+</ul>
+<footer>Everything here is conditional on the soundness of the preprint, or equivalently of its formalization; neither has been peer reviewed. Corrections are welcome. A companion <a href="reading-the-erh-proof.html">reader's guide</a> to the preprint explains its mechanisms interactively.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const H=[['2','plain',0.37396,0.37391],['3','plain',0.37396,0.37411],['5','d≡1, μ=−1',0.39364,0.39394],['6','plain',0.37396,0.37391],['7','plain',0.37396,0.37427],['10','plain',0.37396,0.37449],['13','d≡1, μ=−1',0.37637,0.37647],['21','d≡1, μ=+1',0.37213,0.37213],['−2','plain',0.37396,0.37431],['−3','d≡1, μ=−1',0.44875,0.44894],['8','h = 3',0.22437,0.22429],['32','h = 5',0.29523,0.29524]];
+document.getElementById('ht').innerHTML=H.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toFixed(5)}</td><td>${r[3].toFixed(5)}</td><td>${(r[3]-r[2]>=0?'+':'−')+Math.abs(r[3]-r[2]).toFixed(5)}</td></tr>`).join('');
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+}
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>

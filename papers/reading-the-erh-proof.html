@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the ERH proof · luppiter Group</title>
+<meta name="claude:search" content="An interactive reader's guide to a 145-page preprint claiming the extended Riemann hypothesis for Dedekind zeta functions. Readers run small live versions of the proof's mechanisms (a Vandermonde determinant divisible at every prime, a rank table, a convex-hull tensor functional, coefficient isolation by slope), follow a map of how the proof's parts connect, and look up its new vocabulary. Similar to an annotated study guide or a seminar handout with working examples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--ink:light-dark(#14161c,#e8eaf0);--mut:light-dark(#525866,#a4aab8);--cob:light-dark(#2340d0,#8ea0ff);--field:light-dark(#2340d0,#1a2466);--tint:light-dark(#eef1ff,#181d33);--acc:light-dark(#d9380f,#ff7d55);--line:light-dark(#d8dbe4,#2b303d);--card:light-dark(#ffffff,#161924)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--cob)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--field);color:#fff;padding:40px 0 44px}
+header a{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:3px 12px;font-size:14px}
+.card{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.card h3{margin-bottom:.2em}
+.note{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--tint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--cob)}
+select,input[type=search]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--cob);background:var(--card);color:var(--cob);cursor:pointer}
+button[aria-pressed=true]{background:var(--cob);color:var(--card)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.bars{display:grid;gap:4px;margin:12px 0}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}
+.track{position:relative;height:16px;background:var(--tint);border-radius:4px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.track .act{border:2px solid var(--cob);background:transparent}
+.track .cer{background:var(--cob)}
+.num{font-variant-numeric:tabular-nums}
+.out{font-size:15px;background:var(--tint);border-radius:8px;padding:10px 12px;margin-top:8px}
+.out b{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3vw,34px);color:var(--acc);line-height:1.1}
+svg{display:block;max-width:100%;height:auto}
+figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px;max-width:70ch}
+ol.risk{padding-left:1.3em}ol.risk li{margin:0 0 .8em;max-width:75ch}
+.pg{font-weight:700;color:var(--acc)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.gl div{border-top:3px solid var(--cob);padding-top:8px}
+.gl b{display:block;font-size:16px}
+.gl small{color:var(--mut)}
+footer{padding:36px 0 60px;font-size:15px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<header>
+<div class="wrap hero">
+<div>
+<h1>Reading OpenAI's proof of the extended Riemann hypothesis</h1>
+<p class="lead">A 145-page preprint dated December 11, 2026 claims that every zero of every Dedekind zeta function in the critical strip lies on \(\Re s = \tfrac12\). It does this by moving Bombieri's proof of the Riemann hypothesis for curves over finite fields to the integers. This guide sets out the idea, lets you run the mechanisms, maps the proof, and marks where checking should start.</p>
+<div class="chips"><span>Claimed, not peer-reviewed</span><span>145 pages, credited to "OpenAI"</span><span>Public Lean formalization, 1,081 files</span><span>Depends on 4 companion preprints</span></div>
+<p class="note" style="color:#fff;opacity:.85">The theorem: for every number field \(K\), every zero of \(\zeta_K(s)\) with \(0&lt;\Re s&lt;1\) has \(\Re s=\tfrac12\). \(K=\mathbb Q\) is the Riemann hypothesis. The corollary covers finite-order Hecke L-functions and the zeros and poles of Artin L-functions; it leaves open poles on the line itself.</p>
+</div>
+<div class="card" id="vd">
+<h3>One integer that vanishes at every prime</h3>
+<p class="note">The integer analogue of a polynomial vanishing at every point of \(\mathbb F_Q\) (paper §§1.2, 2.1).</p>
+<label for="vdM">Take the integers 0, 1, …, M with M = <span id="vdMv" class="num">24</span></label>
+<input id="vdM" type="range" min="4" max="60" value="24">
+<div class="bars" id="vdBars" aria-live="polite"></div>
+<p class="note">Filled bar: the exponent of \(p\) that the column operations certify, \(\sum_{j\le M}\lfloor j/p\rfloor\). Outline: the true exponent of \(p\) in \(n\).</p>
+<div class="out num" id="vdOut"></div>
+</div>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections">
+<a href="#idea">The idea</a><a href="#mult">Multiplicity</a><a href="#rank">Rank</a><a href="#plane">The plane</a><a href="#slope">Slopes</a><a href="#map">Proof map</a><a href="#params">Parameters</a><a href="#words">Vocabulary</a><a href="#check">Check first</a><a href="#comp">Companions</a><a href="#conseq">If true</a><a href="#next">What next</a><a href="#lean">Lean</a><a href="#src">Sources</a>
+</nav>
+<main>
+<section id="idea"><div class="wrap">
+<h2>The idea: Bombieri's proof, with primes in place of points</h2>
+<div class="two">
+<div>
+<p>Stepanov and Bombieri bound the number \(N\) of rational points on a curve over \(\mathbb F_Q\) by building a nonzero function that vanishes to order \(r\) at every point and has poles of total degree at most \(D\). Zeros and poles have equal degree, so \(rN\le D\). Frobenius does two jobs: \(v(P)^Q=v(P)\) forces the vanishing, and \(r\)-th powers are additive in characteristic \(p\), which gives multiplicity at no cost.</p>
+<p>Over \(\mathbb Z\) the paper counts primes with weight \(d_p\log p\), \(d_p=(p-1)/p^2\). The auxiliary function becomes an integer, then a tensor. "Zeros equal poles" becomes the product formula \(\log|n|=\sum_p v_p(n)\log p\). The two jobs of Frobenius go to different primes: Fermat's \(z^p\equiv z \pmod p\) at each counted prime, and \(b^m\equiv b\pmod q\) at one fixed auxiliary prime \(q\), with \(m\) a power of \(q\).</p>
+<p>A zero off the line makes slightly too many primes in certain dilated sets. If each such prime can be counted \(m\) times without the size bound growing, the excess outruns the bound. The 145 pages make "counted \(m\) times" and "without growing" precise.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Role</th><th>Curve over \(\mathbb F_Q\)</th><th>Integers (this paper)</th></tr></thead>
+<tbody>
+<tr><td>What is counted</td><td>Rational points \(P\ne P_\infty\)</td><td>Primes, weight \(d_p\log p\)</td></tr>
+<tr><td>Local vanishing</td><td>\(v(P)^Q=v(P)\)</td><td>\(z^p\equiv z\pmod p\)</td></tr>
+<tr><td>Free high power</td><td>\(f=(\sum u_i v_i^{r})^{r}\)</td><td>\(b^m\equiv b\pmod q\) for a base-\(q\) digit</td></tr>
+<tr><td>Multiplicity</td><td>\(\ge r=\sqrt Q\) at each point</td><td>\(m\asymp X^{1/2-\delta}\) "tags" at each prime</td></tr>
+<tr><td>Degree identity</td><td>Zeros = poles</td><td>Adelic product formula for tensor functionals</td></tr>
+<tr><td>Global bound</td><td>Poles \(\le ar+bQ\)</td><td>Log size \(\le m\log q+o(\log m)\) per power</td></tr>
+<tr><td>Must not vanish</td><td>\(f\ne0\)</td><td>Excess per output \(e(T)\ge c_0A-o(A)\)</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
+<section id="mult" class="alt"><div class="wrap">
+<h2>Why multiplicity decides it, and why no computer can watch it happen</h2>
+<div class="two">
+<div>
+<p>Compare the curve case with the prime case (paper (1.9)–(1.10)). For points, write \(N+1=Q+\Delta\) with \(r=\sqrt Q\). For primes, suppose the weighted count over a set of log-length \(\log q\) is \(\log q+\varepsilon\), counted with multiplicity \(m\), against a height of \(q^{m+A}\):</p>
+<p>\[ r(Q+\Delta)\le rQ+(2g+1)Q \iff \Delta\le(2g+1)\sqrt Q, \]
+\[ m(\log q+\varepsilon)\le(m+A)\log q \iff \varepsilon\le \frac{A\log q}{m}. \]</p>
+<p>The main terms cancel. An off-line zero gives \(\varepsilon\ge m^{-1+\xi}\) (Lemma 3.3), and the paper takes \(A=\lfloor\sqrt{\log m}\rfloor\). So the contradiction needs \(m^{\xi}>\sqrt{\log m}\,\log q\), with \(\xi=\delta/1000\). The panel solves for the first \(m\) where that holds.</p>
+</div>
+<div class="card">
+<label for="dl">How far the zero sits from the line sets \(\delta\): δ = <span id="dlv" class="num"></span></label>
+<input id="dl" type="range" min="1" max="200" value="10">
+<label for="qq">Auxiliary prime q</label>
+<select id="qq"><option>101</option><option selected>1009</option><option>10007</option><option>1000003</option></select>
+<div class="out num" id="mOut"></div>
+<svg id="mChart" viewBox="0 0 520 220" role="img" aria-label="The two sides of the inequality as functions of log m; they cross only at astronomically large m"></svg>
+<p class="note">Curves: \(\xi\log m\) (the excess side, accent) and \(\log(\sqrt{\log m}\,\log q)\) (the cost of the extra digits). They cross where the argument starts to work.</p>
+</div>
+</div>
+</div></section>
+
+<section id="rank"><div class="wrap">
+<h2>A rank increase plays the role of \(f\ne0\)</h2>
+<div class="two">
+<div>
+<p>Bombieri also needs his function to be nonzero. The paper's stand-in is an increase in rank when exact values replace residues. Write \(y=u+q^m v\) with \(0\le u&lt;q^m\) and \(0\le v&lt;q\), and let \(b\) be an independent digit. Each row is a triple \((u,v,b)\), labelled by some functions of it. The rank of the label matrix is the number of distinct label tuples (paper (2.5)).</p>
+<p>If the auxiliary residue is \(c=v\), then \(u,c\) already determine \(y\), and appending \(y\) adds nothing. If it is only \(c=(v-b)\bmod q\), every \(v\) remains possible, so appending \(y\) multiplies the rank by \(q\). That factor of \(q\) is the analogue of nonvanishing. The rest of the construction exists to keep it alive while forcing multiplicity \(m\).</p>
+</div>
+<div class="card">
+<div class="row"><label for="rq">q =</label><select id="rq"><option>2</option><option selected>3</option><option>5</option><option>7</option></select>
+<button id="rA" aria-pressed="true">c = v</button><button id="rB" aria-pressed="false">c = (v − b) mod q</button></div>
+<table class="num"><thead><tr><th>Label</th><th>Distinct rows</th><th>As a power of q</th></tr></thead><tbody id="rT"></tbody></table>
+<div class="out" id="rOut"></div>
+<p class="note">Computed live over all \(q^3\) triples, with \(m=1\).</p>
+</div>
+</div>
+</div></section>
+
+<section id="plane" class="alt"><div class="wrap">
+<h2>Tensors whose indices sit at points in the plane</h2>
+<div class="two">
+<div>
+<p>A sum \(y=w+z\) cannot be told apart from the pair \((w,z)\) if both labels sit in one column. So the paper places each tensor factor at a point of an auxiliary plane, and allows only linear maps that act separately at each point ("arithmetic tensor geometry"). Rank is replaced by \(H\), the geometric tensor functional from Strassen's asymptotic spectrum, as developed in the companion paper on Euclidean geometry in that spectrum. \(H\) cannot increase under restriction, adds over tensor products, scales linearly with distance, and equals \(\log\operatorname{rank}\) for a matrix whose two indices are one unit apart.</p>
+<p>For one \(q\)-valued index copied to several points, \(H=\log q\times\) half the perimeter of their convex hull, with a segment counted twice. Drag the points to see it.</p>
+<p><b>Matrix multiplication in one line.</b> Put the two inputs and the output at the corners of a unit equilateral triangle. For \(s\times s\) matrices, the indices \(i\) and \(k\) are each shared by two corners, contributing 1 each, and \(j\) by the two inputs, contributing 1, so \(H=3\log s\). Coordinatewise multiplication of \(R\)-tuples shares one index at all three corners, giving \(H=\tfrac32\log R\). Monotonicity under restriction gives \(3\log s\le\tfrac32\log R\), so \(R\ge s^2\).</p>
+</div>
+<div class="card">
+<div class="row"><button data-pre="0">Two points</button><button data-pre="1">Third on the segment</button><button data-pre="2">Equilateral triangle</button><button data-pre="3">Unit square</button></div>
+<svg id="hull" viewBox="0 0 420 300" role="img" aria-label="Draggable points and their convex hull; the readout gives half the hull's perimeter, the value of H in units of log q" style="touch-action:none;cursor:grab"></svg>
+<div class="out num" id="hOut"></div>
+</div>
+</div>
+</div></section>
+
+<section id="slope"><div class="wrap">
+<h2>Separating factors by slope</h2>
+<div class="two">
+<div>
+<p>To get multiplicity \(m\) at a prime \(p\), every way of splitting a product's "momentum" between its factors must leave each factor holding about its share (paper §2.7). The polynomial version: for \(F(X)=1+pX+X^2\), the coefficient \([X^2]F(X)^2=1+p^2+1\) is not divisible by \(p^2\), because the splittings \(0+2\) and \(2+0\) contribute units.</p>
+<p>Replace \(X\) by \(XY\) in the first copy. A term from \(X^jY^j\) times \(X^k\) lands at exponent \((j+k,\,j)\), with slope \(j/(j+k)\). Slope \(\tfrac12\) forces \(j=k\), so \([X^2Y]\,F(XY)F(X)=p^2\): one factor of \(p\) from each copy. In the tensor construction, directions come from permuting labels (§16), and the "filtered power" keeps only products whose slopes force each of the \(m\) factors to carry nearly \(1/m\) of the momentum (§17).</p>
+</div>
+<figure>
+<svg viewBox="0 0 440 280" role="img" aria-label="Monomials of F(XY)F(X) plotted by X-degree and Y-degree; the slope one-half line picks out the p squared term">
+<g stroke="currentColor" fill="none" stroke-width="1.2" opacity=".55">
+<line x1="50" y1="230" x2="420" y2="230"/><line x1="50" y1="230" x2="50" y2="30"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="400" y="255">deg X</text><text x="24" y="40">deg Y</text>
+<text x="50" y="250">0</text><text x="130" y="250">1</text><text x="210" y="250">2</text><text x="290" y="250">3</text><text x="370" y="250">4</text>
+<text x="38" y="234">0</text><text x="38" y="164">1</text><text x="38" y="94">2</text>
+</g>
+<line x1="50" y1="230" x2="400" y2="55" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="330" y="70" font-size="13" fill="var(--acc)">slope ½</text>
+<rect x="190" y="60" width="40" height="190" rx="6" fill="var(--cob)" opacity=".1"/>
+<g font-size="13" text-anchor="middle">
+<g fill="currentColor"><circle cx="50" cy="230" r="5"/><circle cx="130" cy="230" r="5"/><circle cx="210" cy="230" r="5"/><circle cx="130" cy="160" r="5"/><circle cx="290" cy="160" r="5"/><circle cx="210" cy="90" r="5"/><circle cx="290" cy="90" r="5"/><circle cx="370" cy="90" r="5"/></g>
+<circle cx="210" cy="160" r="7" fill="var(--acc)"/>
+<g fill="currentColor"><text x="62" y="220">1</text><text x="142" y="220">p</text><text x="224" y="220">1</text><text x="118" y="150">p</text><text x="304" y="150">p</text><text x="222" y="80">1</text><text x="302" y="80">p</text><text x="382" y="80">1</text></g>
+<text x="232" y="152" fill="var(--acc)" font-weight="700">p²</text>
+</g>
+</svg>
+<figcaption>Each dot is a term of \(F(XY)F(X)\), labelled by its coefficient. The shaded column is \(X^2\): coefficients \(1,p^2,1\). Only the term on the slope-½ line is divisible by \(p^2\).</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section id="map" class="alt"><div class="wrap">
+<h2>How the 20 sections fit together</h2>
+<p>Two bounds on one quantity, the excess per output \(e(T)=\big(J(T^+)-H(T)-B_{\rm low}\big)/n\). The prime count enters in exactly one place (§12, stage 1). The lower bound uses no primes at all.</p>
+<figure>
+<svg viewBox="0 0 960 400" role="img" aria-label="Proof map: an off-line zero gives a prime excess, which with the product formula and the pressure toolkit gives the upper bound; the digit circuits give the lower bound; the two bounds contradict as A grows">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="var(--card)" stroke="currentColor" stroke-width="1.3">
+<rect x="20" y="30" width="200" height="56" rx="8"/>
+<rect x="20" y="170" width="200" height="66" rx="8"/>
+<rect x="270" y="30" width="220" height="66" rx="8"/>
+<rect x="270" y="170" width="220" height="56" rx="8"/>
+<rect x="270" y="300" width="220" height="56" rx="8"/>
+<rect x="545" y="110" width="200" height="66" rx="8"/>
+<rect x="545" y="290" width="200" height="66" rx="8"/>
+<rect x="790" y="190" width="150" height="80" rx="8" stroke="var(--acc)" stroke-width="2"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="120" y="54" font-weight="700">Zero with ½ &lt; Re ρ &lt; 1</text><text x="120" y="72">(assumed)</text>
+<text x="120" y="194" font-weight="700">Prime excess at multiplicity m</text><text x="120" y="212">Part I, Lemma 3.3</text><text x="120" y="228">§§3.1–3.6</text>
+<text x="380" y="54" font-weight="700">Adelic product formula</text><text x="380" y="72">Thm 4.2, J ≤ H (Lemma 4.3)</text><text x="380" y="88">from [ACH], [Geom]</text>
+<text x="380" y="194" font-weight="700">Pressure, masks, probes</text><text x="380" y="212">Part II, §§6–8</text>
+<text x="380" y="324" font-weight="700">Digit circuits</text><text x="380" y="342">Parts V–VI, Thm 13.2</text>
+<text x="645" y="134" font-weight="700">Upper bound</text><text x="645" y="152">e(T) ≤ o(1), Thm 5.5</text><text x="645" y="168">Part III, §§9–12</text>
+<text x="645" y="314" font-weight="700">Lower bound</text><text x="645" y="332">e(T) ≥ c₀A − o(A), Thm 5.6</text><text x="645" y="348">Part IV, §§13–14</text>
+<text x="865" y="216" font-weight="700" fill="var(--acc)">Contradiction</text><text x="865" y="234">A → ∞</text><text x="865" y="252">§20.8 ⇒ ERH</text>
+</g>
+<g stroke="currentColor" stroke-width="1.3" fill="none" marker-end="url(#ar)">
+<line x1="120" y1="86" x2="120" y2="166"/>
+<path d="M220 200 C 380 140, 470 140, 541 140"/>
+<line x1="490" y1="70" x2="541" y2="122"/>
+<line x1="490" y1="194" x2="541" y2="160"/>
+<line x1="490" y1="210" x2="541" y2="298"/>
+<line x1="490" y1="328" x2="541" y2="324"/>
+<line x1="745" y1="146" x2="786" y2="206"/>
+<line x1="745" y1="320" x2="786" y2="256"/>
+</g>
+<line x1="645" y1="180" x2="645" y2="286" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.2"/>
+<g font-size="12" fill="var(--mut)">
+<text x="128" y="130">explicit formula,</text><text x="128" y="146">Gaussian smoothing</text>
+<text x="300" y="134">used once, §12 stage 1</text>
+<text x="500" y="98">sums local bounds</text>
+<text x="652" y="238">same H, J</text><text x="652" y="254">and tensor</text>
+<text x="497" y="268">toolkit</text>
+<text x="496" y="318">§14</text>
+</g>
+</svg>
+<figcaption>Arrows show what each part feeds. The dashed line is the paper's insistence that the same functionals and the same tensor family serve both bounds; without it there is no contradiction.</figcaption>
+</figure>
+</div></section>
+
+<section id="params"><div class="wrap">
+<h2>The parameters, and how they nest</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Symbol</th><th>Size</th><th>Role</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>\(q\)</td><td>large fixed prime, split completely in \(K\)</td><td>Base for digits; Frobenius at \(q\) gives the free \(m\)-th power</td><td>§§2.3, 3</td></tr>
+<tr><td>\(X\)</td><td>\(\to\infty\)</td><td>Scale of the counted primes</td><td>Def 3.2</td></tr>
+<tr><td>\(E\)</td><td>log-measure \(\log q\)</td><td>Union of intervals where an off-line zero makes primes too dense; chosen by random translates</td><td>Lemma 3.3</td></tr>
+<tr><td>\(m\)</td><td>power of \(q\), \(\asymp X^{1/2-\delta}\)</td><td>Multiplicity, the number of tags demanded at each prime</td><td>§2.3</td></tr>
+<tr><td>\(\xi\)</td><td>\(\delta/1000\)</td><td>The excess is at least \(m^{-1+\xi}\)</td><td>(2.4)</td></tr>
+<tr><td>\(A\)</td><td>\(\lfloor\sqrt{\log m}\rfloor\)</td><td>Extra base-\(q\) digits; outputs lie in \([0,q^{m+A})\)</td><td>§2.3</td></tr>
+<tr><td>\(N\)</td><td>\(\lfloor m^{1+2\xi}\rfloor\)</td><td>Cutoff for the digit decomposition \(y=w+\sum_{j=m}^{N-1}z_j\)</td><td>(2.10), §13</td></tr>
+<tr><td>\(G\)</td><td>\(3/4\)</td><td>Gap in the tag test: a value held at \(x\) gives all \(m\) tags where \(x\cdot P&gt;3/4\)</td><td>§5.3</td></tr>
+<tr><td>\(D/100\)</td><td>\(D=(1,0)\)</td><td>Where the exact outputs are copied</td><td>§2.5</td></tr>
+<tr><td>\(d_p\)</td><td>\((p-1)/p^2\)</td><td>Saving per tag at \(p\), from a Dwork-style splitting correction</td><td>Thm 9.2</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<section id="words" class="alt"><div class="wrap">
+<h2>The new vocabulary</h2>
+<p>The paper coins dozens of terms. Search them here; each gives the section where it is defined.</p>
+<input type="search" id="gq" placeholder="Search terms, e.g. tag, pressure, probe" aria-label="Search the vocabulary" style="width:min(100%,420px)">
+<div class="gl" id="gl"></div>
+</div></section>
+
+<section id="check"><div class="wrap">
+<h2>Where checking should start</h2>
+<p>These come from a full read of all 145 pages. They mark where the argument is densest or leans on something outside itself. None is a known error. If the Lean formalization checks with only the standard axioms, correctness rests on the kernel and the statements, and these become the places a reader needs help understanding rather than places the proof might fail. Several small calculations were rechecked and hold: the Hoeffding exponent (p. 25), the Dwork/Artin–Hasse valuations (pp. 65–66), the mirror-bound closed form (Thm 16.1), and the bit identity (§19).</p>
+<ol class="risk">
+<li><span class="pg">pp. 29–30.</span> <b>The product formula, Thm 4.2.</b> One functional \(H\) has to work for every number field, every scaling and every place, with a sup over all local functionals. It is imported from the unreviewed companions [ACH] and [Geom], and everything depends on it.</li>
+<li><span class="pg">pp. 88–94.</span> <b>The loss budget.</b> About \(m^{1+2\xi}\) digit positions must each lose \(o(1/N)\), against a total gain of only about \(\sqrt{\log m}\). A fixed loss in any single digit circuit breaks Prop 14.3.</li>
+<li><span class="pg">pp. 108–123.</span> <b>The filtered power.</b> The output is only congruent to \(u^k\) in a graded depth ideal, and the Frobenius step (18.16) mixes formal and genuine \(\mathbb F_q\)-valued signals. The most delicate construction in the paper.</li>
+<li><span class="pg">pp. 71–73.</span> <b>Thm 10.1.</b> It turns the abstract tag test into finite certificates. Cuts through the origin are handled by a shift \(1/j\) and an ultralimit.</li>
+<li><span class="pg">pp. 135–141.</span> <b>Lemma 20.2.</b> The bridge between the linear-cut model and the integral fan splits for the high digits. In the truncated quotient used there, a bit is no longer idempotent.</li>
+<li><span class="pg">pp. 34–36.</span> <b>Defs 5.1 and 5.3.</b> The tag test ranges over every algebra satisfying the axioms. That genuine \(p\)-adic objects satisfy those axioms is deferred to Part III.</li>
+<li><span class="pg">pp. 48–55.</span> <b>The pressure calculus</b> (Lemma 7.6, the insertion step of Thm 7.8, Thm 7.12) has compressed proofs, and everything later uses it.</li>
+<li><span class="pg">p. 81.</span> <b>A density factor.</b> "1/d" for completely split primes is right only if \(d\) is the degree of the Galois closure. The paper reduces to Galois fields first, so this is probably fine, and it does not touch \(K=\mathbb Q\).</li>
+</ol>
+</div></section>
+
+<section id="comp" class="alt"><div class="wrap">
+<h2>The machinery lives in four companion preprints</h2>
+<p>Much of what makes the paper hard to read is defined elsewhere. All four companions are unreviewed OpenAI preprints from November–December 2026, and they form a chain:</p>
+<figure>
+<svg viewBox="0 0 900 170" role="img" aria-label="Dependency chain: Geom underlies HC and ATG; ACH rests on ATG, HC, Geom and the 9/4 paper; the ERH proof rests on ACH and Geom">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="var(--card)" stroke="currentColor" stroke-width="1.3">
+<rect x="10" y="55" width="170" height="60" rx="8"/><rect x="240" y="10" width="170" height="60" rx="8"/><rect x="240" y="100" width="170" height="60" rx="8"/><rect x="470" y="55" width="170" height="60" rx="8"/><rect x="710" y="55" width="180" height="60" rx="8" stroke="var(--acc)" stroke-width="2"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="95" y="80" font-weight="700">[Geom]</text><text x="95" y="98">the functional H</text>
+<text x="325" y="35" font-weight="700">[HC]</text><text x="325" y="53">circuit lower bounds</text>
+<text x="325" y="125" font-weight="700">[ATG]</text><text x="325" y="143">placed restrictions</text>
+<text x="555" y="80" font-weight="700">[ACH]</text><text x="555" y="98">product formula, A.1</text>
+<text x="800" y="80" font-weight="700" fill="var(--acc)">ERH paper</text><text x="800" y="98">Thm 4.2 and on</text>
+</g>
+<g stroke="currentColor" stroke-width="1.3" fill="none" marker-end="url(#ar2)">
+<line x1="180" y1="75" x2="236" y2="45"/><line x1="180" y1="95" x2="236" y2="125"/><line x1="410" y1="45" x2="466" y2="75"/><line x1="410" y1="125" x2="466" y2="95"/><line x1="640" y1="85" x2="706" y2="85"/>
+</g>
+</svg>
+<figcaption>Arrows point from a paper to the papers that use it. [Geom] also feeds [ACH] and the ERH paper directly (§16), and [ACH] also uses the 9/4 matrix-exponent paper; those arrows are left out.</figcaption>
+</figure>
+<div class="two" style="margin-top:20px">
+<div>
+<h3>What each one supplies</h3>
+<p><b>[Geom]</b>, "Euclidean geometry in the asymptotic spectrum of tensors" (about 86 pp.). It places the legs of a tensor at points of a Hilbert space and builds a spectral point \(H\) for which a wire costs its length. A \(q\)-valued label copied to a set \(S\) gets \(H=W(S)\log q\), where \(W\) is the mean width of the convex hull. In the plane that is half the perimeter, which is the demo above. It also gives strict spectral comparison, field extension, and the complete CAT(0) extension that §16 uses.</p>
+<p><b>[ATG]</b>, "Arithmetic tensor geometry". The definition of restriction with grouped factors (one linear map per point), a Gaussian cut formula and scored exterior powers.</p>
+<p><b>[ACH]</b>, "Adelic comparison for tensors and Hodge filtrations". Its Theorem A.1 gives local functionals \(P_v\) at every place and the inequality \(0\le\sum_p\big(H(U)-B_p(U)\big)\le\log\|U\|_2\). That is the integer analogue of "zeros equal poles", and the single result everything rests on.</p>
+<p><b>[HC]</b>, "Circuit lower bounds for Hamiltonian cycle and the permanent". The ERH paper uses one convex-hull width argument from it, as a model.</p>
+</div>
+<div>
+<h3>Where the risk sits</h3>
+<p>The functional \(J\) over \(\mathbb F_q\) is built inside the ERH paper itself (Lemma 4.3) as a first-order limit of a dilated local functional, so it needs only \(H\) and \(P_v\). The heavy external inputs are two:</p>
+<ol class="risk">
+<li><b>[Geom]: existence of spectral flats</b>, its longest and most original argument (a contradiction through a RAM-simulation construction). Every use of \(H\) depends on it.</li>
+<li><b>[ACH] §§A3–A6</b>: the height estimate, square amplification, and lift-and-trace steps that turn local functionals into the product formula. Read as the most compressed part.</li>
+</ol>
+<p>These verdicts come from reading the LaTeX through a summarizer, so treat them as pointers. The repository also contains a Lean formalization that seems to include this machinery; see the Lean section.</p>
+</div>
+</div>
+</div></section>
+<section id="conseq" class="alt"><div class="wrap">
+<h2>If it holds: what stops being conditional</h2>
+<p>Many theorems have been proved "assuming GRH". This one matters because it covers Dedekind zeta functions of every number field, including non-abelian ones such as Kummer fields \(\mathbb Q(\zeta_k,a^{1/k})\) and division fields of elliptic curves. A GRH for Dirichlet L-functions alone, which is what the Alpöge–Claude proof covers, factors \(\zeta_K\) only for abelian \(K\), so it does not reach these.</p>
+<div class="two">
+<ol class="risk">
+<li><b>Artin's primitive root conjecture (1927).</b> Hooley (1967) proved it from ERH for the Kummer fields. For base 10, a share \(A=\prod_p\big(1-\tfrac1{p(p-1)}\big)\approx 0.3739\) of all primes have \(1/p\) of full period \(p-1\), like \(1/7=0.\overline{142857}\). Even "infinitely many" was open for base 10.</li>
+<li><b>Euclidean rings of integers</b> (Weinberger 1973). Every ring of integers with infinitely many units and unique factorization has a Euclidean algorithm, for some division function. That includes every real quadratic field of class number one.</li>
+<li><b>Least primes become small.</b> The least prime in a Chebotarev class drops from \(d_L^{c}\) to \(O((\log d_L)^2)\) (Lagarias–Montgomery–Odlyzko, with explicit constants of Bach–Sorenson type). The least quadratic non-residue drops below \((\log q)^2\), and Linnik's exponent improves from 5 to \(2+\varepsilon\).</li>
+<li><b>Computed tables lose their asterisk.</b> Class groups and units in PARI/GP, Magma and the LMFDB flagged "assuming GRH" are proven correct whenever Bach's bound was the only gap. Software defaults that use a smaller constant than Bach's are not rescued, and Buchmann's subexponential running time stays heuristic.</li>
+<li><b>Elliptic curves mod p.</b> Serre's cyclicity density for \(E(\mathbb F_p)\) and his effective open-image and Chebotarev bounds, which used ERH for division fields, become unconditional.</li>
+</ol>
+<div>
+<h3>What it does not give</h3>
+<p>Anything needing GRH for modular or automorphic L-functions: Ono–Soundararajan's result on Ramanujan's form \(x^2+y^2+10z^2\), Mestre–Brumer rank bounds, BSD-type consequences. Infinite-order Hecke characters, so not CM elliptic curve L-functions. Artin's holomorphy conjecture. Chebyshev-bias densities, which also need linear independence of the zeros. Lang–Trotter and Koblitz asymptotics. Twin primes and Goldbach.</p>
+<p class="note">From a 19-item catalog with citations. Items marked from memory there still need a primary-source check before being cited.</p>
+</div>
+</div>
+<figure style="margin-top:26px">
+<h3>Artin's constant, counted</h3>
+<div id="artin" class="bars"></div>
+<figcaption>Share of primes \(p\le x\) for which 10 is a primitive root, so that \(1/p\) has period \(p-1\): 7, 17, 19, 23, 29, 47, 59, 61, 97, … The bar spans 0.34 to 0.40, and the line marks \(A=0.3739558\). Up to \(10^7\): 248,881 of 664,579 primes, a share of 0.37449. Computed for this guide.</figcaption>
+</figure>
+</div></section>
+<section id="next"><div class="wrap">
+<h2>How far the method reaches</h2>
+<div class="two">
+<div>
+<p><b>The bottleneck is Part III, not Part I.</b> The explicit formula and Gaussian smoothing of Part I work for any Euler product with a nonnegative prime weight. Part III is where the reach stops. At every counted prime it needs a ring congruence, a Frobenius \(h(z)^p\equiv z\) modulo the prime, holding on all of \(\mathcal O_K\) (pp. 19–20, 35–36, 79–80). Such a congruence exists only when the prime weight comes from a finite Galois group. So the method reaches exactly the L-functions that are factors of Dedekind zeta functions, which Theorem 1.1 already covers.</p>
+<table class="stack">
+<thead><tr><th>Target</th><th>Verdict</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Infinite-order Hecke characters</td><td>Blocked as written</td><td>The weight depends on the angle of a generator, an archimedean quantity tied to no congruence</td></tr>
+<tr><td>Modular forms (\(\Delta\), weight 2)</td><td>Blocked</td><td>Same obstacle. Also, the function-field analogue is RH for \(H^2\) of a surface, beyond what Bombieri–Stepanov reaches</td></tr>
+<tr><td>Artin holomorphy</td><td>Blocked</td><td>A zero on the line is below the detection threshold, and the non-abelian information is dropped at the reduction to cyclic subextensions (p. 22)</td></tr>
+<tr><td>Explicit constants, zero density</td><td>None</td><td>The proof is non-constructive in four places (pp. 30, 52, 71–75, 101)</td></tr>
+<tr><td>Curves over finite fields</td><td>Recovers Bombieri</td><td>Nothing new</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>A sanity check the proof passes</h3>
+<p>Epstein zeta functions of binary quadratic forms with class number above one have every property this proof uses except one: they have nonnegative coefficients and a functional equation, and they are linear combinations of Hecke L-functions that each satisfy RH. Yet they have zeros off the line. A proof that applied to them would be wrong. The first step that fails for them is the explicit formula (3.8), which needs an Euler product, and Part III then has no primes to act on. So the proof uses the Euler product essentially, as it must.</p>
+<h3>Where the weight \(d_p\) comes from</h3>
+<p>The coefficients of Dwork's splitting series \(\exp\big(\pi(Z-Z^p)\big)\), with \(\pi^{p-1}=-p\), have \(p\)-adic order at least \(n(p-1)/p^2\). That is the classical Dwork estimate, and it is exactly the paper's \(d_p\). It was checked numerically for \(p\le 11\) up to degree 500–1600, and the slope is sharp, so this device cannot give a better weight.</p>
+<p class="note">Speculation is labelled as such in the full notes. Selberg-class functions of degree below 2 reduce to Theorem 1.1 by Kaczorowski–Perelli; degree 2 and up are blocked.</p>
+</div>
+</div>
+</div></section>
+<section id="lean" class="alt"><div class="wrap">
+<h2>The Lean formalization is public, and readable</h2>
+<div class="two">
+<div>
+<p>The same repository holds a Lean 4 formalization of the theorem: <code>lean/OAI/NumberTheory/ExtendedRiemannHypothesis/</code>, 631 files. Its full import closure is 1,081 files and depends only on Mathlib (pinned at <code>d13f23b</code>) and Lean core, on toolchain <code>v4.34.1</code>. The machinery of the companion papers (mean-width law, strict comparison, product formula) is formalized inside it, under <code>TensorRate/</code>, <code>SpectralPrice/</code> and <code>Price/</code>, along with the class field theory it needs.</p>
+<p>A comparator check file in Google DeepMind's Formal Conjectures style fixes three statements. They are Mathlib's <code>RiemannHypothesis</code>, GRH for primitive Dirichlet characters with the trivial zeros written out, and ERH quantified over every function holomorphic off \(s=1\) that agrees with \(\zeta_K\)'s Dirichlet series for \(\Re s&gt;1\). The only permitted axioms are <code>propext</code>, <code>Quot.sound</code> and <code>Classical.choice</code>.</p>
+<p><b>Is the ERH statement vacuous?</b> That was the objection raised against another formal RH proof: a hypothesis nothing satisfies makes any conclusion true. It does not apply here. <code>Main.lean</code> constructs, for every number field, an entire \(g\) with \(g(s)=(s-1)\zeta_K(s)\) for \(\Re s&gt;1\), \(g(1)\ne0\), and all strip zeros on the line. The continuation is built, not assumed.</p>
+<p><b>How it is assembled.</b> <code>Main.lean</code> is 47 lines. One call, <code>critical_line_of_comparison primeTarget hasDigitPrimes arithmeticBound gainLowerBound</code>, combines four inputs: the prime excess, the digit construction, the upper bound and the lower bound. That is the paper's architecture, under these names. RH, the Hecke and Artin statements, and GRH (by specializing to cyclotomic fields) follow.</p>
+</div>
+<div>
+<div class="row"><b>The ERH statement checked</b><button id="cpy">Copy</button></div>
+<pre id="ercode" class="out" style="font-size:13px;line-height:1.45">def IsDedekindZeta (K : Type*) [Field K] [NumberField K]
+    (Z : ℂ → ℂ) : Prop :=
+  DifferentiableOn ℂ Z {1}ᶜ ∧
+  ∀ s : ℂ, 1 &lt; s.re → Z s = NumberField.dedekindZeta K s
+
+def ExtendedRiemannHypothesis (K : Type*) [Field K]
+    [NumberField K] : Prop :=
+  ∀ Z : ℂ → ℂ, IsDedekindZeta K Z →
+    ∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → Z s = 0 → s.re = 1 / 2
+
+theorem extended_riemann_hypothesis (K : Type*) [Field K]
+    [NumberField K] : ExtendedRiemannHypothesis K</pre>
+<h3>What has been checked here</h3>
+<ul>
+<li>The solution module states exactly the three challenge statements, with identical definitions.</li>
+<li>A scan of all 1,081 files finds no <code>sorry</code>, no <code>axiom</code>, no <code>native_decide</code>, no <code>implemented_by</code> or <code>extern</code>, and no option that skips kernel checking. One <code>opaque</code> definition carries a value and adds no assumption.</li>
+<li id="buildline"><b>Independent build: passed.</b> On December 15, 2026, Mathlib and the 1,081-file closure were compiled from source on a Windows machine: 10,007 build jobs, no errors. RH, GRH and ERH each depend only on Lean's three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). A check file restates each result with Mathlib definitions alone, including Mathlib's own <code>RiemannHypothesis</code>, and closes it with OpenAI's theorems; all of them typecheck. <span id="replayline2">A full replay of every declaration through the kernel from an empty environment (<code>leanchecker --fresh</code>, 54 minutes) also passed.</span></li>
+<li>What this means: unless Lean's kernel or toolchain is unsound, the formal proof is complete and its statements mean what they say. It doesn't make the 145-page argument any easier to read, which is what this guide is for. The full check is written up in the <a href="erh-independent-check.html">research note</a>.</li>
+</ul>
+<p class="note">The official Lean FRO Comparator needs a Linux sandbox and was not run here. The repository's own catalog marks the review as unchecked.</p>
+</div>
+</div>
+</div></section>
+
+<section id="src"><div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The preprint</a>, with its LaTeX source in the same folder, in the <a href="https://github.com/openai/math">openai/math</a> repository.</li>
+<li>E. Bombieri, "Counting points on curves over finite fields (d'après S. A. Stepanov)", Séminaire Bourbaki 430 (1973): the model argument.</li>
+<li>V. Strassen, "The asymptotic spectrum of tensors", J. reine angew. Math. 384 (1988): the spectrum the functionals \(H\) and \(J\) live in.</li>
+</ul>
+<p class="note">Page and theorem numbers refer to the December 11, 2026 edition. This guide summarizes; it does not verify the proof.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Reader's guide prepared December 15, 2026 from a full read of the preprint. Corrections welcome.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const primes=n=>{const s=Array(n+1).fill(true);s[0]=s[1]=false;for(let i=2;i*i<=n;i++)if(s[i])for(let j=i*i;j<=n;j+=i)s[j]=false;return s.flatMap((v,i)=>v?[i]:[])};
+
+/* Vandermonde */
+const vd=()=>{
+ const M=+$('vdM').value;$('vdMv').textContent=M;
+ const d=M*(M+1)/2,ps=primes(M);
+ let lhs=0,mert=0,logn=0;
+ for(let k=1;k<=M;k++)logn+=(M-k+1)*Math.log(k);
+ const rows=ps.map(p=>{let c=0;for(let j=1;j<=M;j++)c+=Math.floor(j/p);let a=0;for(let k=1;k<=M;k++){let x=k;while(x>=p){x=Math.floor(x/p);a+=x}}lhs+=c*Math.log(p);mert+=Math.log(p)/p;return{p,c,a}});
+ const mx=Math.max(...rows.map(r=>r.a));
+ $('vdBars').innerHTML=rows.slice(0,12).map(r=>`<div class="bar"><span class="num">p = ${r.p}</span><span class="track"><i class="act" style="width:${100*r.a/mx}%"></i><i class="cer" style="width:${100*r.c/mx}%"></i></span><span class="num">${r.c} of ${r.a}</span></div>`).join('')+(rows.length>12?`<p class="note">…and ${rows.length-12} more primes up to ${M}.</p>`:'');
+ $('vdOut').innerHTML=`n = ∏<sub>i&lt;j</sub>(j − i) has degree d = ${d}.<br>Certified: Σ<sub>p</sub> Σ<sub>j</sub> ⌊j/p⌋ log p = ${fmt(lhs)} ≤ log n = ${fmt(logn)} ≤ d·log M = ${fmt(d*Math.log(M))}.<br>Divide by d: <b>${fmt(lhs/d,3)} ≤ log M = ${fmt(Math.log(M),3)}</b>. Mertens: Σ<sub>p≤M</sub> (log p)/p = ${fmt(mert,3)}.`;
+};
+$('vdM').addEventListener('input',vd);vd();
+
+/* Multiplicity crossing */
+const mc=()=>{
+ const del=+$('dl').value/1000,xi=del/1000,q=+$('qq').value,llq=Math.log(Math.log(q));
+ $('dlv').textContent=del.toFixed(3);
+ const f=L=>xi*L-0.5*Math.log(L)-llq;
+ let lo=0.5/xi,hi=1e4/xi;for(let i=0;i<200;i++){const mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid}
+ const L=hi,m10=L/Math.LN10,x10=m10/(0.5-del);
+ $('mOut').innerHTML=`ξ = ${xi.toExponential(1)}. The inequality first holds near log m ≈ ${L.toExponential(2)}, so <b>m ≈ 10^${Math.round(m10).toLocaleString('en-US')}</b> and X ≈ m<sup>1/(1/2−δ)</sup> ≈ 10^${Math.round(x10).toLocaleString('en-US')}. The argument is purely asymptotic: no finite computation can display the contradiction.`;
+ const sv=$('mChart'),W=520,Hh=220,pad=36,Lmax=2*L,ys=[];
+ const n=60;for(let i=1;i<=n;i++){const x=Lmax*i/n;ys.push([x,xi*x,Math.log(Math.sqrt(x)*Math.log(q))])}
+ const ymax=Math.max(...ys.map(r=>Math.max(r[1],r[2])))*1.1;
+ const X=x=>pad+(W-pad-10)*x/Lmax,Y=y=>Hh-pad+(-(Hh-2*pad))*y/ymax;
+ const path=k=>ys.map((r,i)=>(i?'L':'M')+X(r[0]).toFixed(1)+' '+Y(r[k]).toFixed(1)).join('');
+ sv.innerHTML=`<line x1="${pad}" y1="${Hh-pad}" x2="${W-10}" y2="${Hh-pad}" stroke="currentColor" opacity=".5"/><line x1="${pad}" y1="${Hh-pad}" x2="${pad}" y2="10" stroke="currentColor" opacity=".5"/><path d="${path(1)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="${path(2)}" fill="none" stroke="var(--cob)" stroke-width="2.5"/><line x1="${X(L)}" y1="${Hh-pad}" x2="${X(L)}" y2="14" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><text x="${X(L)+6}" y="26" font-size="13" fill="currentColor">crossing</text><text x="${W-12}" y="${Hh-12}" font-size="13" text-anchor="end" fill="currentColor">log m, up to ${Lmax.toExponential(1)}</text><text x="${X(Lmax*0.22)}" y="${Y(xi*Lmax*0.22)-8}" font-size="13" fill="var(--acc)">ξ log m</text><text x="${X(Lmax*0.62)}" y="${Y(Math.log(Math.sqrt(Lmax*0.62)*Math.log(q)))+18}" font-size="13" fill="var(--cob)">log(√log m · log q)</text>`;
+};
+$('dl').addEventListener('input',mc);$('qq').addEventListener('change',mc);mc();
+
+/* Rank table */
+let rmode=0;
+const rk=()=>{
+ const q=+$('rq').value,S=[new Set(),new Set(),new Set()];
+ for(let u=0;u<q;u++)for(let v=0;v<q;v++)for(let b=0;b<q;b++){const y=u+q*v,c=rmode?((v-b)%q+q)%q:v;S[0].add(u);S[1].add(u+','+c);S[2].add(u+','+c+','+y)}
+ const lg=x=>Math.round(Math.log(x)/Math.log(q));
+ const names=['u','(u, c)','(u, c, y)'];
+ $('rT').innerHTML=S.map((s,i)=>`<tr><td>${names[i]}</td><td>${s.size}</td><td>q<sup>${lg(s.size)}</sup></td></tr>`).join('');
+ $('rOut').innerHTML=S[2].size>S[1].size?`Appending the exact value y multiplies the rank by <b>q = ${q}</b>: the residues leave v undetermined.`:`Appending y changes nothing: u and c already determine it.`;
+};
+$('rq').addEventListener('change',rk);
+$('rA').addEventListener('click',()=>{rmode=0;$('rA').setAttribute('aria-pressed','true');$('rB').setAttribute('aria-pressed','false');rk()});
+$('rB').addEventListener('click',()=>{rmode=1;$('rB').setAttribute('aria-pressed','true');$('rA').setAttribute('aria-pressed','false');rk()});
+rk();
+
+/* Convex hull functional */
+const pre=[[[0,0],[1,0]],[[0,0],[1,0],[0.5,0]],[[0,0],[1,0],[0.5,Math.sqrt(3)/2]],[[0,0],[1,0],[1,1],[0,1]]];
+let pts=pre[2].map(p=>p.slice()),drag=-1;
+const sc=150,ox=95,oy=235,toS=p=>[ox+sc*p[0],oy-sc*p[1]];
+const hull=P=>{const a=P.map(p=>p.slice()).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);const cr=(o,a2,b)=>(a2[0]-o[0])*(b[1]-o[1])-(a2[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of a){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=1e-12)lo.pop();lo.push(p)}for(const p of a.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=1e-12)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+const per=h=>{if(h.length<2)return 0;let s=0;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];s+=Math.hypot(a[0]-b[0],a[1]-b[1])}return s};
+const hd=()=>{
+ const h=hull(pts),half=per(h)/2,sv=$('hull');
+ let g='';for(let i=-1;i<=2;i++){const [x]=toS([i/2*1,0]);g+=`<line x1="${ox+sc*i*0.5}" y1="10" x2="${ox+sc*i*0.5}" y2="290" stroke="currentColor" opacity=".12"/>`}
+ for(let j=-1;j<=3;j++)g+=`<line x1="10" y1="${oy-sc*j*0.5}" x2="410" y2="${oy-sc*j*0.5}" stroke="currentColor" opacity=".12"/>`;
+ const poly=h.map(p=>toS(p).map(v=>v.toFixed(1)).join(',')).join(' ');
+ sv.innerHTML=g+`<polygon points="${poly}" fill="var(--cob)" fill-opacity=".14" stroke="var(--cob)" stroke-width="2.5" stroke-linejoin="round"/>`+pts.map((p,i)=>{const [x,y]=toS(p);return `<circle data-i="${i}" cx="${x}" cy="${y}" r="13" fill="var(--acc)" stroke="var(--card)" stroke-width="3"/>`}).join('')+`<text x="20" y="282" font-size="13" fill="currentColor" opacity=".7">grid: ½ unit</text>`;
+ $('hOut').innerHTML=`${pts.length} copies. Half the hull's perimeter = <b>${fmt(half,3)}</b>, so H = ${fmt(half,3)} · log q.`;
+};
+const sp=e=>{const sv=$('hull'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(sv.getScreenCTM().inverse());return[(p.x-ox)/sc,(oy-p.y)/sc]};
+$('hull').addEventListener('pointerdown',e=>{const i=e.target.dataset?.i;if(i===undefined)return;drag=+i;$('hull').setPointerCapture(e.pointerId)});
+$('hull').addEventListener('pointermove',e=>{if(drag<0)return;const [x,y]=sp(e);pts[drag]=[Math.max(-0.55,Math.min(2.05,x)),Math.max(-0.35,Math.min(1.5,y))];hd()});
+$('hull').addEventListener('pointerup',()=>{drag=-1});
+document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{pts=pre[+b.dataset.pre].map(p=>p.slice());hd()}));
+hd();
+
+/* Vocabulary */
+const G=[
+['Tag','One unit of multiplicity at a prime p. Passing tag n lowers the score by n·d_p·log p per power.','§§5.3, 9'],
+['Tag test','A finite, checkable condition certifying all m tags for every output at every momentum with horizontal coordinate one. A value held at x supplies all m tags where x·P > 3/4.','(5.5), Thm 10.1'],
+['Copy','Appending a tensor factor e_{y(i)} that records the value y at a chosen point of the plane.','§2.4'],
+['Read','Recovering a value at a point from labels already held; its cost is measured by the increase in J.','§6'],
+['Placed tensor','A tensor whose factors sit at points of an auxiliary plane; restrictions act separately at each point.','Def 4.1'],
+['H and J','Geometric tensor functionals in Strassen\'s asymptotic spectrum: H in characteristic zero, J over F_q, with J ≤ H on integral tensors.','§4, Lemma 4.3'],
+['B_p','The best local functional at p allowed by the product formula; for an integer it recovers v_p(n)·log p.','Thm 4.2'],
+['Excess per output e(T)','(J(T⁺) − H(T) − B_low)/n: what the exact outputs add beyond their allowance.','(2.7), (5.1)'],
+['Admissible family','Tensors meeting the size, holding, budget and tag-test conditions.','Def 5.3'],
+['Momentum','A point P of the dual plane; a copy at x contributes the affine function x·P + b. The horizontal coordinate s(P) = D·P matters most.','§2.6'],
+['Pressure','The sup, over groups of terms with fixed degrees, of H plus a linear score, divided by the number of copies.','§7.1'],
+['Mask','A way to read only part of a value, cut out by finitely many affine clauses; used to compare pressures.','Def 7.11'],
+['Bose measure ν','The limiting measure that integrates (A − g)₊ in the symmetric-algebra formula for pressure.','§7.4, Thm 7.8'],
+['Probe','A pair (x, f) used to recover a finite value from pressures in a range of directions and scales.','Def 8.1, Thm 8.2'],
+['Certificate','A finite derivation certifying a piecewise-linear profile on a signal at a given tag.','Def 9.1'],
+['Sensor','A two-clause mask with a unique top facet, used to measure exponents per copy.','§11'],
+['Activation','The limiting exponent per copy carried by an output; Cor 11.3 forces it to be exponentially small when gain exceeds height.','Lemma 11.1, Cor 11.3'],
+['Signal','Any integer-valued function of the row label; low signals carry the auxiliary residues.','§5'],
+['Digit circuit','The construction of one base-q digit z_j with all m tags and a nearly full residue read.','Def 13.1, Thm 13.2'],
+['Packet','A signal assigned to an angular sector, held on a polytope whose support is large outside that sector.','§15'],
+['Fan split','An exact decomposition of an integer signal into packets by direction.','Cor 15.2'],
+['Pages and twist','Two copies of the plane sharing a set S, glued through a permutation label; reflection identifies page two with the reflected strip.','§16, Thm 16.1'],
+['Filtered power','A product of k factors keeping only terms where each new factor carries about 1/i of the momentum, so each supplies a tag.','§17, Thm 17.1'],
+['High seed','Starting data for a high digit: a signed sum of products of packets in separated sectors.','Def 15.3'],
+['Bit identity','For a bit b, bᵏ = b; the ordered factorization stops one factor from carrying all the momentum.','Lemma 19.3'],
+['Dwork correction','The splitting-function trick giving valuation at least j·d_p in degree j, the source of the weight d_p.','§9, Thm 9.2']
+];
+const gl=()=>{const t=$('gq').value.trim().toLowerCase();$('gl').innerHTML=G.filter(g=>!t||(g[0]+' '+g[1]).toLowerCase().includes(t)).map(g=>`<div><b>${g[0]}</b>${g[1]} <small>${g[2]}</small></div>`).join('')||'<p class="note">No term matches.</p>'};
+$('gq').addEventListener('input',gl);gl();
+
+$('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ercode').textContent);$('cpy').textContent='Copied'}catch(e){$('cpy').textContent='Select and copy'}});
+
+/* Artin counts (computed with a sieve up to 10^7) */
+const AR=[['10²',25,9],['10³',168,60],['10⁴',1229,467],['10⁵',9592,3617],['10⁶',78498,29500],['10⁷',664579,248881]],lo=0.34,hi=0.40,aw=100*(0.3739558-lo)/(hi-lo);
+$('artin').innerHTML=AR.map(r=>{const v=r[2]/r[1];return `<div class="bar"><span class="num">x = ${r[0]}</span><span class="track"><i class="cer" style="width:${Math.max(0,Math.min(100,100*(v-lo)/(hi-lo)))}%"></i><i style="left:${aw}%;width:2px;background:var(--acc)"></i></span><span class="num">${v.toFixed(5)}</span></div>`}).join('');
+
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+}
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
