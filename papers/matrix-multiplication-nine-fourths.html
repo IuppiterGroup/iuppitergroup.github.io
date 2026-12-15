@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix multiplication at nine fourths: closed forms and consequences · luppiter Group</title>
+<meta name="claude:search" content="A research note on OpenAI's claim that the matrix multiplication exponent is 9/4: an independent build and statement check of its Lean formalization, a closed form (ab+bc+ca)^2/(4abc) for the exact rectangular exponent with a triangle interpretation, superquadratic lower bounds for the determinant and matrix inversion via classical reductions, exact exponents for classical graph and LP algorithms, and conjectures it refutes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Matrix multiplication at nine fourths: closed forms and consequences</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Concerns the OpenAI preprint "The matrix multiplication exponent is nine fourths" (November 24, 2026), its companions, and the Lean formalization that states the exact square, dual and rectangular exponents.</p>
+<nav><a href="#claim">1. The claim</a><a href="#closed">2. A closed form</a><a href="#det">3. Determinant and inverse</a><a href="#algos">4. Exact algorithm exponents</a><a href="#refuted">5. Conjectures refuted</a><a href="#formal">6. Formal checks</a><a href="#caveats">7. Caveats</a></nav>
+
+<div class="abstract">
+<p><b>Summary.</b> OpenAI claims \(\omega=9/4\) over every field, with a matching lower bound for arithmetic circuits. Its Lean development goes further: it states the dual exponent \(\alpha=1/2\) and an exact formula for every rectangular exponent \(\omega(a,b,c)\), which no paper in the release writes out. We derive consequences that none of the papers state.</p>
+<p><b>A closed form.</b> When \(1/a,1/b,1/c\) are the sides of a triangle, \(\omega(a,b,c)=(ab+bc+ca)^2/(4abc)\), which equals \(s/(4Rr)\) for that triangle. Otherwise it is the sum of the two largest of \(a,b,c\).</p>
+<p><b>Lower bounds.</b> By two classical reductions, matrix inversion and the determinant need \(\Omega(N^{9/4})\) nonscalar operations. No lower bound with exponent above 2 was known for either.</p>
+<p><b>Exact exponents for algorithms.</b> Eight classical algorithms whose running times are formulas in \(\omega\) and \(\alpha\) get exact exponents. Examples are \(n^{5/2}\) for Zwick's shortest paths, \(m^{18/13}\) for sparse triangle finding, \(n^{25/8}\) for 4-clique detection and \(n^{9/4}\) for linear programming.</p>
+<p><b>Refutations.</b> Strassen's asymptotic rank conjecture and Cohn–Kleinberg–Szegedy–Umans Conjecture 4.7 are false.</p>
+<p id="status-abstract"><b>Formal checks.</b> We compiled OpenAI's Lean proof of the three exact exponents from source: 592 files, no errors. All three theorems depend only on Lean's three standard axioms, and a from-scratch kernel replay passed. The comparator challenge's definitions, copied verbatim, provably agree with the solution's. The closed forms in §2 are machine-checked on top.</p>
+</div>
+
+<h2 id="claim">1. The claim</h2>
+<p>The preprint proves the lower bound \(\omega_F\ge9/4\) over every field \(F\). Its circuit model counts multiplication and division gates and leaves additions and scalar multiplications free. At every \(n\ge2\) it gives at least \(\lceil n^{9/4}/2\rceil\) nonscalar gates for \(n\times n\) products, and geometric border rank at least \(n^{9/4}\). The upper bound \(9/4\) is credited to an earlier OpenAI paper over \(\mathbb C\) and to Amanov, van den Berg and Zuiddam over every field. The lower bound uses Euclidean prices in the asymptotic spectrum of tensors, the same machinery behind the December ERH proof.</p>
+<p>The Lean development (<code>OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean</code>, scope document <code>lean/docs/107.md</code>) states three theorems over every field. Its model is division-free straight-line programs that count every addition, subtraction and multiplication, with correctness as formal polynomial identities.</p>
+<ul>
+<li><code>square_exponent</code>: \(\omega(F;1,1,1)=9/4\).</li>
+<li><code>dual_exponent</code>: \(\alpha(F)=1/2\).</li>
+<li><code>rectangular_exponent</code>: for weights sorted \(x\ge y\ge z\ge0\),
+\[\omega(F;x,y,z)=x+y+\frac{\max\big(0,(x+y)z-xy\big)^2}{4xyz}.\]</li>
+</ul>
+<p>The paper itself states only \(1/2\le\alpha\le2/3\) and a rectangular lower bound of \((abc)^{3/4}\). The exact rectangular formula comes from a "rigidity dichotomy" in the Lean files. Either the exponent equals this benchmark everywhere, or it falls strictly below it wherever the benchmark beats the trivial bound. Since \(\omega=9/4\) is the benchmark at the square shape, the first case holds.</p>
+
+<h2 id="closed">2. A closed form for the rectangular exponent</h2>
+<p>Expanding the square gives an identity of rational functions:</p>
+<p>\[x+y+\frac{\big((x+y)z-xy\big)^2}{4xyz}=\frac{(xy+yz+zx)^2}{4xyz}.\]</p>
+<p>The condition \((x+y)z\ge xy\) says \(1/z\le1/x+1/y\). Since \(z\) is the smallest weight, this is the only nontrivial triangle inequality for the reciprocals. So:</p>
+<div class="status"><p style="margin:0"><b>Closed form.</b> For positive \(a,b,c\):</p>
+<ul style="margin:.4em 0 0">
+<li>If \(1/a,1/b,1/c\) satisfy the triangle inequalities, then \(\displaystyle\omega(a,b,c)=\frac{(ab+bc+ca)^2}{4abc}=\frac{a+b+c}{2}+\frac14\Big(\frac{ab}{c}+\frac{bc}{a}+\frac{ca}{b}\Big).\)</li>
+<li>Otherwise \(\omega(a,b,c)\) is the sum of the two largest weights, which is the trivial lower bound from input and output size.</li>
+</ul></div>
+<p><b>Geometric form.</b> Let \(u=1/a\), \(v=1/b\), \(w=1/c\) be the sides of a triangle with semiperimeter \(s\), circumradius \(R\) and inradius \(r\). Then \(uvw=4R\cdot\text{Area}=4Rrs\), so</p>
+<p>\[\omega(a,b,c)=\frac{s^2}{uvw}=\frac{s}{4Rr}.\]</p>
+<p>The unit equilateral triangle has \(s=3/2\), \(R=1/\sqrt3\) and \(r=1/(2\sqrt3)\), which gives \(9/4\). The exponent reaches the trivial bound exactly when the reciprocal triangle degenerates: the area tends to 0 while \(s/(4Rr)\) tends to the sum of the two largest weights. In particular, the trivial bound is attained exactly when the smallest weight is at most half the harmonic mean of the other two. This generalizes \(\alpha=1/2\).</p>
+<p><b>Special cases.</b></p>
+<ul>
+<li>\(\omega(1,1,k)=(2k+1)^2/(4k)\) for \(k\ge1/2\), and \(2\) for \(k\le1/2\). The curve is \(C^1\) at \(k=1/2\), and \(\omega(1,1,k)-(k+1)=1/(4k)\to0\).</li>
+<li>Sample values: \(\omega(1,1,3/4)=25/12\), \(\omega(1,1,2)=25/8\), \(\omega(1,2,2)=4\) (a degenerate triangle), \(\omega(2,2,3)=16/3\).</li>
+</ul>
+<p><b>A consistency test the claim passes.</b> Tensor products give \(\omega(p+q)\le\omega(p)+\omega(q)\), and \(\omega\) is homogeneous of degree 1. So a correct formula must be jointly convex in \((a,b,c)\). Symbolically, the Hessian of \((ab+bc+ca)^2/(4abc)\) has no negative eigenvalue on 10,835 random points of the triangle region; its zero eigenvalue is the radial direction. The two pieces meet with matching first derivatives, because their difference is a square. No violation of convexity appeared on 300,000 random segments. The formula also lies below the published upper bounds we compared it with, such as \(\alpha&gt;0.32\) and \(\omega(1,1,2)\approx3.25\).</p>
+
+<h2 id="det">3. The determinant and the inverse need more than \(N^{2}\)</h2>
+<p>The preprint does not state the following consequence. It follows from two classical reductions.</p>
+<div class="status"><p style="margin:0"><b>Corollary.</b> Over every field, a formal arithmetic circuit (divisions allowed, linear operations free) that computes:</p>
+<ul style="margin:.4em 0 0">
+<li>the inverse of a generic \(N\times N\) matrix has at least \(\lceil\lfloor N/3\rfloor^{9/4}/2\rceil\) multiplication or division gates;</li>
+<li>its determinant, or its characteristic polynomial, has at least \(\lfloor N/3\rfloor^{9/4}/6\) such gates.</li>
+</ul></div>
+<p><b>Proof.</b> Put \(M(A,B)=\begin{pmatrix}I&amp;A&amp;0\\0&amp;I&amp;B\\0&amp;0&amp;I\end{pmatrix}\) with \(n\times n\) blocks. Then \(\det M=1\), and the top-right block of \(M^{-1}\) is \(AB\).</p>
+<ul>
+<li><b>Gradient.</b> Baur and Strassen (1983) show that the determinant and all its partial derivatives together cost at most three times the nonscalar gates of the determinant. Their construction divides only by quantities the original circuit already divides by. The gradient of \(\det\) is the adjugate.</li>
+<li><b>Restriction.</b> Restricting a circuit to the subspace \(X=M(A,B)\) could divide by a function that vanishes there. Pass to \(\overline F\) and choose a constant \(U\) at which the circuit is defined. Then compute \(\det X\) as \(\det(UX)/\det U\), which costs no extra nonscalar gates. Every divisor of the new circuit is defined and nonzero at \(A=B=0\), so the restriction to the subspace is a valid circuit in \(A,B\).</li>
+<li><b>Conclusion.</b> The restricted circuit computes \(\operatorname{adj}M(A,B)=M(A,B)^{-1}\), and hence \(AB\). So \(L(\mathrm{MM}_n)\le3\,L(\det_{3n})\). The same restriction gives \(L(\mathrm{MM}_n)\le L(\mathrm{Inv}_{3n})\). A characteristic polynomial circuit outputs the determinant as its constant term. Padding with an identity block handles \(N\) not divisible by 3.</li>
+</ul>
+<p>Over infinite fields the classical upper bounds put both problems at exponent \(\omega\). So inversion and the determinant have exponent exactly \(9/4\). As far as we know, no lower bound with exponent above 2 was known for either. The new content is entirely in OpenAI's lower bound. The reductions are textbook.</p>
+<p class="fig">For the division-free model of the Lean statement, the same argument works without the restriction step, since there are no divisions. The Baur–Strassen constant then grows from 3 to a small absolute constant, because additions are counted.</p>
+
+<h2 id="algos">4. Exact exponents of classical algorithms</h2>
+<p>Many algorithms have running times written as formulas in \(\omega\), \(\alpha\) and \(\omega(a,b,c)\). Substituting the claimed exact values gives the following. Each source formula was checked against the original paper, except where marked.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Problem (source)</th><th>Formula</th><th>Exact exponent</th><th>Before</th></tr></thead>
+<tbody>
+<tr><td>APSP, directed, weights in \(\{-M..M\}\), \(M=O(1)\) (Zwick 2002)</td><td>\(n^{2+\mu}\), \(\omega(1,\mu,1)=1+2\mu\)</td><td>\(n^{5/2}\)</td><td>above \(n^{5/2}\)</td></tr>
+<tr><td>Same, weights up to \(M=n^t\), \(0\le t\le3/4\)</td><td>\(\omega(1,\mu,1)=1+2\mu-t\)</td><td>\(n^{2+(t+\sqrt{1+t^2})/2}\)</td><td>numerical</td></tr>
+<tr><td>Triangle finding, \(m\) edges (Alon–Yuster–Zwick 1997)</td><td>\(m^{2\omega/(\omega+1)}\)</td><td>\(m^{18/13}\approx m^{1.385}\)</td><td>\(m^{1.407}\)</td></tr>
+<tr><td>Sparse matrix product, \(m_1,m_2\) nonzeros (Yuster–Zwick 2005)</td><td>\((m_1m_2)^{\beta/(\beta+1)}n^{(2-\alpha\beta)/(\beta+1)}\), \(\beta=\tfrac{\omega-2}{1-\alpha}\)</td><td>\((m_1m_2)^{1/3}n^{7/6}+n^{2+o(1)}\)</td><td>\(m^{0.703}n^{1.187}\)</td></tr>
+<tr><td>\(k\)-clique detection (Eisenbrand–Grandoni 2004)*</td><td>\(n^{\omega(\lfloor k/3\rfloor,\lceil (k-1)/3\rceil,\lceil k/3\rceil)}\)</td><td>\(\tfrac{3k}{4}\); \(\tfrac{3(k+1)^2}{4(k+2)}\); \(\tfrac{3(k-1)^2}{4(k-2)}\) for \(k\equiv0,1,2\pmod 3\)</td><td>\(K_4\): \(n^{3.252}\)</td></tr>
+<tr><td>(max,min)-product, bottleneck paths (Duan–Pettie 2009)</td><td>\(n^{(3+\omega)/2}\)</td><td>\(n^{21/8}\)</td><td>\(n^{2.686}\)</td></tr>
+<tr><td>Monotone and bounded-difference min-plus product, language edit distance, RNA folding (Chi–Duan–Xie–Zhang 2022)</td><td>\(\tilde O(n^{(3+\omega)/2})\)</td><td>\(\tilde O(n^{21/8})\)</td><td>\(n^{2.686}\)</td></tr>
+<tr><td>Linear programming, \(n\) variables (Jiang–Song–Weinstein–Zhang 2021)</td><td>\(n^\omega+n^{2.5-\alpha/2}+n^{2+1/18}\)</td><td>\(n^{9/4}\)</td><td>\(n^{2.372}\)</td></tr>
+<tr><td>Unweighted undirected APSP (Seidel), transitive closure, CFG recognition (Valiant), dense triangle detection, determinant, inverse</td><td>\(n^\omega\)</td><td>\(n^{9/4}\)</td><td>\(n^{2.372}\)</td></tr>
+</tbody></table>
+</div>
+<p class="fig">* The \(k\)-clique indices are confirmed through a 2021 survey that cites Eisenbrand–Grandoni; the original was not opened. Exponents are for the stated algorithms; except for the determinant and inverse (§3) they are upper bounds, not proven optimal. The "before" column substitutes the best published values, roughly \(\omega\approx2.371\) and \(\alpha\approx0.321\).</p>
+<p><b>Three observations.</b></p>
+<ul>
+<li><b>Zwick reaches its limit.</b> Since \(\omega(1,\mu,1)\ge2\), Zwick's equation always forces \(\mu\ge1/2\). The value \(\mu=1/2\) is reached exactly when \(\alpha\ge1/2\). So the claimed \(\alpha=1/2\) is the precise threshold at which his method reaches \(n^{5/2}\).</li>
+<li><b>Two terms coincide.</b> In the LP bound, the two leading terms \(n^\omega\) and \(n^{2.5-\alpha/2}\) are both exactly \(n^{9/4}\).</li>
+<li><b>5-cliques hit the trivial bound.</b> \(\omega(1,2,2)=4\) is the sum of the two largest weights, because its reciprocal triangle \((1,\tfrac12,\tfrac12)\) is degenerate. So the rectangular step costs exactly its input size.</li>
+</ul>
+
+<h2 id="refuted">5. Conjectures that the claim refutes</h2>
+<ul>
+<li><b>Strassen's asymptotic rank conjecture.</b> The conjecture says a concise tight tensor in \(F^c\otimes F^c\otimes F^c\) has asymptotic rank \(c\) (Strassen 1994, Conj. 5.3). Later versions drop tightness. The \(2\times2\) product tensor is concise and tight in \(4\times4\times4\), with asymptotic rank \(2^{9/4}\approx4.76&gt;4\). The preprint notes the tight case. The concise version falls with it.
+<ul>
+<li>The conditional results of Björklund–Kaski (STOC 2024: the conjecture implies a \((2-\varepsilon)^n\) set cover algorithm), Pratt (2023), and Björklund–Curticapean–Husfeldt–Kaski–Pratt (SODA 2025: chromatic number in \(1.99982^n\)) now have a false hypothesis.</li>
+<li>In particular, "the asymptotic rank conjecture and the set cover conjecture are not both true" no longer bears on the set cover conjecture.</li>
+</ul></li>
+<li><b>Cohn–Kleinberg–Szegedy–Umans, Conjecture 4.7</b> (abelian groups with the simultaneous double product property) implies \(\omega=2\), so it is false. As far as we can tell this was open. Alon, Shpilka and Umans (2013) and Blasiak et al. (2017) refuted the companion Conjecture 3.4 (strong uniquely solvable puzzles), but their arguments need groups of bounded exponent and did not reach 4.7.</li>
+<li><b>The folklore conjecture \(\omega=2\)</b>, and every conditional statement that assumes it.</li>
+</ul>
+
+<h2 id="formal">6. Formal checks</h2>
+<div class="status" id="buildstatus">
+<p style="margin:0 0 .5em"><b>Build passed.</b> On December 15, 2026 we compiled the import closure of <code>OAI.LinearAlgebra.SpectralBooks.ExactExponent</code> from source: 592 OpenAI files on Mathlib at the pinned commit, in 42 minutes, with no errors. The closure imports only Mathlib and one Lean core tactic module. A scan finds no <code>sorry</code>, <code>axiom</code>, <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>opaque</code> or kernel-skipping option. The only <code>sorry</code>s are the three in the comparator challenge file, which is a statement template.</p>
+<p style="margin:0 0 .5em"><b>Axioms.</b> <code>square_exponent</code>, <code>dual_exponent</code> and <code>rectangular_exponent</code> each depend on exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p style="margin:0 0 .5em"><b>Statements.</b> The official Comparator needs a Linux sandbox, so we checked statement fidelity directly:</p>
+<ul style="margin:0 0 .5em">
+<li>The circuit model in the challenge (<code>Gate</code>, <code>Program</code>, <code>MatrixAlgorithm</code>) appears verbatim in the solution's <code>Model.lean</code>, with no extra gate types. In particular there is no division gate.</li>
+<li>We copied the challenge's remaining definitions verbatim into a fresh namespace. We proved that they agree with the solution's definitions: register polynomials by induction on programs, then correctness, <code>formalOmega</code> and <code>formalAlpha</code>.</li>
+<li>We closed all three challenge statements with OpenAI's theorems. These proofs also use only the three standard axioms.</li>
+</ul>
+<p style="margin:0" id="replayline"><b>Kernel replay: passed.</b> <code>leanchecker --fresh</code> re-checked every declaration in the closure, Mathlib included, from an empty environment. It finished in 42 minutes with no errors.</p>
+</div>
+<div class="status" id="corstatus" style="margin-top:12px">
+<p style="margin:0 0 .5em"><b>Closed forms, machine-checked.</b> <code>Corollaries94.lean</code> derives the following from OpenAI's <code>rectangular_exponent</code>. All ten theorems depend only on the three standard axioms.</p>
+<ul style="margin:0">
+<li><code>omega_closed_form</code>: \(\omega(a,b,c)=(ab+bc+ca)^2/(4abc)\) whenever \(1/a,1/b,1/c\) satisfy the triangle inequalities.</li>
+<li><code>omega_flat</code>: \(\omega(x,y,z)=x+y\) for \(x\ge y\ge z&gt;0\) with \((x+y)z\le xy\).</li>
+<li><code>omega_one_one</code>: \(\omega(1,1,k)=(2k+1)^2/(4k)\) for \(k\ge1/2\).</li>
+<li><code>omega_clique_one</code> and <code>omega_clique_two</code>: \(\omega(t,t,t+1)=(3t+2)^2/(4(t+1))\) and \(\omega(t,t+1,t+1)=(3t+1)^2/(4t)\) for \(t\ge1\).</li>
+<li><code>zwick_weighted</code>: \(\mu=(t+\sqrt{1+t^2})/2\) solves \(\omega(1,\mu,1)=1+2\mu-t\) for every \(t\ge0\).</li>
+<li>Four numeric instances: \(\omega(1,1,2)=25/8\), \(\omega(1,2,2)=4\), \(\omega(2,2,3)=16/3\), and \(\omega(1,	frac12,1)=2\).</li>
+</ul>
+</div>
+
+<h2 id="caveats">7. Caveats</h2>
+<ul>
+<li>Everything here is conditional on OpenAI's claims, which are not peer reviewed. The square lower bound is the most dramatic part. With \(N=n^2\) inputs, \(n^{9/4}=N^{9/8}\). As far as we know, this would be the first general arithmetic circuit lower bound polynomially above the input size for an explicit problem.</li>
+<li>The exact rectangular formula and \(\alpha=1/2\) appear only in the Lean scope document and the Lean files, not in any paper of the release.</li>
+<li>The reductions in §3 are classical, but we have not formalized them.</li>
+<li>The exponents in §4 are for specific algorithms. Better algorithms that do not go through these formulas may exist.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude.</p>Prepared with Claude as a companion to the note on the <a href="erh-independent-check.html">extended Riemann hypothesis</a>. Corrections are welcome.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
