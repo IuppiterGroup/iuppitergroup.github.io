@@ -121,7 +121,7 @@ a{color:var(--acc)}
 <li><code>mm_le_det</code>: a program with a register holding \(\det\) of a generic \(3N\times3N\) matrix yields a formally correct \(N\times N\) matrix multiplication program with at most 5 times its cost.</li>
 <li><code>det_exponent_lower</code>: if determinant programs of cost \(O(N^{\tau+\varepsilon})\) exist for every \(\varepsilon&gt;0\), then \(\tau\ge9/4\).</li>
 </ul>
-<p style="margin:0">The partial derivatives of \(\det\) are identified with the adjugate through Jacobi's formula, adapted from OpenAI's own Lean. The 9/4 itself is OpenAI's theorem.</p></div>
+<p style="margin:0">The partial derivatives of \(\det\) are identified with the adjugate through Jacobi's formula, adapted from OpenAI's own Lean. The 9/4 itself is OpenAI's theorem. A full write-up is the separate note <a href="https://jupitergroup.org/papers/determinant-lower-bound.html">A machine-checked lower bound for the determinant</a>.</p></div>
 
 <h2 id="algos">4. Exact exponents of classical algorithms</h2>
 <p>Many algorithms have running times written as formulas in \(\omega\), \(\alpha\) and \(\omega(a,b,c)\). Substituting the claimed exact values gives the following. Each source formula was checked against the original paper, except where marked.</p>

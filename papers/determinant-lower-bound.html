@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A machine-checked lower bound for the determinant · luppiter Group</title>
+<meta name="claude:search" content="A short research note: a Lean 4 formalization of the Baur-Strassen derivative theorem for division-free straight-line programs and of the reduction from matrix multiplication to the determinant, giving a machine-checked proof that every achievable determinant exponent is at least 9/4, on top of OpenAI's formalized matrix multiplication exponent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>A machine-checked lower bound for the determinant</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Builds on OpenAI's formalized matrix multiplication exponent, "The matrix multiplication exponent is nine fourths" (November 24, 2026).</p>
+<nav><a href="#result">1. The result</a><a href="#proof">2. The argument</a><a href="#bs">3. Formalizing Baur–Strassen</a><a href="#block">4. The block reduction</a><a href="#exp">5. From programs to exponents</a><a href="#scope">6. What it establishes</a><a href="#repro">7. Reproducing</a></nav>
+
+<div class="abstract">
+<p><b>Abstract.</b> We give a Lean 4 proof that, over every field, the determinant of a generic \(N\times N\) matrix cannot be computed by division-free arithmetic circuits of size \(O(N^{\tau})\) for any \(\tau&lt;9/4\). The proof combines three pieces:</p>
+<ul>
+<li>A formalization of the Baur–Strassen theorem for straight-line programs: all partial derivatives of a computed polynomial cost at most five times the program.</li>
+<li>The classical reduction from \(N\times N\) matrix multiplication to the determinant at size \(3N\).</li>
+<li>OpenAI's formalized theorem that the matrix multiplication exponent is \(9/4\).</li>
+</ul>
+<p>The proof is 892 lines, checks in under a minute, and depends only on Lean's three standard axioms. As far as we know, it is the first machine-checked lower bound above the input size for the determinant in a general arithmetic circuit model, and the first formal proof of Baur–Strassen for arithmetic circuits. All the mathematical depth is in OpenAI's lower bound, which is not peer reviewed. Our contribution is the formal chain from it to the determinant.</p>
+</div>
+
+<h2 id="result">1. The result</h2>
+<p><b>Model.</b> We use OpenAI's model of computation, unchanged. A program over a field \(F\) with input variables \(I\) is a sequence of gates. Each gate is a constant from \(F\), an input variable, or the sum, difference or product of two earlier registers. Constants and inputs are free; every addition, subtraction and multiplication costs 1. A register's value is a formal polynomial in \(F[x_i : i\in I]\). Correctness is an identity of formal polynomials, so the model is meaningful over finite fields too. There are no division gates.</p>
+<p><b>Theorem.</b> Over every field \(F\), let \(\tau\) be such that for every \(\varepsilon&gt;0\) there are a constant \(C\) and, for every \(N\ge1\), a program of cost at most \(C N^{\tau+\varepsilon}\) with a register equal to \(\det\big(x_{ij}\big)_{i,j\le N}\). Then \(\tau\ge9/4\).</p>
+<p>In Lean (file <code>DetLower.lean</code>, namespace <code>ERHCorollaries.Determinant</code>), with <code>generic F N</code> the matrix of variables:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">def ComputesDet {F : Type*} [Field F] {N r : ℕ} (P : Program F (Fin N × Fin N) r) : Prop :=
+  ∃ o : Fin r, registerPolynomial P o = (generic F N).det
+
+def DetAdmissibleExponent (F : Type*) [Field F] (τ : ℝ) : Prop :=
+  ∀ ε : ℝ, 0 &lt; ε → ∃ C : ℝ, 0 &lt; C ∧ ∀ N : ℕ, 1 ≤ N →
+    ∃ (r : ℕ) (P : Program F (Fin N × Fin N) r),
+      ComputesDet P ∧ (P.cost : ℝ) ≤ C * (N : ℝ) ^ (τ + ε)
+
+theorem det_exponent_lower (F : Type*) [Field F] (τ : ℝ)
+    (h : DetAdmissibleExponent F τ) : (9 : ℝ) / 4 ≤ τ</pre>
+<p>Two intermediate theorems are of independent use:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">theorem baur_strassen {F I : Type*} [Field F] [DecidableEq I] {r : ℕ}
+    (P : Program F I r) (o : Fin r) :
+    ∃ (r' : ℕ) (Q : Program F I r') (g : I → Fin r'),
+      Q.cost ≤ 5 * P.cost ∧
+      ∀ i, registerPolynomial Q (g i) = pderiv i (registerPolynomial P o)
+
+theorem mm_le_det {F : Type*} [Field F] {N r : ℕ}
+    (P : Program F (Fin (3 * N) × Fin (3 * N)) r) (h : ComputesDet P) :
+    ∃ M : MatrixAlgorithm F N N N, FormalCorrect M ∧ M.cost ≤ 5 * P.cost</pre>
+<p><code>Program</code>, <code>registerPolynomial</code>, <code>MatrixAlgorithm</code> and <code>FormalCorrect</code> are OpenAI's own definitions. We did not redefine them. <code>pderiv</code> is Mathlib's formal partial derivative.</p>
+
+<h2 id="proof">2. The argument</h2>
+<p>The mathematics is classical: Baur and Strassen (1983), together with the block-matrix reduction found in standard texts. It goes in three steps.</p>
+<ol>
+<li><b>Derivatives are cheap.</b> If a program computes \(f\) with cost \(L\), all \(\partial f/\partial x_i\) can be computed together with cost at most \(5L\). This is reverse-mode differentiation.</li>
+<li><b>The gradient of the determinant is the adjugate.</b> By Jacobi's formula, \(\partial\det X/\partial x_{pq}=\operatorname{adj}(X)_{qp}\). Take \(n\times n\) blocks and
+\[M(A,B)=\begin{pmatrix}I&amp;A&amp;0\\0&amp;I&amp;B\\0&amp;0&amp;I\end{pmatrix},\qquad \det M=1,\qquad \operatorname{adj}M=M^{-1}=\begin{pmatrix}I&amp;-A&amp;AB\\0&amp;I&amp;-B\\0&amp;0&amp;I\end{pmatrix}.\]
+Substituting \(X=M(A,B)\) into the gradient program gives a program whose registers include every entry of \(AB\). The substitution replaces input gates by constants or by inputs, so it costs nothing.</li>
+<li><b>Exponents transfer.</b> A determinant program of cost \(C(3N)^{\tau+\varepsilon}\) gives an \(N\times N\) multiplication program of cost \(5C\,3^{\tau+\varepsilon}N^{\tau+\varepsilon}\). So every determinant exponent is a matrix multiplication exponent, and OpenAI's theorem bounds those below by \(9/4\).</li>
+</ol>
+
+<h2 id="bs">3. Formalizing Baur–Strassen</h2>
+<p>OpenAI's <code>Program</code> type is indexed by its number of registers, and each new gate shifts the numbering of the old ones. That makes a reverse sweep awkward to build directly. So the proof works in an auxiliary representation and converts at both ends.</p>
+<ul>
+<li><b>List programs.</b> <code>LProg F I</code> is a list of gates, newest first, with each register addressed by its absolute position. <code>ofProg</code> and <code>toProg</code> convert in both directions, with proofs that register polynomials and cost are preserved. <code>toProg</code> adds one free <code>constant 0</code> gate.</li>
+<li><b>Seeds.</b> The backward pass keeps, for every register and every input variable, an optional register holding its accumulated adjoint. "None" stands for zero, so absent terms cost nothing. One step (<code>bstep</code>) takes the newest unprocessed gate and pushes its seed to its arguments:
+<ul>
+<li>for a sum or difference, the seed itself, added or subtracted;</li>
+<li>for a product, the seed times the other argument, slot by slot, so \(x\cdot x\) contributes twice;</li>
+<li>for an input gate, the seed is added into that variable's accumulator.</li>
+</ul>
+<code>sweep</code> repeats this over the whole program, and <code>sweep_spec</code> proves the chain-rule invariant.</li>
+<li><b>Cost.</b> Input gates are free, so a program may contain any number of them, and a naive count of accumulator updates is unbounded. The proof instead counts live seeds (<code>phi</code>). Each gate then adds at most \(3\cdot\text{cost}+1\) operations, which gives <code>bs_list</code>: total cost at most \(4\,\text{cost}(P)+1\).</li>
+<li><b>Cost-0 programs.</b> A program of cost 0 computes only constants and single variables (<code>cost_zero_poly</code>). Their derivatives are the constants 0 and 1, so this case needs no operations. Together the two cases give the clean bound \(5\,\text{cost}(P)\).</li>
+</ul>
+
+<h2 id="block">4. The block reduction</h2>
+<ul>
+<li>The block matrices are indexed by <code>Fin N ⊕ (Fin N ⊕ Fin N)</code>. A fixed bijection with <code>Fin (3 * N)</code> connects them to the determinant program's inputs.</li>
+<li><code>blockM_det</code>: \(\det M=1\), from Mathlib's determinant of block-triangular matrices. <code>blockM_mul_blockK</code>: \(MK=I\) for the explicit \(K\) above. Together these give <code>blockM_adjugate</code>: \(\operatorname{adj}M=K\).</li>
+<li><code>pderiv_det_generic</code> identifies the partial derivatives of \(\det\) with adjugate entries. It uses Jacobi's formula for an arbitrary derivation, which we adapted from OpenAI's own Lean file.</li>
+<li>The substitution \(X\mapsto M(A,B)\) is OpenAI's <code>Program.mapSource</code>. We proved that it acts on register polynomials by the corresponding algebra map (<code>registerPolynomial_mapSource</code>), and that the map commutes with the adjugate (<code>subst_adj</code>).</li>
+<li>Entry \((i,k)\) of \(AB\) is \(\operatorname{adj}(M)_{pq}\) with \(p\) the \(i\)-th index of the first block and \(q\) the \(k\)-th index of the third. So it is read from the gradient register of the variable \(x_{qp}\).</li>
+</ul>
+
+<h2 id="exp">5. From programs to exponents</h2>
+<ul>
+<li>OpenAI's exponent is <code>formalOmega F 1 1 1 = sInf {τ | FormalAdmissibleExponent F 1 1 1 τ}</code>, which asks for programs at side lengths \(\lceil N^1\rceil=N\).</li>
+<li>Given a determinant constant \(C\), the constant \(5C\cdot3^{\tau+\varepsilon}\) witnesses admissibility for multiplication.</li>
+<li>To pass from "\(\tau\) is admissible" to "\(9/4\le\tau\)", the admissible set must be bounded below. In Lean's real numbers the infimum of an unbounded set is 0. OpenAI proved the infimum equals \(9/4\ne0\), so the set is bounded below, and <code>csInf_le</code> applies.</li>
+</ul>
+
+<h2 id="scope">6. What it establishes, and what it does not</h2>
+<ul>
+<li><b>Trust base.</b> The theorem is checked by Lean's kernel. It depends on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> only, and on OpenAI's <code>square_exponent</code>. We independently built that from source, replayed it through the kernel, and checked its statement against OpenAI's comparator challenge. See the companion note.</li>
+<li><b>Conditional on OpenAI.</b> Every bit of the \(9/4\) comes from OpenAI's lower bound for matrix multiplication. If that claim were wrong, this theorem would be vacuous.</li>
+<li><b>Model.</b> The theorem covers division-free circuits that count additions. The stronger statement for circuits with division gates and only nonscalar operations counted follows from the paper's lower bound by the same argument plus a generic change of variables (see the companion note, §3). That version is not formalized.</li>
+<li><b>Exponents only.</b> OpenAI's Lean states exponents, not explicit sizes, so we prove the exponent bound. The paper's per-size bound \(\lceil n^{9/4}/2\rceil\) would give roughly \(\lfloor N/3\rfloor^{9/4}/10\) operations for the determinant in this model.</li>
+<li><b>Not covered.</b> Matrix inversion is not a polynomial map, so it has no division-free program. The characteristic polynomial follows at once, because its constant term is \(\pm\det\), but we did not formalize that step.</li>
+<li><b>Novelty.</b> We know of no earlier formal proof of Baur–Strassen for arithmetic circuits. Verified reverse-mode differentiation exists in other forms, and we may have missed work. The reduction itself is textbook.</li>
+</ul>
+
+<h2 id="repro">7. Reproducing</h2>
+<ul>
+<li><code>DetLower.lean</code> and setup instructions are at <a href="https://jupitergroup.org/papers/lean/">jupitergroup.org/papers/lean</a>, under the Apache License 2.0. The file is 892 lines with 84 declarations.</li>
+<li>After building OpenAI's <code>OAI.LinearAlgebra.SpectralBooks.ExactExponent</code>, run <code>lake env lean DetLower.lean</code>. It checks in about 40 seconds and prints the three standard axioms for each theorem.</li>
+<li>The file imports only OpenAI's <code>ExactExponent</code> and <code>ProgramComposition</code> modules and Mathlib. It uses no <code>sorry</code>, no axioms, no metaprogramming and no <code>set_option</code>.</li>
+</ul>
+
+<h3>References</h3>
+<ul class="fig">
+<li>W. Baur and V. Strassen, "The complexity of partial derivatives", Theoretical Computer Science 22 (1983) 317–330.</li>
+<li>P. Bürgisser, M. Clausen and M. A. Shokrollahi, <i>Algebraic Complexity Theory</i>, Springer 1997, chapters 7 and 16.</li>
+<li>OpenAI, "The matrix multiplication exponent is nine fourths", November 24, 2026, and its Lean formalization in <a href="https://github.com/openai/math">github.com/openai/math</a>.</li>
+<li><span class="brand-l">l</span>uppiter Group LLC, "Matrix multiplication at nine fourths: closed forms and consequences", December 15, 2026 (companion note).</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Conditional on OpenAI's unreviewed lower bound for matrix multiplication. Corrections are welcome.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
