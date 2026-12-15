@@ -1,0 +1,8 @@
+Lean verification files for the luppiter Group LLC research notes on OpenAI's
+extended Riemann hypothesis and matrix multiplication preprints.
+Copyright 2026 luppiter Group LLC. Prepared with Claude.
+
+Check94.lean contains definitions copied verbatim from openai/math
+(lean/ComparatorChallenges/MatrixExponent.lean), licensed under Apache-2.0.
+The OpenAI Lean files these checks import are not redistributed here; fetch them
+from https://github.com/openai/math with fetch_closure.py.

@@ -162,6 +162,7 @@ a{color:var(--acc)}
 </div>
 
 <h2 id="repro">7. Reproducing this</h2>
+<p>Our Lean files, with step-by-step instructions, are at <a href="https://jupitergroup.org/papers/lean/">jupitergroup.org/papers/lean</a> (Apache-2.0).</p>
 <ul>
 <li>Sparse-checkout <code>openai/math</code> at the commit of December 15, 2026, then trace imports from <code>OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean</code>.</li>
 <li>Copy the 1,081 files into a project whose lakefile requires only <code>mathlib @ d13f23b723b8a846827a245b89c10fc7d3f11612</code>, with toolchain <code>v4.34.1</code> and <code>autoImplicit</code> off.</li>

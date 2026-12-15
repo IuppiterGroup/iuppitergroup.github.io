@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean files · luppiter Group</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.file{border-top:1px solid var(--line);padding:8px 0}
+.fn{font:500 14px ui-monospace,Consolas,monospace;color:var(--mut);margin-left:6px}
+pre{background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto}
+summary{cursor:pointer;font:600 15px "Source Sans 3",sans-serif;color:var(--acc)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Lean files for the two research notes</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Prepared with Claude. Released under the <a href="files/LICENSE">Apache License 2.0</a>; see <a href="files/NOTICE">NOTICE</a>.</p>
+<div class="abstract">
+<p>These are the files we used to check OpenAI's Lean proofs of the extended Riemann hypothesis and of the exact matrix multiplication exponents, and to prove corollaries on top of them. They are the companion to the notes <a href="../erh-independent-check.html">The extended Riemann hypothesis: an independent check</a> and <a href="../matrix-multiplication-nine-fourths.html">Matrix multiplication at nine fourths</a>.</p>
+<p>OpenAI's own Lean files are not copied here. They are Apache-2.0 at <a href="https://github.com/openai/math">github.com/openai/math</a>, and the script below fetches exactly the files each check needs.</p>
+</div>
+<h2>Reproducing the checks</h2>
+<ol>
+<li>Install Lean through <a href="https://github.com/leanprover/elan">elan</a>, and clone <a href="https://github.com/openai/math">openai/math</a>.</li>
+<li>Put the files below in one folder. Copy OpenAI's files into it:
+<pre>python fetch_closure.py path/to/math OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures .
+python fetch_closure.py path/to/math OAI.LinearAlgebra.SpectralBooks.ExactExponent .</pre>
+Also copy <code>lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean</code> and <code>MatrixExponent.lean</code> into a <code>ComparatorChallenges</code> folder.</li>
+<li>Build. <code>lake exe cache get</code> downloads prebuilt Mathlib; without it, Mathlib compiles from source in a few hours.
+<pre>lake build OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+lake build OAI.LinearAlgebra.SpectralBooks.ExactExponent</pre></li>
+<li>Run the checks; each prints the axioms its theorems use:
+<pre>lake env lean Check.lean
+lake env lean Corollaries.lean
+lake env lean Check94.lean
+lake env lean Corollaries94.lean</pre></li>
+<li>Optionally, replay everything through the kernel from an empty environment:
+<pre>lake env leanchecker --fresh OAI.LinearAlgebra.SpectralBooks.ExactExponent</pre></li>
+</ol>
+<p class="fig">On our Windows machine, compiling Mathlib from source plus OpenAI's ERH closure (1,081 files) took 3 h 24 min, and the 9/4 closure (592 more files) took another 42 min. Every check printed only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<h2>Files</h2>
+<section class="file"><h3>ERH: statement check <span class="fn">Check.lean</span></h3>
+<p>Restates RH, GRH and ERH with Mathlib definitions only (including Mathlib's own <code>RiemannHypothesis</code>), closes each with OpenAI's theorems, and prints their axioms. <a href="files/Check.lean" download>Download</a></p>
+<details><summary>Show the file (59 lines)</summary><pre><code>-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+
+/-!
+# Independent statement check for OpenAI&#x27;s ERH formalization
+
+Each `example` restates a headline result using only Mathlib definitions (no OAI
+definitions), and closes it with OpenAI&#x27;s theorem. If a definition in the formalization
+were weaker than its name suggests, these would fail to typecheck. The `#print axioms`
+lines show every axiom the proofs depend on.
+-/
+
+open NumberField
+
+-- 1. The Riemann hypothesis, in Mathlib&#x27;s own formulation.
+example : RiemannHypothesis :=
+  OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+
+-- 2. ERH, stated with Mathlib&#x27;s `NumberField.dedekindZeta` only.
+example : ∀ (K : Type) [Field K] [NumberField K] (Z : ℂ → ℂ),
+    DifferentiableOn ℂ Z {1}ᶜ → (∀ s : ℂ, 1 &lt; s.re → Z s = NumberField.dedekindZeta K s) →
+    ∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → Z s = 0 → s.re = 1 / 2 :=
+  fun K _ _ Z hd he s h0 h1 hz =&gt;
+    OAI.NumberTheory.ERH.extended_riemann_hypothesis K Z ⟨hd, he⟩ s h0 h1 hz
+
+-- 3. The continuation exists, so statement 2 is not vacuous: for every number field there is
+--    an entire g with g = (s - 1) ζ_K on Re s &gt; 1 and all strip zeros on the line.
+example : ∀ (K : Type) [Field K] [NumberField K], ∃ g : ℂ → ℂ, Differentiable ℂ g ∧
+    (∀ s : ℂ, 1 &lt; s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧
+    (∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → g s = 0 → s.re = 1 / 2) := by
+  intro K _ _
+  obtain ⟨g, hg, -, he, hl⟩ :=
+    OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine K
+  exact ⟨g, hg, he, hl⟩
+
+-- 4. GRH for primitive Dirichlet characters, with the trivial zeros written out by hand.
+example (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) (s : ℂ)
+    (hs : χ.LFunction s = 0)
+    (hnt : ∀ n : ℕ, (q = 1 → s ≠ -2 * ((n : ℂ) + 1)) ∧
+      (q ≠ 1 → χ.Odd → s ≠ -2 * (n : ℂ) - 1) ∧ (q ≠ 1 → ¬ χ.Odd → s ≠ -2 * (n : ℂ))) :
+    s.re = 1 / 2 := by
+  apply OAI.NumberTheory.GRH.generalized_riemann_hypothesis q χ hχ s hs
+  rintro ⟨z, hz, hzs⟩
+  simp only [OAI.NumberTheory.GRH.trivialZeros] at hz
+  split_ifs at hz with h1 h2
+  · obtain ⟨n, rfl⟩ := hz
+    exact (hnt n).1 h1 (by rw [← hzs]; push_cast; ring)
+  · obtain ⟨n, rfl⟩ := hz
+    exact (hnt n).2.1 h1 h2 (by rw [← hzs]; push_cast; ring)
+  · obtain ⟨n, rfl⟩ := hz
+    exact (hnt n).2.2 h1 h2 (by rw [← hzs]; push_cast; ring)
+
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+#print axioms OAI.NumberTheory.GRH.generalized_riemann_hypothesis
+#print axioms OAI.NumberTheory.ERH.extended_riemann_hypothesis
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction
+</code></pre></details></section><section class="file"><h3>ERH: corollaries <span class="fn">Corollaries.lean</span></h3>
+<p>Four corollaries in Mathlib's language: no zeros of ζ or of primitive Dirichlet L-functions with real part above 1/2, no Landau–Siegel zeros, no real zeros of any Dedekind zeta function in (1/2, 1). <a href="files/Corollaries.lean" download>Download</a></p>
+<details><summary>Show the file (95 lines)</summary><pre><code>-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+
+/-!
+# Corollaries of OpenAI&#x27;s formal ERH, machine-checked
+
+Short consequences proved on top of the theorems in
+`OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures`, using Mathlib for the rest.
+Logically they are easy; their point is that each is now a checked, unconditional statement
+(conditional only on the soundness of the formalization they rest on).
+
+* `riemannZeta_ne_zero_of_half_lt_re`: ζ(s) ≠ 0 whenever Re s &gt; 1/2.
+* `LFunction_ne_zero_of_half_lt_re`: L(s, χ) ≠ 0 whenever Re s &gt; 1/2, for primitive χ.
+* `no_siegel_zero`: no primitive Dirichlet L-function has a real zero in (1/2, 1).
+* `dedekindZeta_no_real_zero`: no Dedekind zeta function has a real zero in (1/2, 1).
+-/
+
+namespace ERHCorollaries
+
+open Complex
+
+/-- The Riemann zeta function has no zeros with real part greater than `1/2`. -/
+theorem riemannZeta_ne_zero_of_half_lt_re {s : ℂ} (hs : 1 / 2 &lt; s.re) : riemannZeta s ≠ 0 := by
+  intro hz
+  by_cases h1 : 1 ≤ s.re
+  · exact riemannZeta_ne_zero_of_one_le_re h1 hz
+  have hre := OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis s hz
+    (by
+      rintro ⟨n, rfl⟩
+      have : ((-2 * ((n : ℂ) + 1)) : ℂ).re = -2 * ((n : ℝ) + 1) := by simp
+      rw [this] at hs
+      have : (0 : ℝ) ≤ n := n.cast_nonneg
+      linarith)
+    (by rintro rfl; simp at h1)
+  linarith
+
+/-- Trivial zeros of a Dirichlet L-function are non-positive integers. -/
+private lemma trivialZeros_nonpos {q : ℕ} (χ : DirichletCharacter ℂ q) {z : ℤ}
+    (hz : z ∈ OAI.NumberTheory.GRH.trivialZeros χ) : z ≤ 0 := by
+  unfold OAI.NumberTheory.GRH.trivialZeros at hz
+  split_ifs at hz &lt;;&gt; obtain ⟨n, rfl⟩ := hz &lt;;&gt; omega
+
+/-- A primitive Dirichlet L-function has no zeros with real part greater than `1/2`. -/
+theorem LFunction_ne_zero_of_half_lt_re {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hχ : χ.IsPrimitive) {s : ℂ} (hs : 1 / 2 &lt; s.re) : χ.LFunction s ≠ 0 := by
+  intro hz
+  by_cases h1 : 1 ≤ s.re
+  · by_cases hs1 : s = 1
+    · -- `s = 1`: if `χ = 1` then primitivity forces `q = 1`, and `L = ζ` with `ζ 1 ≠ 0`.
+      subst hs1
+      by_cases hχ1 : χ = 1
+      · subst hχ1
+        have hq : q = 1 := by
+          rw [DirichletCharacter.IsPrimitive, DirichletCharacter.conductor_one] at hχ
+          exact hχ.symm
+        subst hq
+        rw [DirichletCharacter.LFunction_modOne_eq] at hz
+        exact riemannZeta_one_ne_zero hz
+      · exact χ.LFunction_ne_zero_of_one_le_re (.inl hχ1) h1 hz
+    · exact χ.LFunction_ne_zero_of_one_le_re (.inr hs1) h1 hz
+  have hre := OAI.NumberTheory.GRH.generalized_riemann_hypothesis q χ hχ s hz (by
+    rintro ⟨z, hz&#x27;, rfl⟩
+    have hz0 := trivialZeros_nonpos χ hz&#x27;
+    have : ((z : ℂ)).re = (z : ℝ) := by simp
+    rw [this] at hs
+    have : (z : ℝ) ≤ 0 := by exact_mod_cast hz0
+    linarith)
+  linarith
+
+/-- **No Landau–Siegel zeros.** A primitive Dirichlet L-function has no real zero in
+`(1/2, 1)`. -/
+theorem no_siegel_zero {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive)
+    {σ : ℝ} (h0 : 1 / 2 &lt; σ) : χ.LFunction σ ≠ 0 :=
+  LFunction_ne_zero_of_half_lt_re χ hχ (by simpa using h0)
+
+/-- **No real zeros of Dedekind zeta functions in `(1/2, 1)`.** For every number field `K`
+and every analytic continuation `Z` of its Dedekind zeta function, `Z σ ≠ 0` for real
+`1/2 &lt; σ &lt; 1`. -/
+theorem dedekindZeta_no_real_zero (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ)
+    (hZ : OAI.NumberTheory.ERH.IsDedekindZeta K Z) {σ : ℝ} (h0 : 1 / 2 &lt; σ) (h1 : σ &lt; 1) :
+    Z σ ≠ 0 := by
+  intro hz
+  have := OAI.NumberTheory.ERH.extended_riemann_hypothesis K Z hZ σ
+    (by simp; linarith) (by simpa using h1) hz
+  simp at this
+  linarith
+
+end ERHCorollaries
+
+#print axioms ERHCorollaries.riemannZeta_ne_zero_of_half_lt_re
+#print axioms ERHCorollaries.LFunction_ne_zero_of_half_lt_re
+#print axioms ERHCorollaries.no_siegel_zero
+#print axioms ERHCorollaries.dedekindZeta_no_real_zero
+</code></pre></details></section><section class="file"><h3>ω = 9/4: statement check <span class="fn">Check94.lean</span></h3>
+<p>Copies the comparator challenge's definitions verbatim and proves they agree with the solution's, then closes the square, dual and rectangular statements with OpenAI's theorems. <a href="files/Check94.lean" download>Download</a></p>
+<details><summary>Show the file (136 lines)</summary><pre><code>-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+-- The definitions in namespace `OAI.Chk` are copied verbatim from openai/math,
+-- lean/ComparatorChallenges/MatrixExponent.lean (Apache-2.0), to check statement fidelity.
+
+import OAI.LinearAlgebra.SpectralBooks.ExactExponent
+
+/-!
+# Statement check for the 9/4 formalization
+
+The definitions below are copied verbatim from the comparator challenge
+`ComparatorChallenges/MatrixExponent.lean` into a fresh namespace `Chk`, built on the
+solution&#x27;s own circuit model (`Gate`, `Program`, `MatrixAlgorithm`, checked separately to be
+identical to the challenge&#x27;s). Each `example` then closes the challenge statement with
+OpenAI&#x27;s theorem. This typechecks only if the challenge definitions and the solution&#x27;s
+definitions agree up to unfolding.
+-/
+
+namespace OAI
+namespace Chk
+
+open OAI.MatrixMultiplication.Arithmetic MvPolynomial
+open scoped BigOperators
+noncomputable section
+
+section
+
+variable {F I R : Type*} [CommRing F]
+
+/-- The polynomial produced at one gate from the polynomials in its registers. -/
+def gatePolynomial (g : Gate F I R) (v : R → MvPolynomial I F) : MvPolynomial I F :=
+  g.casesOn (fun c =&gt; C c) (fun i =&gt; X i)
+    (fun i j =&gt; v i + v j) (fun i j =&gt; v i - v j) (fun i j =&gt; v i * v j)
+
+/-- Formal polynomial in each register of a straight-line program. -/
+def registerPolynomial : {r : ℕ} → Program F I r → Fin r → MvPolynomial I F
+  | _, .nil =&gt; Fin.elim0
+  | _, .step p g =&gt; Fin.cases (gatePolynomial g (registerPolynomial p)) (registerPolynomial p)
+
+/-- Formal correctness in the paper, including over a finite ground field. -/
+def FormalCorrect {a b c : ℕ} (P : MatrixAlgorithm F a b c) : Prop :=
+  ∀ i k, registerPolynomial P.program (P.output i k) =
+    ∑ j : Fin b, X (Sum.inl (i, j)) * X (Sum.inr (j, k))
+
+end
+
+/-- The integer wire dimension at scale `N` and weight `w`. -/
+def wireDimension (N : ℕ) (w : ℝ) : ℕ := ⌈(N : ℝ) ^ w⌉₊
+
+/-- Admissible exponents for the rounded rectangular formats, with positive slack. -/
+def FormalAdmissibleExponent (F : Type*) [Field F] (w12 w23 w31 τ : ℝ) : Prop :=
+  ∀ ε : ℝ, 0 &lt; ε → ∃ C : ℝ, 0 &lt; C ∧ ∀ N : ℕ, 1 ≤ N →
+    ∃ P : MatrixAlgorithm F (wireDimension N w31) (wireDimension N w12) (wireDimension N w23),
+      FormalCorrect P ∧ (P.cost : ℝ) ≤ C * (N : ℝ) ^ (τ + ε)
+
+/-- The arithmetic exponent in base size `N` at three prescribed wire weights. -/
+def formalOmega (F : Type*) [Field F] (w12 w23 w31 : ℝ) : ℝ :=
+  sInf {τ : ℝ | FormalAdmissibleExponent F w12 w23 w31 τ}
+
+
+/-- The supremum of the weights in `[0, 1]` at which the cost exponent is two. -/
+def dualExponent (ω : ℝ → ℝ) : ℝ :=
+  sSup {t : ℝ | t ∈ Set.Icc 0 1 ∧ ω t = 2}
+
+/-- The dual exponent for formal arithmetic matrix multiplication at weights `(1,1,t)`. -/
+def formalAlpha (F : Type*) [Field F] : ℝ := dualExponent (formalOmega F 1 1)
+
+
+
+end
+
+/-! The challenge definitions above are textually identical to the solution&#x27;s. Since the
+elaborator does not unfold structural recursion on a variable, we prove the agreement. -/
+
+local notation &quot;SB.registerPolynomial&quot; =&gt; OAI.LinearAlgebra.SpectralBooks.registerPolynomial
+
+theorem reg_eq {F I : Type*} [CommRing F] :
+    ∀ {r : ℕ} (p : Program F I r), registerPolynomial p = SB.registerPolynomial p
+  | _, .nil =&gt; funext fun i =&gt; i.elim0
+  | _, .step p g =&gt; by
+      funext i
+      refine Fin.cases ?_ (fun j =&gt; ?_) i
+      · show gatePolynomial g (registerPolynomial p) =
+          OAI.LinearAlgebra.SpectralBooks.gatePolynomial g (SB.registerPolynomial p)
+        rw [reg_eq p]; rfl
+      · show registerPolynomial p j = SB.registerPolynomial p j
+        rw [reg_eq p]
+
+theorem correct_iff {F : Type*} [Field F] {a b c : ℕ} (P : MatrixAlgorithm F a b c) :
+    FormalCorrect P ↔ OAI.LinearAlgebra.SpectralBooks.FormalCorrect P := by
+  unfold FormalCorrect OAI.LinearAlgebra.SpectralBooks.FormalCorrect
+  simp only [reg_eq]
+
+theorem omega_eq (F : Type*) [Field F] (a b c : ℝ) :
+    formalOmega F a b c = OAI.LinearAlgebra.SpectralBooks.formalOmega F a b c := by
+  unfold formalOmega OAI.LinearAlgebra.SpectralBooks.formalOmega FormalAdmissibleExponent
+    OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent wireDimension
+    OAI.LinearAlgebra.SpectralBooks.wireDimension
+  simp only [correct_iff]
+
+theorem alpha_eq (F : Type*) [Field F] :
+    formalAlpha F = OAI.LinearAlgebra.SpectralBooks.formalAlpha F := by
+  unfold formalAlpha OAI.LinearAlgebra.SpectralBooks.formalAlpha dualExponent
+    OAI.LinearAlgebra.SpectralBooks.dualExponent
+  rw [show formalOmega F 1 1 = OAI.LinearAlgebra.SpectralBooks.formalOmega F 1 1 from
+    funext (omega_eq F 1 1)]
+
+/-- The challenge&#x27;s square statement, closed by OpenAI&#x27;s theorem. -/
+theorem challenge_square (F : Type*) [Field F] : formalOmega F 1 1 1 = (9 : ℝ) / 4 := by
+  rw [omega_eq]; exact OAI.LinearAlgebra.SpectralBooks.square_exponent F
+
+/-- The challenge&#x27;s dual statement, closed by OpenAI&#x27;s theorem. -/
+theorem challenge_dual (F : Type*) [Field F] : formalAlpha F = (1 : ℝ) / 2 := by
+  rw [alpha_eq]; exact OAI.LinearAlgebra.SpectralBooks.dual_exponent F
+
+/-- The challenge&#x27;s rectangular statement, closed by OpenAI&#x27;s theorem. -/
+theorem challenge_rectangular (F : Type*) [Field F] (a b c : ℝ) :
+    formalOmega F a b c =
+      let A := max a 0
+      let B := max b 0
+      let C := max c 0
+      let x := max A (max B C)
+      let z := min A (min B C)
+      let y := A + B + C - x - z
+      x + y + (max ((x + y) * z - x * y) 0) ^ 2 / (4 * x * y * z) := by
+  rw [omega_eq]; exact OAI.LinearAlgebra.SpectralBooks.rectangular_exponent F a b c
+
+end Chk
+end OAI
+
+#print axioms OAI.LinearAlgebra.SpectralBooks.square_exponent
+#print axioms OAI.LinearAlgebra.SpectralBooks.dual_exponent
+#print axioms OAI.LinearAlgebra.SpectralBooks.rectangular_exponent
+#print axioms OAI.Chk.challenge_square
+#print axioms OAI.Chk.challenge_dual
+#print axioms OAI.Chk.challenge_rectangular
+</code></pre></details></section><section class="file"><h3>ω = 9/4: closed forms <span class="fn">Corollaries94.lean</span></h3>
+<p>Ten machine-checked closed forms: ω(a,b,c) = (ab+bc+ca)²/(4abc) on the reciprocal-triangle region, the flat case, ω(1,1,k), the k-clique exponents, and Zwick's μ(t). <a href="files/Corollaries94.lean" download>Download</a></p>
+<details><summary>Show the file (146 lines)</summary><pre><code>-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import OAI.LinearAlgebra.SpectralBooks.ExactExponent
+
+/-!
+# Closed forms for the exact rectangular exponent
+
+OpenAI&#x27;s formalization states the rectangular exponent as
+`x + y + (max ((x + y) z - x y) 0)^2 / (4 x y z)` with the weights sorted.
+Here we derive simpler closed forms from that statement:
+
+* `(ab + bc + ca)^2 / (4abc)` whenever `1/a, 1/b, 1/c` satisfy the triangle
+  inequalities, and the sum of the two largest weights otherwise;
+* `ω(1, 1, k) = (2k + 1)^2 / (4k)` for `k ≥ 1/2`;
+* the specific exponents used by classical algorithms.
+
+`formalOmega F w12 w23 w31` multiplies a `⌈N^w31⌉ × ⌈N^w12⌉` matrix by a
+`⌈N^w12⌉ × ⌈N^w23⌉` matrix. All formulas below are symmetric in the weights.
+-/
+
+namespace ERHCorollaries.MatMul
+
+open OAI.LinearAlgebra.SpectralBooks
+
+variable (F : Type*) [Field F]
+
+/-- **Closed form.** If `1/a, 1/b, 1/c` satisfy the triangle inequalities, the exponent
+of multiplying matrices with sides `N^a, N^b, N^c` is `(ab + bc + ca)^2 / (4abc)`. -/
+theorem omega_closed_form (a b c : ℝ) (ha : 0 &lt; a) (hb : 0 &lt; b) (hc : 0 &lt; c)
+    (h1 : b * c ≤ a * (b + c)) (h2 : a * c ≤ b * (a + c)) (h3 : a * b ≤ c * (a + b)) :
+    formalOmega F a b c = (a * b + b * c + c * a) ^ 2 / (4 * a * b * c) := by
+  rw [rectangular_exponent]
+  simp only [max_eq_left ha.le, max_eq_left hb.le, max_eq_left hc.le]
+  set x := max a (max b c) with hx
+  set z := min a (min b c) with hz
+  set y := a + b + c - x - z with hy
+  have hxpos : 0 &lt; x := lt_of_lt_of_le ha (le_max_left _ _)
+  have hzpos : 0 &lt; z := lt_min ha (lt_min hb hc)
+  have hypos : 0 &lt; y := by
+    simp only [hy, hx, hz, max_def, min_def]; split_ifs &lt;;&gt; linarith
+  have he3 : x * y * z = a * b * c := by
+    simp only [hy, hx, hz, max_def, min_def]
+    split_ifs &lt;;&gt; first
+      | ring1
+      | (exfalso; linarith)
+  have he2 : x * y + y * z + z * x = a * b + b * c + c * a := by
+    simp only [hy, hx, hz, max_def, min_def]
+    split_ifs &lt;;&gt; first
+      | ring1
+      | (exfalso; linarith)
+  have hd : 0 ≤ (x + y) * z - x * y := by
+    simp only [hy, hx, hz, max_def, min_def]; split_ifs &lt;;&gt; nlinarith
+  rw [max_eq_left hd, ← he2, show 4 * a * b * c = 4 * (a * b * c) by ring, ← he3]
+  field_simp
+  ring
+
+/-- Outside the triangle regime the exponent is the trivial bound, the sum of the two
+largest weights. Stated here for weights ordered `x ≥ y ≥ z &gt; 0`. -/
+theorem omega_flat (x y z : ℝ) (hz : 0 &lt; z) (hyz : z ≤ y) (hxy : y ≤ x)
+    (hflat : (x + y) * z ≤ x * y) : formalOmega F x y z = x + y := by
+  rw [rectangular_exponent]
+  have hy : 0 &lt; y := lt_of_lt_of_le hz hyz
+  have hx : 0 &lt; x := lt_of_lt_of_le hy hxy
+  simp only [max_eq_left hx.le, max_eq_left hy.le, max_eq_left hz.le, max_eq_left hyz,
+    max_eq_left hxy, min_eq_right hyz, min_eq_right (le_trans hyz hxy)]
+  rw [show x + y + z - x - z = y by ring, max_eq_right (by linarith)]
+  simp
+
+/-- `ω(1, 1, k) = (2k + 1)^2 / (4k)` for every `k ≥ 1/2`. -/
+theorem omega_one_one (k : ℝ) (hk : 1 / 2 ≤ k) :
+    formalOmega F 1 1 k = (2 * k + 1) ^ 2 / (4 * k) := by
+  have hk0 : 0 &lt; k := by linarith
+  rw [omega_closed_form F 1 1 k one_pos one_pos hk0 (by nlinarith) (by nlinarith) (by nlinarith)]
+  field_simp
+  ring
+
+/-- Four-clique detection uses `ω(1, 1, 2) = 25/8`. -/
+theorem omega_one_one_two : formalOmega F 1 1 2 = 25 / 8 := by
+  rw [omega_one_one F 2 (by norm_num)]; norm_num
+
+/-- Five-clique detection uses `ω(1, 2, 2) = 4`: the trivial bound. -/
+theorem omega_one_two_two : formalOmega F 1 2 2 = 4 := by
+  rw [omega_closed_form F 1 2 2 one_pos two_pos two_pos (by norm_num) (by norm_num)
+    (by norm_num)]
+  norm_num
+
+/-- Seven-clique detection uses `ω(2, 2, 3) = 16/3`. -/
+theorem omega_two_two_three : formalOmega F 2 2 3 = 16 / 3 := by
+  rw [omega_closed_form F 2 2 3 two_pos two_pos (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)]
+  norm_num
+
+/-- Zwick&#x27;s equation `ω(1, μ, 1) = 1 + 2μ` holds at `μ = 1/2`. -/
+theorem zwick_half : formalOmega F 1 (1 / 2) 1 = 1 + 2 * (1 / 2) := by
+  rw [omega_closed_form F 1 (1 / 2) 1 one_pos (by norm_num) one_pos (by norm_num)
+    (by norm_num) (by norm_num)]
+  norm_num
+
+/-- `k`-clique detection for `k = 3t + 1` uses `ω(t, t, t + 1) = (3t + 2)^2 / (4(t + 1))`. -/
+theorem omega_clique_one (t : ℝ) (ht : 1 ≤ t) :
+    formalOmega F t t (t + 1) = (3 * t + 2) ^ 2 / (4 * (t + 1)) := by
+  have h0 : 0 &lt; t := by linarith
+  rw [omega_closed_form F t t (t + 1) h0 h0 (by linarith) (by nlinarith) (by nlinarith)
+    (by nlinarith)]
+  field_simp
+  ring
+
+/-- `k`-clique detection for `k = 3t + 2` uses `ω(t, t + 1, t + 1) = (3t + 1)^2 / (4t)`. -/
+theorem omega_clique_two (t : ℝ) (ht : 1 ≤ t) :
+    formalOmega F t (t + 1) (t + 1) = (3 * t + 1) ^ 2 / (4 * t) := by
+  have h0 : 0 &lt; t := by linarith
+  rw [omega_closed_form F t (t + 1) (t + 1) h0 (by linarith) (by linarith) (by nlinarith)
+    (by nlinarith) (by nlinarith)]
+  field_simp
+  ring
+
+/-- Zwick&#x27;s equation `ω(1, μ, 1) = 1 + 2μ - t` for weights up to `n^t` is solved by
+`μ = (t + √(1 + t²)) / 2`. -/
+theorem zwick_weighted (t : ℝ) (ht : 0 ≤ t) :
+    let μ := (t + Real.sqrt (1 + t ^ 2)) / 2
+    formalOmega F 1 μ 1 = 1 + 2 * μ - t := by
+  intro μ
+  have hs : Real.sqrt (1 + t ^ 2) ^ 2 = 1 + t ^ 2 := Real.sq_sqrt (by positivity)
+  have hs1 : 1 ≤ Real.sqrt (1 + t ^ 2) := by
+    nlinarith [hs, Real.sqrt_nonneg (1 + t ^ 2), sq_nonneg t]
+  have hμ : 1 / 2 ≤ μ := by simp only [μ]; linarith
+  have hμ0 : 0 &lt; μ := by linarith
+  have hkey : 4 * μ ^ 2 - 4 * μ * t - 1 = 0 := by simp only [μ]; nlinarith [hs]
+  rw [omega_closed_form F 1 μ 1 one_pos hμ0 one_pos (by nlinarith) (by nlinarith)
+    (by nlinarith)]
+  field_simp
+  nlinarith [hkey]
+
+end ERHCorollaries.MatMul
+
+#print axioms ERHCorollaries.MatMul.omega_closed_form
+#print axioms ERHCorollaries.MatMul.omega_one_one
+#print axioms ERHCorollaries.MatMul.omega_one_one_two
+#print axioms ERHCorollaries.MatMul.omega_one_two_two
+#print axioms ERHCorollaries.MatMul.zwick_half
+#print axioms ERHCorollaries.MatMul.omega_flat
+#print axioms ERHCorollaries.MatMul.omega_two_two_three
+#print axioms ERHCorollaries.MatMul.omega_clique_one
+#print axioms ERHCorollaries.MatMul.omega_clique_two
+#print axioms ERHCorollaries.MatMul.zwick_weighted
+</code></pre></details></section><section class="file"><h3>Project file <span class="fn">lakefile.lean</span></h3>
+<p>A minimal Lake project: Mathlib pinned at the commit OpenAI uses, and two libraries for the copied OpenAI files. <a href="files/lakefile.lean" download>Download</a></p>
+<details><summary>Show the file (17 lines)</summary><pre><code>import Lake
+open Lake DSL
+
+-- Minimal build of the import closure of OpenAI&#x27;s ERH formalization
+-- (OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures): it needs only Mathlib.
+-- Toolchain and Mathlib pin copied from openai/math lean/lean-toolchain and lake-manifest.json.
+package erhbuild where
+  leanOptions := #[⟨`autoImplicit, false⟩]
+
+require mathlib from git
+  &quot;https://github.com/leanprover-community/mathlib4.git&quot; @ &quot;d13f23b723b8a846827a245b89c10fc7d3f11612&quot;
+
+lean_lib OAI where
+  globs := #[.submodules `OAI]
+
+lean_lib ComparatorChallenges where
+  globs := #[.submodules `ComparatorChallenges]
+</code></pre></details></section><section class="file"><h3>Toolchain <span class="fn">lean-toolchain</span></h3>
+<p>Lean v4.34.1, as pinned by openai/math. <a href="files/lean-toolchain" download>Download</a></p>
+<details><summary>Show the file (1 lines)</summary><pre><code>leanprover/lean4:v4.34.1
+</code></pre></details></section><section class="file"><h3>Closure script <span class="fn">fetch_closure.py</span></h3>
+<p>Copies the import closure of an OpenAI module into this project and scans it for sorry, axioms and kernel-skipping options. <a href="files/fetch_closure.py" download>Download</a></p>
+<details><summary>Show the file (40 lines)</summary><pre><code># Copyright 2026 luppiter Group LLC. Prepared with Claude.
+# Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+&quot;&quot;&quot;Copy the import closure of one module of openai/math into a Lean project, and scan it.
+
+Usage: python fetch_closure.py &lt;clone of openai/math&gt; &lt;module&gt; &lt;project dir&gt;
+Example: python fetch_closure.py ../math OAI.LinearAlgebra.SpectralBooks.ExactExponent .
+
+Files already present are compared byte for byte. The scan reports any sorry, axiom,
+native_decide, implemented_by, extern, opaque, admit or kernel-skipping option outside comments.
+&quot;&quot;&quot;
+import os, re, sys, shutil
+repo, start, dest = sys.argv[1], sys.argv[2], sys.argv[3]
+lean = os.path.join(repo, &quot;lean&quot;)
+imp = re.compile(r&#x27;^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.«»\&#x27;₀-₉]+)&#x27;, re.M)
+seen, todo, leanimps = set(), [start], set()
+while todo:
+    m = todo.pop()
+    if m in seen: continue
+    seen.add(m)
+    for d in imp.findall(open(os.path.join(lean, *m.split(&quot;.&quot;))+&quot;.lean&quot;, encoding=&quot;utf-8&quot;).read()):
+        if d.startswith(&quot;OAI.&quot;): todo.append(d)
+        elif d.startswith(&quot;Lean&quot;): leanimps.add(d)
+new = same = diff = 0
+for m in sorted(seen):
+    rel = os.path.join(*m.split(&quot;.&quot;)) + &quot;.lean&quot;
+    src, dst = os.path.join(lean, rel), os.path.join(dest, rel)
+    if os.path.exists(dst):
+        if open(src,&#x27;rb&#x27;).read() == open(dst,&#x27;rb&#x27;).read(): same += 1
+        else: diff += 1; print(&quot;DIFFERS&quot;, m)
+    else:
+        os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(src, dst); new += 1
+print(&quot;closure&quot;, len(seen), &quot;already-present&quot;, same, &quot;copied-new&quot;, new, &quot;differs&quot;, diff)
+print(&quot;Lean imports:&quot;, sorted(leanimps))
+bad = re.compile(r&#x27;\bsorry\b|^\s*axiom\b|native_decide|implemented_by|@\[extern|skipKernelTC|debug\.skipKernel|addDeclWithoutChecking|ofReduceBool|^\s*opaque\b|\badmit\b&#x27;, re.M)
+hits = []
+for m in sorted(seen):
+    t = open(os.path.join(lean, *m.split(&quot;.&quot;))+&quot;.lean&quot;, encoding=&quot;utf-8&quot;).read()
+    t2 = re.sub(r&#x27;/-.*?-/&#x27;, &#x27;&#x27;, t, flags=re.S); t2 = re.sub(r&#x27;--[^\n]*&#x27;, &#x27;&#x27;, t2)
+    for h in bad.finditer(t2): hits.append((m, h.group(0).strip()))
+print(&quot;redflag hits:&quot;, hits[:20], len(hits))
+</code></pre></details></section>
+<footer><p style="margin:0"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC</b> &middot; code under the Apache License 2.0. Prepared with Claude.</p></footer>
+</main>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
