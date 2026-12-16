@@ -59,12 +59,12 @@ a{color:var(--acc)}
 </div></nav>
 <main>
 <h1>Liouville's theorem and Poincar&eacute; recurrence for Hamiltonian systems: an independent machine-checked proof</h1>
-<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib. Closely related formalizations exist and are credited in &sect;2.</p>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib. Earlier Lean work in the Tau Ceti and FormalCommons libraries contains the main ingredients of Liouville's theorem, credited in &sect;2; this is an independent proof. Corrected December 16, 2026: an earlier version overstated what was new.</p>
 <nav><a href="#result">1. The results</a><a href="#prior">2. Related formalizations</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
 <div class="abstract">
 <p><b>Summary.</b> Liouville's theorem says that Hamilton's equations never change phase-space volume: a blob of initial states can stretch and fold, but its volume stays the same. It is the foundation of statistical mechanics. Combined with Poincar&eacute;'s recurrence argument, it gives a famous consequence. A confined mechanical system, such as a gas in a box with smooth walls, returns arbitrarily close to almost every starting state, infinitely often.</p>
 <p><b>Independent proof: passed.</b> We proved three results in Lean 4 on phase space \(\mathbb R^n\times\mathbb R^n\), for a twice continuously differentiable Hamiltonian with a globally Lipschitz vector field. First, Liouville's theorem. Second, existence of the Hamiltonian flow for all times, so the theorem is never empty. Third, Poincar&eacute; recurrence for bounded energy regions. The file is 565 lines on top of Mathlib and uses only Lean's three standard axioms.</p>
-<p><b>Relation to earlier work.</b> Volume preservation has been formalized for one degree of freedom, and a large symplectic-geometry library contains the pieces for compactly supported Hamiltonians on manifolds (&sect;2). We found no earlier formal proof of the theorem in the form given here: \(n\) degrees of freedom, Hamiltonians without compact support, with the global flow and recurrence.</p>
+<p><b>Earlier work.</b> The Tau Ceti library builds the global flow of every globally Lipschitz Hamiltonian vector field on a finite-dimensional symplectic vector space and proves that each time map of a \(C^2\) Hamiltonian preserves the symplectic form. The FormalCommons library proves that smooth symplectic maps preserve the Liouville measure, which on the standard space is Lebesgue measure. These are the main ingredients of Liouville's theorem here; FormalCommons' measure result is stated for \(C^\infty\) maps. Volume preservation has also been formalized for one degree of freedom (&sect;2). Our proof was written independently and confirms the result. The recurrence statement follows from it and Mathlib's recurrence theorem.</p>
 </div>
 
 <h2 id="result">1. The results</h2>
@@ -102,9 +102,10 @@ theorem poincare_recurrence {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff 
 <h2 id="prior">2. Related formalizations</h2>
 <ul>
 <li><a href="https://github.com/phierhager/hamiltonian_metric_graphs_lean">phierhager/hamiltonian_metric_graphs_lean</a> (October 2026) proves volume preservation for one degree of freedom, for mechanical Hamiltonians \(p^2/2+V(q)\) on the edges of a metric graph, by the same textbook route (differentiate the flow, show the volume factor is 1, change variables).</li>
-<li>The FormalCommons <a href="https://github.com/FormalCommons/symplectic-geometry">symplectic-geometry</a> library, built on the Tau Ceti library, proves two relevant facts on symplectic manifolds. Symplectic maps preserve the Liouville measure. Compactly supported Hamiltonian diffeotopies preserve the symplectic form. Together these give Liouville's theorem for compactly supported Hamiltonians.</li>
+<li>The <a href="https://github.com/TauCetiProject/TauCeti">Tau Ceti</a> library's <code>TauCeti/Geometry/Symplectic/Hamiltonian/Flow.lean</code> builds the global flow <code>hamiltonianFlow</code> of a globally Lipschitz Hamiltonian vector field on a finite-dimensional symplectic vector space, with no compact support needed, and proves that every time map of a \(C^2\) Hamiltonian preserves the symplectic form (<code>apply_fderiv_hamiltonianFlow</code>).</li>
+<li>The FormalCommons <a href="https://github.com/FormalCommons/symplectic-geometry">symplectic-geometry</a> library, built on Tau Ceti, proves that symplectic maps preserve the Liouville measure (<code>IsSymplecticMapOn.liouvilleMeasure_image</code>) and that on the standard space the Liouville measure is Lebesgue measure (<code>liouvilleMeasure_constSmooth_stdForm</code>). Its measure result is stated for smooth (\(C^\infty\)) maps.</li>
 <li>Mathlib has Poincar&eacute; recurrence for abstract measure-preserving maps, which we use.</li>
-<li>We did not build or reuse any of this code. Our proof was written independently. It confirms the classical result in a setting none of these covers directly: \(n\) degrees of freedom on \(\mathbb R^{2n}\), Hamiltonians that need not have compact support, with the global flow and recurrence.</li>
+<li>We did not build or reuse any of this code. Our proof was written independently and confirms the result.</li>
 </ul>
 
 <h2 id="route">3. The proof</h2>
@@ -132,7 +133,7 @@ theorem poincare_recurrence {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff 
 <h2 id="credits">6. Credits</h2>
 <ul>
 <li>J. Liouville (1838). H. Poincar&eacute;, "Sur le probl&egrave;me des trois corps et les &eacute;quations de la dynamique", Acta Math. 13 (1890). V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, Section 16.</li>
-<li>Related Lean work: P. Hierhager (hamiltonian_metric_graphs_lean); the FormalCommons and Tau Ceti libraries.</li>
+<li>Earlier Lean work: the Tau Ceti library (<code>hamiltonianFlow</code> and its symplecticity), the FormalCommons symplectic-geometry library (Liouville measure), and P. Hierhager (hamiltonian_metric_graphs_lean).</li>
 <li>Mathlib: ODE existence and uniqueness, Gronwall's inequality, the change-of-variables formula, Poincar&eacute; recurrence for measure-preserving maps.</li>
 </ul>
 <footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>

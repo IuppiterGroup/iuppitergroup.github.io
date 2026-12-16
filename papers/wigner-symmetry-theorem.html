@@ -59,12 +59,12 @@ a{color:var(--acc)}
 </div></nav>
 <main>
 <h1>Wigner's symmetry theorem: an independent machine-checked proof, with Kramers degeneracy</h1>
-<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib. Wigner's theorem has earlier Lean formalizations, credited in &sect;2; this is an independent proof of it. Kramers degeneracy is, as far as we could find, formalized here for the first time.</p>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib. Both theorems have earlier Lean formalizations, credited in &sect;2; these are independent proofs. Corrected December 16, 2026: an earlier version wrongly called our proof of Kramers degeneracy the first formal one.</p>
 <nav><a href="#result">1. The results</a><a href="#prior">2. Earlier formalizations</a><a href="#route">3. The proofs</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
 <div class="abstract">
 <p><b>Summary.</b> Quantum mechanics only promises that a symmetry preserves transition probabilities. Wigner's theorem (1931, completed by Bargmann in 1964) says that any such map is nevertheless given by a unitary or an antiunitary operator. This is why every quantum symmetry can be written as an operator \(U(g)\), and why time reversal is antiunitary.</p>
 <p><b>Independent proof: passed.</b> We proved Wigner's theorem in Lean 4 from scratch, in two forms, for any finite-dimensional complex Hilbert space. The vector form covers maps that are not assumed linear, continuous or onto. The ray form covers any map on pure states, also not assumed onto. Two earlier Lean proofs exist (Bobart0's quantum-foundations-lean and the Tau Ceti library). Ours uses a different route and confirms the result independently.</p>
-<p><b>New: Kramers degeneracy.</b> We also prove Kramers' theorem. If time reversal is antiunitary and squares to \(-1\), as it does for an odd number of electrons, every energy level of a time-reversal-symmetric Hamiltonian has even degeneracy. We found no earlier formal proof.</p>
+<p><b>Kramers degeneracy, independently.</b> We also prove Kramers' theorem. If time reversal is antiunitary and squares to \(-1\), as it does for an odd number of electrons, every energy level of a time-reversal-symmetric Hamiltonian has even degeneracy. Earlier Lean proofs by LionSR (TNLean and QICLean, August 2026) show that every eigenvalue of a Hermitian Hamiltonian is at least twofold degenerate. Our version gives even degeneracy and does not assume the Hamiltonian is Hermitian.</p>
 <p>Both files together are 656 lines on top of Mathlib and use only Lean's three standard axioms.</p>
 </div>
 
@@ -93,7 +93,8 @@ theorem kramers [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H) (hΘ : �
 <li><code>kramers</code>: for an antiunitary \(\Theta\) with \(\Theta^2=-1\) commuting with a Hamiltonian, every eigenspace with a real eigenvalue has even dimension. A corollary, <code>finrank_even_of_antiunitary_sq_neg_one</code>, says such a \(\Theta\) exists only on even-dimensional spaces.</li>
 </ul>
 
-<h2 id="prior">2. Earlier formalizations of Wigner's theorem</h2>
+<h2 id="prior">2. Earlier formalizations</h2>
+<h3>Wigner's theorem</h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Formalization</th><th>Spaces</th><th>Form</th><th>Onto assumed?</th></tr></thead>
 <tbody>
@@ -102,6 +103,8 @@ theorem kramers [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H) (hΘ : �
 <tr><td>This note</td><td>Any finite-dimensional complex inner product space</td><td>Vector form on all vectors, and ray form</td><td>No</td></tr>
 </tbody></table></div>
 <p>We did not build or reuse their code. Our proof was written independently and follows a different route (&sect;3). It reaches the same theorem, so it serves as an independent check of the mathematics. The Tau Ceti version is more general in one direction (infinite dimensions, maps between different spaces). Ours is more general in another (no onto assumption for the ray form).</p>
+<h3>Kramers degeneracy</h3>
+<p>LionSR's <a href="https://github.com/LionSR/TNLean">TNLean</a> (pull request 6842, merged August 21, 2026) and <a href="https://github.com/LionSR/QICLean">QICLean</a> (pull request 402, merged August 24, 2026) prove Kramers' theorem following Wolf's lecture notes on quantum channels, in a matrix form and an antiunitary form: for a Hermitian matrix \(H\) commuting with an antiunitary \(T\) with \(T^2=-1\), every eigenspace has dimension at least 2. Our <code>kramers</code> proves that every eigenspace with a real eigenvalue has even dimension, for any linear operator commuting with \(\Theta\) on a finite-dimensional complex inner product space. We did not build or reuse their code.</p>
 
 <h2 id="route">3. The proofs</h2>
 <ul>
@@ -127,7 +130,7 @@ theorem kramers [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H) (hΘ : �
 <li><b>Trust base.</b> All five declarations are checked by Lean's kernel, using only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library. The work is not peer reviewed.</li>
 <li><b>Statements fixed in advance.</b> The statements were written before any proof, in a separate statement file. An audit file restates each theorem from scratch, with the transition probability written out in full, and closes it with the proof.</li>
 <li><b>Scope.</b> Finite dimensions only. Infinite-dimensional Hilbert spaces are covered by the Tau Ceti version of Wigner's theorem but not by ours, and Kramers is proved here for finite dimensions.</li>
-<li><b>Prior work for Kramers.</b> On December 16, 2026 we searched Mathlib, Physlib (including open pull requests), Tau Ceti, FormalCommons, Bobart0's library, the Isabelle Archive of Formal Proofs, the Lean FRO's formalization leaderboard and the web, and found no formal proof of Kramers degeneracy. Corrections are welcome.</li>
+<li><b>Prior work.</b> Both theorems were formalized in Lean before this note (&sect;2). An earlier version of this page wrongly called our Kramers proof the first formal one; the LionSR proofs were pointed out in review and the page was corrected on December 16, 2026. Corrections are welcome.</li>
 </ul>
 
 <h2 id="repro">5. Reproducing</h2>
@@ -139,7 +142,7 @@ theorem kramers [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H) (hΘ : �
 <h2 id="credits">6. Credits</h2>
 <ul>
 <li>E. P. Wigner, <i>Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren</i> (1931). V. Bargmann, "Note on Wigner's theorem on symmetry operations", J. Math. Phys. 5 (1964) 862. H. A. Kramers, Proc. Amsterdam Acad. 33 (1930) 959.</li>
-<li>Earlier Lean proofs of Wigner's theorem: Bobart0 (quantum-foundations-lean) and the Tau Ceti library.</li>
+<li>Earlier Lean proofs of Wigner's theorem: Bobart0 (quantum-foundations-lean) and the Tau Ceti library. Earlier Lean proofs of Kramers degeneracy: LionSR (TNLean and QICLean). M. M. Wolf, <i>Quantum Channels &amp; Operations</i>, lecture notes, Chapter 3.</li>
 <li>Mathlib: inner product spaces, conjugate-linear isometries, projectivization, determinants.</li>
 </ul>
 <footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
