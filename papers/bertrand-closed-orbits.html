@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why orbits close: a machine-checked proof of Bertrand's theorem · luppiter Group</title>
+<meta name="claude:search" content="A research note: a Lean 4 proof of Bertrand&#x27;s 1873 theorem that among smooth attractive central forces with stable circular orbits, only the inverse-square law and Hooke&#x27;s law make every bounded orbit close, stated for Binet&#x27;s orbit equation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Why orbits close: a machine-checked proof of Bertrand's theorem</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib.</p>
+<nav><a href="#result">1. The result</a><a href="#why">2. Why it matters</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+<div class="abstract">
+<p><b>Abstract.</b> Under most central forces a bound orbit never closes: it traces a slowly turning rosette. In 1873 Joseph Bertrand proved that only two force laws make every bounded orbit close: the inverse-square law of gravity and electrostatics, and Hooke's law of an ideal spring. We give a Lean 4 proof of Bertrand's theorem for a smooth attractive force whose circular orbits are all stable, stated for Binet's equation of the orbit's shape. The proof builds every near-circular orbit explicitly, shows that closure freezes the orbital period, and computes the period to second order in the amplitude to single out the two laws. It is 1,594 lines on top of Mathlib and uses only Lean's three standard axioms. We found no earlier formal proof of Bertrand's theorem.</p>
+</div>
+
+<h2 id="result">1. The result</h2>
+<p>Write the orbit in polar coordinates as \(r=1/u(\theta)\). For a central force \(F(r)\) per unit mass (\(F&lt;0\) means attraction) and angular momentum \(h\ne0\) per unit mass, the shape of the orbit obeys Binet's equation \(u''+u=-F(1/u)/(h^2u^2)\). In <code>Bertrand.lean</code>:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">def IsOrbitShape (F : ℝ → ℝ) (h : ℝ) (u : ℝ → ℝ) : Prop :=
+  (∀ θ, 0 &lt; u θ) ∧ ∃ u' : ℝ → ℝ, ∀ θ, HasDerivAt u (u' θ) θ ∧
+    HasDerivAt u' (-F (1 / u θ) / (h ^ 2 * u θ ^ 2) - u θ) θ
+def IsBoundedShape (u : ℝ → ℝ) : Prop := ∃ c &gt; 0, ∀ θ, c ≤ u θ ∧ u θ ≤ 1 / c
+def IsClosedShape (u : ℝ → ℝ) : Prop := ∃ m : ℕ, 0 &lt; m ∧ ∀ θ, u (θ + 2 * Real.pi * m) = u θ
+
+structure BertrandHyp (F : ℝ → ℝ) : Prop where
+  smooth : ContDiffOn ℝ ∞ F (Set.Ioi 0)
+  attractive : ∀ r &gt; 0, F r &lt; 0
+  stable : ∀ r &gt; 0, 3 * F r + r * deriv F r &lt; 0
+  closed : ∀ h ≠ 0, ∀ u, IsOrbitShape F h u → IsBoundedShape u → IsClosedShape u
+
+theorem bertrand (F : ℝ → ℝ) (hF : BertrandHyp F) :
+    ∃ k &gt; 0, (∀ r &gt; 0, F r = -k / r ^ 2) ∨ (∀ r &gt; 0, F r = -k * r)
+
+theorem bertrand_power_law (F : ℝ → ℝ) (hF : BertrandHyp F) :
+    ∃ k &gt; 0, ∃ β &gt; (0 : ℝ), ∀ r &gt; 0, F r = -k * r ^ (β ^ 2 - 3)
+
+theorem bertrandHyp_hooke (k : ℝ) (hk : 0 &lt; k) : BertrandHyp (fun r =&gt; -k * r)
+theorem bertrandHyp_gravity (k : ℝ) (hk : 0 &lt; k) : BertrandHyp (fun r =&gt; -k / r ^ 2)</pre>
+<ul>
+<li><b>Bounded</b> means the radius stays between two positive constants. <b>Closed</b> means the orbit returns to the same point, moving the same way, after some whole number \(m\ge1\) of turns.</li>
+<li><code>bertrand</code>: if the force is smooth, attractive, has only stable circular orbits (\(3F+rF'&lt;0\)), and every bounded orbit closes, then it is the inverse-square law or Hooke's law.</li>
+<li><code>bertrand_power_law</code>: the intermediate step, the force is a power law \(-k\,r^{\beta^2-3}\).</li>
+<li><code>bertrandHyp_hooke</code>, <code>bertrandHyp_gravity</code>: both laws satisfy the hypotheses, so the theorem is not vacuous. Hooke orbits repeat after half a turn and inverse-square orbits after one turn.</li>
+</ul>
+
+<h2 id="why">2. Why it matters</h2>
+<p>Bertrand's theorem explains why the orbits of planets are, to a first approximation, fixed ellipses rather than rosettes. It also explains why a small, steady turning of an orbit is informative. The advance of Mercury's perihelion could not come from an inverse-square force alone, and general relativity accounts for it. The two laws the theorem singles out are also the two with an extra hidden symmetry, the Runge-Lenz vector for gravity and the symmetric tensor for the oscillator.</p>
+
+<h2 id="route">3. The proof, in four steps</h2>
+<ol>
+<li><b>Near-circular orbits, built by hand.</b> Near the circular orbit of radius \(r_0\), Binet's equation is a one-dimensional oscillator. Its small-oscillation frequency is \(\beta(r_0)=\sqrt{3+r_0F'(r_0)/F(r_0)}\), which is positive because circular orbits are stable. The proof does not quote an existence theorem for differential equations. It constructs every near-circular orbit explicitly, using a change of variable (a Morse chart) that turns the potential well into an exact parabola.</li>
+<li><b>The period cannot change.</b> Each such orbit has an angular period \(\Theta(\varepsilon)\) depending continuously on its amplitude \(\varepsilon\). Closure after \(m\) turns makes \(\Theta(\varepsilon)\) a rational multiple of \(2\pi\). A continuous function whose values are all rational multiples of \(2\pi\) is constant, by the intermediate value theorem. So \(\Theta\equiv2\pi/\beta\) and \(\beta\) is rational.</li>
+<li><b>A power law.</b> \(\beta(r_0)\) is continuous and rational at every radius, so it is constant. Then \(rF'/F=\beta^2-3\), which integrates to \(F=-k\,r^{\beta^2-3}\).</li>
+<li><b>Two exponents survive.</b> For a power law the proof computes the period to second order in the amplitude: \(\Theta(\varepsilon)=2\pi/\beta+\pi\,\psi_2\,\varepsilon^2+O(\varepsilon^3)\), with \(\psi_2=(\beta^2-1)(\beta^2-4)/(12\beta^3)\), the classical Lindstedt-Poincar&eacute; correction. A constant period forces \(\psi_2=0\), so \(\beta=1\) (inverse-square) or \(\beta=2\) (Hooke). A small calculus of second-order expansions, written for this purpose, makes the computation rigorous.</li>
+</ol>
+
+<h2 id="scope">4. What it establishes</h2>
+<ul>
+<li><b>Trust base.</b> The theorems are checked by Lean's kernel, using only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library. The work is not peer reviewed.</li>
+<li><b>Statements fixed in advance.</b> The definitions and statements were written before the proof, in a separate statement file. An audit file restates Bertrand's theorem with every definition written out in full and closes it with the proof. One correction was made to the statement file: the power-law step was first written with an untyped \(\beta\), which Lean read as a natural number, and in that reading it is false. The intended statement, with \(\beta\) real, is the one proved. Bertrand's theorem and its hypotheses did not change.</li>
+<li><b>Scope.</b> The theorem is stated for Binet's orbit equation, the standard description of an orbit's shape. The substitution from Newton's equations in the plane to Binet's equation is standard but not formalized here. Smoothness and stability of every circular orbit are assumed, as in textbook statements. They exclude forces without stable circular orbits, for which "every bounded orbit closes" can hold for trivial reasons. Only near-circular orbits are used, so the proof shows slightly more than the statement.</li>
+<li><b>Prior work.</b> We found no earlier formal proof of Bertrand's theorem. On December 16, 2026 we searched Mathlib, Physlib (including its open pull requests), the Tau Ceti and FormalCommons libraries, the Isabelle Archive of Formal Proofs, the Lean FRO's formalization leaderboard, and the web.
+<ul>
+<li>Tau Ceti has a large central-force section. It evaluates the apsidal angle of the Kepler and oscillator potentials (mentioning Bertrand's theorem only as context) and proves that orbits in a potential well are periodic and precess by twice the apsidal angle.</li>
+<li>Physlib has Kepler's second law, and BhorisDhanjal/KeplersLawsLean has all three of Kepler's laws.</li>
+<li>None of these proves the classification.</li>
+</ul>
+Corrections are welcome if we missed something.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The files are at <a href="https://jupitergroup.org/papers/lean-physics/">jupitergroup.org/papers/lean-physics</a>, Apache-2.0: <code>Physics/Bertrand.lean</code> and <code>Physics/Bertrand/{Orbit, Morse, Period, Jets, PowerJet}.lean</code>, importing only Mathlib and each other.</li>
+<li>Use Lean v4.34.1 with Mathlib at commit <code>d13f23b</code> (September 24, 2026). Put the <code>Physics</code> folder at the root of a Lake project that requires that Mathlib and declares a library <code>Physics</code>, then run <code>lake build Physics.Bertrand</code>. It takes about three minutes after Mathlib is built.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>J. Bertrand, "Th&eacute;or&egrave;me relatif au mouvement d'un point attir&eacute; vers un centre fixe", C. R. Acad. Sci. Paris 77 (1873) 849-853. V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, Section 8. J. F&eacute;joz and L. Kaczmarek, "Sur le th&eacute;or&egrave;me de Bertrand (d'apr&egrave;s Michael Herman)", Ergodic Theory Dynam. Systems 24 (2004).</li>
+<li>Mathlib: real analysis, integrals, and the intermediate value theorem.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
+</main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>

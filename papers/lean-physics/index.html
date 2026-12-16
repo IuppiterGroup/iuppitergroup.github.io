@@ -60,11 +60,12 @@ a{color:var(--acc)}
 <main>
 <h1>Lean files: physics research notes</h1>
 <p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Prepared with Claude. Apache License 2.0 (<a href="files/LICENSE">LICENSE</a>, <a href="files/NOTICE">NOTICE</a>).</p>
-<p>These are the Lean 4 files behind our physics research notes. Each file imports only Mathlib and ends by printing the axioms its main theorems depend on, which must be exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>These are the Lean 4 files behind our physics research notes. Each file imports only Mathlib (and, for Bertrand, its own companion files) and ends by printing the axioms its main theorems depend on, which must be exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 <h2>How to check</h2>
 <ul>
 <li>Install Lean v4.34.1 and create a Lake project that requires Mathlib at commit <code>d13f23b723b8a846827a245b89c10fc7d3f11612</code> (September 24, 2026). Build Mathlib, or fetch its cache with <code>lake exe cache get</code>.</li>
-<li>Copy a file into the project and run <code>lake env lean FILE.lean</code>.</li>
+<li>Single-file results (<code>Zeeman.lean</code>): copy the file into the project and run <code>lake env lean Zeeman.lean</code>.</li>
+<li>Bertrand: copy the <code>Physics</code> folder to the project root, declare a library <code>Physics</code> in the lakefile, and run <code>lake build Physics.Bertrand</code>.</li>
 </ul>
 <h2>Files</h2>
 <section class="file"><h3>Zeeman's theorem <span class="fn">Zeeman.lean</span></h3>
@@ -1049,6 +1050,1636 @@ end Physics
 #print axioms Physics.zeeman
 #print axioms Physics.causal_of_lorentz
 #print axioms Physics.zeeman_fails_one_space_dim
+</pre></details></section>
+<section class="file"><h3>Bertrand's theorem <span class="fn">Physics/Bertrand/Orbit.lean</span></h3>
+<p>Part 1, 201 lines: explicit orbits from a Morse chart, and the rational-period lemma. <a href="files/Physics/Bertrand/Orbit.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Mathlib
+
+/-!
+# Bertrand's theorem, part 1: orbits from a Morse chart
+
+Generic tools for the proof of Bertrand's theorem (luppiter Group LLC, prepared with Claude).
+
+* `exists_inverse`: a strictly increasing surjection `ℝ → ℝ` has a continuous inverse.
+* `eq_of_rat_values`: a continuous function whose values on `(a, b]` are rational multiples of a
+  fixed `c &gt; 0` takes the same value at `a` and `b`.
+* `orbit_of_morse`: given a "Morse chart" `Y` with `g (Y s) * Y' s = -s`, the curve
+  `u θ = Y (ε sin φ θ)` (with `φ` the inverse of `φ ↦ ∫₀^φ Y' (ε sin t) dt`) solves `u'' = g u`,
+  is bounded, and if it closes after `m` turns then `n Θ = 2 π m` for an integer `n`, where
+  `Θ = ∫₀^{2π} Y' (ε sin t) dt` is its period.
+-/
+
+open Set Filter Topology
+
+namespace Physics.Bertrand
+
+/-- A strictly increasing surjection of `ℝ` has a continuous inverse. -/
+theorem exists_inverse {f : ℝ → ℝ} (hf : StrictMono f) (hs : Function.Surjective f) :
+    ∃ g : ℝ → ℝ, Continuous g ∧ StrictMono g ∧ (∀ y, f (g y) = y) ∧ (∀ x, g (f x) = x) := by
+  let e := StrictMono.orderIsoOfSurjective f hf hs
+  have he : ∀ x, e x = f x := fun x =&gt; by
+    simp [e, StrictMono.coe_orderIsoOfSurjective]
+  refine ⟨e.symm, e.symm.continuous, e.symm.strictMono, fun y =&gt; ?_, fun x =&gt; ?_⟩
+  · rw [← he]; exact e.apply_symm_apply y
+  · rw [← he]; exact e.symm_apply_apply x
+
+/-- A continuous function on `[a, b]` whose values on `(a, b]` are rational multiples of `c &gt; 0`
+takes the same value at both ends. -/
+theorem eq_of_rat_values {f : ℝ → ℝ} {a b c : ℝ} (hab : a ≤ b) (hc : 0 &lt; c)
+    (hf : ContinuousOn f (Icc a b)) (hq : ∀ x ∈ Ioc a b, ∃ q : ℚ, f x = q * c) : f b = f a := by
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with h | h
+  · obtain ⟨r, hr, h1, h2⟩ := exists_irrational_btwn (div_lt_div_of_pos_right h hc)
+    have hy1 : f b &lt; r * c := by rwa [div_lt_iff₀ hc] at h1
+    have hy2 : r * c &lt; f a := by rwa [lt_div_iff₀ hc] at h2
+    obtain ⟨x, hx, hfx⟩ := intermediate_value_Icc' hab hf ⟨hy1.le, hy2.le⟩
+    have hxa : x ≠ a := by rintro rfl; linarith
+    obtain ⟨q, hq⟩ := hq x ⟨lt_of_le_of_ne hx.1 (Ne.symm hxa), hx.2⟩
+    have : r = q := by
+      have := hfx.symm.trans hq
+      exact mul_right_cancel₀ hc.ne' this
+    exact hr.ne_rat q this
+  · obtain ⟨r, hr, h1, h2⟩ := exists_irrational_btwn (div_lt_div_of_pos_right h hc)
+    have hy1 : f a &lt; r * c := by rwa [div_lt_iff₀ hc] at h1
+    have hy2 : r * c &lt; f b := by rwa [lt_div_iff₀ hc] at h2
+    obtain ⟨x, hx, hfx⟩ := intermediate_value_Icc hab hf ⟨hy1.le, hy2.le⟩
+    have hxa : x ≠ a := by rintro rfl; linarith
+    obtain ⟨q, hq⟩ := hq x ⟨lt_of_le_of_ne hx.1 (Ne.symm hxa), hx.2⟩
+    have : r = q := by
+      have := hfx.symm.trans hq
+      exact mul_right_cancel₀ hc.ne' this
+    exact hr.ne_rat q this
+
+/-- **Orbits from a Morse chart.** -/
+theorem orbit_of_morse {g Y ψ : ℝ → ℝ} {δ ε : ℝ} (hψc : Continuous ψ) (hψp : ∀ s, 0 &lt; ψ s)
+    (hY : ∀ s, |s| &lt; δ → HasDerivAt Y (ψ s) s) (hYpos : ∀ s, |s| &lt; δ → 0 &lt; Y s)
+    (hgY : ∀ s, |s| &lt; δ → g (Y s) * ψ s = -s) (hε0 : 0 &lt; ε) (hεδ : ε &lt; δ) :
+    ∃ u u' : ℝ → ℝ, (∀ θ, 0 &lt; u θ) ∧
+      (∀ θ, HasDerivAt u (u' θ) θ ∧ HasDerivAt u' (g (u θ)) θ) ∧
+      (∃ c &gt; 0, ∀ θ, c ≤ u θ ∧ u θ ≤ 1 / c) ∧
+      (∀ m : ℕ, (∀ θ, u (θ + 2 * Real.pi * m) = u θ) →
+        ∃ n : ℤ, (n : ℝ) * ∫ t in (0 : ℝ)..2 * Real.pi, ψ (ε * Real.sin t) =
+          2 * Real.pi * m) := by
+  set κ : ℝ → ℝ := fun t =&gt; ψ (ε * Real.sin t) with hκ
+  have hκc : Continuous κ := hψc.comp (continuous_const.mul Real.continuous_sin)
+  have hκp : ∀ t, 0 &lt; κ t := fun t =&gt; hψp _
+  have hκper : Function.Periodic κ (2 * Real.pi) := fun t =&gt; by
+    simp only [hκ, Real.sin_add_two_pi]
+  set T : ℝ → ℝ := fun φ =&gt; ∫ t in (0 : ℝ)..φ, κ t with hT
+  set Θ := ∫ t in (0 : ℝ)..2 * Real.pi, κ t with hΘ
+  have hTd : ∀ φ, HasDerivAt T (κ φ) φ := fun φ =&gt;
+    (hκc.integral_hasStrictDerivAt 0 φ).hasDerivAt
+  have hTc : Continuous T := continuous_iff_continuousAt.2 fun φ =&gt; (hTd φ).continuousAt
+  have hTmono : StrictMono T := strictMono_of_hasDerivAt_pos hTd hκp
+  have hT0 : T 0 = 0 := by simp [hT]
+  have hTper : ∀ φ, T (φ + 2 * Real.pi) = T φ + Θ := by
+    intro φ
+    simp only [hT, hΘ]
+    rw [← intervalIntegral.integral_add_adjacent_intervals (b := φ)
+      (hκc.intervalIntegrable _ _) (hκc.intervalIntegrable _ _),
+      hκper.intervalIntegral_add_eq φ 0, zero_add]
+  have hTint : ∀ n : ℤ, T (n * (2 * Real.pi)) = n * Θ := by
+    intro n
+    induction n using Int.induction_on with
+    | zero =&gt; simp [hT0]
+    | succ n ih =&gt;
+      push_cast at ih ⊢
+      rw [show ((n : ℝ) + 1) * (2 * Real.pi) = n * (2 * Real.pi) + 2 * Real.pi by ring, hTper,
+        ih]
+      ring
+    | pred n ih =&gt;
+      push_cast at ih ⊢
+      have := hTper ((-(n : ℝ) - 1) * (2 * Real.pi))
+      rw [show (-(n : ℝ) - 1) * (2 * Real.pi) + 2 * Real.pi = -(n : ℝ) * (2 * Real.pi) by ring,
+        ih] at this
+      linarith
+  have hΘpos : 0 &lt; Θ := by
+    have := hTmono (show (0 : ℝ) &lt; 2 * Real.pi by positivity)
+    rw [hT0] at this
+    exact this
+  have hTsurj : Function.Surjective T := by
+    intro y
+    obtain ⟨n, hn⟩ := exists_nat_gt (|y| / Θ)
+    have hn' : |y| &lt; n * Θ := by rwa [div_lt_iff₀ hΘpos] at hn
+    have h1 := hTint n
+    have h2 := hTint (-n)
+    push_cast at h1 h2
+    have hle : -(n : ℝ) * (2 * Real.pi) ≤ (n : ℝ) * (2 * Real.pi) := by
+      have : (0 : ℝ) ≤ n * (2 * Real.pi) := by positivity
+      linarith
+    obtain ⟨x, -, hx⟩ := intermediate_value_Icc hle hTc.continuousOn
+      (show y ∈ Icc (T (-(n : ℝ) * (2 * Real.pi))) (T ((n : ℝ) * (2 * Real.pi))) from
+        ⟨by rw [h2]; linarith [neg_abs_le y], by rw [h1]; linarith [le_abs_self y]⟩)
+    exact ⟨x, hx⟩
+  obtain ⟨Φ, hΦc, -, hTΦ, hΦT⟩ := exists_inverse hTmono hTsurj
+  have hΦ0 : Φ 0 = 0 := by have := hΦT 0; rwa [hT0] at this
+  have hΦd : ∀ θ, HasDerivAt Φ (κ (Φ θ))⁻¹ θ := fun θ =&gt;
+    (hTd (Φ θ)).of_local_left_inverse hΦc.continuousAt (hκp _).ne' (Eventually.of_forall hTΦ)
+  have hs : ∀ θ, |ε * Real.sin (Φ θ)| &lt; δ := by
+    intro θ
+    rw [abs_mul, abs_of_pos hε0]
+    have := Real.abs_sin_le_one (Φ θ)
+    nlinarith
+  refine ⟨fun θ =&gt; Y (ε * Real.sin (Φ θ)), fun θ =&gt; ε * Real.cos (Φ θ), fun θ =&gt; hYpos _ (hs θ),
+    fun θ =&gt; ⟨?_, ?_⟩, ?_, ?_⟩
+  · -- first derivative
+    have hsd := ((hΦd θ).sin).const_mul ε
+    have := (hY _ (hs θ)).comp θ hsd
+    have hp := (hψp (ε * Real.sin (Φ θ))).ne'
+    have key : ψ (ε * Real.sin (Φ θ)) * (ε * (Real.cos (Φ θ) * (κ (Φ θ))⁻¹)) =
+        ε * Real.cos (Φ θ) := by
+      show ψ (ε * Real.sin (Φ θ)) * (ε * (Real.cos (Φ θ) * (ψ (ε * Real.sin (Φ θ)))⁻¹)) = _
+      field_simp
+    exact this.congr_deriv key
+  · -- second derivative
+    have := ((hΦd θ).cos).const_mul ε
+    have e1 := hgY _ (hs θ)
+    have hp := (hψp (ε * Real.sin (Φ θ))).ne'
+    have key : ε * (-Real.sin (Φ θ) * (κ (Φ θ))⁻¹) = g (Y (ε * Real.sin (Φ θ))) := by
+      show ε * (-Real.sin (Φ θ) * (ψ (ε * Real.sin (Φ θ)))⁻¹) = _
+      field_simp
+      linarith
+    exact this.congr_deriv key
+  · -- boundedness
+    have hεle : ∀ x ∈ Icc (-ε) ε, |x| &lt; δ := fun x hx =&gt; lt_of_le_of_lt (abs_le.2 hx) hεδ
+    have hYmono : StrictMonoOn Y (Icc (-ε) ε) := by
+      apply strictMonoOn_of_deriv_pos (convex_Icc _ _)
+      · exact fun x hx =&gt; (hY x (hεle x hx)).continuousAt.continuousWithinAt
+      · intro x hx
+        rw [interior_Icc] at hx
+        rw [(hY x (hεle x (Ioo_subset_Icc_self hx))).deriv]
+        exact hψp x
+    have hm : -ε ∈ Icc (-ε) ε := ⟨le_rfl, by linarith⟩
+    have hM : ε ∈ Icc (-ε) ε := ⟨by linarith, le_rfl⟩
+    have hYm := hYpos _ (hεle _ hm)
+    have hYM := hYpos _ (hεle _ hM)
+    refine ⟨min (Y (-ε)) (1 / Y ε), lt_min hYm (by positivity), fun θ =&gt; ?_⟩
+    have hsθ : ε * Real.sin (Φ θ) ∈ Icc (-ε) ε := abs_le.1 (by
+      rw [abs_mul, abs_of_pos hε0]
+      have := Real.abs_sin_le_one (Φ θ)
+      nlinarith)
+    have h1 := hYmono.monotoneOn hm hsθ hsθ.1
+    have h2 := hYmono.monotoneOn hsθ hM hsθ.2
+    constructor
+    · exact (min_le_left _ _).trans h1
+    · have hc : 0 &lt; min (Y (-ε)) (1 / Y ε) := lt_min hYm (by positivity)
+      have := one_div_le_one_div_of_le hc (min_le_right (Y (-ε)) (1 / Y ε))
+      rw [one_div_one_div] at this
+      exact h2.trans this
+  · -- closure forces a rational period
+    intro m hper
+    have hud : ∀ θ, HasDerivAt (fun θ =&gt; Y (ε * Real.sin (Φ θ))) (ε * Real.cos (Φ θ)) θ := by
+      intro θ
+      have hsd := ((hΦd θ).sin).const_mul ε
+      have := (hY _ (hs θ)).comp θ hsd
+      have hp := (hψp (ε * Real.sin (Φ θ))).ne'
+      have key : ψ (ε * Real.sin (Φ θ)) * (ε * (Real.cos (Φ θ) * (κ (Φ θ))⁻¹)) =
+          ε * Real.cos (Φ θ) := by
+        show ψ (ε * Real.sin (Φ θ)) * (ε * (Real.cos (Φ θ) * (ψ (ε * Real.sin (Φ θ)))⁻¹)) = _
+        field_simp
+      exact this.congr_deriv key
+    have h1 := (hud (0 + 2 * Real.pi * m)).comp_add_const 0 (2 * Real.pi * m)
+    have h2 : (fun θ =&gt; Y (ε * Real.sin (Φ (θ + 2 * Real.pi * m)))) =
+        fun θ =&gt; Y (ε * Real.sin (Φ θ)) := funext hper
+    rw [h2] at h1
+    have h3 := h1.unique (hud 0)
+    rw [zero_add, hΦ0, Real.cos_zero, mul_one] at h3
+    have h4 : Real.cos (Φ (2 * Real.pi * m)) = 1 := by
+      have := mul_left_cancel₀ hε0.ne' (h3.trans (mul_one ε).symm)
+      exact this
+    obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).1 h4
+    refine ⟨n, ?_⟩
+    have := hTint n
+    rw [hn, hTΦ] at this
+    rw [← this]
+
+end Physics.Bertrand
+</pre></details></section>
+<section class="file"><h3>Bertrand's theorem <span class="fn">Physics/Bertrand/Morse.lean</span></h3>
+<p>Part 2, 348 lines: the Morse chart of a potential well near a circular orbit. <a href="files/Physics/Bertrand/Morse.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Physics.Bertrand.Orbit
+
+/-!
+# Bertrand's theorem, part 2: the Morse chart of a potential well
+
+luppiter Group LLC, prepared with Claude.
+
+Let `G` be continuous near `0` with `G 0 = 0` and `G' 0 = -a &lt; 0` (the force `x'' = G x` of a
+one-degree-of-freedom oscillator near a stable equilibrium). With the potential
+`V x = -∫₀ˣ G`, the Morse coordinate is `σ x = x √(2 V x / x²)`, so that `σ² = 2 V`. We show that
+`σ` is a `C¹` chart near `0` with `σ' = H / √W` (`W = 2V/x²`, `H = -G/x`), invert it to get
+`X = σ⁻¹`, and record `X' = P ∘ X` with `P = √W / H` and the identity `G (X s) X' s = -s`, which is
+what `orbit_of_morse` needs.
+-/
+
+open Set Filter Topology
+
+namespace Physics.Bertrand
+
+/-- The potential `V x = -∫₀ˣ G`. -/
+noncomputable def potV (G : ℝ → ℝ) (x : ℝ) : ℝ := -∫ y in (0 : ℝ)..x, G y
+
+/-- `W x = 2 V x / x²`, extended by its limit `a` at `0`. -/
+noncomputable def mW (G : ℝ → ℝ) (a x : ℝ) : ℝ := if x = 0 then a else 2 * potV G x / x ^ 2
+
+/-- `H x = -G x / x`, extended by its limit `a` at `0`. -/
+noncomputable def mH (G : ℝ → ℝ) (a x : ℝ) : ℝ := if x = 0 then a else -G x / x
+
+/-- The Morse coordinate `σ x = x √(W x)`. -/
+noncomputable def mσ (G : ℝ → ℝ) (a x : ℝ) : ℝ := x * Real.sqrt (mW G a x)
+
+/-- `P = 1 / σ' = √W / H`. -/
+noncomputable def mP (G : ℝ → ℝ) (a x : ℝ) : ℝ := Real.sqrt (mW G a x) / mH G a x
+
+variable {G : ℝ → ℝ} {ρ a : ℝ}
+
+theorem potV_zero : potV G 0 = 0 := by simp [potV]
+
+theorem potV_hasDerivAt (hG : ContinuousOn G (Ioo (-ρ) ρ)) {x : ℝ} (hx : x ∈ Ioo (-ρ) ρ) :
+    HasDerivAt (potV G) (-G x) x := by
+  have h0 : (0 : ℝ) ∈ Ioo (-ρ) ρ := ⟨by linarith [hx.1, hx.2], by linarith [hx.1, hx.2]⟩
+  have hsub : uIcc 0 x ⊆ Ioo (-ρ) ρ := ordConnected_Ioo.uIcc_subset h0 hx
+  have := intervalIntegral.integral_hasDerivAt_right ((hG.mono hsub).intervalIntegrable)
+    (hG.stronglyMeasurableAtFilter isOpen_Ioo x hx) (hG.continuousAt (isOpen_Ioo.mem_nhds hx))
+  exact this.neg
+
+theorem mW_tendsto (hρ : 0 &lt; ρ) (hG : ContinuousOn G (Ioo (-ρ) ρ)) (hG0 : G 0 = 0)
+    (hGd : HasDerivAt G (-a) 0) :
+    Tendsto (fun x =&gt; 2 * potV G x / x ^ 2) (𝓝[≠] 0) (𝓝 a) := by
+  have h0 : (0 : ℝ) ∈ Ioo (-ρ) ρ := ⟨by linarith, hρ⟩
+  have hnhds : Ioo (-ρ) ρ ∈ 𝓝 (0 : ℝ) := isOpen_Ioo.mem_nhds h0
+  apply HasDerivAt.lhopital_zero_nhdsNE (f' := fun x =&gt; 2 * -G x) (g' := fun x =&gt; 2 * x)
+  · filter_upwards [nhdsWithin_le_nhds hnhds] with x hx
+    exact (potV_hasDerivAt hG hx).const_mul 2
+  · refine Eventually.of_forall fun x =&gt; ?_
+    convert hasDerivAt_pow 2 x using 1
+    norm_num
+  · filter_upwards [self_mem_nhdsWithin] with x hx
+    exact mul_ne_zero two_ne_zero hx
+  · have h := (((potV_hasDerivAt hG h0).continuousAt).const_mul 2).tendsto
+    rw [potV_zero, mul_zero] at h
+    exact h.mono_left nhdsWithin_le_nhds
+  · have h := ((continuous_pow 2).tendsto (0 : ℝ))
+    rw [zero_pow two_ne_zero] at h
+    exact h.mono_left nhdsWithin_le_nhds
+  · have h := (hasDerivAt_iff_tendsto_slope.1 hGd).neg
+    rw [neg_neg] at h
+    apply h.congr'
+    filter_upwards [self_mem_nhdsWithin] with x hx
+    have hx' : x ≠ 0 := hx
+    rw [slope_def_field, hG0]
+    field_simp
+    ring
+
+theorem mH_tendsto (hG0 : G 0 = 0) (hGd : HasDerivAt G (-a) 0) :
+    Tendsto (fun x =&gt; -G x / x) (𝓝[≠] 0) (𝓝 a) := by
+  have h := (hasDerivAt_iff_tendsto_slope.1 hGd).neg
+  rw [neg_neg] at h
+  apply h.congr'
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  rw [slope_def_field, hG0]
+  ring
+
+theorem mW_continuousAt_zero (hρ : 0 &lt; ρ) (hG : ContinuousOn G (Ioo (-ρ) ρ)) (hG0 : G 0 = 0)
+    (hGd : HasDerivAt G (-a) 0) : ContinuousAt (mW G a) 0 := by
+  rw [← continuousWithinAt_compl_self, ContinuousWithinAt]
+  have : mW G a 0 = a := by simp [mW]
+  rw [this]
+  apply (mW_tendsto hρ hG hG0 hGd).congr'
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  have hx' : x ≠ 0 := hx
+  simp [mW, hx']
+
+theorem mH_continuousAt_zero (hG0 : G 0 = 0) (hGd : HasDerivAt G (-a) 0) :
+    ContinuousAt (mH G a) 0 := by
+  rw [← continuousWithinAt_compl_self, ContinuousWithinAt]
+  have : mH G a 0 = a := by simp [mH]
+  rw [this]
+  apply (mH_tendsto hG0 hGd).congr'
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  have hx' : x ≠ 0 := hx
+  simp [mH, hx']
+
+theorem mW_eventuallyEq {x : ℝ} (hx : x ≠ 0) :
+    (fun y =&gt; 2 * potV G y / y ^ 2) =ᶠ[𝓝 x] mW G a := by
+  filter_upwards [isOpen_compl_singleton.mem_nhds hx] with y hy
+  have hy' : y ≠ 0 := hy
+  simp [mW, hy']
+
+theorem mH_eventuallyEq {x : ℝ} (hx : x ≠ 0) :
+    (fun y =&gt; -G y / y) =ᶠ[𝓝 x] mH G a := by
+  filter_upwards [isOpen_compl_singleton.mem_nhds hx] with y hy
+  have hy' : y ≠ 0 := hy
+  simp [mH, hy']
+
+theorem mW_continuousAt (hρ : 0 &lt; ρ) (hG : ContinuousOn G (Ioo (-ρ) ρ)) (hG0 : G 0 = 0)
+    (hGd : HasDerivAt G (-a) 0) {x : ℝ} (hx : x ∈ Ioo (-ρ) ρ) : ContinuousAt (mW G a) x := by
+  by_cases hx0 : x = 0
+  · subst hx0; exact mW_continuousAt_zero hρ hG hG0 hGd
+  · apply ContinuousAt.congr _ (mW_eventuallyEq hx0)
+    exact (((potV_hasDerivAt hG hx).continuousAt).const_mul 2).div
+      ((continuous_pow 2).continuousAt) (pow_ne_zero 2 hx0)
+
+theorem mH_continuousAt (hG : ContinuousOn G (Ioo (-ρ) ρ)) (hG0 : G 0 = 0)
+    (hGd : HasDerivAt G (-a) 0) {x : ℝ} (hx : x ∈ Ioo (-ρ) ρ) : ContinuousAt (mH G a) x := by
+  by_cases hx0 : x = 0
+  · subst hx0; exact mH_continuousAt_zero hG0 hGd
+  · apply ContinuousAt.congr _ (mH_eventuallyEq hx0)
+    exact ((hG.continuousAt (isOpen_Ioo.mem_nhds hx)).neg).div continuousAt_id hx0
+
+/-- The derivative of the Morse coordinate. -/
+theorem mσ_hasDerivAt (hρ : 0 &lt; ρ) (hG : ContinuousOn G (Ioo (-ρ) ρ)) (hG0 : G 0 = 0)
+    (hGd : HasDerivAt G (-a) 0) {x : ℝ} (hx : x ∈ Ioo (-ρ) ρ)
+    (hWx : 0 &lt; mW G a x) : HasDerivAt (mσ G a) (mH G a x / Real.sqrt (mW G a x)) x := by
+  by_cases hx0 : x = 0
+  · subst hx0
+    have hW0 : mW G a 0 = a := by simp [mW]
+    have hH0 : mH G a 0 = a := by simp [mH]
+    rw [hW0, hH0, Real.div_sqrt, hasDerivAt_iff_tendsto_slope]
+    have hc := ((Real.continuous_sqrt.continuousAt).comp
+      (mW_continuousAt_zero hρ hG hG0 hGd)).tendsto
+    simp only [Function.comp_def, hW0] at hc
+    apply (hc.mono_left nhdsWithin_le_nhds).congr'
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    have hy' : y ≠ 0 := hy
+    rw [slope_def_field]
+    simp [mσ, mW, hy']
+  · have hV := potV_hasDerivAt hG hx
+    set D := (2 * -G x * x ^ 2 - 2 * potV G x * (↑2 * x ^ (2 - 1))) / (x ^ 2) ^ 2 with hD
+    have hq : HasDerivAt (fun y =&gt; 2 * potV G y / y ^ 2) D x :=
+      (hV.const_mul 2).div (hasDerivAt_pow 2 x) (pow_ne_zero 2 hx0)
+    have hWeq : mW G a x = 2 * potV G x / x ^ 2 := by simp [mW, hx0]
+    have hHeq : mH G a x = -G x / x := by simp [mH, hx0]
+    have hqx : (2 * potV G x / x ^ 2) ≠ 0 := by rw [← hWeq]; exact hWx.ne'
+    have hs := hq.sqrt hqx
+    have hm : HasDerivAt (fun y =&gt; y * Real.sqrt (2 * potV G y / y ^ 2))
+        (1 * Real.sqrt (2 * potV G x / x ^ 2) + x * (D / (2 * Real.sqrt (2 * potV G x / x ^ 2))))
+        x := (hasDerivAt_id' x).mul hs
+    have hev : (fun y =&gt; y * Real.sqrt (2 * potV G y / y ^ 2)) =ᶠ[𝓝 x] mσ G a := by
+      filter_upwards [mW_eventuallyEq (a := a) (G := G) hx0] with y hy
+      simp only [mσ, ← hy]
+    have hm' := hm.congr_of_eventuallyEq hev.symm
+    convert hm' using 1
+    rw [← hWeq, hHeq]
+    set r := Real.sqrt (mW G a x) with hr
+    have hr0 : r ≠ 0 := (Real.sqrt_pos.2 hWx).ne'
+    have hr2 : r ^ 2 = 2 * potV G x / x ^ 2 := by rw [hr, Real.sq_sqrt hWx.le, hWeq]
+    have e1 : (1 : ℝ) * r + x * (D / (2 * r)) = (r ^ 2 + x * D / 2) / r := by
+      field_simp
+    rw [e1, hr2, hD]
+    congr 1
+    field_simp
+    ring
+
+theorem G_mul_mP (hG0 : G 0 = 0) {x : ℝ} (hH : 0 &lt; mH G a x) :
+    G x * mP G a x = -mσ G a x := by
+  by_cases hx0 : x = 0
+  · subst hx0; simp [mσ, hG0]
+  · have hHeq : mH G a x = -G x / x := by simp [mH, hx0]
+    have hGx : G x ≠ 0 := by intro h; rw [hHeq, h] at hH; simp at hH
+    simp only [mP, mσ, hHeq]
+    field_simp
+
+theorem mP_zero : mP G a 0 = Real.sqrt a / a := by simp [mP, mW, mH]
+
+theorem mP_continuousAt (hρ : 0 &lt; ρ) (hG : ContinuousOn G (Ioo (-ρ) ρ)) (hG0 : G 0 = 0)
+    (hGd : HasDerivAt G (-a) 0) {x : ℝ} (hx : x ∈ Ioo (-ρ) ρ) (hH : 0 &lt; mH G a x) :
+    ContinuousAt (mP G a) x :=
+  ((Real.continuous_sqrt.continuousAt).comp (mW_continuousAt hρ hG hG0 hGd hx)).div
+    (mH_continuousAt hG hG0 hGd hx) hH.ne'
+
+/-- **The Morse chart.** Near a nondegenerate minimum of the potential there is a `C¹` chart
+`X` with `X 0 = 0`, `X' = ψ &gt; 0` and `G (X s) ψ s = -s`, given explicitly by `σ (X s) = s` and
+`ψ = P ∘ X`. -/
+theorem morse_chart (hρ : 0 &lt; ρ) (hG : ContinuousOn G (Ioo (-ρ) ρ)) (hG0 : G 0 = 0)
+    (hGd : HasDerivAt G (-a) 0) (ha : 0 &lt; a) :
+    ∃ δ &gt; 0, ∃ X ψ : ℝ → ℝ, Continuous X ∧ Continuous ψ ∧ (∀ s, 0 &lt; ψ s) ∧ X 0 = 0 ∧
+      ∀ s, |s| &lt; δ → HasDerivAt X (ψ s) s ∧ X s ∈ Ioo (-ρ) ρ ∧ G (X s) * ψ s = -s ∧
+        mσ G a (X s) = s ∧ ψ s = mP G a (X s) := by
+  have hW0 : mW G a 0 = a := by simp [mW]
+  have hH0 : mH G a 0 = a := by simp [mH]
+  have e1 : ∀ᶠ x in 𝓝 (0 : ℝ), x ∈ Ioo (-ρ) ρ := isOpen_Ioo.mem_nhds ⟨by linarith, hρ⟩
+  have e2 : ∀ᶠ x in 𝓝 (0 : ℝ), 0 &lt; mW G a x :=
+    (mW_continuousAt_zero hρ hG hG0 hGd).tendsto.eventually_const_lt (by rw [hW0]; exact ha)
+  have e3 : ∀ᶠ x in 𝓝 (0 : ℝ), 0 &lt; mH G a x :=
+    (mH_continuousAt_zero hG0 hGd).tendsto.eventually_const_lt (by rw [hH0]; exact ha)
+  obtain ⟨ρ₁, hρ₁, hball⟩ := Metric.eventually_nhds_iff.1 (e1.and (e2.and e3))
+  have hgood : ∀ x, |x| &lt; ρ₁ → x ∈ Ioo (-ρ) ρ ∧ 0 &lt; mW G a x ∧ 0 &lt; mH G a x := fun x hx =&gt;
+    hball (by rwa [Real.dist_eq, sub_zero])
+  set ρ₂ := ρ₁ / 2 with hρ₂
+  have hρ₂p : 0 &lt; ρ₂ := by positivity
+  have hIcc : ∀ x ∈ Icc (-ρ₂) ρ₂, |x| &lt; ρ₁ := fun x hx =&gt; by
+    rw [abs_lt]; constructor &lt;;&gt; linarith [hx.1, hx.2]
+  have hσd : ∀ x, |x| &lt; ρ₁ → HasDerivAt (mσ G a) (mH G a x / Real.sqrt (mW G a x)) x :=
+    fun x hx =&gt; mσ_hasDerivAt hρ hG hG0 hGd (hgood x hx).1 (hgood x hx).2.1
+  have hσ'pos : ∀ x, |x| &lt; ρ₁ → 0 &lt; mH G a x / Real.sqrt (mW G a x) := fun x hx =&gt;
+    div_pos (hgood x hx).2.2 (Real.sqrt_pos.2 (hgood x hx).2.1)
+  have hσcont : ContinuousOn (mσ G a) (Icc (-ρ₂) ρ₂) :=
+    HasDerivAt.continuousOn (f' := fun x =&gt; mH G a x / Real.sqrt (mW G a x))
+      (fun x hx =&gt; hσd x (hIcc x hx))
+  have hσmono : StrictMonoOn (mσ G a) (Icc (-ρ₂) ρ₂) := by
+    apply strictMonoOn_of_deriv_pos (convex_Icc _ _) hσcont
+    intro x hx
+    rw [interior_Icc] at hx
+    rw [(hσd x (hIcc x (Ioo_subset_Icc_self hx))).deriv]
+    exact hσ'pos _ (hIcc x (Ioo_subset_Icc_self hx))
+  -- extend `σ` to a strictly increasing surjection of `ℝ`
+  set c : ℝ → ℝ := fun x =&gt; max (-ρ₂) (min x ρ₂) with hc
+  have hcmem : ∀ x, c x ∈ Icc (-ρ₂) ρ₂ := fun x =&gt;
+    ⟨le_max_left _ _, max_le (by linarith) (min_le_right _ _)⟩
+  have hcid : ∀ x ∈ Icc (-ρ₂) ρ₂, c x = x := fun x hx =&gt; by
+    simp only [hc]; rw [min_eq_left hx.2, max_eq_right hx.1]
+  set σt : ℝ → ℝ := fun x =&gt; mσ G a (c x) + max (x - ρ₂) 0 + min (x + ρ₂) 0 with hσt
+  have hσt_eq : ∀ x ∈ Icc (-ρ₂) ρ₂, σt x = mσ G a x := fun x hx =&gt; by
+    simp only [hσt, hcid x hx]
+    rw [max_eq_right (by linarith [hx.2]), min_eq_right (by linarith [hx.1])]
+    ring
+  have hcc : Continuous c := by fun_prop
+  have hσtc : Continuous σt := by
+    have h1 : Continuous fun x =&gt; mσ G a (c x) := hσcont.comp_continuous hcc hcmem
+    have h2 : Continuous fun x : ℝ =&gt; max (x - ρ₂) 0 := by fun_prop
+    have h3 : Continuous fun x : ℝ =&gt; min (x + ρ₂) 0 := by fun_prop
+    exact (h1.add h2).add h3
+  have hσtmono : StrictMono σt := by
+    intro x y hxy
+    have hcxy : c x ≤ c y := max_le_max le_rfl (min_le_min_right _ hxy.le)
+    have h1 : max (x - ρ₂) 0 ≤ max (y - ρ₂) 0 := max_le_max (by linarith) le_rfl
+    have h2 : min (x + ρ₂) 0 ≤ min (y + ρ₂) 0 := min_le_min_right _ (by linarith)
+    rcases hcxy.lt_or_eq with hlt | heq
+    · have := hσmono (hcmem x) (hcmem y) hlt
+      simp only [hσt]; linarith
+    · have key : max (x - ρ₂) 0 + min (x + ρ₂) 0 &lt; max (y - ρ₂) 0 + min (y + ρ₂) 0 := by
+        have heq' := heq
+        simp only [hc] at heq'
+        simp only [max_def, min_def] at heq' ⊢
+        split_ifs at heq' ⊢ &lt;;&gt; linarith
+      simp only [hσt]; rw [heq]; linarith
+  have hσtsurj : Function.Surjective σt := by
+    intro y
+    set M := ρ₂ + |y| + |mσ G a ρ₂| + |mσ G a (-ρ₂)| with hM
+    have hMρ : ρ₂ ≤ M := by
+      have := abs_nonneg y; have := abs_nonneg (mσ G a ρ₂); have := abs_nonneg (mσ G a (-ρ₂))
+      linarith
+    have hcM : c M = ρ₂ := by simp only [hc]; rw [min_eq_right hMρ, max_eq_right (by linarith)]
+    have hcM' : c (-M) = -ρ₂ := by
+      simp only [hc]; rw [min_eq_left (by linarith), max_eq_left (by linarith)]
+    have hup : y ≤ σt M := by
+      simp only [hσt, hcM]
+      rw [max_eq_left (by linarith), min_eq_right (by linarith)]
+      have := le_abs_self y; have := neg_abs_le (mσ G a ρ₂); have := abs_nonneg (mσ G a (-ρ₂))
+      linarith
+    have hlo : σt (-M) ≤ y := by
+      simp only [hσt, hcM']
+      rw [max_eq_right (by linarith), min_eq_left (by linarith)]
+      have := neg_abs_le y; have := le_abs_self (mσ G a (-ρ₂)); have := abs_nonneg (mσ G a ρ₂)
+      linarith
+    obtain ⟨x, -, hx⟩ := intermediate_value_Icc (by linarith : -M ≤ M) hσtc.continuousOn
+      (show y ∈ Icc (σt (-M)) (σt M) from ⟨hlo, hup⟩)
+    exact ⟨x, hx⟩
+  obtain ⟨X, hXc, hXmono, hσX, hXσ⟩ := exists_inverse hσtmono hσtsurj
+  have hmem0 : (0 : ℝ) ∈ Icc (-ρ₂) ρ₂ := ⟨by linarith, by linarith⟩
+  have hmemp : ρ₂ ∈ Icc (-ρ₂) ρ₂ := ⟨by linarith, le_rfl⟩
+  have hmemn : -ρ₂ ∈ Icc (-ρ₂) ρ₂ := ⟨le_rfl, by linarith⟩
+  have hσ0 : mσ G a 0 = 0 := by simp [mσ]
+  have hX0 : X 0 = 0 := by
+    have := hXσ 0
+    rwa [hσt_eq 0 hmem0, hσ0] at this
+  have hσp : 0 &lt; mσ G a ρ₂ := by
+    have := hσmono hmem0 hmemp hρ₂p
+    rwa [hσ0] at this
+  have hσn : mσ G a (-ρ₂) &lt; 0 := by
+    have := hσmono hmemn hmem0 (by linarith)
+    rwa [hσ0] at this
+  set δ₀ := min (mσ G a ρ₂) (-mσ G a (-ρ₂)) with hδ₀
+  have hδ₀p : 0 &lt; δ₀ := lt_min hσp (neg_pos.2 hσn)
+  have hXin : ∀ s, |s| &lt; δ₀ → X s ∈ Ioo (-ρ₂) ρ₂ := by
+    intro s hs
+    have hs' := abs_lt.1 hs
+    have h1 : mσ G a (-ρ₂) &lt; s := by
+      have := min_le_right (mσ G a ρ₂) (-mσ G a (-ρ₂)); linarith
+    have h2 : s &lt; mσ G a ρ₂ := by
+      have := min_le_left (mσ G a ρ₂) (-mσ G a (-ρ₂)); linarith
+    constructor
+    · have := hXmono (show σt (-ρ₂) &lt; s by rw [hσt_eq _ hmemn]; exact h1)
+      rwa [hXσ] at this
+    · have := hXmono (show s &lt; σt ρ₂ by rw [hσt_eq _ hmemp]; exact h2)
+      rwa [hXσ] at this
+  have hXd : ∀ s, |s| &lt; δ₀ → HasDerivAt X (mP G a (X s)) s := by
+    intro s hs
+    have hxs := hXin s hs
+    have hxa : |X s| &lt; ρ₁ := hIcc _ (Ioo_subset_Icc_self hxs)
+    have hev : σt =ᶠ[𝓝 (X s)] mσ G a := by
+      filter_upwards [isOpen_Ioo.mem_nhds hxs] with y hy
+      exact hσt_eq y (Ioo_subset_Icc_self hy)
+    have hσtd := (hσd (X s) hxa).congr_of_eventuallyEq hev
+    have := hσtd.of_local_left_inverse hXc.continuousAt (hσ'pos _ hxa).ne'
+      (Eventually.of_forall hσX)
+    rwa [inv_div] at this
+  set δ₁ := δ₀ / 2 with hδ₁
+  have hδ₁p : 0 &lt; δ₁ := by positivity
+  set ψ : ℝ → ℝ := fun s =&gt; mP G a (X (max (-δ₁) (min s δ₁))) with hψ
+  have hcl : ∀ s, |max (-δ₁) (min s δ₁)| &lt; δ₀ := fun s =&gt; by
+    rw [abs_lt]; constructor
+    · have := le_max_left (-δ₁) (min s δ₁); linarith
+    · have := max_le (by linarith : -δ₁ ≤ δ₁) (min_le_right s δ₁); linarith
+  have hclid : ∀ s, |s| &lt; δ₁ → max (-δ₁) (min s δ₁) = s := fun s hs =&gt; by
+    have := abs_lt.1 hs
+    rw [min_eq_left this.2.le, max_eq_right this.1.le]
+  have hPc : ContinuousOn (mP G a) (Ioo (-ρ₂) ρ₂) := fun x hx =&gt;
+    (mP_continuousAt hρ hG hG0 hGd (hgood x (hIcc x (Ioo_subset_Icc_self hx))).1
+      (hgood x (hIcc x (Ioo_subset_Icc_self hx))).2.2).continuousWithinAt
+  have hψc : Continuous ψ := by
+    have : Continuous fun s =&gt; X (max (-δ₁) (min s δ₁)) := hXc.comp (by fun_prop)
+    exact hPc.comp_continuous this (fun s =&gt; hXin _ (hcl s))
+  have hψp : ∀ s, 0 &lt; ψ s := by
+    intro s
+    have hx := hIcc _ (Ioo_subset_Icc_self (hXin _ (hcl s)))
+    exact div_pos (Real.sqrt_pos.2 (hgood _ hx).2.1) (hgood _ hx).2.2
+  refine ⟨δ₁, hδ₁p, X, ψ, hXc, hψc, hψp, hX0, fun s hs =&gt; ?_⟩
+  have hs0 : |s| &lt; δ₀ := by linarith
+  have hψs : ψ s = mP G a (X s) := by simp only [hψ, hclid s hs]
+  have hxs := hXin s hs0
+  have hxa : |X s| &lt; ρ₁ := hIcc _ (Ioo_subset_Icc_self hxs)
+  have hσXs : mσ G a (X s) = s := by rw [← hσt_eq _ (Ioo_subset_Icc_self hxs), hσX]
+  refine ⟨by rw [hψs]; exact hXd s hs0, (hgood _ hxa).1, ?_, hσXs, hψs⟩
+  rw [hψs, G_mul_mP hG0 (hgood _ hxa).2.2, hσXs]
+
+end Physics.Bertrand
+</pre></details></section>
+<section class="file"><h3>Bertrand's theorem <span class="fn">Physics/Bertrand/Period.lean</span></h3>
+<p>Part 3, 86 lines: closure freezes the period, so the frequency is rational. <a href="files/Physics/Bertrand/Period.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Physics.Bertrand.Morse
+
+/-!
+# Bertrand's theorem, part 3: closed orbits near a circle force isochrony
+
+luppiter Group LLC, prepared with Claude.
+
+For `u'' = g u` with a stable equilibrium `u₀` (`g u₀ = 0`, `g' u₀ = -a &lt; 0`), the Morse chart
+gives, for each small amplitude `ε`, a bounded orbit with period
+`Θ ε = ∫₀^{2π} ψ (ε sin t) dt`, which is continuous in `ε` with `Θ 0 = 2π / √a`. If every bounded
+orbit closes after a whole number of turns, each `Θ ε` is a rational multiple of `2π`, so `Θ` is
+constant (`isochrony`) and `1 / √a` is rational.
+-/
+
+open Set Filter Topology
+
+namespace Physics.Bertrand
+
+theorem isochrony {g : ℝ → ℝ} {u₀ ρ a : ℝ} (hρ : 0 &lt; ρ) (hρu : ρ ≤ u₀)
+    (hg : ContinuousOn g (Ioo (u₀ - ρ) (u₀ + ρ))) (hg0 : g u₀ = 0)
+    (hgd : HasDerivAt g (-a) u₀) (ha : 0 &lt; a)
+    (hcl : ∀ u u' : ℝ → ℝ, (∀ θ, 0 &lt; u θ) →
+      (∀ θ, HasDerivAt u (u' θ) θ ∧ HasDerivAt u' (g (u θ)) θ) →
+      (∃ c &gt; 0, ∀ θ, c ≤ u θ ∧ u θ ≤ 1 / c) →
+      ∃ m : ℕ, 0 &lt; m ∧ ∀ θ, u (θ + 2 * Real.pi * m) = u θ) :
+    ∃ δ &gt; 0, ∃ X ψ : ℝ → ℝ, Continuous X ∧ Continuous ψ ∧ X 0 = 0 ∧
+      (∀ s, |s| &lt; δ → mσ (fun x =&gt; g (u₀ + x)) a (X s) = s ∧
+        ψ s = mP (fun x =&gt; g (u₀ + x)) a (X s)) ∧
+      (∀ ε, 0 ≤ ε → ε &lt; δ →
+        ∫ t in (0 : ℝ)..2 * Real.pi, ψ (ε * Real.sin t) = 2 * Real.pi * (Real.sqrt a / a)) ∧
+      ∃ q : ℚ, Real.sqrt a / a = q := by
+  set G : ℝ → ℝ := fun x =&gt; g (u₀ + x) with hGdef
+  have hG : ContinuousOn G (Ioo (-ρ) ρ) := by
+    refine hg.comp (continuous_const.add continuous_id).continuousOn ?_
+    intro x hx
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hG0 : G 0 = 0 := by simp [hGdef, hg0]
+  have hGd : HasDerivAt G (-a) 0 := by
+    have := HasDerivAt.comp_const_add u₀ 0 (by rw [add_zero]; exact hgd)
+    exact this
+  obtain ⟨δ, hδ, X, ψ, hXc, hψc, hψp, hX0, hX⟩ := morse_chart hρ hG hG0 hGd ha
+  have hψ0 : ψ 0 = Real.sqrt a / a := by
+    rw [(hX 0 (by simpa using hδ)).2.2.2.2, hX0, mP_zero]
+  set Θ : ℝ → ℝ := fun ε =&gt; ∫ t in (0 : ℝ)..2 * Real.pi, ψ (ε * Real.sin t) with hΘ
+  have hΘc : Continuous Θ := by
+    apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+    exact hψc.comp (continuous_fst.mul (Real.continuous_sin.comp continuous_snd))
+  have hΘ0 : Θ 0 = 2 * Real.pi * (Real.sqrt a / a) := by
+    simp only [hΘ, zero_mul, hψ0, intervalIntegral.integral_const, smul_eq_mul, sub_zero]
+  have hπ : (0 : ℝ) &lt; 2 * Real.pi := by positivity
+  -- each small amplitude gives a rational period
+  have hrat : ∀ ε, 0 &lt; ε → ε &lt; δ → ∃ q : ℚ, Θ ε = q * (2 * Real.pi) := by
+    intro ε hε0 hεδ
+    have hY : ∀ s, |s| &lt; δ → HasDerivAt (fun s =&gt; u₀ + X s) (ψ s) s := fun s hs =&gt;
+      (hX s hs).1.const_add u₀
+    have hYpos : ∀ s, |s| &lt; δ → 0 &lt; u₀ + X s := fun s hs =&gt; by
+      have := (hX s hs).2.1.1; linarith
+    have hgY : ∀ s, |s| &lt; δ → g (u₀ + X s) * ψ s = -s := fun s hs =&gt; (hX s hs).2.2.1
+    obtain ⟨u, u', hupos, hud, hub, huc⟩ := orbit_of_morse hψc hψp hY hYpos hgY hε0 hεδ
+    obtain ⟨m, hm, hper⟩ := hcl u u' hupos hud hub
+    obtain ⟨n, hn⟩ := huc m hper
+    have hn0 : (n : ℝ) ≠ 0 := by
+      intro h; rw [h, zero_mul] at hn
+      have : (0 : ℝ) &lt; 2 * Real.pi * m := by positivity
+      linarith
+    refine ⟨(m : ℚ) / n, ?_⟩
+    push_cast
+    simp only [hΘ]
+    field_simp
+    linarith
+  have hiso : ∀ ε, 0 ≤ ε → ε &lt; δ → Θ ε = Θ 0 := by
+    intro ε hε0 hεδ
+    rcases hε0.eq_or_lt with h | h
+    · rw [← h]
+    · exact eq_of_rat_values hε0 hπ hΘc.continuousOn
+        (fun x hx =&gt; hrat x hx.1 (lt_of_le_of_lt hx.2 hεδ))
+  refine ⟨δ, hδ, X, ψ, hXc, hψc, hX0, fun s hs =&gt; ⟨(hX s hs).2.2.2.1, (hX s hs).2.2.2.2⟩,
+    fun ε h0 h1 =&gt; by rw [← hΘ0]; exact hiso ε h0 h1, ?_⟩
+  obtain ⟨q, hq⟩ := hrat (δ / 2) (by positivity) (by linarith)
+  refine ⟨q, ?_⟩
+  have := hiso (δ / 2) (by positivity) (by linarith)
+  rw [hq, hΘ0] at this
+  have := mul_left_cancel₀ hπ.ne' (this.symm.trans (mul_comm _ _))
+  linarith
+
+end Physics.Bertrand
+</pre></details></section>
+<section class="file"><h3>Bertrand's theorem <span class="fn">Physics/Bertrand/Jets.lean</span></h3>
+<p>Part 4, 343 lines: a calculus of second-order expansions. <a href="files/Physics/Bertrand/Jets.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Mathlib
+
+/-!
+# Bertrand's theorem, part 4: second-order jets
+
+luppiter Group LLC, prepared with Claude.
+
+A small calculus of second-order expansions at `0`: `Jet2 f c₀ c₁ c₂` means
+`f x = c₀ + c₁ x + c₂ x² + O(x³)`. We prove that jets add, multiply, invert, take square roots,
+compose, and invert functionally, plus the order-raising lemma `bigO_of_deriv` (integrating a
+`O(xⁿ)` derivative gives `O(xⁿ⁺¹)`) and the averaging lemma `jet2_coeff_eq_zero_of_iso`
+(if `∫₀^{2π} ψ (ε sin t) dt` does not depend on `ε` then the `x²` coefficient of `ψ` vanishes).
+-/
+
+open Set Filter Topology Asymptotics
+
+namespace Physics.Bertrand
+
+/-- `f x = c₀ + c₁ x + c₂ x² + O(x³)` as `x → 0`. -/
+def Jet2 (f : ℝ → ℝ) (c₀ c₁ c₂ : ℝ) : Prop :=
+  (fun x =&gt; f x - (c₀ + c₁ * x + c₂ * x ^ 2)) =O[𝓝 0] fun x =&gt; x ^ 3
+
+theorem pow_isBigO {m n : ℕ} (h : n ≤ m) :
+    (fun x : ℝ =&gt; x ^ m) =O[𝓝 0] fun x =&gt; x ^ n := by
+  apply IsBigO.of_bound 1
+  filter_upwards [Metric.ball_mem_nhds (0 : ℝ) one_pos] with x hx
+  rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hx
+  simp only [norm_pow, Real.norm_eq_abs, one_mul]
+  exact pow_le_pow_of_le_one (abs_nonneg x) hx.le h
+
+theorem tendsto_poly (c₀ c₁ c₂ : ℝ) :
+    Tendsto (fun x : ℝ =&gt; c₀ + c₁ * x + c₂ * x ^ 2) (𝓝 0) (𝓝 c₀) := by
+  have := (by fun_prop : Continuous fun x : ℝ =&gt; c₀ + c₁ * x + c₂ * x ^ 2).tendsto 0
+  simpa using this
+
+theorem poly_isBigO_one (c₀ c₁ c₂ : ℝ) :
+    (fun x : ℝ =&gt; c₀ + c₁ * x + c₂ * x ^ 2) =O[𝓝 0] fun _ =&gt; (1 : ℝ) :=
+  (tendsto_poly c₀ c₁ c₂).isBigO_one ℝ
+
+theorem tendsto_pow_three : Tendsto (fun x : ℝ =&gt; x ^ 3) (𝓝 0) (𝓝 0) := by
+  have := ((continuous_pow 3).tendsto (0 : ℝ))
+  simpa using this
+
+theorem Jet2.tendsto {f : ℝ → ℝ} {c₀ c₁ c₂ : ℝ} (h : Jet2 f c₀ c₁ c₂) :
+    Tendsto f (𝓝 0) (𝓝 c₀) := by
+  have h1 := h.trans_tendsto tendsto_pow_three
+  have := h1.add (tendsto_poly c₀ c₁ c₂)
+  rw [zero_add] at this
+  exact this.congr fun x =&gt; by ring
+
+theorem Jet2.isBigO_one {f : ℝ → ℝ} {c₀ c₁ c₂ : ℝ} (h : Jet2 f c₀ c₁ c₂) :
+    f =O[𝓝 0] fun _ =&gt; (1 : ℝ) := h.tendsto.isBigO_one ℝ
+
+theorem Jet2.congr {f g : ℝ → ℝ} {c₀ c₁ c₂ : ℝ} (h : Jet2 f c₀ c₁ c₂) (hfg : f =ᶠ[𝓝 0] g) :
+    Jet2 g c₀ c₁ c₂ := by
+  unfold Jet2 at *
+  refine h.congr' ?_ EventuallyEq.rfl
+  filter_upwards [hfg] with x hx
+  rw [hx]
+
+theorem Jet2.add {f g : ℝ → ℝ} {c₀ c₁ c₂ d₀ d₁ d₂ : ℝ} (hf : Jet2 f c₀ c₁ c₂)
+    (hg : Jet2 g d₀ d₁ d₂) : Jet2 (fun x =&gt; f x + g x) (c₀ + d₀) (c₁ + d₁) (c₂ + d₂) := by
+  unfold Jet2 at *
+  exact (hf.add hg).congr_left fun x =&gt; by ring
+
+theorem Jet2.mul {f g : ℝ → ℝ} {c₀ c₁ c₂ d₀ d₁ d₂ : ℝ} (hf : Jet2 f c₀ c₁ c₂)
+    (hg : Jet2 g d₀ d₁ d₂) :
+    Jet2 (fun x =&gt; f x * g x) (c₀ * d₀) (c₀ * d₁ + c₁ * d₀) (c₀ * d₂ + c₁ * d₁ + c₂ * d₀) := by
+  have hgO := hg.isBigO_one
+  unfold Jet2 at hf hg
+  have h1 := hf.mul hgO
+  have h2 := (poly_isBigO_one c₀ c₁ c₂).mul hg
+  have h3 := (isBigO_refl (fun x : ℝ =&gt; x ^ 3) (𝓝 0)).mul
+    ((by fun_prop : Continuous fun x : ℝ =&gt; c₁ * d₂ + c₂ * d₁ + c₂ * d₂ * x).tendsto 0
+      |&gt;.isBigO_one ℝ)
+  simp only [mul_one, one_mul] at h1 h2 h3
+  unfold Jet2
+  exact ((h1.add h2).add h3).congr_left fun x =&gt; by ring
+
+theorem Jet2.x_mul {f : ℝ → ℝ} {c₀ c₁ c₂ : ℝ} (hf : Jet2 f c₀ c₁ c₂) :
+    Jet2 (fun x =&gt; x * f x) 0 c₀ c₁ := by
+  have h1 := (isBigO_refl (fun x : ℝ =&gt; x) (𝓝 0)).mul hf
+  have h2 : (fun x : ℝ =&gt; x * x ^ 3) =O[𝓝 0] fun x =&gt; x ^ 3 :=
+    (pow_isBigO (by norm_num : 3 ≤ 4)).congr_left fun x =&gt; by ring
+  have h3 := (isBigO_refl (fun x : ℝ =&gt; x ^ 3) (𝓝 0)).const_mul_left c₂
+  unfold Jet2
+  exact ((h1.trans h2).add h3).congr_left fun x =&gt; by ring
+
+theorem Jet2.inv {f : ℝ → ℝ} {c₀ c₁ c₂ d₀ d₁ d₂ : ℝ} (hf : Jet2 f c₀ c₁ c₂) (hc : c₀ ≠ 0)
+    (h0 : c₀ * d₀ = 1) (h1 : c₀ * d₁ + c₁ * d₀ = 0) (h2 : c₀ * d₂ + c₁ * d₁ + c₂ * d₀ = 0) :
+    Jet2 (fun x =&gt; (f x)⁻¹) d₀ d₁ d₂ := by
+  -- `f q - 1 = O(x³)` with `q` the candidate jet
+  have hq : Jet2 (fun x =&gt; f x * (d₀ + d₁ * x + d₂ * x ^ 2)) 1 0 0 := by
+    have hpoly : Jet2 (fun x =&gt; d₀ + d₁ * x + d₂ * x ^ 2) d₀ d₁ d₂ := by
+      unfold Jet2; exact (isBigO_zero _ _).congr_left fun x =&gt; by ring
+    have := hf.mul hpoly
+    rw [h0, h1, h2] at this
+    exact this
+  have hinv : (fun x =&gt; (f x)⁻¹) =O[𝓝 0] fun _ =&gt; (1 : ℝ) :=
+    (hf.tendsto.inv₀ hc).isBigO_one ℝ
+  have hne : ∀ᶠ x in 𝓝 0, f x ≠ 0 := hf.tendsto.eventually_ne hc
+  unfold Jet2 at hq
+  have := (hq.mul hinv).neg_left
+  simp only [mul_one] at this
+  unfold Jet2
+  refine this.congr' ?_ EventuallyEq.rfl
+  filter_upwards [hne] with x hx
+  field_simp
+  ring
+
+theorem Jet2.sqrt {f : ℝ → ℝ} {c₀ c₁ c₂ e₀ e₁ e₂ : ℝ} (hf : Jet2 f c₀ c₁ c₂) (he₀ : 0 &lt; e₀)
+    (h0 : e₀ ^ 2 = c₀) (h1 : 2 * e₀ * e₁ = c₁) (h2 : 2 * e₀ * e₂ + e₁ ^ 2 = c₂) :
+    Jet2 (fun x =&gt; Real.sqrt (f x)) e₀ e₁ e₂ := by
+  set q : ℝ → ℝ := fun x =&gt; e₀ + e₁ * x + e₂ * x ^ 2 with hq
+  have hc₀ : 0 &lt; c₀ := by rw [← h0]; positivity
+  -- `f - q² = O(x³)`
+  have hfq : (fun x =&gt; f x - q x ^ 2) =O[𝓝 0] fun x =&gt; x ^ 3 := by
+    have h3 := (isBigO_refl (fun x : ℝ =&gt; x ^ 3) (𝓝 0)).mul
+      ((by fun_prop : Continuous fun x : ℝ =&gt; 2 * e₁ * e₂ + e₂ ^ 2 * x).tendsto 0
+        |&gt;.isBigO_one ℝ)
+    simp only [mul_one] at h3
+    unfold Jet2 at hf
+    refine (hf.sub h3).congr_left fun x =&gt; ?_
+    simp only [hq]
+    rw [← h0, ← h1, ← h2]
+    ring
+  have hsq : Tendsto (fun x =&gt; Real.sqrt (f x)) (𝓝 0) (𝓝 e₀) := by
+    have := (Real.continuous_sqrt.tendsto c₀).comp hf.tendsto
+    rwa [← h0, Real.sqrt_sq he₀.le] at this
+  have hqt : Tendsto q (𝓝 0) (𝓝 e₀) := tendsto_poly e₀ e₁ e₂
+  have hsum := hsq.add hqt
+  have hpos : ∀ᶠ x in 𝓝 0, 0 &lt; Real.sqrt (f x) + q x := hsum.eventually_const_lt (by linarith)
+  have hfpos : ∀ᶠ x in 𝓝 0, 0 &lt; f x := hf.tendsto.eventually_const_lt hc₀
+  have hinv : (fun x =&gt; (Real.sqrt (f x) + q x)⁻¹) =O[𝓝 0] fun _ =&gt; (1 : ℝ) :=
+    (hsum.inv₀ (by linarith)).isBigO_one ℝ
+  have := hfq.mul hinv
+  simp only [mul_one] at this
+  unfold Jet2
+  refine this.congr' ?_ EventuallyEq.rfl
+  filter_upwards [hpos, hfpos] with x hx hfx
+  have hs : Real.sqrt (f x) ^ 2 = f x := Real.sq_sqrt hfx.le
+  field_simp
+  rw [show f x - q x ^ 2 = Real.sqrt (f x) ^ 2 - q x ^ 2 by rw [hs]]
+  simp only [hq]
+  ring
+
+/-- Little helper: a jet with zero constant term is `O(x)`. -/
+theorem Jet2.isBigO_id {X : ℝ → ℝ} {e₁ e₂ : ℝ} (hX : Jet2 X 0 e₁ e₂) :
+    X =O[𝓝 0] fun x =&gt; x := by
+  have h1 : (fun x : ℝ =&gt; e₁ * x + e₂ * x ^ 2) =O[𝓝 0] fun x =&gt; x := by
+    have := (isBigO_refl (fun x : ℝ =&gt; x) (𝓝 0)).const_mul_left e₁
+    have h2 := ((pow_isBigO (by norm_num : 1 ≤ 2)).const_mul_left e₂)
+    simp only [pow_one] at h2
+    exact this.add h2
+  have h3 : (fun x : ℝ =&gt; x ^ 3) =O[𝓝 0] fun x =&gt; x := by
+    simpa using (pow_isBigO (by norm_num : 1 ≤ 3))
+  unfold Jet2 at hX
+  exact ((hX.trans h3).add h1).congr_left fun x =&gt; by ring
+
+theorem Jet2.comp {f X : ℝ → ℝ} {c₀ c₁ c₂ e₁ e₂ : ℝ} (hf : Jet2 f c₀ c₁ c₂)
+    (hX : Jet2 X 0 e₁ e₂) :
+    Jet2 (fun s =&gt; f (X s)) c₀ (c₁ * e₁) (c₁ * e₂ + c₂ * e₁ ^ 2) := by
+  have hXt : Tendsto X (𝓝 0) (𝓝 0) := hX.tendsto
+  have hXO := hX.isBigO_id
+  -- the remainder of `f` along `X`
+  have hR : (fun s =&gt; f (X s) - (c₀ + c₁ * X s + c₂ * X s ^ 2)) =O[𝓝 0] fun s =&gt; s ^ 3 := by
+    have := hf.comp_tendsto hXt
+    exact this.trans (hXO.pow 3)
+  -- `X - e₁ s = O(s²)` and `X + e₁ s = O(s)`
+  have hA : (fun s =&gt; X s - e₁ * s) =O[𝓝 0] fun s =&gt; s ^ 2 := by
+    unfold Jet2 at hX
+    have h1 := hX.trans (pow_isBigO (by norm_num : 2 ≤ 3))
+    have h2 := (isBigO_refl (fun x : ℝ =&gt; x ^ 2) (𝓝 0)).const_mul_left e₂
+    exact (h1.add h2).congr_left fun x =&gt; by ring
+  have hB : (fun s =&gt; X s + e₁ * s) =O[𝓝 0] fun s =&gt; s :=
+    hXO.add ((isBigO_refl (fun x : ℝ =&gt; x) (𝓝 0)).const_mul_left e₁)
+  have hAB := (hA.mul hB).const_mul_left c₂
+  have hAB' : (fun s =&gt; c₂ * ((X s - e₁ * s) * (X s + e₁ * s))) =O[𝓝 0] fun s =&gt; s ^ 3 :=
+    hAB.congr_right fun s =&gt; by ring
+  have hX' := hX.const_mul_left c₁
+  unfold Jet2 at *
+  exact ((hR.add hX').add hAB').congr_left fun s =&gt; by ring
+
+/-- Functional inversion: if `σ (X s) = s` near `0`, `X → 0` and `σ` has a jet with `σ₁ ≠ 0`,
+then `X` has the inverse jet. -/
+theorem Jet2.inverse {σ X : ℝ → ℝ} {σ₁ σ₂ X₁ X₂ : ℝ} (hσ : Jet2 σ 0 σ₁ σ₂)
+    (hXt : Tendsto X (𝓝 0) (𝓝 0)) (hσX : ∀ᶠ s in 𝓝 0, σ (X s) = s) (h1 : X₁ * σ₁ = 1)
+    (h2 : σ₁ * X₂ + σ₂ * X₁ ^ 2 = 0) : Jet2 X 0 X₁ X₂ := by
+  have hσ₁ : σ₁ ≠ 0 := by rintro rfl; simp at h1
+  -- the remainder of `σ` along `X`
+  have hR0 := hσ.comp_tendsto hXt
+  have hRX : (fun s =&gt; σ (X s) - (0 + σ₁ * X s + σ₂ * X s ^ 2)) =O[𝓝 0] fun s =&gt; X s ^ 3 :=
+    hR0
+  -- step 1: `X = O(s)`
+  have hXo : X =o[𝓝 0] fun _ =&gt; (1 : ℝ) := (isLittleO_one_iff ℝ).2 hXt
+  have hX2o : (fun s =&gt; X s ^ 2) =o[𝓝 0] X := by
+    have := hXo.mul_isBigO (isBigO_refl X (𝓝 0))
+    exact this.congr_left (fun s =&gt; by ring) |&gt;.congr_right fun s =&gt; by ring
+  have hX3o : (fun s =&gt; X s ^ 3) =o[𝓝 0] X := by
+    have := (hXo.pow two_pos).mul_isBigO (isBigO_refl X (𝓝 0))
+    exact this.congr_left (fun s =&gt; by ring) |&gt;.congr_right fun s =&gt; by ring
+  have hsmall : (fun s =&gt; s - σ₁ * X s) =o[𝓝 0] fun s =&gt; σ₁ * X s := by
+    have h := ((hRX.trans_isLittleO hX3o).add (hX2o.const_mul_left σ₂))
+    have h' : (fun s =&gt; s - σ₁ * X s) =ᶠ[𝓝 0]
+        fun s =&gt; (σ (X s) - (0 + σ₁ * X s + σ₂ * X s ^ 2)) + σ₂ * X s ^ 2 := by
+      filter_upwards [hσX] with s hs
+      rw [hs]; ring
+    exact (h.congr' h'.symm EventuallyEq.rfl).trans_isBigO
+      ((isBigO_refl X (𝓝 0)).const_mul_right' (c := σ₁) (isUnit_iff_ne_zero.2 hσ₁))
+  have hXO : X =O[𝓝 0] fun s =&gt; s := by
+    have := hsmall.right_isTheta_add
+    have h3 : (fun s =&gt; σ₁ * X s) =O[𝓝 0] fun s =&gt; s :=
+      this.isBigO.congr_right fun s =&gt; by simp only [Pi.add_apply]; ring
+    have := h3.const_mul_left σ₁⁻¹
+    exact this.congr_left fun s =&gt; by field_simp
+  -- step 2: `X - X₁ s = O(s²)`
+  have hX2 : (fun s =&gt; X s ^ 2) =O[𝓝 0] fun s =&gt; s ^ 2 := hXO.pow 2
+  have hR3 : (fun s =&gt; σ (X s) - (0 + σ₁ * X s + σ₂ * X s ^ 2)) =O[𝓝 0] fun s =&gt; s ^ 3 :=
+    hRX.trans (hXO.pow 3)
+  have hA : (fun s =&gt; X s - X₁ * s) =O[𝓝 0] fun s =&gt; s ^ 2 := by
+    have h := ((hR3.trans (pow_isBigO (by norm_num : 2 ≤ 3))).add
+      (hX2.const_mul_left σ₂)).const_mul_left (-X₁)
+    refine h.congr' ?_ EventuallyEq.rfl
+    filter_upwards [hσX] with s hs
+    rw [hs]
+    linear_combination (X s) * h1
+  have hB : (fun s =&gt; X s + X₁ * s) =O[𝓝 0] fun s =&gt; s :=
+    hXO.add ((isBigO_refl (fun x : ℝ =&gt; x) (𝓝 0)).const_mul_left X₁)
+  have hAB : (fun s =&gt; (X s - X₁ * s) * (X s + X₁ * s)) =O[𝓝 0] fun s =&gt; s ^ 3 :=
+    (hA.mul hB).congr_right fun s =&gt; by ring
+  unfold Jet2
+  have h := (hAB.const_mul_left (-X₁ * σ₂)).add (hR3.const_mul_left (-X₁))
+  refine h.congr' ?_ EventuallyEq.rfl
+  filter_upwards [hσX] with s hs
+  rw [hs]
+  have hX₂ : X₂ = -σ₂ * X₁ ^ 3 := by
+    have : X₂ = X₁ * (σ₁ * X₂) := by linear_combination (-X₂) * h1
+    rw [this]; linear_combination X₁ * h2
+  rw [hX₂]
+  linear_combination (X s) * h1
+
+/-- **Order raising.** If `R 0 = 0` and `R' = O(xⁿ)` near `0`, then `R = O(xⁿ⁺¹)`. -/
+theorem bigO_of_deriv {R R' : ℝ → ℝ} {n : ℕ} (hd : ∀ᶠ x in 𝓝 0, HasDerivAt R (R' x) x)
+    (h0 : R 0 = 0) (hR' : R' =O[𝓝 0] fun x =&gt; x ^ n) : R =O[𝓝 0] fun x =&gt; x ^ (n + 1) := by
+  obtain ⟨C, hC, hb⟩ := isBigO_iff'.1 hR'
+  obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff.1 (hd.and hb)
+  apply IsBigO.of_bound C
+  filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hr] with x hx
+  rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hx
+  have hmem : ∀ y ∈ Icc (-|x|) |x|, |y| ≤ |x| := fun y hy =&gt; abs_le.2 hy
+  have hin : ∀ y ∈ Icc (-|x|) |x|, dist y 0 &lt; r := fun y hy =&gt; by
+    rw [Real.dist_eq, sub_zero]; exact lt_of_le_of_lt (hmem y hy) hx
+  have hder : ∀ y ∈ Icc (-|x|) |x|, HasDerivWithinAt R (R' y) (Icc (-|x|) |x|) y :=
+    fun y hy =&gt; (hball (hin y hy)).1.hasDerivWithinAt
+  have hbd : ∀ y ∈ Icc (-|x|) |x|, ‖R' y‖ ≤ C * |x| ^ n := by
+    intro y hy
+    have hb' := (hball (hin y hy)).2
+    simp only [norm_pow, Real.norm_eq_abs] at hb' ⊢
+    calc |R' y| ≤ C * |y| ^ n := hb'
+      _ ≤ C * |x| ^ n :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg y) (hmem y hy) n) hC.le
+  have key := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hder hbd (convex_Icc _ _)
+    (⟨by linarith [abs_nonneg x], abs_nonneg x⟩ : (0 : ℝ) ∈ Icc (-|x|) |x|)
+    (⟨neg_abs_le x, le_abs_self x⟩ : x ∈ Icc (-|x|) |x|)
+  rw [h0, sub_zero, sub_zero] at key
+  simp only [Real.norm_eq_abs, pow_succ, abs_mul, abs_pow] at key ⊢
+  linarith
+
+/-- **Averaging.** If `∫₀^{2π} ψ (ε sin t) dt` is the same for all small `ε &gt; 0` as at `ε = 0`,
+the second-order coefficient of `ψ` vanishes. -/
+theorem jet2_coeff_eq_zero_of_iso {ψ : ℝ → ℝ} {ψ₀ ψ₁ ψ₂ δ : ℝ} (hψ : Jet2 ψ ψ₀ ψ₁ ψ₂)
+    (hc : Continuous ψ) (hδ : 0 &lt; δ)
+    (hiso : ∀ ε, 0 &lt; ε → ε &lt; δ → ∫ t in (0 : ℝ)..2 * Real.pi, ψ (ε * Real.sin t) =
+      2 * Real.pi * ψ₀) : ψ₂ = 0 := by
+  obtain ⟨C, hC, hb⟩ := isBigO_iff'.1 hψ
+  obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff.1 hb
+  have key : ∀ ε, 0 &lt; ε → ε &lt; min r δ → |Real.pi * ψ₂ * ε ^ 2| ≤ 2 * Real.pi * (C * ε ^ 3) := by
+    intro ε hε hεm
+    have hεr : ε &lt; r := lt_of_lt_of_le hεm (min_le_left _ _)
+    have hεδ : ε &lt; δ := lt_of_lt_of_le hεm (min_le_right _ _)
+    set R : ℝ → ℝ := fun s =&gt; ψ s - (ψ₀ + ψ₁ * s + ψ₂ * s ^ 2) with hR
+    have hRc : Continuous R := by fun_prop
+    have hsplit : ∀ t, ψ (ε * Real.sin t) = (ψ₀ + ψ₁ * ε * Real.sin t +
+        ψ₂ * ε ^ 2 * Real.sin t ^ 2) + R (ε * Real.sin t) := fun t =&gt; by simp only [hR]; ring
+    have hint : ∫ t in (0 : ℝ)..2 * Real.pi, ψ (ε * Real.sin t) =
+        (∫ t in (0 : ℝ)..2 * Real.pi, (ψ₀ + ψ₁ * ε * Real.sin t + ψ₂ * ε ^ 2 * Real.sin t ^ 2))
+        + ∫ t in (0 : ℝ)..2 * Real.pi, R (ε * Real.sin t) := by
+      simp_rw [hsplit]
+      apply intervalIntegral.integral_add
+      · exact (by fun_prop : Continuous fun t : ℝ =&gt; ψ₀ + ψ₁ * ε * Real.sin t +
+          ψ₂ * ε ^ 2 * Real.sin t ^ 2).intervalIntegrable _ _
+      · exact (hRc.comp (by fun_prop : Continuous fun t : ℝ =&gt; ε * Real.sin t)).intervalIntegrable _ _
+    have hpoly : ∫ t in (0 : ℝ)..2 * Real.pi, (ψ₀ + ψ₁ * ε * Real.sin t +
+        ψ₂ * ε ^ 2 * Real.sin t ^ 2) = 2 * Real.pi * ψ₀ + Real.pi * ψ₂ * ε ^ 2 := by
+      rw [intervalIntegral.integral_add, intervalIntegral.integral_add,
+        intervalIntegral.integral_const, intervalIntegral.integral_const_mul,
+        intervalIntegral.integral_const_mul, integral_sin, integral_sin_sq]
+      · simp only [Real.cos_two_pi, Real.cos_zero, Real.sin_two_pi, Real.sin_zero, smul_eq_mul]
+        ring
+      all_goals first
+        | exact (by fun_prop : Continuous fun t : ℝ =&gt; ψ₀ + ψ₁ * ε * Real.sin t).intervalIntegrable _ _
+        | exact (by fun_prop : Continuous fun t : ℝ =&gt; ψ₂ * ε ^ 2 * Real.sin t ^ 2).intervalIntegrable _ _
+        | exact (by fun_prop : Continuous fun t : ℝ =&gt; ψ₀).intervalIntegrable _ _
+        | exact (by fun_prop : Continuous fun t : ℝ =&gt; ψ₁ * ε * Real.sin t).intervalIntegrable _ _
+    have hRb : ‖∫ t in (0 : ℝ)..2 * Real.pi, R (ε * Real.sin t)‖ ≤
+        C * ε ^ 3 * |2 * Real.pi - 0| := by
+      apply intervalIntegral.norm_integral_le_of_norm_le_const
+      intro t _
+      have hs : |ε * Real.sin t| ≤ ε := by
+        rw [abs_mul, abs_of_pos hε]
+        have := Real.abs_sin_le_one t
+        nlinarith
+      have := hball (show dist (ε * Real.sin t) 0 &lt; r by
+        rw [Real.dist_eq, sub_zero]; exact lt_of_le_of_lt hs hεr)
+      simp only [norm_pow, Real.norm_eq_abs] at this ⊢
+      calc |R (ε * Real.sin t)| ≤ C * |ε * Real.sin t| ^ 3 := this
+        _ ≤ C * ε ^ 3 := by gcongr
+    have h := hiso ε hε hεδ
+    rw [hint, hpoly] at h
+    have : Real.pi * ψ₂ * ε ^ 2 = -∫ t in (0 : ℝ)..2 * Real.pi, R (ε * Real.sin t) := by linarith
+    rw [this, abs_neg]
+    rw [Real.norm_eq_abs, sub_zero, abs_of_pos (by positivity : (0 : ℝ) &lt; 2 * Real.pi)] at hRb
+    linarith
+  by_contra hne
+  have hpos : 0 &lt; |ψ₂| := abs_pos.2 hne
+  set ε := min (min r δ / 2) (|ψ₂| / (4 * C)) with hε
+  have hε0 : 0 &lt; ε := lt_min (by positivity) (by positivity)
+  have hεm : ε &lt; min r δ := lt_of_le_of_lt (min_le_left _ _) (by
+    have : 0 &lt; min r δ := lt_min hr hδ
+    linarith)
+  have h := key ε hε0 hεm
+  rw [abs_mul, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos (by positivity : (0 : ℝ) &lt; ε ^ 2)] at h
+  have hεC : ε * (4 * C) ≤ |ψ₂| := by
+    have := min_le_right (min r δ / 2) (|ψ₂| / (4 * C))
+    rw [← hε] at this
+    rwa [le_div_iff₀ (by positivity)] at this
+  have : Real.pi * |ψ₂| * ε ^ 2 ≤ Real.pi * (ε * (2 * C)) * ε ^ 2 := by nlinarith
+  have h2 : |ψ₂| ≤ ε * (2 * C) := by
+    have hp : 0 &lt; Real.pi * ε ^ 2 := by positivity
+    nlinarith
+  nlinarith
+
+end Physics.Bertrand
+</pre></details></section>
+<section class="file"><h3>Bertrand's theorem <span class="fn">Physics/Bertrand/PowerJet.lean</span></h3>
+<p>Part 5, 200 lines: the second-order period of a power-law orbit, with the coefficient (β²-1)(β²-4)/(12β³). <a href="files/Physics/Bertrand/PowerJet.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Physics.Bertrand.Period
+import Physics.Bertrand.Jets
+
+/-!
+# Bertrand's theorem, part 5: the amplitude correction for a power law
+
+luppiter Group LLC, prepared with Claude.
+
+For the power law `F r = -k r^(β² - 3)` and the circular orbit `r = 1` (with `h² = k`) the Binet
+equation reads `u'' = u^(1-β²) - u`; in the displacement `x = u - 1` the force is
+`G x = (1 + x)^(1-β²) - (1 + x)`. We expand `G` to third order, the potential to fourth, and
+push the expansion through the Morse chart: the period of the orbit of amplitude `ε` is
+`2π/β + π ψ₂ ε² + O(ε³)` with `ψ₂ = (β² - 1)(β² - 4) / (12 β³)`, the classical
+Lindstedt–Poincaré correction. Isochrony therefore forces `β² = 1` or `β² = 4`.
+-/
+
+open Set Filter Topology Asymptotics
+
+namespace Physics.Bertrand
+
+theorem rpow_hasDerivAt (q : ℝ) {x : ℝ} (hx : -1 &lt; x) :
+    HasDerivAt (fun x =&gt; (1 + x) ^ q) (q * (1 + x) ^ (q - 1)) x := by
+  have := ((hasDerivAt_id' x).const_add 1).rpow_const (p := q)
+    (Or.inl (by linarith : (1 + x) ≠ 0))
+  convert this using 1; ring
+
+theorem eventually_gt_neg_one : ∀ᶠ x in 𝓝 (0 : ℝ), -1 &lt; x := Ioi_mem_nhds (by norm_num)
+
+theorem rp0 (q : ℝ) : (fun x : ℝ =&gt; (1 + x) ^ q - 1) =O[𝓝 0] fun x =&gt; x ^ (0 + 1) := by
+  apply bigO_of_deriv (R' := fun x =&gt; q * (1 + x) ^ (q - 1))
+  · filter_upwards [eventually_gt_neg_one] with x hx
+    exact (rpow_hasDerivAt q hx).sub_const 1
+  · simp
+  · have h : ContinuousAt (fun x : ℝ =&gt; q * (1 + x) ^ (q - 1)) 0 :=
+      ((continuousAt_const.add continuousAt_id).rpow_const (Or.inl (by norm_num))).const_mul q
+    simp only [pow_zero]
+    exact h.tendsto.isBigO_one ℝ
+
+theorem rp1 (q : ℝ) : (fun x : ℝ =&gt; (1 + x) ^ q - 1 - q * x) =O[𝓝 0] fun x =&gt; x ^ (1 + 1) := by
+  apply bigO_of_deriv (R' := fun x =&gt; q * (1 + x) ^ (q - 1) - q)
+  · filter_upwards [eventually_gt_neg_one] with x hx
+    have := ((rpow_hasDerivAt q hx).sub_const 1).sub ((hasDerivAt_id' x).const_mul q)
+    convert this using 1; ring
+  · simp
+  · exact ((rp0 (q - 1)).const_mul_left q).congr_left fun x =&gt; by ring
+
+theorem rp2 (q : ℝ) : (fun x : ℝ =&gt; (1 + x) ^ q - 1 - q * x - q * (q - 1) / 2 * x ^ 2)
+    =O[𝓝 0] fun x =&gt; x ^ (2 + 1) := by
+  apply bigO_of_deriv (R' := fun x =&gt; q * (1 + x) ^ (q - 1) - q - q * (q - 1) * x)
+  · filter_upwards [eventually_gt_neg_one] with x hx
+    have := (((rpow_hasDerivAt q hx).sub_const 1).sub ((hasDerivAt_id' x).const_mul q)).sub
+      ((hasDerivAt_pow 2 x).const_mul (q * (q - 1) / 2))
+    convert this using 1
+    norm_num; ring
+  · simp
+  · exact ((rp1 (q - 1)).const_mul_left q).congr_left fun x =&gt; by ring
+
+theorem rp3 (q : ℝ) : (fun x : ℝ =&gt; (1 + x) ^ q - 1 - q * x - q * (q - 1) / 2 * x ^ 2 -
+    q * (q - 1) * (q - 2) / 6 * x ^ 3) =O[𝓝 0] fun x =&gt; x ^ (3 + 1) := by
+  apply bigO_of_deriv (R' := fun x =&gt; q * (1 + x) ^ (q - 1) - q - q * (q - 1) * x -
+    q * (q - 1) * (q - 2) / 2 * x ^ 2)
+  · filter_upwards [eventually_gt_neg_one] with x hx
+    have := ((((rpow_hasDerivAt q hx).sub_const 1).sub ((hasDerivAt_id' x).const_mul q)).sub
+      ((hasDerivAt_pow 2 x).const_mul (q * (q - 1) / 2))).sub
+      ((hasDerivAt_pow 3 x).const_mul (q * (q - 1) * (q - 2) / 6))
+    convert this using 1
+    norm_num; ring
+  · simp
+  · exact ((rp2 (q - 1)).const_mul_left q).congr_left fun x =&gt; by ring
+
+/-- Dividing an expansion by `x`. -/
+theorem jet2_div_x {f : ℝ → ℝ} {c₁ c₂ c₃ : ℝ}
+    (h : (fun x =&gt; f x - (c₁ * x + c₂ * x ^ 2 + c₃ * x ^ 3)) =O[𝓝 0] fun x =&gt; x ^ 4) :
+    Jet2 (fun x =&gt; if x = 0 then c₁ else f x / x) c₁ c₂ c₃ := by
+  obtain ⟨C, hC, hb⟩ := isBigO_iff'.1 h
+  apply IsBigO.of_bound C
+  filter_upwards [hb] with x hx
+  by_cases hx0 : x = 0
+  · subst hx0; simp
+  · simp only [hx0, ite_false]
+    have e : f x / x - (c₁ + c₂ * x + c₃ * x ^ 2) =
+        (f x - (c₁ * x + c₂ * x ^ 2 + c₃ * x ^ 3)) / x := by field_simp
+    rw [e, norm_div]
+    have hxp : 0 &lt; ‖x‖ := norm_pos_iff.2 hx0
+    rw [div_le_iff₀ hxp]
+    simp only [norm_pow] at hx ⊢
+    calc _ ≤ C * ‖x‖ ^ 4 := hx
+      _ = C * ‖x‖ ^ 3 * ‖x‖ := by ring
+
+/-- Dividing an expansion by `x²`. -/
+theorem jet2_div_x2 {f : ℝ → ℝ} {c₂ c₃ c₄ : ℝ}
+    (h : (fun x =&gt; f x - (c₂ * x ^ 2 + c₃ * x ^ 3 + c₄ * x ^ 4)) =O[𝓝 0] fun x =&gt; x ^ 5) :
+    Jet2 (fun x =&gt; if x = 0 then c₂ else f x / x ^ 2) c₂ c₃ c₄ := by
+  obtain ⟨C, hC, hb⟩ := isBigO_iff'.1 h
+  apply IsBigO.of_bound C
+  filter_upwards [hb] with x hx
+  by_cases hx0 : x = 0
+  · subst hx0; simp
+  · simp only [hx0, ite_false]
+    have e : f x / x ^ 2 - (c₂ + c₃ * x + c₄ * x ^ 2) =
+        (f x - (c₂ * x ^ 2 + c₃ * x ^ 3 + c₄ * x ^ 4)) / x ^ 2 := by field_simp
+    rw [e, norm_div]
+    have hxp : 0 &lt; ‖x ^ 2‖ := norm_pos_iff.2 (pow_ne_zero 2 hx0)
+    rw [div_le_iff₀ hxp]
+    simp only [norm_pow] at hx ⊢
+    calc _ ≤ C * ‖x‖ ^ 5 := hx
+      _ = C * ‖x‖ ^ 3 * ‖x‖ ^ 2 := by ring
+
+/-- **The amplitude correction.** For the power-law force, if the Morse chart data of the
+circular orbit `r = 1` make the period independent of the amplitude, then `β² ∈ {1, 4}`. -/
+theorem power_law_iso {β : ℝ} (hβ : 0 &lt; β) {δ : ℝ} (hδ : 0 &lt; δ) {X ψ : ℝ → ℝ}
+    (hXc : Continuous X) (hψc : Continuous ψ) (hX0 : X 0 = 0)
+    (hrel : ∀ s, |s| &lt; δ →
+      mσ (fun x =&gt; (1 + x) ^ (1 - β ^ 2) - (1 + x)) (β ^ 2) (X s) = s ∧
+      ψ s = mP (fun x =&gt; (1 + x) ^ (1 - β ^ 2) - (1 + x)) (β ^ 2) (X s))
+    (hiso : ∀ ε, 0 ≤ ε → ε &lt; δ →
+      ∫ t in (0 : ℝ)..2 * Real.pi, ψ (ε * Real.sin t) =
+        2 * Real.pi * (Real.sqrt (β ^ 2) / β ^ 2)) :
+    (β ^ 2 - 1) * (β ^ 2 - 4) = 0 := by
+  set G : ℝ → ℝ := fun x =&gt; (1 + x) ^ (1 - β ^ 2) - (1 + x) with hGdef
+  set p := 1 - β ^ 2 with hp
+  set a := β ^ 2 with ha
+  set b := p * (p - 1) / 2 with hb
+  set c := p * (p - 1) * (p - 2) / 6 with hc
+  have hβ0 : β ≠ 0 := hβ.ne'
+  have ha0 : a ≠ 0 := by positivity
+  -- third-order expansion of the force
+  have hG3 : (fun x =&gt; G x - ((p - 1) * x + b * x ^ 2 + c * x ^ 3)) =O[𝓝 0]
+      fun x =&gt; x ^ 4 :=
+    (rp3 p).congr_left fun x =&gt; by simp only [hGdef, hb, hc]; ring
+  -- continuity of `G` near `0`
+  have hGc : ContinuousOn G (Ioo (-(1 / 2)) (1 / 2)) := by
+    intro x hx
+    apply ContinuousAt.continuousWithinAt
+    have h1 : (1 + x) ≠ 0 := by linarith [hx.1]
+    exact ((continuousAt_const.add continuousAt_id).rpow_const (Or.inl h1)).sub
+      (continuousAt_const.add continuousAt_id)
+  -- fourth-order expansion of the potential
+  have hV : (fun x =&gt; potV G x - (a / 2 * x ^ 2 + (-b / 3) * x ^ 3 + (-c / 4) * x ^ 4))
+      =O[𝓝 0] fun x =&gt; x ^ (4 + 1) := by
+    apply bigO_of_deriv (R' := fun x =&gt; -G x - (a * x + (-b) * x ^ 2 + (-c) * x ^ 3))
+    · filter_upwards [Ioo_mem_nhds (by norm_num : -(1 / 2 : ℝ) &lt; 0)
+        (by norm_num : (0 : ℝ) &lt; 1 / 2)] with x hx
+      have h1 := potV_hasDerivAt hGc hx
+      have h2 := (((hasDerivAt_pow 2 x).const_mul (a / 2)).add
+        ((hasDerivAt_pow 3 x).const_mul (-b / 3))).add ((hasDerivAt_pow 4 x).const_mul (-c / 4))
+      convert h1.sub h2 using 1
+      norm_num; ring
+    · simp [potV_zero]
+    · exact (hG3.neg_left).congr_left fun x =&gt; by simp only [hp, ha]; ring
+  -- jets of `H = -G/x` and `W = 2V/x²`
+  have hJH : Jet2 (mH G a) a (-b) (-c) := by
+    have := jet2_div_x (f := fun x =&gt; -G x) (c₁ := a) (c₂ := -b) (c₃ := -c)
+      ((hG3.neg_left).congr_left fun x =&gt; by simp only [hp, ha]; ring)
+    exact this.congr (Eventually.of_forall fun x =&gt; by simp [mH])
+  have hJW : Jet2 (mW G a) a (-2 * b / 3) (-c / 2) := by
+    have := jet2_div_x2 (f := fun x =&gt; 2 * potV G x) (c₂ := a) (c₃ := -2 * b / 3) (c₄ := -c / 2)
+      ((hV.const_mul_left 2).congr_left fun x =&gt; by ring)
+    exact this.congr (Eventually.of_forall fun x =&gt; by simp [mW])
+  -- `√W`, `1/H`, `P = √W/H` and `σ = x √W`
+  set e₁ := (-2 * b / 3) / (2 * β) with he₁
+  set e₂ := ((-c / 2) - e₁ ^ 2) / (2 * β) with he₂
+  have hJs : Jet2 (fun x =&gt; Real.sqrt (mW G a x)) β e₁ e₂ :=
+    hJW.sqrt hβ rfl (by rw [he₁]; field_simp) (by rw [he₂]; field_simp; ring)
+  set d₀ := 1 / a with hd₀
+  set d₁ := b * d₀ / a with hd₁
+  set d₂ := (b * d₁ + c * d₀) / a with hd₂
+  have hJi : Jet2 (fun x =&gt; (mH G a x)⁻¹) d₀ d₁ d₂ :=
+    hJH.inv ha0 (by rw [hd₀]; field_simp) (by rw [hd₁]; field_simp; ring)
+      (by rw [hd₂]; field_simp; ring)
+  have hJP : Jet2 (mP G a) (β * d₀) (β * d₁ + e₁ * d₀) (β * d₂ + e₁ * d₁ + e₂ * d₀) :=
+    (hJs.mul hJi).congr (Eventually.of_forall fun x =&gt; by simp [mP, div_eq_mul_inv])
+  have hJσ : Jet2 (mσ G a) 0 β e₁ :=
+    hJs.x_mul.congr (Eventually.of_forall fun x =&gt; by simp [mσ])
+  -- the inverse chart `X`
+  have hXt : Tendsto X (𝓝 0) (𝓝 0) := by
+    have := hXc.tendsto 0; rwa [hX0] at this
+  have hnear : ∀ᶠ s in 𝓝 (0 : ℝ), |s| &lt; δ := by
+    filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hδ] with s hs
+    rwa [Metric.mem_ball, Real.dist_eq, sub_zero] at hs
+  set X₁ := 1 / β with hX₁
+  set X₂ := -e₁ * X₁ ^ 2 / β with hX₂
+  have hJX : Jet2 X 0 X₁ X₂ :=
+    hJσ.inverse hXt (hnear.mono fun s hs =&gt; (hrel s hs).1) (by rw [hX₁]; field_simp)
+      (by rw [hX₂]; field_simp; ring)
+  -- the period density `ψ = P ∘ X`
+  have hJψ := (hJP.comp hJX).congr (hnear.mono fun s hs =&gt; (hrel s hs).2.symm)
+  have hcoef := jet2_coeff_eq_zero_of_iso hJψ hψc hδ (fun ε h0 h1 =&gt; by
+    rw [hiso ε h0.le h1, Real.sqrt_sq hβ.le, hd₀, ha, mul_one_div])
+  -- the coefficient is `(β² - 1)(β² - 4) / (12 β³)`
+  have hval : (β * d₁ + e₁ * d₀) * X₂ + (β * d₂ + e₁ * d₁ + e₂ * d₀) * X₁ ^ 2 =
+      (β ^ 2 - 1) * (β ^ 2 - 4) / (12 * β ^ 3) := by
+    simp only [hX₁, hX₂, hd₀, hd₁, hd₂, he₁, he₂, hb, hc, hp, ha]
+    field_simp
+    ring
+  rw [hval] at hcoef
+  have h3 : (12 * β ^ 3) ≠ 0 := by positivity
+  exact (div_eq_zero_iff.1 hcoef).resolve_right h3
+
+end Physics.Bertrand
+</pre></details></section>
+<section class="file"><h3>Bertrand's theorem <span class="fn">Physics/Bertrand.lean</span></h3>
+<p>Main file, 416 lines: definitions, <code>bertrand</code>, <code>bertrand_power_law</code>, <code>bertrandHyp_hooke</code>, <code>bertrandHyp_gravity</code>. Accompanies <a href="../bertrand-closed-orbits.html">Why orbits close</a>. <a href="files/Physics/Bertrand.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Physics.Bertrand.PowerJet
+
+/-!
+# Bertrand's theorem
+
+Copyright 2026 luppiter Group LLC. Prepared with Claude. Licensed under the Apache License,
+Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+A particle moves in a plane under a central force of magnitude `F r` along the radius (per unit
+mass; `F r &lt; 0` means attraction). With angular momentum per unit mass `h ≠ 0`, the shape of the
+orbit in polar coordinates `r = 1 / u(θ)` obeys Binet's orbit equation
+
+  `u'' + u = -F (1 / u) / (h² u²)`.
+
+The definitions and the three main statements below are copied verbatim from
+`Physics/Spec/BertrandSpec.lean`.
+
+Proof route.
+* `bertrandHyp_hooke`: for Hooke's law `w = u²` solves `w'' + 4 w = const`, so every orbit has
+  period `π` in the angle.
+* `bertrand_power_law`: around the circular orbit of radius `r₀` the Binet equation is a
+  one-degree-of-freedom oscillator `u'' = g u` with linear frequency `β(r₀) = √(3 + r₀ F'/F)`.
+  The Morse chart of its potential well (`Physics/Bertrand/Morse.lean`) produces, for every small
+  amplitude `ε`, an explicit bounded orbit whose period is `Θ ε = ∫₀^{2π} ψ (ε sin t) dt`
+  (`Physics/Bertrand/Orbit.lean`). Closure makes every `Θ ε` a rational multiple of `2π`;
+  `Θ` is continuous, so it is constant and `β(r₀)` is rational (`Physics/Bertrand/Period.lean`).
+  A continuous rational-valued `β` is constant, and `r F'/F = β² - 3` integrates to a power law.
+-/
+
+open scoped ContDiff
+open Set Filter Topology
+
+namespace Physics
+
+/-- `u` (as a function of the polar angle) is the shape `r = 1/u` of an orbit under the central
+force `F` with angular momentum per unit mass `h`: a positive solution of Binet's equation. -/
+def IsOrbitShape (F : ℝ → ℝ) (h : ℝ) (u : ℝ → ℝ) : Prop :=
+  (∀ θ, 0 &lt; u θ) ∧ ∃ u' : ℝ → ℝ, ∀ θ, HasDerivAt u (u' θ) θ ∧
+    HasDerivAt u' (-F (1 / u θ) / (h ^ 2 * u θ ^ 2) - u θ) θ
+
+/-- The orbit is bounded: the radius `1/u` stays between two positive constants. -/
+def IsBoundedShape (u : ℝ → ℝ) : Prop := ∃ c &gt; 0, ∀ θ, c ≤ u θ ∧ u θ ≤ 1 / c
+
+/-- The orbit closes after `m ≥ 1` revolutions. -/
+def IsClosedShape (u : ℝ → ℝ) : Prop := ∃ m : ℕ, 0 &lt; m ∧ ∀ θ, u (θ + 2 * Real.pi * m) = u θ
+
+/-- Hypotheses of Bertrand's theorem: a smooth attractive central force whose circular orbits are
+all stable (`3F + rF' &lt; 0`), such that every bounded orbit closes. -/
+structure BertrandHyp (F : ℝ → ℝ) : Prop where
+  smooth : ContDiffOn ℝ ∞ F (Set.Ioi 0)
+  attractive : ∀ r &gt; 0, F r &lt; 0
+  stable : ∀ r &gt; 0, 3 * F r + r * deriv F r &lt; 0
+  closed : ∀ h ≠ 0, ∀ u, IsOrbitShape F h u → IsBoundedShape u → IsClosedShape u
+
+/-- Solutions of `e'' = -c e` (`c &gt; 0`) with zero initial data vanish (energy argument). -/
+theorem osc_eq_zero {c : ℝ} (hc : 0 &lt; c) {e e' : ℝ → ℝ} (he : ∀ θ, HasDerivAt e (e' θ) θ)
+    (he' : ∀ θ, HasDerivAt e' (-c * e θ) θ) (h0 : e 0 = 0) (h1 : e' 0 = 0) (θ : ℝ) :
+    e θ = 0 := by
+  have hN : ∀ x, HasDerivAt (fun x =&gt; e' x ^ 2 + c * e x ^ 2) 0 x := by
+    intro x
+    have := ((he' x).pow 2).add (((he x).pow 2).const_mul c)
+    convert this using 1
+    norm_num
+    ring
+  have hc0 := is_const_of_deriv_eq_zero (fun x =&gt; (hN x).differentiableAt)
+    (fun x =&gt; (hN x).deriv) θ 0
+  simp only [h0, h1] at hc0
+  have : c * e θ ^ 2 = 0 := by nlinarith [sq_nonneg (e' θ), sq_nonneg (e θ)]
+  have := (mul_eq_zero.1 this).resolve_left hc.ne'
+  exact pow_eq_zero_iff (two_ne_zero) |&gt;.1 this
+
+/-- Under Hooke's law every orbit shape has period `π`. -/
+theorem hooke_period (k h : ℝ) (hh : h ≠ 0) (u : ℝ → ℝ)
+    (hu : IsOrbitShape (fun r =&gt; -k * r) h u) (θ : ℝ) : u (θ + Real.pi) = u θ := by
+  obtain ⟨hpos, u', hd⟩ := hu
+  set c := k / h ^ 2 with hc
+  have hh2 : 0 &lt; h ^ 2 := by positivity
+  have hd1 : ∀ θ, HasDerivAt u (u' θ) θ := fun θ =&gt; (hd θ).1
+  have hd2 : ∀ θ, HasDerivAt u' (c / u θ ^ 3 - u θ) θ := by
+    intro θ
+    convert (hd θ).2 using 1
+    have := (hpos θ).ne'
+    rw [hc]
+    field_simp
+  -- energy
+  have hE : ∀ x, HasDerivAt (fun x =&gt; u' x ^ 2 + u x ^ 2 + c * (u x ^ 2)⁻¹) 0 x := by
+    intro x
+    have h1 := ((hd2 x).pow 2).add ((hd1 x).pow 2)
+    have h2 := (((hd1 x).pow 2).inv (pow_ne_zero 2 (hpos x).ne')).const_mul c
+    convert h1.add h2 using 1
+    have := (hpos x).ne'
+    simp only [Pi.pow_apply]
+    field_simp
+    ring
+  set E₀ := u' 0 ^ 2 + u 0 ^ 2 + c * (u 0 ^ 2)⁻¹ with hE₀
+  have hEc : ∀ x, u' x ^ 2 + u x ^ 2 + c * (u x ^ 2)⁻¹ = E₀ := fun x =&gt;
+    is_const_of_deriv_eq_zero (fun x =&gt; (hE x).differentiableAt) (fun x =&gt; (hE x).deriv) x 0
+  -- z = u² - E₀/2 solves z'' = -4 z
+  have hz1 : ∀ x, HasDerivAt (fun x =&gt; u x ^ 2 - E₀ / 2) (2 * u x * u' x) x := by
+    intro x
+    convert ((hd1 x).pow 2).sub_const (E₀ / 2) using 1
+    ring
+  have hz2 : ∀ x, HasDerivAt (fun x =&gt; 2 * u x * u' x) (-4 * (u x ^ 2 - E₀ / 2)) x := by
+    intro x
+    convert ((hd1 x).const_mul 2).mul (hd2 x) using 1
+    have := (hpos x).ne'
+    rw [← hEc x]
+    field_simp
+    ring
+  set z := fun x =&gt; u x ^ 2 - E₀ / 2 with hz
+  set z' := fun x =&gt; 2 * u x * u' x with hz'
+  set e := fun x =&gt; z x - (z 0 * Real.cos (2 * x) + z' 0 / 2 * Real.sin (2 * x)) with he
+  set e' := fun x =&gt; z' x - (-(2 * z 0) * Real.sin (2 * x) + z' 0 * Real.cos (2 * x)) with he'
+  have hcos : ∀ x, HasDerivAt (fun x =&gt; Real.cos (2 * x)) (-(2 * Real.sin (2 * x))) x := by
+    intro x
+    convert ((hasDerivAt_id' x).const_mul 2).cos using 1
+    ring
+  have hsin : ∀ x, HasDerivAt (fun x =&gt; Real.sin (2 * x)) (2 * Real.cos (2 * x)) x := by
+    intro x
+    convert ((hasDerivAt_id' x).const_mul 2).sin using 1
+    ring
+  have hee : ∀ x, HasDerivAt e (e' x) x := by
+    intro x
+    convert (hz1 x).sub (((hcos x).const_mul (z 0)).add ((hsin x).const_mul (z' 0 / 2))) using 1
+    simp only [he', hz']
+    ring
+  have hee' : ∀ x, HasDerivAt e' (-4 * e x) x := by
+    intro x
+    convert (hz2 x).sub (((hsin x).const_mul (-(2 * z 0))).add ((hcos x).const_mul (z' 0)))
+      using 1
+    simp only [he, hz]
+    ring
+  have he0 : e 0 = 0 := by simp [he]
+  have he'0 : e' 0 = 0 := by simp [he']
+  have key : ∀ x, z x = z 0 * Real.cos (2 * x) + z' 0 / 2 * Real.sin (2 * x) := by
+    intro x
+    have := osc_eq_zero (by norm_num : (0:ℝ) &lt; 4) hee hee' he0 he'0 x
+    simp only [he] at this
+    linarith
+  have hsq : u (θ + Real.pi) ^ 2 = u θ ^ 2 := by
+    have h1 := key (θ + Real.pi)
+    have h2 := key θ
+    have hc2 : Real.cos (2 * (θ + Real.pi)) = Real.cos (2 * θ) := by
+      rw [show 2 * (θ + Real.pi) = 2 * θ + 2 * Real.pi by ring, Real.cos_add_two_pi]
+    have hs2 : Real.sin (2 * (θ + Real.pi)) = Real.sin (2 * θ) := by
+      rw [show 2 * (θ + Real.pi) = 2 * θ + 2 * Real.pi by ring, Real.sin_add_two_pi]
+    rw [hc2, hs2, ← h2] at h1
+    simp only [hz] at h1
+    linarith
+  exact (pow_left_inj₀ (hpos _).le (hpos _).le (by norm_num)).1 hsq
+
+/-- The hypotheses are not vacuous: Hooke's law satisfies them. -/
+theorem bertrandHyp_hooke (k : ℝ) (hk : 0 &lt; k) : BertrandHyp (fun r =&gt; -k * r) := by
+  refine ⟨by fun_prop, fun r hr =&gt; by nlinarith, fun r hr =&gt; ?_, fun h hh u hu _ =&gt; ?_⟩
+  · have : deriv (fun r =&gt; -k * r) r = -k := by
+      simp
+    rw [this]; nlinarith
+  · refine ⟨1, one_pos, fun θ =&gt; ?_⟩
+    have h1 := hooke_period k h hh u hu θ
+    have h2 := hooke_period k h hh u hu (θ + Real.pi)
+    rw [show θ + 2 * Real.pi * ((1 : ℕ) : ℝ) = θ + Real.pi + Real.pi by push_cast; ring, h2, h1]
+
+/-- Under the inverse-square law every orbit shape has period `2π`. -/
+theorem kepler_period (k h : ℝ) (hh : h ≠ 0) (u : ℝ → ℝ)
+    (hu : IsOrbitShape (fun r =&gt; -k / r ^ 2) h u) (θ : ℝ) :
+    u (θ + 2 * Real.pi) = u θ := by
+  obtain ⟨hpos, u', hd⟩ := hu
+  set c := k / h ^ 2 with hc
+  have hd1 : ∀ θ, HasDerivAt u (u' θ) θ := fun θ =&gt; (hd θ).1
+  have hd2 : ∀ θ, HasDerivAt u' (-1 * (u θ - c)) θ := by
+    intro θ
+    convert (hd θ).2 using 1
+    have := (hpos θ).ne'
+    rw [hc]
+    field_simp
+    ring
+  set e := fun x =&gt; u x - c - ((u 0 - c) * Real.cos x + u' 0 * Real.sin x) with he
+  set e' := fun x =&gt; u' x - (-(u 0 - c) * Real.sin x + u' 0 * Real.cos x) with he'
+  have hee : ∀ x, HasDerivAt e (e' x) x := by
+    intro x
+    convert ((hd1 x).sub_const c).sub (((Real.hasDerivAt_cos x).const_mul (u 0 - c)).add
+      ((Real.hasDerivAt_sin x).const_mul (u' 0))) using 1
+    simp only [he']
+    ring
+  have hee' : ∀ x, HasDerivAt e' (-1 * e x) x := by
+    intro x
+    convert (hd2 x).sub (((Real.hasDerivAt_sin x).const_mul (-(u 0 - c))).add
+      ((Real.hasDerivAt_cos x).const_mul (u' 0))) using 1
+    simp only [he]
+    ring
+  have he0 : e 0 = 0 := by simp [he]
+  have he'0 : e' 0 = 0 := by simp [he']
+  have key : ∀ x, u x = c + ((u 0 - c) * Real.cos x + u' 0 * Real.sin x) := by
+    intro x
+    have := osc_eq_zero one_pos hee hee' he0 he'0 x
+    simp only [he] at this
+    linarith
+  rw [key (θ + 2 * Real.pi), key θ, Real.cos_add_two_pi, Real.sin_add_two_pi]
+
+/-- The inverse-square law satisfies the hypotheses of Bertrand's theorem. -/
+theorem bertrandHyp_gravity (k : ℝ) (hk : 0 &lt; k) : BertrandHyp (fun r =&gt; -k / r ^ 2) where
+  smooth := contDiffOn_const.div (contDiffOn_id.pow 2) fun r hr =&gt; pow_ne_zero _ (ne_of_gt hr)
+  attractive := fun r hr =&gt; div_neg_of_neg_of_pos (by linarith) (by positivity)
+  stable := fun r hr =&gt; by
+    have hd : HasDerivAt (fun r =&gt; -k / r ^ 2) (2 * k / r ^ 3) r := by
+      have := ((hasDerivAt_pow 2 r).inv (pow_ne_zero 2 (ne_of_gt hr))).const_mul (-k)
+      convert this using 1
+      · funext x; simp [div_eq_mul_inv]
+      · have := ne_of_gt hr
+        field_simp
+        ring
+    rw [hd.deriv]
+    have : 3 * (-k / r ^ 2) + r * (2 * k / r ^ 3) = -k / r ^ 2 := by
+      have := ne_of_gt hr
+      field_simp
+      ring
+    rw [this]
+    exact div_neg_of_neg_of_pos (by linarith) (by positivity)
+  closed := fun h hh u hu _ =&gt; ⟨1, one_pos, fun θ =&gt; by
+    rw [Nat.cast_one, mul_one]; exact kepler_period k h hh u hu θ⟩
+
+open Physics.Bertrand in
+/-- Every circular orbit has a rational linear frequency `√(3 + r₀ F'(r₀) / F(r₀))`. -/
+theorem frequency_rational (F : ℝ → ℝ) (hF : BertrandHyp F) (r₀ : ℝ) (hr₀ : 0 &lt; r₀) :
+    ∃ q : ℚ, Real.sqrt (3 + r₀ * deriv F r₀ / F r₀) = q := by
+  have hFr := hF.attractive r₀ hr₀
+  set D := deriv F r₀ with hD
+  set a := 3 + r₀ * D / F r₀ with ha_def
+  have ha : 0 &lt; a := by
+    have e : a = (3 * F r₀ + r₀ * D) / F r₀ := by have := hFr.ne; rw [ha_def]; field_simp
+    rw [e]; exact div_pos_of_neg_of_neg (hF.stable r₀ hr₀) hFr
+  set u₀ := 1 / r₀ with hu₀
+  have hu₀p : 0 &lt; u₀ := by positivity
+  have hinvu₀ : 1 / u₀ = r₀ := by rw [hu₀, one_div_one_div]
+  have hh2p : 0 &lt; -F r₀ * r₀ ^ 3 := by have : 0 &lt; -F r₀ := by linarith
+                                       positivity
+  set h := Real.sqrt (-F r₀ * r₀ ^ 3) with hh
+  have hh2 : h ^ 2 = -F r₀ * r₀ ^ 3 := Real.sq_sqrt hh2p.le
+  have hh0 : h ≠ 0 := (Real.sqrt_pos.2 hh2p).ne'
+  set g : ℝ → ℝ := fun v =&gt; -F (1 / v) / (h ^ 2 * v ^ 2) - v with hg
+  have hFc : ContinuousOn F (Ioi 0) := hF.smooth.continuousOn
+  have hFdiff : DifferentiableOn ℝ F (Ioi 0) := hF.smooth.differentiableOn (by simp)
+  set ρ := u₀ / 2 with hρ
+  have hρp : 0 &lt; ρ := by positivity
+  have hgc : ContinuousOn g (Ioo (u₀ - ρ) (u₀ + ρ)) := by
+    intro v hv
+    have hv0 : 0 &lt; v := by linarith [hv.1]
+    apply ContinuousAt.continuousWithinAt
+    have h1 : ContinuousAt (fun v : ℝ =&gt; F (1 / v)) v :=
+      (hFc.continuousAt (isOpen_Ioi.mem_nhds (by positivity : (0 : ℝ) &lt; 1 / v))).comp
+        (continuousAt_const.div continuousAt_id hv0.ne')
+    exact (h1.neg.div (continuousAt_const.mul (continuousAt_id.pow 2))
+      (mul_ne_zero (pow_ne_zero 2 hh0) (pow_ne_zero 2 hv0.ne'))).sub continuousAt_id
+  have hg0 : g u₀ = 0 := by
+    simp only [hg, hh2, hu₀]
+    have := hFr.ne
+    field_simp
+    ring
+  have hgd : HasDerivAt g (-a) u₀ := by
+    have hFd : HasDerivAt F D (1 / u₀) := by
+      rw [hinvu₀]
+      exact (hFdiff.differentiableAt (isOpen_Ioi.mem_nhds hr₀)).hasDerivAt
+    have hinv : HasDerivAt (fun v : ℝ =&gt; 1 / v) (-(u₀ ^ 2)⁻¹) u₀ := by
+      simpa only [one_div] using hasDerivAt_inv hu₀p.ne'
+    have hFd' : HasDerivAt (fun v =&gt; F (1 / v)) (D * -(u₀ ^ 2)⁻¹) u₀ := hFd.comp u₀ hinv
+    have h2 : HasDerivAt (fun v : ℝ =&gt; h ^ 2 * v ^ 2) (h ^ 2 * (2 * u₀)) u₀ := by
+      convert (hasDerivAt_pow 2 u₀).const_mul (h ^ 2) using 1; norm_num
+    have hne : h ^ 2 * u₀ ^ 2 ≠ 0 := mul_ne_zero (pow_ne_zero 2 hh0) (pow_ne_zero 2 hu₀p.ne')
+    have h3 : HasDerivAt g ((-(D * -(u₀ ^ 2)⁻¹) * (h ^ 2 * u₀ ^ 2) -
+        -F (1 / u₀) * (h ^ 2 * (2 * u₀))) / (h ^ 2 * u₀ ^ 2) ^ 2 - 1) u₀ :=
+      (hFd'.neg.div h2 hne).sub (hasDerivAt_id u₀)
+    refine h3.congr_deriv ?_
+    rw [hinvu₀, hh2, hu₀, ha_def]
+    have := hFr.ne
+    field_simp
+    ring
+  have hcl : ∀ u u' : ℝ → ℝ, (∀ θ, 0 &lt; u θ) →
+      (∀ θ, HasDerivAt u (u' θ) θ ∧ HasDerivAt u' (g (u θ)) θ) →
+      (∃ c &gt; 0, ∀ θ, c ≤ u θ ∧ u θ ≤ 1 / c) →
+      ∃ m : ℕ, 0 &lt; m ∧ ∀ θ, u (θ + 2 * Real.pi * m) = u θ :=
+    fun u u' hpos hd hb =&gt; hF.closed h hh0 u ⟨hpos, u', hd⟩ hb
+  obtain ⟨-, -, -, -, -, -, -, -, -, q, hq⟩ :=
+    isochrony hρp (by linarith) hgc hg0 hgd ha hcl
+  have hsa : 0 &lt; Real.sqrt a := Real.sqrt_pos.2 ha
+  rw [Real.sqrt_div_self'] at hq
+  have hq0 : (q : ℝ) ≠ 0 := by rw [← hq]; positivity
+  refine ⟨q⁻¹, ?_⟩
+  push_cast
+  rw [← hq, one_div, inv_inv]
+
+/-- First half of Bertrand's theorem: the force is a power law `-k r^(β² - 3)`. -/
+theorem bertrand_power_law (F : ℝ → ℝ) (hF : BertrandHyp F) :
+    ∃ k &gt; 0, ∃ β &gt; (0 : ℝ), ∀ r &gt; 0, F r = -k * r ^ (β ^ 2 - 3) := by
+  set β : ℝ → ℝ := fun r =&gt; Real.sqrt (3 + r * deriv F r / F r) with hβ
+  have hFc : ContinuousOn F (Ioi 0) := hF.smooth.continuousOn
+  have hdc : ContinuousOn (deriv F) (Ioi 0) :=
+    hF.smooth.continuousOn_deriv_of_isOpen isOpen_Ioi (by simp)
+  have hFdiff : DifferentiableOn ℝ F (Ioi 0) := hF.smooth.differentiableOn (by simp)
+  have hβc : ContinuousOn β (Ioi 0) :=
+    Real.continuous_sqrt.comp_continuousOn (continuousOn_const.add
+      ((continuousOn_id.mul hdc).div hFc fun r hr =&gt; (hF.attractive r hr).ne))
+  have hpos : ∀ r &gt; 0, 0 &lt; 3 + r * deriv F r / F r := by
+    intro r hr
+    have e : 3 + r * deriv F r / F r = (3 * F r + r * deriv F r) / F r := by
+      have := (hF.attractive r hr).ne; field_simp
+    rw [e]; exact div_pos_of_neg_of_neg (hF.stable r hr) (hF.attractive r hr)
+  have hconst : ∀ r &gt; 0, β r = β 1 := by
+    intro r hr
+    have hq : ∀ x &gt; 0, ∃ q : ℚ, β x = q * 1 := fun x hx =&gt; by
+      obtain ⟨q, hq⟩ := frequency_rational F hF x hx
+      exact ⟨q, by rw [mul_one]; exact hq⟩
+    rcases le_total 1 r with h1 | h1
+    · exact Physics.Bertrand.eq_of_rat_values h1 one_pos
+        (hβc.mono fun x hx =&gt; lt_of_lt_of_le one_pos hx.1)
+        (fun x hx =&gt; hq x (by linarith [hx.1]))
+    · exact (Physics.Bertrand.eq_of_rat_values h1 one_pos
+        (hβc.mono fun x hx =&gt; lt_of_lt_of_le hr hx.1)
+        (fun x hx =&gt; hq x (by linarith [hx.1]))).symm
+  set b := β 1 with hb
+  have hbpos : 0 &lt; b := Real.sqrt_pos.2 (hpos 1 one_pos)
+  set α := b ^ 2 - 3 with hα
+  have hlog : ∀ r &gt; 0, r * deriv F r / F r = α := by
+    intro r hr
+    have h1 := hconst r hr
+    have h2 : β r ^ 2 = 3 + r * deriv F r / F r := Real.sq_sqrt (hpos r hr).le
+    rw [h1] at h2
+    rw [hα, h2]; ring
+  set Q : ℝ → ℝ := fun r =&gt; F r * r ^ (-α) with hQ
+  have hQd : ∀ r &gt; 0, HasDerivAt Q 0 r := by
+    intro r hr
+    have hFd : HasDerivAt F (deriv F r) r :=
+      (hFdiff.differentiableAt (isOpen_Ioi.mem_nhds hr)).hasDerivAt
+    have hp := Real.hasDerivAt_rpow_const (p := -α) (Or.inl hr.ne')
+    have := hFd.mul hp
+    convert this using 1
+    have hFr := (hF.attractive r hr).ne
+    have hl := hlog r hr
+    have hDr : deriv F r = α * F r / r := by
+      field_simp at hl ⊢; linarith
+    rw [Real.rpow_sub_one hr.ne', hDr]
+    field_simp
+    ring
+  have hQc : ∀ r &gt; 0, Q r = Q 1 := by
+    intro r hr
+    apply IsOpen.is_const_of_deriv_eq_zero isOpen_Ioi (convex_Ioi 0).isPreconnected
+    · exact fun x hx =&gt; (hQd x hx).differentiableAt.differentiableWithinAt
+    · exact fun x hx =&gt; (hQd x hx).deriv
+    · exact hr
+    · exact (show (0 : ℝ) &lt; 1 from one_pos)
+  refine ⟨-F 1, by linarith [hF.attractive 1 one_pos], b, hbpos, fun r hr =&gt; ?_⟩
+  have h1 := hQc r hr
+  simp only [hQ, Real.one_rpow, mul_one] at h1
+  have hrp : 0 &lt; r ^ α := Real.rpow_pos_of_pos hr α
+  rw [Real.rpow_neg hr.le] at h1
+  rw [← hα, neg_neg, ← h1]
+  field_simp
+
+open Physics.Bertrand in
+/-- **Bertrand's theorem (1873).** If every bounded orbit closes, the force is either the
+inverse-square law (gravity, Coulomb) or Hooke's law (an ideal spring). -/
+theorem bertrand (F : ℝ → ℝ) (hF : BertrandHyp F) :
+    ∃ k &gt; 0, (∀ r &gt; 0, F r = -k / r ^ 2) ∨ (∀ r &gt; 0, F r = -k * r) := by
+  obtain ⟨k, hk, β, hβ, hpow⟩ := bertrand_power_law F hF
+  set g₁ : ℝ → ℝ := fun v =&gt; v ^ (1 - β ^ 2) - v with hg₁
+  -- closure of the orbits of `u'' = u^(1-β²) - u` (Binet with `h² = k`)
+  have hcl : ∀ u u' : ℝ → ℝ, (∀ θ, 0 &lt; u θ) →
+      (∀ θ, HasDerivAt u (u' θ) θ ∧ HasDerivAt u' (g₁ (u θ)) θ) →
+      (∃ c &gt; 0, ∀ θ, c ≤ u θ ∧ u θ ≤ 1 / c) →
+      ∃ m : ℕ, 0 &lt; m ∧ ∀ θ, u (θ + 2 * Real.pi * m) = u θ := by
+    intro u u' hpos hd hb
+    have hh2 : Real.sqrt k ^ 2 = k := Real.sq_sqrt hk.le
+    have hh0 : Real.sqrt k ≠ 0 := (Real.sqrt_pos.2 hk).ne'
+    refine hF.closed (Real.sqrt k) hh0 u ⟨hpos, u', fun θ =&gt; ⟨(hd θ).1, ?_⟩⟩ hb
+    have hu := hpos θ
+    have e1 : u θ ^ (1 - β ^ 2) = (u θ ^ (β ^ 2 - 3))⁻¹ / u θ ^ 2 := by
+      rw [show 1 - β ^ 2 = -(β ^ 2 - 3) - 2 by ring, Real.rpow_sub hu, Real.rpow_neg hu.le,
+        Real.rpow_two]
+    have e2 : (1 / u θ) ^ (β ^ 2 - 3) = (u θ ^ (β ^ 2 - 3))⁻¹ := by
+      rw [one_div, Real.inv_rpow hu.le]
+    have hp : 0 &lt; u θ ^ (β ^ 2 - 3) := Real.rpow_pos_of_pos hu _
+    convert (hd θ).2 using 1
+    simp only [hg₁]
+    rw [hpow (1 / u θ) (by positivity), hh2, e1, e2]
+    field_simp
+  have hgc : ContinuousOn g₁ (Ioo (1 - 1 / 2) (1 + 1 / 2)) := by
+    intro v hv
+    apply ContinuousAt.continuousWithinAt
+    have hv0 : v ≠ 0 := by linarith [hv.1]
+    exact (continuousAt_id.rpow_const (Or.inl hv0)).sub continuousAt_id
+  have hg0 : g₁ 1 = 0 := by simp [hg₁]
+  have hgd : HasDerivAt g₁ (-β ^ 2) 1 := by
+    have := (Real.hasDerivAt_rpow_const (p := 1 - β ^ 2) (Or.inl one_ne_zero)).sub
+      (hasDerivAt_id (1 : ℝ))
+    have e : (1 - β ^ 2) * (1 : ℝ) ^ (1 - β ^ 2 - 1) - 1 = -β ^ 2 := by
+      rw [Real.one_rpow]; ring
+    rw [e] at this
+    exact this
+  obtain ⟨δ, hδ, X, ψ, hXc, hψc, hX0, hrel, hiso, -⟩ :=
+    isochrony (u₀ := 1) (ρ := 1 / 2) (by norm_num) (by norm_num) hgc hg0 hgd (by positivity) hcl
+  have key := power_law_iso hβ hδ hXc hψc hX0 hrel hiso
+  refine ⟨k, hk, ?_⟩
+  rcases mul_eq_zero.1 key with h1 | h4
+  · left
+    intro r hr
+    rw [hpow r hr, show β ^ 2 - 3 = -2 by linarith, Real.rpow_neg hr.le, Real.rpow_two,
+      div_eq_mul_inv]
+  · right
+    intro r hr
+    rw [hpow r hr, show β ^ 2 - 3 = 1 by linarith, Real.rpow_one]
+
+end Physics
+
+#print axioms Physics.bertrand
+#print axioms Physics.bertrandHyp_hooke
+#print axioms Physics.bertrand_power_law
+#print axioms Physics.bertrandHyp_gravity
 </pre></details></section>
 <footer><p style="margin:0"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC</b>. Lean code under the Apache License 2.0. Prepared with Claude.</p></footer>
 </main>
