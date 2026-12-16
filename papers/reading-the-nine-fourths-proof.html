@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the nine fourths proof · luppiter Group</title>
+<meta name="claude:search" content="An interactive reader's guide to OpenAI's preprint claiming the matrix multiplication exponent is exactly 9/4. Readers drag the arms of a tripod to see where 9/4 comes from, compute rectangular exponents, count bilinear products with dual numbers, run the proof's contradiction engine, and follow a map of the paper, its outside inputs and the places to check first. Explainer, primer, walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--ink:light-dark(#14161c,#e8eaf0);--mut:light-dark(#525866,#a4aab8);--cob:light-dark(#2340d0,#8ea0ff);--field:light-dark(#2340d0,#1a2466);--tint:light-dark(#eef1ff,#181d33);--acc:light-dark(#d9380f,#ff7d55);--line:light-dark(#d8dbe4,#2b303d);--card:light-dark(#ffffff,#161924)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--cob)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--field);color:#fff;padding:40px 0 44px}
+header a{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:3px 12px;font-size:14px}
+.card{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.card h3{margin-bottom:.2em}
+.note{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--tint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--cob)}
+select,input[type=search]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--cob);background:var(--card);color:var(--cob);cursor:pointer}
+button[aria-pressed=true]{background:var(--cob);color:var(--card)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.sl{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center}
+.num{font-variant-numeric:tabular-nums}
+.out{font-size:15px;background:var(--tint);border-radius:8px;padding:10px 12px;margin-top:8px}
+.out b{color:var(--acc)}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3vw,34px);color:var(--acc);line-height:1.1}
+.bars{display:grid;gap:5px;margin:12px 0}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.track{position:relative;height:16px;background:var(--tint);border-radius:4px}
+.card .track{background:color-mix(in srgb,var(--tint) 70%,var(--line))}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.track b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+svg{display:block;max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.steps{display:grid;margin-top:18px}
+.step{display:grid;grid-template-columns:10em minmax(0,1fr) minmax(0,14em);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step h3{margin:0;font-size:19px;color:var(--cob)}
+.step.cond h3{color:var(--acc)}
+.step p{margin:0}
+.step .lib{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr);gap:6px}}
+ol.risk{padding-left:1.3em}ol.risk li{margin:0 0 .8em;max-width:75ch}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.gl div{border-top:3px solid var(--cob);padding-top:8px}
+.gl b{display:block;font-size:16px}
+.gl small{color:var(--mut)}
+footer{padding:36px 0 60px;font-size:15px;color:var(--mut)}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<header>
+<div class="wrap hero">
+<div>
+<h1>Reading OpenAI's proof that matrix multiplication costs \(n^{9/4}\)</h1>
+<p class="lead" style="font-size:16px;margin:-4px 0 10px;opacity:.9">A reader's guide by <b><span class="brand-l">l</span>uppiter Group LLC</b>, prepared with Claude. Companion to our note <a href="matrix-multiplication-nine-fourths.html">Matrix multiplication at nine fourths</a>.</p>
+<p class="lead">A preprint dated November 24, 2026 claims that over every field the exponent of matrix multiplication is exactly \(\omega=9/4\). The upper bound was already known (OpenAI over \(\mathbb C\); Amanov, van den Berg and Zuiddam over every field). The new part is the lower bound: every formal circuit for \(n\times n\) multiplication needs at least \(\lceil n^{9/4}/2\rceil\) nonscalar multiplications or divisions.</p>
+<p>Where does 9/4 come from? Put the three matrix indices at the tips of a tripod. Three wires around a triangle have to be paid for by one shared label. The panel computes the exchange rate.</p>
+<div class="chips"><span>Claimed, not peer reviewed</span><span>27 TeX files, about 390 KB</span><span>Public Lean proof in a narrower model</span><span>Leans on two companion preprints</span></div>
+</div>
+<div class="card" id="tri">
+<h3>Three wires, one label</h3>
+<p class="note">Arms of the tripod at sites A, B, C. Wire AB has length \(a_A+a_B\), and so on (paper §1.3, Prop 8.1).</p>
+<svg id="triSvg" viewBox="0 0 360 250" role="img" aria-label="A tripod with three arms whose lengths follow the sliders"></svg>
+<div class="sl"><label for="aA">Arm A</label><input id="aA" type="range" min="0" max="100" value="50"><span id="aAv" class="num"></span></div>
+<div class="sl"><label for="aB">Arm B</label><input id="aB" type="range" min="0" max="100" value="50"><span id="aBv" class="num"></span></div>
+<div class="sl"><label for="aC">Arm C</label><input id="aC" type="range" min="0" max="100" value="50"><span id="aCv" class="num"></span></div>
+<div class="out num" id="triOut" aria-live="polite"></div>
+</div>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections">
+<a href="#why">Why 9/4</a><a href="#rect">Rectangles</a><a href="#layers">The contradiction</a><a href="#bilin">The factor 1/2</a><a href="#engine">The engine</a><a href="#map">Proof map</a><a href="#models">Paper vs Lean</a><a href="#check">Check first</a><a href="#qs">Open questions</a><a href="#outside">Outside inputs</a><a href="#words">Vocabulary</a><a href="#src">Sources</a>
+</nav>
+<main>
+<section id="why"><div class="wrap two">
+<div>
+<h2>Why 9/4: prices, wires and a shared label</h2>
+<p>Strassen's asymptotic spectrum measures tensors by monotone, multiplicative, additive functionals. The paper calls the logarithm of such a functional a <b>price</b>. The companion paper [Geom] places the legs of a tensor at <b>sites</b> in a complete CAT(0) space, so that a \(q\)-dimensional wire between two sites costs (distance) \(\times\log q\).</p>
+<p>The matrix multiplication tensor \(T_n\) is three \(n\)-wires around a triangle of sites. A rank-\(r\) decomposition is a single \(r\)-valued label copied at all three sites. Monotonicity gives
+\[\text{(perimeter)}\cdot\log n\ \le\ D\cdot\log r,\]
+where \(D\) is the price rate of the shared label. So \(r\ge n^{\text{perimeter}/D}\).</p>
+<p>In flat (Euclidean) geometry the shared-label rate is half the perimeter, and the ratio is always 2. The paper's tripod principle (Prop 8.1) says that on a tripod the rate is at least \(D_*=\sum a_i-\big(\sum 1/a_i\big)^{-1}\). That caps the ratio at \(2\sum a_i/D_*\le 9/4\), with equality exactly at equal arms. This half is unconditional, and it is the upper-bound side.</p>
+<p>The lower bound needs the reverse: some spectral point where the rate equals \(D_*\), called <b>contact</b>. Then \(D=3-\tfrac13=\tfrac83\) on unit arms and \(r\ge n^{6/(8/3)}=n^{9/4}\). Constructing contact is the hard part. The proof gets it by contradiction: if \(\omega&lt;9/4\), the geometry would be forced into contact anyway.</p>
+</div>
+<div>
+<h3>What the panel does and does not show</h3>
+<p>It computes \(D_*\) and the ratio for any arms. Dragging shows the ratio peaks at 9/4 only when the arms are equal. At scale one the extremal arms are \(3/8\) each and the wires \(3/4\) each (Cor 11.1).</p>
+<p>It does not show that a spectral point achieving \(D_*\) exists. That existence is the content of the lower bound.</p>
+<div class="out"><b>Check by hand.</b> \(2\sum a/D_* = 2/(1-H/\textstyle\sum a)\) with \(H=(\sum1/a)^{-1}\). The AM–HM inequality gives \(H/\sum a\le1/9\), so the ratio is at most \(2/(8/9)=9/4\), with equality iff \(a_A=a_B=a_C\).</div>
+</div>
+</div></section>
+
+<section id="rect" class="alt"><div class="wrap two">
+<div>
+<h2>Rectangular shapes from the same tripod</h2>
+<p>Give the three wires different weights: \(N^{x}\), \(N^{y}\), \(N^{z}\) for the three matrix dimensions. Each site carries two wires, so the tripod bound becomes the maximum over arm lengths of
+\[E_w(a)=\frac{c_A a_A+c_B a_B+c_C a_C}{D_*(a)},\quad c_A=w_{AB}+w_{CA},\ \text{etc.}\]</p>
+<p>OpenAI's Lean files prove an exact rectangular exponent that appears in no paper of the release: sort the weights as \(x\ge y\ge z\), then
+\[\omega=x+y+\frac{\max\big(0,(x+y)z-xy\big)^2}{4xyz}.\]
+Numerically the tripod maximum equals this formula. The paper's notes check this on 33 weight triples to about \(3\cdot10^{-12}\), and the panel recomputes it live. We have not seen this identity stated.</p>
+<p class="note">Caution: the tripod maximum is the upper-bound side. Matching it from below needs contact at every arm ratio, which the paper does not construct. The paper itself proves only \(\max\{ab,bc,ca,(abc)^{3/4}\}\) for rectangles.</p>
+</div>
+<div class="card">
+<div class="sl"><label for="wx">Weight x</label><input id="wx" type="range" min="5" max="300" value="100"><span id="wxv" class="num"></span></div>
+<div class="sl"><label for="wy">Weight y</label><input id="wy" type="range" min="5" max="300" value="100"><span id="wyv" class="num"></span></div>
+<div class="sl"><label for="wz">Weight z</label><input id="wz" type="range" min="5" max="300" value="200"><span id="wzv" class="num"></span></div>
+<div class="row" id="wPre"></div>
+<div class="bars" id="wBars"></div>
+<div class="out num" id="wOut" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section id="layers"><div class="wrap">
+<h2>The lower bound is a contradiction in three layers</h2>
+<div class="steps">
+<div class="step"><h3>Finite field</h3><p>If \(\omega_F&lt;9/4\) for some field, running a circuit on dual numbers gives a bilinear algorithm with fewer than \(s^{9/4}\) products at some size \(s\). Reducing its coefficients modulo a maximal ideal lands in a finite field \(k\) with \(\omega_k&lt;9/4\). So finite fields are all that must be ruled out.</p><p class="lib">Lemmas 2.4, 2.5 (<code>lem:bilinearize</code>, <code>lem:specialize</code>), Prop 2.3</p></div>
+<div class="step"><h3>Lower bound</h3><p><b>Unconditional.</b> \(D_w\) tests whether \(2^w\) words of \(2w\) bits are pairwise distinct. Any tensor network for \(t\) independent copies has volume more than \(t\cdot n_w\cdot w^{\sigma}\) for a fixed \(\sigma>0\). The mechanism is that two distinctness tests check a routing, and routing is expensive.</p><p class="lib">Thm 2.2 (<code>thm:many</code>, list.tex); ports case imported from [Geom] and [HC]</p></div>
+<div class="step cond"><h3>Compression</h3><p><b>Conditional on \(\omega_k&lt;9/4\).</b> Any trivalent network of size \(m\) with \(e\) exterior bits compresses, per copy of a tensor power, to \(m\,h^{-\gamma}+e\,h^{\eta}\) with \(h=\lceil\log_2 n\rceil\).</p><p class="lib">Thm 2.1 (<code>thm:shaving</code>), proved over Parts I–IV</p></div>
+<div class="step"><h3>Contradiction</h3><p>Start from Batcher's sorting network, \(O(w^2)\) per bit, and compress more than \(2/\gamma\) times. The cost per bit falls to \(O(w^{\eta})\), below \(w^{\sigma}\) since \(\eta&lt;\sigma\). That contradicts the lower bound. The engine below runs the arithmetic.</p><p class="lib">Prop 2.3 (<code>prop:finitefield</code>)</p></div>
+</div>
+<p style="margin-top:18px">Nearly all of the paper is the Compression layer: why a faster matrix multiplication would make tensor networks compressible. The map below follows it.</p>
+</div></section>
+
+<section id="bilin" class="alt"><div class="wrap two">
+<div>
+<h2>Where the 1/2 in \(\lceil n^{9/4}/2\rceil\) comes from</h2>
+<p>Lemma 2.4 turns a circuit into a bilinear algorithm. Feed it \(A+uX\) and \(B+vY\) with \(u^2=v^2=0\), and read the coefficient of \(uv\). A product gate \(f=g\cdot h\) adds
+\[g_{10}\otimes h_{01}+g_{01}\otimes h_{10}\]
+to the \(uv\) part: at most two new rank-one products. Divisions behave the same way.</p>
+<p>So a circuit with \(q\) nonscalar gates yields at most \(R\le 2q\) bilinear products. The paper's bound \(R\ge n^{9/4}\) on bilinear rank then gives \(q\ge n^{9/4}/2\).</p>
+<p>The panel runs three classical circuits through this bookkeeping at base point 0. Products of the form (linear in \(A\)) × (linear in \(B\)) add one product each, while Winograd's commutative trick, which mixes \(A\) and \(B\) entries in one factor, adds two. It checks that the \(uv\) parts of the outputs equal \(XY\).</p>
+</div>
+<div class="card">
+<div class="row" id="bcSel"></div>
+<div class="bars" id="bcBars"></div>
+<div class="out num" id="bcOut" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section id="engine"><div class="wrap two">
+<div>
+<h2>The contradiction engine</h2>
+<p>Write \(x_j\) for network size per exterior bit after \(j\) compressions. Theorem 2.1 gives \(x_{j+1}\le h^{-\gamma}x_j+h^{\eta}\). Starting from Batcher's \(x_0\approx w^2\), a fixed number \(J>2/\gamma\) of steps brings \(x_J\) down to about \(h^{\eta}\). Theorem 2.2 says \(x\) can never go below \(w^{\sigma}\).</p>
+<p>Inside Theorem 2.1 one more inequality decides everything: sorting must cost \(O(n\,h^{p})\) with \(p&lt;2\). Each round shrinks size by \(h^{-(1-\delta)a}\) while table arity grows by \(h^{(1+\delta)a}\), and lookup costs arity to the power \(p-1\). The net exponent \((1-\delta)-(1+\delta)(p-1)\) is positive only when \(p&lt;2\). The paper attributes the threshold 2 to the energy of a leg growing like the square of its width.</p>
+<p class="note">All constants are set to 1. The panel shows that the bookkeeping is consistent, not that either theorem is true. Batcher's network gives \(p=3\) unconditionally, and an AKS network would give \(p=2\); the proof needs \(p&lt;2\), which it derives from the hypothesis \(\omega&lt;9/4\).</p>
+</div>
+<div class="card">
+<div class="sl"><label for="ew">w</label><input id="ew" type="range" min="10" max="400" value="60"><span id="ewv" class="num"></span></div>
+<div class="sl"><label for="eg">γ</label><input id="eg" type="range" min="10" max="100" value="50"><span id="egv" class="num"></span></div>
+<div class="sl"><label for="es">σ</label><input id="es" type="range" min="10" max="49" value="40"><span id="esv" class="num"></span></div>
+<div class="sl"><label for="ee">η</label><input id="ee" type="range" min="5" max="45" value="25"><span id="eev" class="num"></span></div>
+<div class="bars" id="eBars"></div>
+<div class="out num" id="eOut" aria-live="polite"></div>
+<div class="sl" style="margin-top:14px"><label for="ep">sorting p</label><input id="ep" type="range" min="100" max="300" value="180"><span id="epv" class="num"></span></div>
+<div class="out num" id="pOut" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section id="map" class="alt"><div class="wrap">
+<h2>How the 27 files fit together</h2>
+<p>The hypothesis \(\omega_k&lt;9/4\) enters in only two places: through the motion theorem into synchronization, and through the bilinearization lemmas. Everything downstream of synchronization is conditional. The list-testing lower bound and the tripod principle are not.</p>
+<div class="steps">
+<div class="step"><h3>Prices</h3><p>Valued prices, extension by closure, geodesic placement, and a strictly convex penalty that pins minimizers to unique sites.</p><p class="lib">prices.tex §5: <code>thm:extension</code>, <code>lem:pinning</code>. valued.tex §6: Gauss lift, star inequality</p></div>
+<div class="step"><h3>Tripod principle</h3><p>On a tripod the label rate is at least \(D_*\). If contact holds at one arm triple, or asymptotically as one arm grows, it holds at all. Proved by studying how prices of polynomial multiplication change with the input degrees.</p><p class="lib">boundary.tex <code>prop:tripod</code>, proved in contact.tex §9–11. Unconditional</p></div>
+<div class="step cond"><h3>Motion</h3><p>If price-minimizing sites move with a parameter, rescaling at the depth where motion starts gives a tree of disks. A four-tip label and a rectangular decoder lemma then produce contact at infinity, so the rank would be at least \(n^{9/4}\). Under \(\omega&lt;9/4\) minimizers cannot move.</p><p class="lib">motion.tex <code>thm:motion</code>; boundary.tex <code>lem:secondary</code></p></div>
+<div class="step cond"><h3>Synchronization</h3><p>Under the hypothesis, minimizers of a parameterized family are pinned at one site, so one price extension serves every parameter value.</p><p class="lib">sync.tex <code>thm:sync</code>, <code>cor:sharedprice</code></p></div>
+<div class="step cond"><h3>Sphere tensors</h3><p>Free-fermion Pfaffian forms with marked points on \(\mathbb P^1\). Collisions of marked points fuse legs, energy adds, and leg width grows like \((\pi/\sqrt3)\sqrt{\text{energy}}\). Under the hypothesis they attain the cheapest transport cost.</p><p class="lib">fermions.tex §13, sphere.tex <code>thm:sphere</code></p></div>
+<div class="step cond"><h3>Incidence</h3><p>The Euclidean identity for secant lines of a planar point set holds as an inequality in these spaces, which gives sharp Poincaré inequalities for point–line incidence graphs.</p><p class="lib">incidence.tex <code>thm:incidence</code>, <code>cor:inc-link</code></p></div>
+<div class="step cond"><h3>Sorting</h3><p>A Garland-type fixed-point argument gives tagged permutations and stable sorts at \(O(n\,h^{p})\) with \(p&lt;2\). Sorting queries with dictionary rows then makes table lookup cheap.</p><p class="lib">sorting.tex <code>thm:sort</code>; lookup.tex <code>lem:batch-table</code></p></div>
+<div class="step cond"><h3>Concentration</h3><p>Network stations become insertions on sewn spheres, move across seams and merge at a few collectors. A few large stations remain; everything else becomes tiny core tables.</p><p class="lib">local.tex <code>lem:local</code>, local-plant.tex, local-motion.tex</p></div>
+<div class="step cond"><h3>Rounds and shaving</h3><p>Rounds alternate concentration with beats that halve core wiring through a six-party identity. One fixed network handles all summands via transcripts, and a field descent returns to \(k\). Because \(p&lt;2\), the size saving beats the arity growth: Theorem 2.1.</p><p class="lib">rounds.tex, core-width.tex, assembly.tex, shaving.tex</p></div>
+</div>
+</div></section>
+
+<section id="models"><div class="wrap">
+<h2>Paper versus Lean: two different models</h2>
+<p>OpenAI's Lean statement is machine-checked, and we rebuilt it and replayed it through the kernel. It lives in a different model from the paper. As of December 15 we had found no other public replay of this Lean proof and no Comparator run.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Aspect</th><th>Paper</th><th>Lean</th></tr></thead>
+<tbody>
+<tr><td>Gates</td><td>\(+,-,\times,\div\) by a nonzero rational function</td><td>\(+,-,\times\); no division</td></tr>
+<tr><td>Cost</td><td>Lower bound counts nonscalar \(\times,\div\) only</td><td>Every \(+,-,\times\) costs 1</td></tr>
+<tr><td>Correctness</td><td>Identity of rational functions</td><td>Identity in <code>MvPolynomial</code></td></tr>
+<tr><td>Square exponent</td><td>9/4</td><td>9/4 (<code>square_exponent</code>)</td></tr>
+<tr><td>Finite-\(n\) bounds</td><td>\(\lceil n^{9/4}/2\rceil\) gates; border rank \(\ge n^{9/4}\)</td><td>Not stated</td></tr>
+<tr><td>\(\alpha\)</td><td>\(1/2\le\alpha\le2/3\)</td><td>\(\alpha=1/2\) exactly (<code>dual_exponent</code>)</td></tr>
+<tr><td>Rectangles</td><td>Lower bound \(\max\{ab,bc,ca,(abc)^{3/4}\}\)</td><td>Exact formula (<code>rectangular_exponent</code>)</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">For the lower bound the paper's model is stronger: divisions allowed, additions free. For the upper bound Lean's is stronger: division-free, everything counted, every field. The Lean development draws on four companion papers listed in its scope note.</p>
+</div></section>
+
+<section id="check" class="alt"><div class="wrap">
+<h2>Where checking should start</h2>
+<p>Ordered by how much rests on each place and how compressed it is. None of these is a known error.</p>
+<ol class="risk">
+<li><b>list.tex, Thm 2.2, both cases.</b> The only unconditional lower bound in the contradiction: if it fails, nothing is proved. The ports case is imported almost whole from [Geom] (oracle descent) and the circuit lower-bound paper (a batch bound for a signed counting tensor). Check that \(\sigma\) is uniform in \(t\le2^w\).</li>
+<li><b>motion.tex with boundary.tex, especially <code>lem:secondary</code>.</b> This is where 9/4 enters. The decoder's Hamming-distance step is one dense paragraph and load-bearing; the telescoping rank bound is stated, not written out.</li>
+<li><b>contact.tex, the proof of the tripod principle.</b> Profile rigidity, the strong minimum principle including the face case, and the imported degenerations of the earlier upper-bound paper and Lü.</li>
+<li><b>sync.tex, Thm 12.1.</b> The bridge from "\(\omega&lt;9/4\)" to usable geometry: check that pinned sites satisfy the motion theorem's three conditions and that the limit preserves the star inequality.</li>
+<li><b>sorting.tex, Thm 16.1, \(p&lt;2\).</b> The Garland fixed point with its constant 0.04, finite detection via ultralimits, and the recursion's claim that a constant is independent of the dimension.</li>
+<li><b>local.tex, Lemma 19.1.</b> The densest bookkeeping in the paper. Check that its constants are independent of \(D\), as the order of quantifiers requires.</li>
+</ol>
+<p>A reader trap: many letters are reused with different meanings in different parts. \(J\) counts compressions, macros, beats, and names a set of valuations. \(a\), \(h\), \(D\) and \(\sigma\) each have three to six meanings.</p>
+</div></section>
+
+<section id="qs"><div class="wrap">
+<h2>Questions an expert should answer</h2>
+<ol class="risk">
+<li><b>Nonscalar.</b> The abstract says "multiplication or division gates"; the corollary and Lemma 2.4 count nonscalar ones only. Presumably nonscalar is meant throughout.</li>
+<li><b>The rectangular formula.</b> The paper proves only \(\max\{ab,bc,ca,(abc)^{3/4}\}\), so for example \(\omega(1,1,2)\ge3\), while Lean proves \(25/8\). Where is the matching lower bound at every arm ratio, which would need contact along a homogeneous tripod?</li>
+<li><b>The geometric upper bound.</b> contact.tex calls its argument a geometric proof of the known upper bound, but it uses the earlier paper's degenerations and Lü's separation. Is it meant as independent?</li>
+<li><b>The tangent tripod.</b> boundary.tex applies the tripod principle to an ultralimit of dilated rays. Is the tripod shape, three rays meeting only at the center, preserved in the limit?</li>
+<li><b>Characteristic 2.</b> Several identities claim every characteristic, including a seam transposition that uses \(\sqrt{-1}\). Probably fine, but not discussed separately.</li>
+</ol>
+</div></section>
+
+<section id="outside" class="alt"><div class="wrap two">
+<div>
+<h2>What it leans on outside itself</h2>
+<p><b>[Geom], "Euclidean geometry in the asymptotic spectrum of tensors"</b> (OpenAI, Nov 24): the CAT(0) embedding of spectral spaces (Thm 4.3), joint convexity of prices (Prop 3.3), strict spectral comparison (Lemma 2.2), ultralimits, the tagged-permutation tensor and ports, oracle descent (Prop 14.1), the local replacement protocol and memory-trace checks. It is used throughout.</p>
+<p><b>The circuit lower-bound paper</b>, probably "Circuit lower bounds for Hamiltonian cycle and the permanent" (unconfirmed): a product theorem, a graph-entropy bound and the batch bound behind the ports case of Thm 2.2.</p>
+</div>
+<div>
+<p><b>The earlier 9/4 upper-bound paper</b> (OpenAI, over \(\mathbb C\)) and <b>Lü</b>: separation and degeneration lemmas used inside the tripod principle.</p>
+<p><b>Amanov, van den Berg and Zuiddam</b>: the upper bound over every field, and \(\alpha\ge1/2\) with Uznański.</p>
+<p><b>Classical:</b> Strassen's spectrum and maximum formula, Batcher's sorting network, Beneš networks, Garland's method in its metric form, free fermions and Wick's rule, self-conjugate partition asymptotics, Zariski's lemma.</p>
+<p class="note">None of the OpenAI companions is peer reviewed. Our <a href="reading-the-erh-proof.html">ERH guide</a> has a primer on [Geom], which the ERH proof also uses.</p>
+</div>
+</div></section>
+
+<section id="words"><div class="wrap">
+<h2>The vocabulary</h2>
+<label for="gq">Search the terms</label><br><input id="gq" type="search" placeholder="e.g. contact">
+<div class="gl" id="gl"></div>
+</div></section>
+
+<section id="src" class="alt"><div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>OpenAI, "The matrix multiplication exponent is nine fourths", November 24, 2026, LaTeX and Lean in <a href="https://github.com/openai/math">github.com/openai/math</a> (Lean: <code>OAI.LinearAlgebra.SpectralBooks.ExactExponent</code>; challenge <code>MatrixExponent</code>).</li>
+<li>OpenAI, "Euclidean geometry in the asymptotic spectrum of tensors", November 24, 2026.</li>
+<li>V. Strassen, "The asymptotic spectrum of tensors", J. reine angew. Math. 384 (1988); "Algebra and complexity" (1994), Conj. 5.3 on tight tensors.</li>
+<li>Our note <a href="matrix-multiplication-nine-fourths.html">Matrix multiplication at nine fourths</a> (build, replay, closed forms, consequences) and <a href="reading-the-determinant-proof.html">the determinant guide</a>. Lean files: <a href="lean/">jupitergroup.org/papers/lean</a>.</li>
+<li>This guide was written from a close read of all 27 TeX files. Theorem numbers are inferred from the LaTeX counters, since the PDF was not compiled; labels such as <code>thm:motion</code> are exact.</li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 <span class="brand-l">l</span>uppiter Group LLC · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Reader's guide by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. Conditional on OpenAI's unreviewed preprints. Corrections are welcome.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const rm=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+const Dstar=a=>{const s=a[0]+a[1]+a[2];return a.some(x=>x<=0)?s:s-1/(1/a[0]+1/a[1]+1/a[2])};
+
+/* Tripod */
+const tri=()=>{
+  const a=['aA','aB','aC'].map(id=>+$(id).value/100);
+  ['aA','aB','aC'].forEach((id,i)=>$(id+'v').textContent=a[i].toFixed(2));
+  const s=a[0]+a[1]+a[2],ang=[-90,30,150],cx=180,cy=140,L=110,mx=Math.max(...a,1e-9);
+  const P=a.map((x,i)=>[cx+L*x/mx*Math.cos(ang[i]*Math.PI/180),cy+L*x/mx*Math.sin(ang[i]*Math.PI/180)]);
+  const nm=['A','B','C'];
+  $('triSvg').innerHTML=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" style="fill:none;stroke:var(--mut);stroke-dasharray:5 4"/>`+
+   P.map((p,i)=>`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" style="stroke:var(--cob);stroke-width:4;stroke-linecap:round"/>`).join('')+
+   `<circle cx="${cx}" cy="${cy}" r="5" style="fill:var(--ink)"/>`+
+   P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" style="fill:var(--acc)"/><text x="${p[0]+(i===0?14:i===1?12:-24)}" y="${p[1]+(i===0?4:18)}" style="fill:var(--ink);font-size:15px;font-weight:700">${nm[i]}</text>`).join('')+
+   `<text x="${cx+8}" y="${cy-6}" style="fill:var(--mut);font-size:13px">O</text><text x="8" y="244" style="fill:var(--mut);font-size:13px">Dashed: the flat triangle on the same sites, ratio 2</text>`;
+  if(s<=0){$('triOut').innerHTML='Give at least one arm a positive length.';return}
+  const D=Dstar(a),E=2*s/D;
+  $('triOut').innerHTML=`Perimeter ${(2*s).toFixed(3)}, label rate bound \\(D_*\\) = ${D.toFixed(3)}. Exponent ratio <span class="big">${E.toFixed(4)}</span> ${Math.abs(E-2.25)<5e-4?'= 9/4, the maximum, at equal arms.':'(9/4 = 2.25 is reached only at equal arms).'}<br>If a spectral point met this bound, every rank decomposition of \\(T_n\\) would need \\(r\\ge n^{${E.toFixed(3)}}\\).`;
+  rm($('triOut'))};
+['aA','aB','aC'].forEach(id=>$(id).addEventListener('input',tri));
+
+/* Rectangular: tripod maximum vs Lean formula */
+const lean=w=>{const [x,y,z]=[...w].sort((p,q)=>q-p);return x+y+Math.max(0,(x+y)*z-x*y)**2/(4*x*y*z)};
+const tmax=w=>{const c=[w[0]+w[2],w[0]+w[1],w[1]+w[2]];/* w = [AB, BC, CA] */
+  const E=a=>(c[0]*a[0]+c[1]*a[1]+c[2]*a[2])/Dstar(a);
+  let best=-1,ba=null;const G=120;
+  for(let i=0;i<=G;i++)for(let j=0;j<=G-i;j++){const a=[i/G,j/G,(G-i-j)/G];const e=E(a);if(e>best){best=e;ba=a}}
+  let st=1/G;for(let it=0;it<40;it++){let imp=false;for(const d of [[1,-1,0],[-1,1,0],[1,0,-1],[-1,0,1],[0,1,-1],[0,-1,1]]){const a=ba.map((v,k)=>v+st*d[k]);if(a.some(v=>v<0))continue;const e=E(a);if(e>best+1e-15){best=e;ba=a;imp=true}}if(!imp)st/=2}
+  return [best,ba]};
+const PRE=[[1,1,1],[1,1,2],[1,1,0.5],[1,2,3],[0.6,1,2.5]];
+$('wPre').innerHTML=PRE.map(p=>`<button data-w="${p.join(',')}">(${p.join(', ')})</button>`).join('');
+$('wPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.w.split(',').map(Number);['wx','wy','wz'].forEach((id,i)=>$(id).value=Math.round(v[i]*100));rect()});
+const rect=()=>{
+  const w=['wx','wy','wz'].map(id=>+$(id).value/100);['wx','wy','wz'].forEach((id,i)=>$(id+'v').textContent=w[i].toFixed(2));
+  const L=lean(w),[T,ba]=tmax(w),s=ba[0]+ba[1]+ba[2],sq=w[0]+w[1]+w[2],hi=Math.max(L,T,sq)*1.05;
+  const rows=[['Lean formula',L,'var(--cob)'],['Tripod max',T,'var(--acc)'],['Trivial bound',Math.max(w[0]+w[1],w[1]+w[2],w[0]+w[2]),'var(--mut)']];
+  $('wBars').innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><span class="track"><i style="width:${100*r[1]/hi}%;background:${r[2]}"></i></span><span class="num">${r[1].toFixed(4)}</span></div>`).join('');
+  $('wOut').innerHTML=`Difference ${Math.abs(L-T).toExponential(1)}. Optimal arms ∝ (${ba.map(v=>(v/s).toFixed(3)).join(', ')})${ba.some(v=>v<1e-9)?', with an arm of length 0: the flat case':''}. The trivial bound is the largest of the three input and output sizes.`};
+['wx','wy','wz'].forEach(id=>$(id).addEventListener('input',rect));
+
+/* Dual-number bilinearization */
+const circuits={
+  naive:n=>{const g=[];for(let i=0;i<n;i++)for(let k=0;k<n;k++){let acc=null;for(let j=0;j<n;j++){const p=['*',['a',i,j],['b',j,k]];acc=acc?['+',acc,p]:p}g.push([i,k,acc])}return g},
+  strassen:()=>{const a=(i,j)=>['a',i,j],b=(i,j)=>['b',i,j],S=(x,y)=>['+',x,y],D=(x,y)=>['-',x,y],M=(x,y)=>['*',x,y];
+    const m1=M(S(a(0,0),a(1,1)),S(b(0,0),b(1,1))),m2=M(S(a(1,0),a(1,1)),b(0,0)),m3=M(a(0,0),D(b(0,1),b(1,1))),m4=M(a(1,1),D(b(1,0),b(0,0))),m5=M(S(a(0,0),a(0,1)),b(1,1)),m6=M(D(a(1,0),a(0,0)),S(b(0,0),b(0,1))),m7=M(D(a(0,1),a(1,1)),S(b(1,0),b(1,1)));
+    return [[0,0,S(D(S(m1,m4),m5),m7)],[0,1,S(m3,m5)],[1,0,S(m2,m4)],[1,1,S(S(D(m1,m2),m3),m6)]]},
+  winograd:n=>{const g=[],xi=[],et=[];
+    for(let i=0;i<n;i++){let acc=null;for(let t=0;t<n/2;t++){const p=['*',['a',i,2*t],['a',i,2*t+1]];acc=acc?['+',acc,p]:p}xi.push(acc)}
+    for(let k=0;k<n;k++){let acc=null;for(let t=0;t<n/2;t++){const p=['*',['b',2*t,k],['b',2*t+1,k]];acc=acc?['+',acc,p]:p}et.push(acc)}
+    for(let i=0;i<n;i++)for(let k=0;k<n;k++){let acc=null;for(let t=0;t<n/2;t++){const p=['*',['+',['a',i,2*t],['b',2*t+1,k]],['+',['a',i,2*t+1],['b',2*t,k]]];acc=acc?['+',acc,p]:p}g.push([i,k,['-',['-',acc,xi[i]],et[k]]])}return g}
+};
+let BC='strassen',BN=2;
+const bilin=()=>{
+  for(const b of document.querySelectorAll('#bcSel button'))b.setAttribute('aria-pressed',b.dataset.c===BC+BN);
+  const n=BN,n2=n*n,outs=circuits[BC](n),memo=new Map();let q=0,R=0;const per=[0,0,0];
+  const zero=()=>({x:new Float64Array(n2),y:new Float64Array(n2),m:new Float64Array(n2*n2),c:true});
+  const nz=v=>v.some(t=>t!==0);
+  const ev=e=>{if(memo.has(e))return memo.get(e);let r;
+    if(e[0]==='a'){r=zero();r.x[e[1]*n+e[2]]=1;r.c=false}
+    else if(e[0]==='b'){r=zero();r.y[e[1]*n+e[2]]=1;r.c=false}
+    else{const g=ev(e[1]),h=ev(e[2]),sg=e[0]==='-'?-1:1;r=zero();r.c=g.c&&h.c;
+      if(e[0]!=='*'){for(let i=0;i<n2;i++){r.x[i]=g.x[i]+sg*h.x[i];r.y[i]=g.y[i]+sg*h.y[i]}for(let i=0;i<n2*n2;i++)r.m[i]=g.m[i]+sg*h.m[i]}
+      else{/* base point 0: only the cross terms survive in the uv part */
+        if(!g.c&&!h.c)q++;let k=0;
+        if(nz(g.x)&&nz(h.y)){k++;for(let i=0;i<n2;i++)if(g.x[i])for(let j=0;j<n2;j++)r.m[i*n2+j]+=g.x[i]*h.y[j]}
+        if(nz(g.y)&&nz(h.x)){k++;for(let i=0;i<n2;i++)if(h.x[i])for(let j=0;j<n2;j++)r.m[i*n2+j]+=h.x[i]*g.y[j]}
+        R+=k;per[k]++}}
+    memo.set(e,r);return r};
+  let ok=true;for(const [i,k,e] of outs){const r=ev(e);for(let xi=0;xi<n2;xi++)for(let yj=0;yj<n2;yj++){const want=(Math.floor(xi/n)===i&&yj%n===k&&xi%n===Math.floor(yj/n))?1:0;if(Math.abs(r.m[xi*n2+yj]-want)>1e-9)ok=false}}
+  const mx=Math.max(2*q,1);
+  $('bcBars').innerHTML=[['gates q',q,'var(--ink)'],['products R',R,'var(--acc)'],['2q',2*q,'var(--mut)']].map(r=>`<div class="bar"><span>${r[0]}</span><span class="track"><i style="width:${100*r[1]/mx}%;background:${r[2]}"></i></span><span class="num">${r[1]}</span></div>`).join('');
+  $('bcOut').innerHTML=`${n}×${n}: ${per[2]} gates added two products, ${per[1]} added one, ${per[0]} added none (their \\(uv\\) part vanishes at base point 0). Output \\(uv\\) parts equal \\(XY\\): <b>${ok?'yes':'no'}</b>. The paper's bound for this size: \\(R\\ge n^{9/4}\\approx ${(n**2.25).toFixed(1)}\\).`;
+  rm($('bcOut'))};
+const OPTS=[['strassen',2,'Strassen 2×2'],['naive',2,'Naive 2×2'],['winograd',2,'Winograd 2×2'],['naive',4,'Naive 4×4'],['winograd',4,'Winograd 4×4']];
+$('bcSel').innerHTML=OPTS.map(o=>`<button data-c="${o[0]+o[1]}" data-k="${o[0]}" data-n="${o[1]}" aria-pressed="false">${o[2]}</button>`).join('');
+$('bcSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BC=b.dataset.k;BN=+b.dataset.n;bilin()});
+
+/* Contradiction engine */
+const eng=()=>{
+  const w=+$('ew').value,g=+$('eg').value/100,s=+$('es').value/100,eta=Math.min(+$('ee').value/100,s-0.01);
+  $('ewv').textContent=w;$('egv').textContent=g.toFixed(2);$('esv').textContent=s.toFixed(2);$('eev').textContent=eta.toFixed(2);
+  const h=Math.ceil(w+Math.log2(2*w)),J=Math.floor(2/g)+1,xs=[w*w];for(let j=0;j<J;j++)xs.push(xs[j]*h**-g+h**eta);
+  const floor=w**s,top=Math.log10(xs[0]*1.2),pos=v=>100*Math.max(0,Math.log10(Math.max(v,1)))/top;
+  $('eBars').innerHTML=xs.map((x,j)=>`<div class="bar"><span>x${j===0?'₀ Batcher':'_'+j}</span><span class="track"><i style="width:${pos(x)}%;background:${x<floor?'var(--acc)':'var(--cob)'}"></i><b style="left:${pos(floor)}%"></b></span><span class="num">${x<100?x.toFixed(2):Math.round(x)}</span></div>`).join('');
+  const last=xs[xs.length-1];
+  $('eOut').innerHTML=`h = ${h}, J = ${J} compressions. Orange line: the lower bound \\(w^{\\sigma}\\) = ${floor.toFixed(2)} (log scale). ${last<floor?'<b>Contradiction</b>: the compressed cost falls below the lower bound.':'No contradiction yet at this w. Increase w: \\(h^{\\eta}\\) grows more slowly than \\(w^{\\sigma}\\).'}`;
+  rm($('eOut'));
+  const p=+$('ep').value/100;$('epv').textContent=p.toFixed(2);
+  const d=0.05,ex=(1-d)-(1+d)*(p-1);
+  $('pOut').innerHTML=`With δ = 0.05, the net exponent per round is \\((1-\\delta)-(1+\\delta)(p-1)\\) = <b>${ex.toFixed(3)}</b>: ${ex>0?'rounds shrink the network.':'rounds do not pay for themselves.'} The break-even point is \\(p=1+(1-\\delta)/(1+\\delta)\\approx ${(1+(1-d)/(1+d)).toFixed(3)}\\), which tends to 2 as \\(\\delta\\to0\\).`;
+  rm($('pOut'))};
+['ew','eg','es','ee','ep'].forEach(id=>$(id).addEventListener('input',eng));
+
+/* Glossary */
+const G=[
+['Price','A positive multiple of the log of a Strassen spectral point. Prices add under tensor product.','background.tex §3.1'],
+['Spectral point','A monotone semiring homomorphism from tensors to the nonnegative reals; Strassen showed these govern asymptotic restriction.','Strassen 1988'],
+['Site','A point of a CAT(0) space where a tensor leg sits. Legs at one site can be acted on jointly.','[Geom]'],
+['Wire distance','The price per bit of a wire between two sites.','background.tex §3.1'],
+['Common-label rate δ(A)','The price per log q of one q-valued label copied at every site of A. On all three sites of T_n it is D.','background.tex §3.1'],
+['Tripod, arms','Three rays from a center O with sites at distances a_A, a_B, a_C; wires between sites have length a_i + a_j.','prop:tripod'],
+['D_*','Σa − (Σ1/a)^(−1), the tripod lower bound on the shared-label rate.','prop:tripod'],
+['Contact','Equality D = D_*. Contact at one arm triple propagates to all.','contact.tex §9–11'],
+['Tripod principle','D ≥ D_* always; contact at one triple, or at infinity, gives contact everywhere.','prop:tripod'],
+['Nonscalar gate','A product of two nonconstant inputs, or a division by a nonconstant. Only these count in the paper\'s lower bound.','lem:bilinearize'],
+['Bilinearization','Running a circuit on A + uX, B + vY with u² = v² = 0 and reading the uv coefficient; each nonscalar gate gives at most two products.','Lemma 2.4'],
+['Tensor network','k-valued tables at vertices of arity at most 3, wires pairing arguments, summed over internal bits.','obstruction.tex §2.1'],
+['Volume','Vertices plus wires of a network; its size measure.','obstruction.tex §2.1'],
+['D_w','The 0/1 tensor testing whether 2^w words of 2w bits are pairwise distinct.','before thm:many'],
+['Compression','A cheaper per-copy network for a tensor power V^⊗d.','thm:shaving'],
+['Tagged permutation','A tensor equal to 1 iff records are routed bijectively to their stated destinations; checked by two distinctness tests.','list.tex §4.1'],
+['Ports','A Poincaré-type property of a class of Hadamard spaces; splits the lower-bound proof into two cases.','list.tex §4.2'],
+['Pinning','A strictly convex penalty that forces price minimizers to unique sites.','lem:pinning'],
+['Gauss lift','Extension of a price to a valued field of Puiseux type.','thm:gauss'],
+['Star inequality','The price at a center disk is at most a weighted mean of the prices at the ends of a star.','lem:star'],
+['Synchronization','Under the hypothesis, independent parameters cost no more than equal ones.','thm:sync'],
+['Sphere tensor','A free-fermion Pfaffian form with marked points on the projective line; collisions fuse legs.','fermions.tex §13'],
+['Energy, width','A leg of energy h has log-dimension about (π/√3)√h; energy adds under fusion.','lem:dimension, lem:width'],
+['Incidence inequality','A secant-line inequality for planar point sets, giving Poincaré constants for point–line incidence graphs.','thm:incidence'],
+['Sorting exponent p','Stable sorting at O(n·h^p); the proof needs p < 2.','thm:sort'],
+['Dictionary row','In batched table lookup, the per-address row with a guessed count.','lem:batch-table'],
+['Station, core','Network tables; after concentration, a few large frozen stations and many tiny core tables.','lem:local'],
+['Seam','Two sphere legs in neighboring cells, contracted by basis equality.','lem:seam'],
+['Macro, round, beat','One application of the round lemma; concentrate plus beats plus reset; one wire-halving step.','rounds.tex'],
+['Rotor','A permutation network from the sorting theorem, used to reset wiring.','core-width.tex']
+];
+const gl=()=>{const t=$('gq').value.trim().toLowerCase();$('gl').innerHTML=G.filter(g=>!t||(g[0]+' '+g[1]).toLowerCase().includes(t)).map(g=>`<div><b>${g[0]}</b>${g[1]} <small>${g[2]}</small></div>`).join('')||'<p class="note">No term matches.</p>'};
+$('gq').addEventListener('input',gl);gl();
+
+tri();rect();bilin();eng();
+rm(document.body);
+}
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>

@@ -187,7 +187,7 @@ a{color:var(--acc)}
 
 <h2 id="caveats">7. Caveats</h2>
 <ul>
-<li>Everything here is conditional on OpenAI's claims, which are not peer reviewed. The square lower bound is the most dramatic part. With \(N=n^2\) inputs, \(n^{9/4}=N^{9/8}\). As far as we know, this would be the first general arithmetic circuit lower bound polynomially above the input size for an explicit problem.</li>
+<li>Everything here is conditional on OpenAI's claims, which are not peer reviewed. The square lower bound is the most dramatic part. With \(N=n^2\) inputs, \(n^{9/4}=N^{9/8}\). Before November 2026 the best general arithmetic circuit lower bounds for explicit problems were of order \(N\log N\) (Strassen; Baur–Strassen). This claim and the same month's claimed proofs of VP \(\ne\) VNP would be the first polynomially above the input size.</li>
 <li>The exact rectangular formula and \(\alpha=1/2\) appear only in the Lean scope document and the Lean files, not in any paper of the release.</li>
 <li>The reductions in §3 are machine-checked for division-free circuits only. The version with division gates and nonscalar counting is the paper argument above.</li>
 <li>The exponents in §4 are for specific algorithms. Better algorithms that do not go through these formulas may exist.</li>
