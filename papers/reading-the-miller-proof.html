@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the Miller proof · luppiter Group</title>
+<meta name="claude:search" content="An interactive reader's guide to a Lean proof that, under the generalized Riemann hypothesis, Miller's primality test is deterministic. Readers run Miller's test on any odd number and see which bases lie and the subgroup that holds them, watch a character sum drift away from the principal one, follow the chain of lemmas from L-function growth to Miller's theorem, and search a glossary. Explainer, primer, walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101218);--ink:light-dark(#14161c,#e8eaf0);--mut:light-dark(#525866,#a4aab8);--cob:light-dark(#2340d0,#8ea0ff);--field:light-dark(#2340d0,#1a2466);--tint:light-dark(#eef1ff,#181d33);--acc:light-dark(#d9380f,#ff7d55);--line:light-dark(#d8dbe4,#2b303d);--card:light-dark(#ffffff,#161924)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--cob)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--field);color:#fff;padding:40px 0 44px}
+header a{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:3px 12px;font-size:14px}
+.card{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.card h3{margin-bottom:.2em}
+.note{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--tint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;font-size:15px}
+select,input[type=search],input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+input[type=text]{width:11em}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--cob);background:var(--card);color:var(--cob);cursor:pointer}
+button[aria-pressed=true]{background:var(--cob);color:var(--card)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.num{font-variant-numeric:tabular-nums}
+.out{font-size:15px;background:var(--tint);border-radius:8px;padding:10px 12px;margin-top:8px}
+.out b{color:var(--acc)}
+.sw{display:inline-block;width:.85em;height:.85em;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.grid{display:flex;flex-wrap:wrap;gap:1px;margin-top:10px;--c:8px;max-height:340px;overflow:auto}
+.grid i{width:var(--c);height:var(--c);border-radius:1px;background:var(--line)}
+.grid i.h{background:var(--cob);opacity:.4}
+.grid i.l{background:var(--acc)}
+.grid i.p{outline:2px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+.pr{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pr span{padding:2px 8px;border-radius:6px;font-size:14px;border:1px solid var(--line)}
+.pr span.in{background:var(--cob);color:var(--card);border-color:var(--cob)}
+.pr span.first{outline:3px solid var(--acc);outline-offset:1px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+svg{display:block;max-width:100%;height:auto}
+.steps{display:grid;gap:0;margin-top:18px}
+.step{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,15em);gap:18px;padding:16px 0;border-top:1px solid var(--line);position:relative}
+.step:first-child{border-top:0}
+.step h3{margin:0;font-size:20px;color:var(--cob)}
+.step.ext h3{color:var(--acc)}
+.step p{margin:0}
+.step code{font-size:14px}
+.step .lib{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr);gap:6px}}
+pre{background:var(--tint);border-radius:10px;padding:16px;font-size:14px;line-height:1.45}
+ol.risk{padding-left:1.3em}ol.risk li{margin:0 0 .8em;max-width:75ch}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.gl div{border-top:3px solid var(--cob);padding-top:8px}
+.gl b{display:block;font-size:16px}
+.gl small{color:var(--mut)}
+footer{padding:36px 0 60px;font-size:15px;color:var(--mut)}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<header>
+<div class="wrap hero">
+<div>
+<h1>Reading the Miller proof: how GRH makes primality testing deterministic</h1>
+<p class="lead" style="font-size:16px;margin:-4px 0 10px;opacity:.9">A reader's guide by <b><span class="brand-l">l</span>uppiter Group LLC</b>, prepared with Claude. Companion to the note <a href="miller-test-from-grh.html">Miller's primality test from GRH</a>.</p>
+<p class="lead">Miller's test checks a number \(n\) against a list of bases. A prime passes for every base. A composite fails for most bases, but the bases that wrongly pass, the strong liars, can include small ones. In 1976 Miller showed that if the generalized Riemann hypothesis (GRH) holds, every composite fails for some base below a fixed multiple of \((\log n)^2\). Checking only those bases then decides primality in polynomial time, with no randomness.</p>
+<p>Our Lean proof of a slightly weaker form, with an extra \(\log\log n\) factor, is about 2,400 lines. This guide shows the mechanism working, then walks the proof from L-function estimates to the test itself.</p>
+<div class="chips"><span>Conditional on GRH</span><span>Lean 4, standard axioms only</span><span>Linked to OpenAI's formal GRH (unreviewed)</span><span>Independent formalization, not a first</span></div>
+</div>
+<div class="card" id="demo">
+<h3>Which bases lie, and the subgroup that holds them</h3>
+<p class="note">Every unit modulo \(n\), one square each. Pick a number or type an odd one up to 90,000,000.</p>
+<div class="row" id="presets"></div>
+<div class="row"><label for="nIn">n =</label><input id="nIn" type="text" inputmode="numeric" value="1105" aria-describedby="mOut"><button id="nGo">Test</button></div>
+<div class="out num" id="mOut" aria-live="polite"></div>
+<div class="grid" id="mGrid" aria-label="Units modulo n coloured by whether they are strong liars, in the subgroup H, or outside it"></div>
+</div>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections">
+<a href="#test">The test</a><a href="#why">Why GRH</a><a href="#chain">Proof map</a><a href="#loglog">The log log</a><a href="#lean">Lean statements</a><a href="#check">Check first</a><a href="#words">Vocabulary</a><a href="#prior">Prior work</a><a href="#src">Sources</a>
+</nav>
+<main>
+<section id="test"><div class="wrap two">
+<div>
+<h2>The test, and the one fact that makes it work</h2>
+<p>Write \(n-1=2^sd\) with \(d\) odd. A base \(a\) passes, and \(n\) is a strong probable prime to base \(a\), when
+\[a^d\equiv1 \quad\text{or}\quad a^{2^rd}\equiv-1 \text{ for some } 0\le r&lt;s \pmod n.\]
+For a prime \(p\), the sequence \(a^d,a^{2d},\dots,a^{2^sd}\) ends at 1 by Fermat, and the only square roots of 1 modulo \(p\) are \(\pm1\). So it is either 1 from the start or hits \(-1\) just before the first 1. Every prime passes.</p>
+<p>For an odd composite \(n\), the proof needs one structural fact. Take the largest \(j\) for which some unit \(b\) has \(b^{2^jd}\equiv-1\), and set
+\[H=\{u\in(\mathbb Z/n)^\times:\ u^{2^jd}\equiv\pm1\}.\]
+Every strong liar lies in \(H\), and \(H\) is a proper subgroup. In the panel, the orange squares (liars) never leave the blue region (\(H\)).</p>
+<p>So the search for a witness becomes a search for a prime outside a proper subgroup. That is a question about how primes spread among residue classes, and GRH answers it.</p>
+</div>
+<div>
+<h3>What the panel shows</h3>
+<p>Each square is a unit modulo \(n\), in increasing order. Orange squares are strong liars, blue ones are in \(H\) but fail the test, and grey ones lie outside \(H\). The outlined square is the first prime outside \(H\), which is a witness, since every base that passes lies in \(H\).</p>
+<p>Some cases worth trying:</p>
+<ul>
+<li>When \(j=0\), \(H\) is exactly the set of liars. This happens for 561, 2047 and 25326001.</li>
+<li>When every prime factor of \(n\) is \(1\bmod 4\) (1105, 4033), \(H\) is strictly larger than the set of liars.</li>
+<li>Prime powers such as 121 are the case the Lean proof handles separately, through \(p^2\mid n\).</li>
+<li>25326001 is a strong probable prime to bases 2, 3 and 5. Its first witness is 7.</li>
+</ul>
+<p class="note">Rabin (1980) proved that for odd composite \(n&gt;9\) at most a quarter of the units are liars. The panel prints the fraction for every \(n\) small enough to enumerate (up to 200,000), and draws the grid when there are at most 8,000 units.</p>
+</div>
+</div></section>
+
+<section id="why" class="alt"><div class="wrap">
+<h2>Why GRH forces a small prime outside \(H\)</h2>
+<div class="two">
+<div>
+<p>Suppose every prime up to \(x\) lies in a proper subgroup \(H\) of \((\mathbb Z/q)^\times\). Pick a nontrivial character \(\chi\) that is 1 on \(H\) (one exists because \(H\ne\) everything; Lean: <code>exists_char</code>). Then \(\chi\) equals 1 on every prime power up to \(x\) coprime to \(q\), so the weighted prime sum of \(\chi\),
+\[S_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n)\Big(1-\frac nx\Big),\]
+equals the sum for the principal character, which is about \(x/2\).</p>
+<p>GRH says the opposite. A nontrivial character's sum is at most \(C\sqrt x\,\log x\,\log(q+2)\) (Lean: <code>cesaro_bound_GRH</code>). The two cannot both hold once \(x/2\) beats \(C\sqrt x\log x\log q\), which happens at \(x\approx C'(\log q\,\log\log q)^2\). So some prime below that size leaves \(H\).</p>
+<p>The panel computes both sums for a prime modulus \(q\) and the subgroup of index \(k\). The black curve is the principal sum. The orange curve is \(|S_\chi(x)|\) for the actual primes, which stays near the dashed \(\sqrt x\log x\) shape. If every prime were in \(H\), the orange curve would lie exactly on the black one.</p>
+</div>
+<div class="card">
+<div class="row">
+<label for="chQ">Modulus q</label><select id="chQ"><option>101</option><option>241</option><option selected>1009</option><option>2017</option><option>10007</option></select>
+<label for="chK">Index of H</label><select id="chK"></select>
+<label for="chX">Up to x =</label><select id="chX"><option>2000</option><option selected>20000</option></select>
+</div>
+<svg id="chChart" viewBox="0 0 520 250" role="img" aria-label="Principal weighted prime sum against the sum for a character trivial on H"></svg>
+<p class="note">Dashed curve: \(\sqrt x\log x\), the shape of the GRH bound with its constant set to 1 for display. The proof's constant is not computed.</p>
+<div class="pr" id="chPr" aria-label="Primes up to 100, filled when inside H"></div>
+<div class="out num" id="chOut" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+<section id="chain"><div class="wrap">
+<h2>How the proof is assembled</h2>
+<p>Six pieces, each a Lean theorem. The first five are in <code>Miller.lean</code> on Lean v4.36.0, on top of Mathlib and the PNT+ project of Kontorovich, Tao and contributors. The bridge is a separate file compiled in OpenAI's Lean v4.34.1 environment.</p>
+<div class="steps">
+<div class="step"><h3>Growth</h3><p>Uniformly in the modulus, \(\big|\tfrac{s-1}{s+2}L(s,\chi)\big|\le C\,(q(|t|+2))^2\) on \(-1\le\Re s\le2\) for primitive \(\chi\). The right edge comes from the Dirichlet series. On the left edge \(\Re s=-\tfrac32\) the functional equation applies, and the Gamma-factor ratio is computed exactly from \(\Gamma_{\mathbb R}(z+2)=\Gamma_{\mathbb R}(z)\,z/2\pi\), with no Stirling. Phragmén–Lindelöf fills the strip.</p><p class="lib"><code>primitive_LFunction_growth</code><br>Mathlib: functional equation, Phragmén–Lindelöf</p></div>
+<div class="step"><h3>Zeros</h3><p>Jensen's formula bounds the zeros in a disc of radius 3 around \(2+iT\) by \(C\log(q(|T|+2))\). Landau's lemma then says that \(L'/L\) is the sum over those nearby zeros, up to \(O(\log(q(|T|+2)))\), on \(-\tfrac12\le\Re s\le2\).</p><p class="lib"><code>zero_count_window</code>, <code>logDeriv_approx</code><br>Mathlib: Jensen. PNT+: <code>FinalBound</code>, Borel–Carathéodory</p></div>
+<div class="step"><h3>Primes</h3><p>Under GRH for \(\chi\), \(\big|S_\chi(x)-[\chi=1]\tfrac x2\big|\le C\sqrt x\log x\log(q+2)\). Perron's formula with kernel \(x^s/(s(s+1))\) writes \(S_\chi\) as a contour integral. The contour moves to \(\Re s=\tfrac12+1/\log x\), where no zero lies under GRH.</p><p class="lib"><code>cesaro_bound_GRH</code><br>PNT+: Perron formula, vertical shifts</p></div>
+<div class="step"><h3>Subgroups</h3><p>A proper subgroup \(H\) of \((\mathbb Z/q)^\times\) misses a prime \(p\le C(\log q\log\log q+1)^2\). Imprimitive characters reduce to primitive ones, and the prime powers sharing a factor with \(q\) are bounded separately (<code>bad_sum_le</code>).</p><p class="lib"><code>exists_char</code>, <code>core</code>, <code>prime_outside_subgroup_GRH</code></p></div>
+<div class="step"><h3>Miller</h3><p>For odd composite \(n\), the liars lie in the subgroup <code>pmSubgroup n (2^j d)</code>. It is proper when \(p^2\mid n\) by an explicit unit, and otherwise by the Chinese remainder theorem. A prime outside it is a witness. Separately, every odd prime passes for every base it does not divide.</p><p class="lib"><code>exists_subgroup</code>, <code>miller_GRH</code>, <code>prime_strongProbablePrime</code></p></div>
+<div class="step ext"><h3>Bridge</h3><p>OpenAI's formalization proves GRH for primitive Dirichlet characters. <code>BridgeGRH.lean</code> restates <code>GRHAll</code> verbatim in their environment and derives it, noting only that their trivial zeros are non-positive integers. We compared the Mathlib files defining Dirichlet L-functions and primitivity across the two versions: only imports, proofs and one instance differ.</p><p class="lib"><code>BridgeGRH.grhAll</code><br>OpenAI: <code>generalized_riemann_hypothesis</code></p></div>
+</div>
+</div></section>
+
+<section id="loglog" class="alt"><div class="wrap two">
+<div>
+<h2>Where the extra \(\log\log\) comes from</h2>
+<p>Ankeny (1952) and Bach (1990) get \(O((\log q)^2)\). Our bound is \(O((\log q\log\log q)^2)\). The difference is one choice in the Primes step.</p>
+<p>The classical route moves the contour far left, past the critical line, and pays for each zero \(\rho\) through the explicit formula. The zero sum \(\sum_\rho x^\rho/(\rho(\rho+1))\) converges, and under GRH it is \(O(\sqrt x\log q)\).</p>
+<p>We stop just right of the line, at \(\Re s=\tfrac12+1/\log x\), where \(|x^s|=e\sqrt x\). No zero is crossed, so no zero sum is needed, but integrating \(|L'/L|\) along that line costs an extra \(\log x\). The final inequality becomes \(\sqrt x\lesssim C\log x\log q\) instead of \(\sqrt x\lesssim C\log q\), and solving it gives the extra \(\log\log q\).</p>
+</div>
+<div>
+<h3>What it would take to remove it</h3>
+<p>The zero sum, done formally: the explicit formula with the zeros' contribution bounded using the Zeros step. An explicit constant, like Bach's 2, would also need explicit versions of the Growth and Zeros steps, since our constants are existential throughout.</p>
+<p>For the test this changes little. Either bound makes Miller's test polynomial in \(\log n\). The sharp constant matters for practical deterministic testing, and amrehan/grh-miller reports it formalized (see Prior work).</p>
+</div>
+</div></section>
+
+<section id="lean"><div class="wrap">
+<h2>The Lean statements</h2>
+<p>These are the definitions and theorems as they appear in <code>Miller.lean</code>. <code>DirichletCharacter.LFunction</code> and <code>IsPrimitive</code> are Mathlib's.</p>
+<div class="row"><button id="cpy">Copy</button></div>
+<pre id="code">def GRHFor {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) : Prop :=
+  ∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 &lt; ρ.re → ρ.re &lt; 1 → ρ.re = 1 / 2
+
+def GRHAll : Prop :=
+  ∀ (m : ℕ) [NeZero m] (χ : DirichletCharacter ℂ m), χ.IsPrimitive → GRHFor χ
+
+theorem prime_outside_subgroup_GRH :
+    ∃ C : ℝ, 0 &lt; C ∧ ∀ (q : ℕ) (hq : 2 ≤ q) (H : Subgroup (ZMod q)ˣ), GRHAll → H ≠ ⊤ →
+      ∃ (p : ℕ) (hp : p.Prime) (hpq : p.Coprime q), ZMod.unitOfCoprime p hpq ∉ H ∧
+        (p : ℝ) ≤ C * (Real.log q * Real.log (Real.log q + 2) + 1) ^ 2
+
+def StrongProbablePrime (n a : ℕ) : Prop :=
+  let s := (n - 1).factorization 2
+  let d := (n - 1) / 2 ^ s
+  (a : ZMod n) ^ d = 1 ∨ ∃ r &lt; s, (a : ZMod n) ^ (2 ^ r * d) = -1
+
+theorem miller_GRH :
+    ∃ C : ℝ, 0 &lt; C ∧ ∀ n : ℕ, GRHAll → 3 ≤ n → Odd n → ¬ n.Prime →
+      ∃ a : ℕ, 1 ≤ a ∧ (a : ℝ) ≤ C * (Real.log n * Real.log (Real.log n + 2) + 1) ^ 2 ∧
+        ¬ StrongProbablePrime n a
+
+theorem prime_strongProbablePrime (p a : ℕ) (hp : p.Prime) (hodd : Odd p) (ha : ¬ p ∣ a) :
+    StrongProbablePrime p a
+
+-- BridgeGRH.lean, in OpenAI's environment:
+theorem grhAll : GRHAll</pre>
+<p>Read together: if GRH holds, an odd \(n\ge3\) is prime exactly when it passes for every base \(a\le C(\log n\log\log n+1)^2\). Each check is one modular exponentiation.</p>
+</div></section>
+
+<section id="check" class="alt"><div class="wrap">
+<h2>Where checking should start</h2>
+<p>Lean's kernel has checked the proofs. The things a reader still has to judge are whether the statements say what they should, and how the two environments are joined.</p>
+<ol class="risk">
+<li><b>The quantifier order in <code>miller_GRH</code>.</b> \(\exists C\) comes before \(\forall n\), so one constant serves every \(n\). With the order reversed the theorem would be trivial.</li>
+<li><b>What <code>GRHFor</code> covers.</b> It constrains zeros with \(0&lt;\Re\rho&lt;1\) only, which is the right strip for primitive characters. It is assumed only for primitive characters, and the proof reduces imprimitive ones to them.</li>
+<li><b>The definition of a strong probable prime.</b> \(s\) is the 2-adic valuation of \(n-1\) through <code>factorization 2</code>, and arithmetic is in <code>ZMod n</code>. A base sharing a factor with \(n\) fails automatically, as it should.</li>
+<li><b>The bridge across versions.</b> The chain is two compiled developments joined by a verbatim restatement and a source comparison of Mathlib's definitions, not one Lean term. A port of either side to the other's Mathlib would close that gap.</li>
+<li><b>The small-\(n\) terms.</b> The \(+1\) and the \(\log\log q+2\) keep the bound positive for small \(q\). They change nothing asymptotically.</li>
+<li><b>The trust base.</b> The unconditional reading rests on OpenAI's GRH proof, which we built and replayed through the kernel but which has not been peer reviewed.</li>
+</ol>
+</div></section>
+
+<section id="words"><div class="wrap">
+<h2>The vocabulary</h2>
+<label for="gq">Search the terms</label><br><input id="gq" type="search" placeholder="e.g. Perron">
+<div class="gl" id="gl"></div>
+</div></section>
+
+<section id="prior" class="alt"><div class="wrap">
+<h2>Prior work: this is not the first formal proof</h2>
+<p>Several AI-assisted formalizations of the deterministic Miller test appeared in the four weeks before ours. We have not audited them. An earlier version of our note claimed a first; that was wrong.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Project</th><th>Date</th><th>What it reports</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/amrehan/grh-miller">amrehan/grh-miller</a> v1.0.0</td><td>Nov 23, 2026</td><td>Bach's explicit bound \(2\log^2 n\), unconditional through Alpöge's Lean proof of GRH. Stronger than ours.</td></tr>
+<tr><td><a href="https://github.com/cslib-community/cslib-frontier/pull/7077">cslib-frontier PR #7077</a></td><td>Nov 25, 2026</td><td>The deterministic test, given a character-witness bound as hypothesis.</td></tr>
+<tr><td><a href="https://github.com/anthem87/arcs-miller">anthem87/arcs-miller</a></td><td>Dec 11, 2026</td><td>The deterministic test under GRH.</td></tr>
+<tr><td><a href="https://github.com/michielkosters/lean">michielkosters/lean</a>, MillerAnkenyLinnik.lean</td><td>Dec 14, 2026</td><td>Miller, Ankeny and Linnik-type statements under GRH.</td></tr>
+<tr><td>This work</td><td>Dec 15, 2026</td><td>\(O((\log n\log\log n)^2)\) under GRH, through PNT+, joined to OpenAI's formal GRH.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="src"><div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>G. L. Miller, "Riemann's hypothesis and tests for primality", J. Comput. System Sci. 13 (1976).</li>
+<li>M. O. Rabin, "Probabilistic algorithm for testing primality", J. Number Theory 12 (1980).</li>
+<li>N. C. Ankeny, "The least quadratic non residue", Ann. of Math. 55 (1952).</li>
+<li>E. Bach, "Explicit bounds for primality testing and related problems", Math. Comp. 55 (1990).</li>
+<li>PNT+ (Apache-2.0), A. Kontorovich, T. Tao and contributors: <a href="https://github.com/AlexKontorovich/PrimeNumberTheoremAnd">github.com/AlexKontorovich/PrimeNumberTheoremAnd</a>, commit 471f10c.</li>
+<li>OpenAI's formalization of GRH: <a href="https://github.com/openai/math">github.com/openai/math</a>.</li>
+<li>Our Lean files (Apache-2.0): <a href="lean/">jupitergroup.org/papers/lean</a>. The note: <a href="miller-test-from-grh.html">Miller's primality test from GRH</a>.</li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 <span class="brand-l">l</span>uppiter Group LLC · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Reader's guide by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. Corrections are welcome.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t}return a};
+const pw=(a,e,m)=>{let r=1%m;a%=m;while(e>0){if(e%2===1)r=r*a%m;a=a*a%m;e=Math.floor(e/2)}return r};
+const v2=x=>{let k=0;while(x%2===0){x/=2;k++}return k};
+const factor=n=>{const f=[];for(let p=2;p*p<=n;p++){if(n%p===0){let e=0;while(n%p===0){n/=p;e++}f.push([p,e])}}if(n>1)f.push([n,1]);return f};
+const isPrime=n=>{if(n<2)return false;for(let p=2;p*p<=n;p++)if(n%p===0)return false;return true};
+const spp=(n,a,s,d)=>{let x=pw(a,d,n);if(x===1||x===n-1)return true;for(let r=1;r<s;r++){x=x*x%n;if(x===n-1)return true}return false};
+const fmt=x=>x.toLocaleString('en-US');
+const sup=e=>e>1?`<sup>${e}</sup>`:'';
+
+/* Demo 1: liars and H */
+const P=[91,121,561,1105,2047,4033,8911,25326001];
+$('presets').innerHTML=P.map(n=>`<button data-n="${n}" aria-pressed="false">${fmt(n)}</button>`).join('');
+const run=()=>{
+  const raw=$('nIn').value.replace(/[,\s_]/g,''),n=Number(raw),out=$('mOut'),g=$('mGrid');
+  for(const b of document.querySelectorAll('#presets button'))b.setAttribute('aria-pressed',b.dataset.n===String(n));
+  if(!/^\d+$/.test(raw)||n<9||n>9e7||n%2===0){out.innerHTML='Enter an odd number from 9 to 90,000,000.';g.innerHTML='';return}
+  const s=v2(n-1),d=(n-1)/2**s,f=factor(n);
+  const fs=f.map(([p,e])=>p+sup(e)).join(' · ');
+  if(isPrime(n)){
+    out.innerHTML=`n = ${fmt(n)} is prime. Every base it does not divide passes (<code>prime_strongProbablePrime</code>), so there is no witness to find and \\(H\\) is the whole group.`;
+    g.innerHTML=n<=8001?Array.from({length:n-1},()=>'<i class="l"></i>').join(''):'';
+    g.style.setProperty('--c',n<=400?'14px':n<=1500?'9px':n<=4000?'6px':'4px');rm(out);return}
+  const j=Math.min(...f.map(([p])=>v2(p-1)))-1,m=2**j*d;
+  const inH=u=>{const y=pw(u,m,n);return y===1||y===n-1};
+  let wit=2;while(spp(n,wit,s,d))wit++;
+  let pp=2;while(n%pp===0||!isPrime(pp)||inH(pp))pp++;
+  const bach=2*Math.log(n)**2;
+  let lines=`n = ${fmt(n)} = ${fs}, and n − 1 = 2${sup(s)} · ${fmt(d)}, with j = ${j}, so \\(H=\\{u:u^{${fmt(m)}}\\equiv\\pm1\\}\\).`;
+  if(n<=200000){
+    let phi=0,L=0,h=0,bad=0;const cls=[];
+    for(let u=1;u<n;u++){if(gcd(u,n)!==1)continue;phi++;const l=spp(n,u,s,d),hh=inH(u);if(l)L++;if(hh)h++;if(l&&!hh)bad++;if(phi<=8000)cls.push(l?'l':hh?'h':'')}
+    lines+=`<br><span class="sw" style="background:var(--acc)"></span>${fmt(L)} strong liars, <span class="sw" style="background:var(--cob);opacity:.4"></span>${fmt(h-L)} more in \\(H\\), <span class="sw" style="background:var(--line)"></span>${fmt(phi-h)} outside, of φ(n) = ${fmt(phi)} units. Liars: <b>${(100*L/phi).toFixed(2)}%</b>. \\(H\\) has index ${fmt(phi/h)}.`;
+    if(bad)lines+=`<br><b>Check failed: ${bad} liars outside H.</b>`;
+    if(phi<=8000){
+      let html='',idx=0;
+      for(let u=1;u<n;u++){if(gcd(u,n)!==1)continue;const c=cls[idx++];html+=`<i class="${c}${u===pp?' p':''}"${phi<=1500?` title="${u}"`:''}></i>`}
+      g.innerHTML=html;
+      g.style.setProperty('--c',phi<=400?'14px':phi<=1500?'9px':phi<=4000?'6px':'4px');
+    }else{g.innerHTML='';lines+=`<br><span class="note">Too many units to draw (${fmt(phi)}).</span>`}
+  }else{g.innerHTML='';lines+=`<br><span class="note">Too large to list every unit; the witnesses below are exact.</span>`}
+  lines+=`<br>First witness: <b>a = ${wit}</b>. First prime outside \\(H\\): <b>${pp}</b>. Bach's explicit bound: 2 ln² n = ${bach.toFixed(1)}.`;
+  out.innerHTML=lines;rm(out)};
+const rm=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('nIn').value=b.dataset.n;run()});
+$('nGo').addEventListener('click',run);
+$('nIn').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+
+/* Demo 2: character sums */
+const XM=20000,lam=new Float64Array(XM+1);
+{const c=new Uint8Array(XM+1);for(let p=2;p<=XM;p++){if(c[p])continue;for(let k=p*p;k<=XM;k+=p)c[k]=1;for(let q=p;q<=XM;q*=p)lam[q]=Math.log(p)}}
+let ST=null;
+const setupQ=()=>{
+  const q=+$('chQ').value,ph=q-1,pf=factor(ph).map(x=>x[0]);
+  let g=2;while(pf.some(r=>pw(g,ph/r,q)===1))g++;
+  const ind=new Int32Array(q);for(let j=0,x=1;j<ph;j++){ind[x]=j;x=x*g%q}
+  const ks=[];for(let k=2;k<=Math.min(30,ph);k++)if(ph%k===0)ks.push(k);
+  const cur=+$('chK').value;$('chK').innerHTML=ks.map(k=>`<option${k===cur?' selected':''}>${k}</option>`).join('');
+  ST={q,ind};build()};
+const build=()=>{
+  const {q,ind}=ST,k=+$('chK').value;
+  const A1=new Float64Array(XM+1),B1=new Float64Array(XM+1),Ar=new Float64Array(XM+1),Ai=new Float64Array(XM+1),Br=new Float64Array(XM+1),Bi=new Float64Array(XM+1);
+  for(let n=1;n<=XM;n++){let a1=0,ar=0,ai=0;const L=lam[n];
+    if(L&&n%q){a1=L;const t=2*Math.PI*ind[n%q]/k;ar=L*Math.cos(t);ai=L*Math.sin(t)}
+    A1[n]=A1[n-1]+a1;B1[n]=B1[n-1]+n*a1;Ar[n]=Ar[n-1]+ar;Ai[n]=Ai[n-1]+ai;Br[n]=Br[n-1]+n*ar;Bi[n]=Bi[n-1]+n*ai}
+  ST.S=x=>{const t=Math.floor(x);return[A1[t]-B1[t]/x,Ar[t]-Br[t]/x,Ai[t]-Bi[t]/x]};
+  const inH=p=>ind[p%q]%k===0;
+  const pr=[];for(let p=2;p<=100;p++)if(isPrime(p)&&p%q)pr.push(p);
+  let first=2;while(!isPrime(first)||first%q===0||inH(first))first++;
+  $('chPr').innerHTML=pr.map(p=>`<span class="${inH(p)?'in':''}${p===first?' first':''}">${p}</span>`).join('');
+  const X=+$('chX').value,[s1,sr,si]=ST.S(X);
+  $('chOut').innerHTML=`H has ${fmt((q-1)/k)} of the ${fmt(q-1)} classes. Filled: primes up to 100 inside \\(H\\). The first prime outside is <b>${first}</b>, against 2 ln² q = ${(2*Math.log(q)**2).toFixed(1)}. At x = ${fmt(X)}: principal sum ${fmt(Math.round(s1))}, character sum size ${fmt(Math.round(Math.hypot(sr,si)))}.`;
+  rm($('chOut'));draw()};
+const draw=()=>{
+  if(!ST||!ST.S)return;
+  const svg=$('chChart'),W=Math.max(300,Math.round(svg.clientWidth||520)),Hh=250,X=+$('chX').value,pl=48,prr=118,pt=12,pb=28;
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const pts=[];for(let i=1;i<=220;i++){const x=Math.max(3,X*i/220),[a,b,c]=ST.S(x);pts.push([x,a,Math.hypot(b,c),Math.sqrt(x)*Math.log(x)])}
+  const ym=Math.max(...pts.map(p=>Math.max(p[1],p[2],p[3])))*1.05;
+  const sx=x=>pl+(W-pl-prr)*x/X,sy=y=>Hh-pb-(Hh-pt-pb)*y/ym;
+  const path=i=>pts.map((p,t)=>(t?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[i]).toFixed(1)).join('');
+  const last=pts[pts.length-1],labs=[[sy(last[1]),'principal ≈ x/2','var(--ink)'],[sy(last[2]),'|character sum|','var(--acc)'],[sy(last[3]),'√x·log x','var(--mut)']].sort((a,b)=>a[0]-b[0]);
+  for(let i=1;i<labs.length;i++)if(labs[i][0]-labs[i-1][0]<16)labs[i][0]=labs[i-1][0]+16;
+  const tk=[0,X/2,X].map(x=>`<text x="${sx(x)}" y="${Hh-8}" text-anchor="middle" style="fill:var(--mut);font-size:13px">${fmt(x)}</text>`).join('');
+  svg.innerHTML=`<line x1="${pl}" y1="${sy(0)}" x2="${W-prr}" y2="${sy(0)}" style="stroke:var(--line)"/>${tk}
+  <text x="${pl-6}" y="${sy(ym/1.05)+4}" text-anchor="end" style="fill:var(--mut);font-size:13px">${fmt(Math.round(ym/1.05))}</text>
+  <path d="${path(3)}" style="fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 4"/>
+  <path d="${path(1)}" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+  <path d="${path(2)}" style="fill:none;stroke:var(--acc);stroke-width:2"/>
+  ${labs.map(l=>`<text x="${W-prr+6}" y="${l[0]+4}" style="fill:${l[2]};font-size:13px">${l[1]}</text>`).join('')}`};
+const ro=new ResizeObserver(draw);ro.observe($('chChart'));
+$('chQ').addEventListener('change',setupQ);$('chK').addEventListener('change',build);$('chX').addEventListener('change',build);
+
+/* Glossary */
+const G=[
+['Strong probable prime','n passes base a: with n − 1 = 2^s·d, either a^d ≡ 1 or a^(2^r·d) ≡ −1 for some r < s (mod n).','StrongProbablePrime'],
+['Strong liar','A base for which a composite n passes. Rabin: at most a quarter of the units when n > 9.','§ The test'],
+['Witness','A base for which n fails. One witness proves n composite.','miller_GRH'],
+['The subgroup H','{u : u^(2^j·d) ≡ ±1}, with j the largest exponent at which −1 is reached. Holds every liar; proper when n is composite.','pmSubgroup, exists_subgroup'],
+['Dirichlet character','A homomorphism χ from (Z/q)^× to the complex numbers of modulus 1, extended by 0 to integers sharing a factor with q.','Mathlib DirichletCharacter'],
+['Primitive character','A character not induced from a smaller modulus. GRH is assumed only for these.','χ.IsPrimitive'],
+['Dirichlet L-function','L(s, χ) = Σ χ(n) n^(−s), continued to the whole plane (with a pole at 1 for the principal character).','χ.LFunction'],
+['GRH','Every zero of L(s, χ) with 0 < Re s < 1 has Re s = 1/2. Here: for every primitive χ of every modulus.','GRHFor, GRHAll'],
+['Trivial zeros','Zeros at non-positive integers coming from the Gamma factor. Outside the strip 0 < Re s < 1, so GRH says nothing about them.','BridgeGRH'],
+['Von Mangoldt function Λ','Λ(n) = log p when n is a power of the prime p, else 0. Weighting primes by it makes the analysis clean.','ArithmeticFunction.vonMangoldt'],
+['Cesàro weight','The factor (1 − n/x) in the prime sum. It makes the Perron integral converge absolutely.','cesaro_bound_GRH'],
+['Perron formula','Writes a weighted sum of Dirichlet coefficients as a vertical contour integral of the series times a kernel, here x^s/(s(s+1)).','PNT+ PerronFormula'],
+['Functional equation','Relates L(s, χ) to L(1 − s, χ̄) through Gamma factors and a root number; used on the left edge.','completedLFunction_one_sub'],
+['Γℝ','Γℝ(s) = π^(−s/2) Γ(s/2), the real Gamma factor. The identity Γℝ(s+2) = Γℝ(s)·s/2π gives the exact ratio.','Mathlib Gammaℝ'],
+['Phragmén–Lindelöf','A bound on both edges of a strip, plus mild growth inside, gives the bound throughout the strip.','Mathlib PhragmenLindelof'],
+['Jensen\'s formula','Bounds the number of zeros in a disc by the growth of the function on a larger disc.','AnalyticOnNhd.sum_divisor_le'],
+['Landau\'s lemma','Near a point, L′/L equals the sum of 1/(s − ρ) over nearby zeros plus a small error.','PNT+ FinalBound'],
+['Borel–Carathéodory','Bounds an analytic function by the maximum of its real part; the engine under Landau\'s lemma.','PNT+ BorelCaratheodory'],
+['PNT+','The Kontorovich–Tao project formalizing the prime number theorem and beyond in Lean.','github.com/AlexKontorovich/PrimeNumberTheoremAnd'],
+['Bridge','The short proof, compiled in OpenAI\'s environment, that their GRH implies our GRHAll.','BridgeGRH.grhAll']
+];
+const gl=()=>{const t=$('gq').value.trim().toLowerCase();$('gl').innerHTML=G.filter(g=>!t||(g[0]+' '+g[1]).toLowerCase().includes(t)).map(g=>`<div><b>${g[0]}</b>${g[1]} <small>${g[2]}</small></div>`).join('')||'<p class="note">No term matches.</p>'};
+$('gq').addEventListener('input',gl);gl();
+
+$('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('cpy').textContent='Copied'}catch(e){$('cpy').textContent='Select and copy'}});
+
+run();setupQ();
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+}
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
