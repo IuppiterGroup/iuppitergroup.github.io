@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wigner's symmetry theorem: an independent machine-checked proof, with Kramers degeneracy · luppiter Group</title>
+<meta name="claude:search" content="A research note: an independent Lean 4 proof of Wigner&#x27;s theorem (symmetries preserving transition probabilities are unitary or antiunitary), crediting earlier Lean proofs, and a first formal proof of Kramers degeneracy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Wigner's symmetry theorem: an independent machine-checked proof, with Kramers degeneracy</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib. Wigner's theorem has earlier Lean formalizations, credited in &sect;2; this is an independent proof of it. Kramers degeneracy is, as far as we could find, formalized here for the first time.</p>
+<nav><a href="#result">1. The results</a><a href="#prior">2. Earlier formalizations</a><a href="#route">3. The proofs</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+<div class="abstract">
+<p><b>Summary.</b> Quantum mechanics only promises that a symmetry preserves transition probabilities. Wigner's theorem (1931, completed by Bargmann in 1964) says that any such map is nevertheless given by a unitary or an antiunitary operator. This is why every quantum symmetry can be written as an operator \(U(g)\), and why time reversal is antiunitary.</p>
+<p><b>Independent proof: passed.</b> We proved Wigner's theorem in Lean 4 from scratch, in two forms, for any finite-dimensional complex Hilbert space. The vector form covers maps that are not assumed linear, continuous or onto. The ray form covers any map on pure states, also not assumed onto. Two earlier Lean proofs exist (Bobart0's quantum-foundations-lean and the Tau Ceti library). Ours uses a different route and confirms the result independently.</p>
+<p><b>New: Kramers degeneracy.</b> We also prove Kramers' theorem. If time reversal is antiunitary and squares to \(-1\), as it does for an odd number of electrons, every energy level of a time-reversal-symmetric Hamiltonian has even degeneracy. We found no earlier formal proof.</p>
+<p>Both files together are 656 lines on top of Mathlib and use only Lean's three standard axioms.</p>
+</div>
+
+<h2 id="result">1. The results</h2>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+
+theorem wigner [FiniteDimensional ℂ H] (T : H → H)
+    (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖) :
+    (∃ U : H →ₗᵢ[ℂ] H, ∀ x, ∃ c : ℂ, ‖c‖ = 1 ∧ T x = c • U x) ∨
+    (∃ U : H →ₗᵢ⋆[ℂ] H, ∀ x, ∃ c : ℂ, ‖c‖ = 1 ∧ T x = c • U x)
+
+noncomputable def transitionProb (p q : Projectivization ℂ H) : ℝ :=
+  ‖⟪p.rep, q.rep⟫_ℂ‖ ^ 2 / (‖p.rep‖ ^ 2 * ‖q.rep‖ ^ 2)
+
+theorem wigner_projective [FiniteDimensional ℂ H] (f : Projectivization ℂ H → Projectivization ℂ H)
+    (hf : ∀ p q, transitionProb (f p) (f q) = transitionProb p q) :
+    (∃ U : H →ₗᵢ[ℂ] H, ∀ p, f p = Projectivization.map U.toLinearMap U.injective p) ∨
+    (∃ U : H →ₗᵢ⋆[ℂ] H, ∀ p, f p = Projectivization.map U.toLinearMap U.injective p)
+
+theorem kramers [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H) (hΘ : ∀ x, Θ (Θ x) = -x)
+    (Hm : H →ₗ[ℂ] H) (hcomm : ∀ x, Θ (Hm x) = Hm (Θ x)) (E : ℝ) :
+    Even (Module.finrank ℂ (Module.End.eigenspace Hm (E : ℂ)))</pre>
+<ul>
+<li><code>wigner</code>: a map preserving the size of every overlap agrees, up to a phase \(c(x)\) of modulus one at each vector, with a linear isometry (unitary) or a conjugate-linear isometry (antiunitary). Mathlib writes the antiunitary case as <code>H →ₗᵢ⋆[ℂ] H</code>.</li>
+<li><code>wigner_projective</code>: the form physicists use. A map on rays that preserves every transition probability is induced by a unitary or an antiunitary operator.</li>
+<li><code>kramers</code>: for an antiunitary \(\Theta\) with \(\Theta^2=-1\) commuting with a Hamiltonian, every eigenspace with a real eigenvalue has even dimension. A corollary, <code>finrank_even_of_antiunitary_sq_neg_one</code>, says such a \(\Theta\) exists only on even-dimensional spaces.</li>
+</ul>
+
+<h2 id="prior">2. Earlier formalizations of Wigner's theorem</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Formalization</th><th>Spaces</th><th>Form</th><th>Onto assumed?</th></tr></thead>
+<tbody>
+<tr><td>Bobart0, <a href="https://github.com/Bobart0/quantum-foundations-lean">quantum-foundations-lean</a> (2026)</td><td>\(\mathbb C^n\)</td><td>Vector form on unit vectors, conclusion with unitary or antiunitary equivalences</td><td>No</td></tr>
+<tr><td>Tau Ceti library, <code>TauCeti/Analysis/InnerProductSpace/Wigner.lean</code> (2026)</td><td>Any complex inner product spaces \(H\to K\), no completeness</td><td>Ray form</td><td>Yes</td></tr>
+<tr><td>This note</td><td>Any finite-dimensional complex inner product space</td><td>Vector form on all vectors, and ray form</td><td>No</td></tr>
+</tbody></table></div>
+<p>We did not build or reuse their code. Our proof was written independently and follows a different route (&sect;3). It reaches the same theorem, so it serves as an independent check of the mathematics. The Tau Ceti version is more general in one direction (infinite dimensions, maps between different spaces). Ours is more general in another (no onto assumption for the ray form).</p>
+
+<h2 id="route">3. The proofs</h2>
+<ul>
+<li><b>Wigner, a coordinate proof in Bargmann's style.</b>
+<ul>
+<li>Fix an orthonormal basis \(e_1,\dots,e_n\). Because \(T\) preserves overlaps, the images \(Te_k\) are orthonormal.</li>
+<li>Re-phase the images so that \(T(e_1+e_k)\) points along the sum of the new basis vectors. Then each coordinate of \(Tx\), after removing an overall phase, equals the matching coordinate of \(x\) or its complex conjugate.</li>
+<li>The test vectors \(e_1+ie_k\) decide, direction by direction, between "exact" and "conjugated". The vectors \(e_1+e_j+e_k\) and \(e_1+ie_j+ie_k\) show that the same choice holds in every direction.</li>
+<li>That single choice defines the unitary or antiunitary \(U\). The equality case of the Cauchy-Schwarz inequality then gives \(Tx=c(x)\,Ux\) with \(|c(x)|=1\).</li>
+<li>The ray form follows by choosing representatives of the right length.</li>
+</ul></li>
+<li><b>Kramers, by a determinant argument.</b>
+<ul>
+<li>For antiunitary \(\Theta\), \(\langle\Theta x,\Theta y\rangle=\langle y,x\rangle\). With \(\Theta^2=-1\) this makes the pairing \(\omega(a,b)=\langle\Theta a,b\rangle\) antisymmetric.</li>
+<li>The pairing is nondegenerate on every \(\Theta\)-invariant subspace, since \(\omega(\Theta y,y)=-\|y\|^2\).</li>
+<li>An antisymmetric matrix of odd size has determinant zero, because \(\det M=\det M^{\mathsf T}=(-1)^n\det M\). So invariant subspaces have even dimension.</li>
+<li>Energy eigenspaces are invariant because \(\Theta\) commutes with the Hamiltonian and the energy is real.</li>
+</ul></li>
+</ul>
+
+<h2 id="scope">4. What it establishes</h2>
+<ul>
+<li><b>Trust base.</b> All five declarations are checked by Lean's kernel, using only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library. The work is not peer reviewed.</li>
+<li><b>Statements fixed in advance.</b> The statements were written before any proof, in a separate statement file. An audit file restates each theorem from scratch, with the transition probability written out in full, and closes it with the proof.</li>
+<li><b>Scope.</b> Finite dimensions only. Infinite-dimensional Hilbert spaces are covered by the Tau Ceti version of Wigner's theorem but not by ours, and Kramers is proved here for finite dimensions.</li>
+<li><b>Prior work for Kramers.</b> On December 16, 2026 we searched Mathlib, Physlib (including open pull requests), Tau Ceti, FormalCommons, Bobart0's library, the Isabelle Archive of Formal Proofs, the Lean FRO's formalization leaderboard and the web, and found no formal proof of Kramers degeneracy. Corrections are welcome.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The files are at <a href="https://jupitergroup.org/papers/lean-physics/">jupitergroup.org/papers/lean-physics</a>, Apache-2.0. <code>Wigner.lean</code> (549 lines) and <code>Kramers.lean</code> (107 lines) each import only Mathlib.</li>
+<li>Use Lean v4.34.1 with Mathlib at commit <code>d13f23b</code> (September 24, 2026), then run <code>lake env lean Wigner.lean</code> and <code>lake env lean Kramers.lean</code>.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>E. P. Wigner, <i>Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren</i> (1931). V. Bargmann, "Note on Wigner's theorem on symmetry operations", J. Math. Phys. 5 (1964) 862. H. A. Kramers, Proc. Amsterdam Acad. 33 (1930) 959.</li>
+<li>Earlier Lean proofs of Wigner's theorem: Bobart0 (quantum-foundations-lean) and the Tau Ceti library.</li>
+<li>Mathlib: inner product spaces, conjugate-linear isometries, projectivization, determinants.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
+</main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>

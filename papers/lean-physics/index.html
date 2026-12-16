@@ -64,7 +64,7 @@ a{color:var(--acc)}
 <h2>How to check</h2>
 <ul>
 <li>Install Lean v4.34.1 and create a Lake project that requires Mathlib at commit <code>d13f23b723b8a846827a245b89c10fc7d3f11612</code> (September 24, 2026). Build Mathlib, or fetch its cache with <code>lake exe cache get</code>.</li>
-<li>Single-file results (<code>Zeeman.lean</code>): copy the file into the project and run <code>lake env lean Zeeman.lean</code>.</li>
+<li>Single-file results (<code>Zeeman.lean</code>, <code>Wigner.lean</code>, <code>Kramers.lean</code>, <code>Liouville.lean</code>): copy the file into the project and run <code>lake env lean Zeeman.lean</code>.</li>
 <li>Bertrand: copy the <code>Physics</code> folder to the project root, declare a library <code>Physics</code> in the lakefile, and run <code>lake build Physics.Bertrand</code>.</li>
 </ul>
 <h2>Files</h2>
@@ -2680,6 +2680,1245 @@ end Physics
 #print axioms Physics.bertrandHyp_hooke
 #print axioms Physics.bertrand_power_law
 #print axioms Physics.bertrandHyp_gravity
+</pre></details></section>
+<section class="file"><h3>Wigner's theorem <span class="fn">Wigner.lean</span></h3>
+<p>549 lines. Wigner's theorem in vector form (<code>wigner</code>) and ray form (<code>wigner_projective</code>), finite dimensions. An independent proof; earlier Lean proofs exist. Accompanies <a href="../wigner-symmetry-theorem.html">Wigner's symmetry theorem</a>. <a href="files/Wigner.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Mathlib
+
+/-!
+# Wigner's symmetry theorem
+
+A map `T` on a finite-dimensional complex inner product space that preserves the modulus of every
+inner product agrees, up to a phase at each vector, with a linear or a conjugate-linear isometry.
+
+Proof (coordinate proof in the style of Bargmann). Fix an orthonormal basis `e` and an index `i0`.
+The vectors `T (e k)` form an orthonormal basis; re-phase them to `g k` so that `T (e i0 + e k)` has
+equal `g i0`- and `g k`-coordinates. Writing `Y x k = ⟪g k, T x⟫` and `X x k = ⟪e k, x⟫`, one has
+`‖Y x k‖ = ‖X x k‖`, and the test vectors `e i0 + e k`, `e i0 + I • e k` show that
+`conj (Y x i0) * Y x k` equals `conj (X x i0) * X x k` or its conjugate, with the choice depending
+only on `k`. The test vectors `e i0 + e j + e k`, `e i0 + I • e j + I • e k` show the choice is the
+same for all `k`. This gives `‖⟪U x, T x⟫‖ = ‖x‖²` for the (semi)linear isometry
+`U x = ∑ σ (X x k) • g k` (`σ` the identity or conjugation), first when `X x i0 ≠ 0` and then for
+all `x` (using `e i0 + x`); equality in Cauchy–Schwarz then gives `T x = c • U x`.
+-/
+
+open scoped InnerProductSpace ComplexConjugate
+
+namespace Physics
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+
+/-! ### Elementary complex-number facts -/
+
+private lemma normSq_eq_of_norm_eq {z w : ℂ} (h : ‖z‖ = ‖w‖) :
+    Complex.normSq z = Complex.normSq w := by
+  rw [Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq, h]
+
+private lemma cx_gram_id {p q p' q' : ℂ} (hp : ‖p‖ = ‖p'‖) (hq : ‖q‖ = ‖q'‖)
+    (h1 : ‖p + q‖ = ‖p' + q'‖) (h2 : ‖p - Complex.I * q‖ = ‖p' - Complex.I * q'‖) :
+    conj p * q = conj p' * q' := by
+  have hp := normSq_eq_of_norm_eq hp
+  have hq := normSq_eq_of_norm_eq hq
+  have h1 := normSq_eq_of_norm_eq h1
+  have h2 := normSq_eq_of_norm_eq h2
+  simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+    Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im] at hp hq h1 h2
+  apply Complex.ext &lt;;&gt;
+    simp only [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+  · linear_combination (h1 - hp - hq) / 2
+  · linear_combination (h2 - hp - hq) / 2
+
+private lemma cx_gram_conj {p q p' q' : ℂ} (hp : ‖p‖ = ‖p'‖) (hq : ‖q‖ = ‖q'‖)
+    (h1 : ‖p + q‖ = ‖p' + q'‖) (h2 : ‖p + Complex.I * q‖ = ‖p' - Complex.I * q'‖) :
+    conj p * q = p' * conj q' := by
+  have hp := normSq_eq_of_norm_eq hp
+  have hq := normSq_eq_of_norm_eq hq
+  have h1 := normSq_eq_of_norm_eq h1
+  have h2 := normSq_eq_of_norm_eq h2
+  simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+    Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im] at hp hq h1 h2
+  apply Complex.ext &lt;;&gt;
+    simp only [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+  · linear_combination (h1 - hp - hq) / 2
+  · linear_combination (hp + hq - h2) / 2
+
+private lemma cx_dich {a b : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (hab : ‖a + b‖ = ‖1 + Complex.I‖) : b = Complex.I * a ∨ b = -Complex.I * a := by
+  have ha' : Complex.normSq a = 1 := by rw [Complex.normSq_eq_norm_sq, ha]; norm_num
+  have hb' : Complex.normSq b = 1 := by rw [Complex.normSq_eq_norm_sq, hb]; norm_num
+  have hab' := normSq_eq_of_norm_eq hab
+  simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.one_re,
+    Complex.one_im, Complex.I_re, Complex.I_im] at ha' hb' hab'
+  have e3 : a.re * b.re + a.im * b.im = 0 := by linear_combination (hab' - ha' - hb') / 2
+  have e4 : (b.re * a.im - b.im * a.re) ^ 2 = 1 := by
+    linear_combination (a.re * a.re + a.im * a.im) * hb' + ha' - (a.re * b.re + a.im * b.im) * e3
+  have e5 : (b.re * a.im - b.im * a.re - 1) * (b.re * a.im - b.im * a.re + 1) = 0 := by
+    linear_combination e4
+  rcases mul_eq_zero.mp e5 with h | h
+  · right
+    have hs : (b.re - a.im) ^ 2 + (b.im + a.re) ^ 2 = 0 := by
+      linear_combination hb' + ha' - 2 * h
+    have h1 : (b.re - a.im) ^ 2 = 0 := by
+      linarith [sq_nonneg (b.re - a.im), sq_nonneg (b.im + a.re)]
+    have h2 : (b.im + a.re) ^ 2 = 0 := by
+      linarith [sq_nonneg (b.re - a.im), sq_nonneg (b.im + a.re)]
+    have h1' := pow_eq_zero_iff (n := 2) (by norm_num) |&gt;.mp h1
+    have h2' := pow_eq_zero_iff (n := 2) (by norm_num) |&gt;.mp h2
+    apply Complex.ext &lt;;&gt; simp &lt;;&gt; linarith
+  · left
+    have hs : (b.re + a.im) ^ 2 + (b.im - a.re) ^ 2 = 0 := by
+      linear_combination hb' + ha' + 2 * h
+    have h1 : (b.re + a.im) ^ 2 = 0 := by
+      linarith [sq_nonneg (b.re + a.im), sq_nonneg (b.im - a.re)]
+    have h2 : (b.im - a.re) ^ 2 = 0 := by
+      linarith [sq_nonneg (b.re + a.im), sq_nonneg (b.im - a.re)]
+    have h1' := pow_eq_zero_iff (n := 2) (by norm_num) |&gt;.mp h1
+    have h2' := pow_eq_zero_iff (n := 2) (by norm_num) |&gt;.mp h2
+    apply Complex.ext &lt;;&gt; simp &lt;;&gt; linarith
+
+private lemma cx_solve {α y z : ℂ} (hα : ‖α‖ = 1) (h : conj α * y = z) : y = z * α := by
+  have h1 : α * conj α = 1 := by rw [Complex.mul_conj', hα]; norm_num
+  calc y = (α * conj α) * y := by rw [h1, one_mul]
+    _ = (conj α * y) * α := by ring
+    _ = z * α := by rw [h]
+
+private lemma cx_phase {A B : ℂ} (hA : ‖A‖ = 1) (hB : ‖B‖ = 1) : A = conj (B / A) * B := by
+  have hA1 : A * conj A = 1 := by rw [Complex.mul_conj', hA]; norm_num
+  have hB1 : conj B * B = 1 := by rw [Complex.conj_mul', hB]; norm_num
+  have hA0 : conj A ≠ 0 := by
+    intro h; rw [h, mul_zero] at hA1; exact zero_ne_one hA1
+  rw [map_div₀, div_mul_eq_mul_div, eq_div_iff hA0]
+  linear_combination hA1 - hB1
+
+/-! ### Generalities -/
+
+private lemma norm_T_eq {T : H → H} (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖) (x : H) :
+    ‖T x‖ = ‖x‖ := by
+  have h := hT x x
+  simp only [inner_self_eq_norm_sq_to_K, norm_pow, RCLike.norm_ofReal, abs_norm] at h
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h
+
+private lemma parseval_g {ι : Type*} [Fintype ι] (g : OrthonormalBasis ι ℂ H) (a b : H) :
+    ⟪a, b⟫_ℂ = ∑ m, conj ⟪g m, a⟫_ℂ * ⟪g m, b⟫_ℂ := by
+  rw [← g.sum_inner_mul_inner a b]
+  simp only [inner_conj_symm]
+
+private lemma sum_three {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ι → ℂ} {a b c : ι}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (h : ∀ m, m ≠ a → m ≠ b → m ≠ c → f m = 0) :
+    ∑ m, f m = f a + f b + f c := by
+  rw [← Finset.sum_subset (Finset.subset_univ {a, b, c}) (fun m _ hm =&gt; ?_)]
+  · rw [Finset.sum_insert (by simp [hab, hac]), Finset.sum_pair hbc, add_assoc]
+  · simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hm
+    exact h m hm.1 hm.2.1 hm.2.2
+
+/-- If `‖⟪U x, T x⟫‖ = ‖x‖²` for an isometry `U` and a norm-preserving `T`, then `T x` is a
+unimodular multiple of `U x` (equality case of Cauchy–Schwarz). -/
+private lemma finish_of_inner {σ : ℂ →+* ℂ} [RingHomIsometric σ] (T : H → H)
+    (hTn : ∀ x, ‖T x‖ = ‖x‖) (U : H →ₛₗᵢ[σ] H) (x : H) (h : ‖⟪U x, T x⟫_ℂ‖ = ‖x‖ ^ 2) :
+    ∃ c : ℂ, ‖c‖ = 1 ∧ T x = c • U x := by
+  by_cases hx : x = 0
+  · refine ⟨1, by simp, ?_⟩
+    have h1 : T x = 0 := by rw [← norm_eq_zero, hTn, hx, norm_zero]
+    rw [h1, hx, map_zero, smul_zero]
+  · have hx' : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+    have hU : U x ≠ 0 := by rw [← norm_ne_zero_iff, U.norm_map]; exact hx'
+    have hTx : T x ≠ 0 := by rw [← norm_ne_zero_iff, hTn]; exact hx'
+    obtain ⟨r, -, hr⟩ := (norm_inner_eq_norm_iff hU hTx).mp (by rw [h, U.norm_map, hTn, sq])
+    refine ⟨r, ?_, hr⟩
+    have h2 := congrArg norm hr
+    rw [norm_smul, U.norm_map, hTn] at h2
+    exact mul_right_cancel₀ hx' (h2.symm.trans (one_mul _).symm)
+
+/-! ### The core argument -/
+
+section Core
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The (semi)linear isometry `x ↦ ∑ σ ⟪e k, x⟫ • g k`. -/
+private noncomputable def mkU (σ : ℂ →+* ℂ) [RingHomIsometric σ] (e g : OrthonormalBasis ι ℂ H) :
+    H →ₛₗᵢ[σ] H where
+  toFun x := ∑ k, σ ⟪e k, x⟫_ℂ • g k
+  map_add' x y := by simp [add_smul, Finset.sum_add_distrib]
+  map_smul' a x := by simp [mul_smul, Finset.smul_sum]
+  norm_map' x := by
+    show ‖∑ k, σ ⟪e k, x⟫_ℂ • g k‖ = ‖x‖
+    have h1 : ∀ k, ⟪g k, ∑ j, σ ⟪e j, x⟫_ℂ • g j⟫_ℂ = σ ⟪e k, x⟫_ℂ := fun k =&gt;
+      g.orthonormal.inner_right_fintype _ k
+    have h2 := g.sum_sq_norm_inner_right (∑ j, σ ⟪e j, x⟫_ℂ • g j)
+    simp only [h1, RingHomIsometric.norm_map, e.sum_sq_norm_inner_right] at h2
+    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h2.symm
+
+omit [DecidableEq ι] in
+private lemma mkU_apply (σ : ℂ →+* ℂ) [RingHomIsometric σ] (e g : OrthonormalBasis ι ℂ H)
+    (x : H) : mkU σ e g x = ∑ k, σ ⟪e k, x⟫_ℂ • g k := rfl
+
+variable (T : H → H) (e g : OrthonormalBasis ι ℂ H) (i0 : ι)
+
+private lemma core_R (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖)
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖)
+    (hg3 : ∀ k, ⟪g i0, T (e i0 + e k)⟫_ℂ = ⟪g k, T (e i0 + e k)⟫_ℂ)
+    {k : ι} (hk : k ≠ i0) (x : H) :
+    ‖⟪g i0, T x⟫_ℂ + ⟪g k, T x⟫_ℂ‖ = ‖⟪e i0, x⟫_ℂ + ⟪e k, x⟫_ℂ‖ := by
+  have hsum : ⟪T (e i0 + e k), T x⟫_ℂ =
+      conj ⟪g i0, T (e i0 + e k)⟫_ℂ * (⟪g i0, T x⟫_ℂ + ⟪g k, T x⟫_ℂ) := by
+    rw [parseval_g g (T _) (T x), Fintype.sum_eq_add i0 k (Ne.symm hk), ← hg3 k, mul_add]
+    rintro m ⟨hm1, hm2⟩
+    have : ⟪g m, T (e i0 + e k)⟫_ℂ = 0 := by
+      rw [← norm_eq_zero, hg1]; simp [e.inner_eq_ite, hm1, hm2]
+    simp [this]
+  have hγ : ‖⟪g i0, T (e i0 + e k)⟫_ℂ‖ = 1 := by
+    rw [hg1]; simp [e.inner_eq_ite, Ne.symm hk]
+  have h := hT (e i0 + e k) x
+  rw [hsum, norm_mul, Complex.norm_conj, hγ, one_mul, inner_add_left] at h
+  exact h
+
+private lemma core_D (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖)
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖)
+    (hg3 : ∀ k, ⟪g i0, T (e i0 + e k)⟫_ℂ = ⟪g k, T (e i0 + e k)⟫_ℂ)
+    {k : ι} (hk : k ≠ i0) :
+    ⟪g k, T (e i0 + Complex.I • e k)⟫_ℂ = Complex.I * ⟪g i0, T (e i0 + Complex.I • e k)⟫_ℂ ∨
+    ⟪g k, T (e i0 + Complex.I • e k)⟫_ℂ = -Complex.I * ⟪g i0, T (e i0 + Complex.I • e k)⟫_ℂ := by
+  have h := core_R T e g i0 hT hg1 hg3 hk (e i0 + Complex.I • e k)
+  apply cx_dich
+  · rw [hg1]; simp [e.inner_eq_ite, Ne.symm hk]
+  · rw [hg1]; simp [e.inner_eq_ite, hk]
+  · rw [h]; simp [e.inner_eq_ite, hk, Ne.symm hk]
+
+private lemma core_S (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖)
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖) {k : ι} (hk : k ≠ i0) (x : H) :
+    ‖conj ⟪g i0, T (e i0 + Complex.I • e k)⟫_ℂ * ⟪g i0, T x⟫_ℂ +
+        conj ⟪g k, T (e i0 + Complex.I • e k)⟫_ℂ * ⟪g k, T x⟫_ℂ‖ =
+      ‖⟪e i0, x⟫_ℂ - Complex.I * ⟪e k, x⟫_ℂ‖ := by
+  have h := hT (e i0 + Complex.I • e k) x
+  rw [parseval_g g (T _) (T x), Fintype.sum_eq_add i0 k (Ne.symm hk)] at h
+  · rw [h, inner_add_left, inner_smul_left, Complex.conj_I]
+    congr 1
+    ring
+  · rintro m ⟨hm1, hm2⟩
+    have : ⟪g m, T (e i0 + Complex.I • e k)⟫_ℂ = 0 := by
+      rw [← norm_eq_zero, hg1]
+      simp [e.inner_eq_ite, hm1, hm2]
+    simp [this]
+
+private lemma core_GA (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖)
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖)
+    (hg3 : ∀ k, ⟪g i0, T (e i0 + e k)⟫_ℂ = ⟪g k, T (e i0 + e k)⟫_ℂ)
+    {k : ι} (hk : k ≠ i0)
+    (hA : ⟪g k, T (e i0 + Complex.I • e k)⟫_ℂ =
+      Complex.I * ⟪g i0, T (e i0 + Complex.I • e k)⟫_ℂ) (x : H) :
+    conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ = conj ⟪e i0, x⟫_ℂ * ⟪e k, x⟫_ℂ := by
+  have hS := core_S T e g i0 hT hg1 hk x
+  have ha : ‖⟪g i0, T (e i0 + Complex.I • e k)⟫_ℂ‖ = 1 := by
+    rw [hg1]; simp [e.inner_eq_ite, Ne.symm hk]
+  rw [hA] at hS
+  have h1 : ∀ a p q : ℂ, conj a * p + conj (Complex.I * a) * q =
+      conj a * (p - Complex.I * q) := by
+    intro a p q; simp only [map_mul, Complex.conj_I]; ring
+  rw [h1, norm_mul, Complex.norm_conj, ha, one_mul] at hS
+  exact cx_gram_id (hg1 x i0) (hg1 x k) (core_R T e g i0 hT hg1 hg3 hk x) hS
+
+private lemma core_GB (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖)
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖)
+    (hg3 : ∀ k, ⟪g i0, T (e i0 + e k)⟫_ℂ = ⟪g k, T (e i0 + e k)⟫_ℂ)
+    {k : ι} (hk : k ≠ i0)
+    (hB : ⟪g k, T (e i0 + Complex.I • e k)⟫_ℂ =
+      -Complex.I * ⟪g i0, T (e i0 + Complex.I • e k)⟫_ℂ) (x : H) :
+    conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ = ⟪e i0, x⟫_ℂ * conj ⟪e k, x⟫_ℂ := by
+  have hS := core_S T e g i0 hT hg1 hk x
+  have ha : ‖⟪g i0, T (e i0 + Complex.I • e k)⟫_ℂ‖ = 1 := by
+    rw [hg1]; simp [e.inner_eq_ite, Ne.symm hk]
+  rw [hB] at hS
+  have h1 : ∀ a p q : ℂ, conj a * p + conj (-Complex.I * a) * q =
+      conj a * (p + Complex.I * q) := by
+    intro a p q; simp only [map_mul, map_neg, Complex.conj_I]; ring
+  rw [h1, norm_mul, Complex.norm_conj, ha, one_mul] at hS
+  exact cx_gram_conj (hg1 x i0) (hg1 x k) (core_R T e g i0 hT hg1 hg3 hk x) hS
+
+/-- The two kinds of behaviour cannot occur in two different directions. -/
+private lemma core_cons (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖)
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖)
+    {j k : ι} (hj : j ≠ i0) (hk : k ≠ i0) (hjk : j ≠ k)
+    (hA : ∀ x, conj ⟪g i0, T x⟫_ℂ * ⟪g j, T x⟫_ℂ = conj ⟪e i0, x⟫_ℂ * ⟪e j, x⟫_ℂ)
+    (hB : ∀ x, conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ = ⟪e i0, x⟫_ℂ * conj ⟪e k, x⟫_ℂ) :
+    False := by
+  obtain ⟨x, hx⟩ : ∃ x, x = e i0 + Complex.I • e j + Complex.I • e k := ⟨_, rfl⟩
+  obtain ⟨x', hx'⟩ : ∃ x', x' = e i0 + e j + e k := ⟨_, rfl⟩
+  have hj' := Ne.symm hj
+  have hk' := Ne.symm hk
+  have hjk' := Ne.symm hjk
+  have hx0 : ⟪e i0, x⟫_ℂ = 1 := by
+    simp [hx, e.inner_eq_ite, hj', hk']
+  have hxj : ⟪e j, x⟫_ℂ = Complex.I := by
+    simp [hx, e.inner_eq_ite, hj, hjk]
+  have hxk : ⟪e k, x⟫_ℂ = Complex.I := by
+    simp [hx, e.inner_eq_ite, hk, hjk']
+  have hx'0 : ⟪e i0, x'⟫_ℂ = 1 := by
+    simp [hx', e.inner_eq_ite, hj', hk']
+  have hx'j : ⟪e j, x'⟫_ℂ = 1 := by
+    simp [hx', e.inner_eq_ite, hj, hjk]
+  have hx'k : ⟪e k, x'⟫_ℂ = 1 := by
+    simp [hx', e.inner_eq_ite, hk, hjk']
+  have hα : ‖⟪g i0, T x⟫_ℂ‖ = 1 := by rw [hg1, hx0, norm_one]
+  have hβ : ‖⟪g i0, T x'⟫_ℂ‖ = 1 := by rw [hg1, hx'0, norm_one]
+  have hYj : ⟪g j, T x⟫_ℂ = Complex.I * ⟪g i0, T x⟫_ℂ :=
+    cx_solve hα (by rw [hA, hx0, hxj, map_one, one_mul])
+  have hYk : ⟪g k, T x⟫_ℂ = -Complex.I * ⟪g i0, T x⟫_ℂ :=
+    cx_solve hα (by rw [hB, hx0, hxk, Complex.conj_I, one_mul])
+  have hY'j : ⟪g j, T x'⟫_ℂ = 1 * ⟪g i0, T x'⟫_ℂ :=
+    cx_solve hβ (by rw [hA, hx'0, hx'j, map_one, one_mul])
+  have hY'k : ⟪g k, T x'⟫_ℂ = 1 * ⟪g i0, T x'⟫_ℂ :=
+    cx_solve hβ (by rw [hB, hx'0, hx'k, map_one, one_mul])
+  have hzero : ∀ y : H, (∀ m, m ≠ i0 → m ≠ j → m ≠ k → ⟪e m, y⟫_ℂ = 0) →
+      ∀ m, m ≠ i0 → m ≠ j → m ≠ k → ⟪g m, T y⟫_ℂ = 0 := by
+    intro y hy m h1 h2 h3
+    rw [← norm_eq_zero, hg1, hy m h1 h2 h3, norm_zero]
+  have hxz : ∀ m, m ≠ i0 → m ≠ j → m ≠ k → ⟪e m, x⟫_ℂ = 0 := by
+    intro m h1 h2 h3
+    simp [hx, e.inner_eq_ite, h1, h2, h3]
+  have hsum : ⟪T x', T x⟫_ℂ = conj ⟪g i0, T x'⟫_ℂ * ⟪g i0, T x⟫_ℂ := by
+    rw [parseval_g g (T x') (T x), sum_three hj' hk' hjk]
+    · rw [hYj, hYk, hY'j, hY'k]; ring
+    · intro m h1 h2 h3
+      rw [hzero x hxz m h1 h2 h3, mul_zero]
+  have hin : ⟪x', x⟫_ℂ = 1 + 2 * Complex.I := by
+    simp [hx, hx', e.inner_eq_ite,
+      hj, hk, hjk, hj', hk', hjk']
+    ring
+  have h := hT x' x
+  rw [hsum, hin, norm_mul, Complex.norm_conj, hα, hβ, mul_one] at h
+  have h2 : Complex.normSq (1 + 2 * Complex.I) = 1 := by
+    rw [Complex.normSq_eq_norm_sq, ← h]; norm_num
+  simp [Complex.normSq_apply] at h2
+
+variable {T e g i0}
+
+omit [DecidableEq ι] in
+private lemma core_main {σ : ℂ →+* ℂ} [RingHomIsometric σ]
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖)
+    (hGC : ∀ x k, conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ = conj (σ ⟪e i0, x⟫_ℂ) * σ ⟪e k, x⟫_ℂ)
+    (x : H) (hx : ⟪e i0, x⟫_ℂ ≠ 0) : ‖⟪mkU σ e g x, T x⟫_ℂ‖ = ‖x‖ ^ 2 := by
+  have h1 : ⟪mkU σ e g x, T x⟫_ℂ = ∑ k, conj (σ ⟪e k, x⟫_ℂ) * ⟪g k, T x⟫_ℂ := by
+    rw [mkU_apply, sum_inner]
+    simp only [inner_smul_left]
+  have h2 : conj ⟪g i0, T x⟫_ℂ * ⟪mkU σ e g x, T x⟫_ℂ =
+      conj (σ ⟪e i0, x⟫_ℂ) * ((‖x‖ ^ 2 : ℝ) : ℂ) := by
+    rw [h1, Finset.mul_sum, ← e.sum_sq_norm_inner_right x]
+    push_cast
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ =&gt; ?_
+    calc conj ⟪g i0, T x⟫_ℂ * (conj (σ ⟪e k, x⟫_ℂ) * ⟪g k, T x⟫_ℂ)
+        = conj (σ ⟪e k, x⟫_ℂ) * (conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ) := by ring
+      _ = conj (σ ⟪e k, x⟫_ℂ) * (conj (σ ⟪e i0, x⟫_ℂ) * σ ⟪e k, x⟫_ℂ) := by rw [hGC]
+      _ = conj (σ ⟪e i0, x⟫_ℂ) * (conj (σ ⟪e k, x⟫_ℂ) * σ ⟪e k, x⟫_ℂ) := by ring
+      _ = conj (σ ⟪e i0, x⟫_ℂ) * (‖⟪e k, x⟫_ℂ‖ : ℂ) ^ 2 := by
+        rw [Complex.conj_mul', RingHomIsometric.norm_map]
+  have h3 := congrArg norm h2
+  rw [norm_mul, norm_mul, Complex.norm_conj, Complex.norm_conj, hg1,
+    RingHomIsometric.norm_map] at h3
+  have hx' : ‖⟪e i0, x⟫_ℂ‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+  rw [mul_left_cancel₀ hx' h3]
+  simp
+
+omit [DecidableEq ι] in
+private lemma core_all {σ : ℂ →+* ℂ} [RingHomIsometric σ]
+    (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖) (hTn : ∀ x, ‖T x‖ = ‖x‖)
+    (hg1 : ∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖)
+    (hGC : ∀ x k, conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ = conj (σ ⟪e i0, x⟫_ℂ) * σ ⟪e k, x⟫_ℂ)
+    (x : H) : ‖⟪mkU σ e g x, T x⟫_ℂ‖ = ‖x‖ ^ 2 := by
+  by_cases hx : ⟪e i0, x⟫_ℂ = 0
+  · have hu : ⟪e i0, e i0 + x⟫_ℂ ≠ 0 := by simp [hx]
+    obtain ⟨c, hc, hcu⟩ :=
+      finish_of_inner T hTn (mkU σ e g) _ (core_main hg1 hGC _ hu)
+    have hUe : mkU σ e g (e i0) = g i0 := by
+      rw [mkU_apply, Fintype.sum_eq_single i0]
+      · simp
+      · intro k hk; simp [e.inner_eq_zero hk]
+    have h1 := hT (e i0 + x) x
+    rw [hcu, map_add (mkU σ e g), hUe, inner_smul_left, inner_add_left, norm_mul,
+      Complex.norm_conj, hc, one_mul] at h1
+    have hg0 : ⟪g i0, T x⟫_ℂ = 0 := by rw [← norm_eq_zero, hg1, hx, norm_zero]
+    rw [hg0, zero_add] at h1
+    rw [h1, inner_add_left, hx, zero_add, inner_self_eq_norm_sq_to_K]
+    simp
+  · exact core_main hg1 hGC x hx
+
+variable (T e i0)
+
+/-- Re-phasing the orthonormal basis `T (e k)`. -/
+private lemma exists_g [FiniteDimensional ℂ H] (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖)
+    (hTn : ∀ x, ‖T x‖ = ‖x‖) :
+    ∃ g : OrthonormalBasis ι ℂ H, (∀ x k, ‖⟪g k, T x⟫_ℂ‖ = ‖⟪e k, x⟫_ℂ‖) ∧
+      (∀ k, ⟪g i0, T (e i0 + e k)⟫_ℂ = ⟪g k, T (e i0 + e k)⟫_ℂ) := by
+  let α : ι → ℂ := fun k =&gt; ⟪T (e i0), T (e i0 + e k)⟫_ℂ
+  let β : ι → ℂ := fun k =&gt; ⟪T (e k), T (e i0 + e k)⟫_ℂ
+  let d : ι → ℂ := fun k =&gt; if k = i0 then 1 else β k / α k
+  have hα : ∀ k, k ≠ i0 → ‖α k‖ = 1 := fun k hk =&gt; by
+    simp only [α]; rw [hT]; simp [e.inner_eq_ite, Ne.symm hk]
+  have hβ : ∀ k, k ≠ i0 → ‖β k‖ = 1 := fun k hk =&gt; by
+    simp only [β]; rw [hT]; simp [e.inner_eq_ite, hk]
+  have hd : ∀ k, ‖d k‖ = 1 := by
+    intro k
+    by_cases hk : k = i0
+    · simp [d, hk]
+    · simp only [d, hk, ite_false, norm_div, hα k hk, hβ k hk]
+      norm_num
+  let v : ι → H := fun k =&gt; d k • T (e k)
+  have hv : Orthonormal ℂ v := by
+    refine ⟨fun k =&gt; ?_, fun j k hjk =&gt; ?_⟩
+    · simp [v, norm_smul, hd, hTn]
+    · have h0 : ⟪T (e j), T (e k)⟫_ℂ = 0 := by
+        rw [← norm_eq_zero, hT, e.inner_eq_zero hjk, norm_zero]
+      simp [v, inner_smul_left, inner_smul_right, h0]
+  have hcard : Fintype.card ι = Module.finrank ℂ H :=
+    (Module.finrank_eq_card_basis e.toBasis).symm
+  have : Nonempty ι := ⟨i0⟩
+  let b := basisOfOrthonormalOfCardEqFinrank hv hcard
+  have hb : Orthonormal ℂ (b : ι → H) := by
+    rw [coe_basisOfOrthonormalOfCardEqFinrank]; exact hv
+  let g := b.toOrthonormalBasis hb
+  have hgv : ∀ k, g k = d k • T (e k) := fun k =&gt; by simp [g, b, v]
+  refine ⟨g, fun x k =&gt; ?_, fun k =&gt; ?_⟩
+  · rw [hgv, inner_smul_left, norm_mul, Complex.norm_conj, hd, one_mul, hT]
+  · rw [hgv, hgv]
+    by_cases hk : k = i0
+    · rw [hk]
+    · have hd0 : d i0 = 1 := by simp [d]
+      have hdk : d k = β k / α k := by simp [d, hk]
+      rw [hd0, one_smul, hdk, inner_smul_left]
+      exact cx_phase (hα k hk) (hβ k hk)
+
+end Core
+
+/-- **Wigner's theorem** (vector form, map not assumed linear, continuous or onto).
+If a map `T` preserves the modulus of every inner product, then `T` agrees, up to a phase
+`c x` of modulus one at each vector, with a linear isometry or with a conjugate-linear isometry. -/
+theorem wigner [FiniteDimensional ℂ H] (T : H → H)
+    (hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖) :
+    (∃ U : H →ₗᵢ[ℂ] H, ∀ x, ∃ c : ℂ, ‖c‖ = 1 ∧ T x = c • U x) ∨
+    (∃ U : H →ₗᵢ⋆[ℂ] H, ∀ x, ∃ c : ℂ, ‖c‖ = 1 ∧ T x = c • U x) := by
+  classical
+  have hTn : ∀ x, ‖T x‖ = ‖x‖ := norm_T_eq hT
+  by_cases h0 : Module.finrank ℂ H = 0
+  · left
+    have hz : ∀ x : H, x = 0 := finrank_zero_iff_forall_zero.mp h0
+    exact ⟨LinearIsometry.id, fun x =&gt; ⟨1, by simp, by rw [hz (T x), hz x]; simp⟩⟩
+  · let e := stdOrthonormalBasis ℂ H
+    let i0 : Fin (Module.finrank ℂ H) := ⟨0, Nat.pos_of_ne_zero h0⟩
+    obtain ⟨g, hg1, hg3⟩ := exists_g T e i0 hT hTn
+    by_cases hdir : ∃ j, j ≠ i0 ∧ ⟪g j, T (e i0 + Complex.I • e j)⟫_ℂ =
+        Complex.I * ⟪g i0, T (e i0 + Complex.I • e j)⟫_ℂ
+    · left
+      obtain ⟨j, hj, hjA⟩ := hdir
+      have hGC : ∀ x k, conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ =
+          conj ((RingHom.id ℂ) ⟪e i0, x⟫_ℂ) * (RingHom.id ℂ) ⟪e k, x⟫_ℂ := by
+        intro x k
+        simp only [RingHom.id_apply]
+        by_cases hk : k = i0
+        · rw [hk, Complex.conj_mul', Complex.conj_mul', hg1]
+        · by_cases hjk : j = k
+          · rw [← hjk]
+            exact core_GA T e g i0 hT hg1 hg3 hj hjA x
+          · rcases core_D T e g i0 hT hg1 hg3 hk with hkA | hkB
+            · exact core_GA T e g i0 hT hg1 hg3 hk hkA x
+            · exact (core_cons T e g i0 hT hg1 hj hk hjk
+                (core_GA T e g i0 hT hg1 hg3 hj hjA) (core_GB T e g i0 hT hg1 hg3 hk hkB)).elim
+      exact ⟨mkU (RingHom.id ℂ) e g, fun x =&gt;
+        finish_of_inner T hTn _ x (core_all hT hTn hg1 hGC x)⟩
+    · right
+      simp only [not_exists, not_and] at hdir
+      have hGC : ∀ x k, conj ⟪g i0, T x⟫_ℂ * ⟪g k, T x⟫_ℂ =
+          conj ((starRingEnd ℂ) ⟪e i0, x⟫_ℂ) * (starRingEnd ℂ) ⟪e k, x⟫_ℂ := by
+        intro x k
+        rw [Complex.conj_conj]
+        by_cases hk : k = i0
+        · rw [hk, Complex.conj_mul', Complex.mul_conj', hg1]
+        · rcases core_D T e g i0 hT hg1 hg3 hk with hkA | hkB
+          · exact absurd hkA (hdir k hk)
+          · exact core_GB T e g i0 hT hg1 hg3 hk hkB x
+      exact ⟨mkU (starRingEnd ℂ) e g, fun x =&gt;
+        finish_of_inner T hTn _ x (core_all hT hTn hg1 hGC x)⟩
+
+/-- The transition probability between two pure states (rays), computed from any representatives. -/
+noncomputable def transitionProb (p q : Projectivization ℂ H) : ℝ :=
+  ‖⟪p.rep, q.rep⟫_ℂ‖ ^ 2 / (‖p.rep‖ ^ 2 * ‖q.rep‖ ^ 2)
+
+private lemma transitionProb_mk {x y : H} (hx : x ≠ 0) (hy : y ≠ 0) :
+    transitionProb (Projectivization.mk ℂ x hx) (Projectivization.mk ℂ y hy) =
+      ‖⟪x, y⟫_ℂ‖ ^ 2 / (‖x‖ ^ 2 * ‖y‖ ^ 2) := by
+  obtain ⟨a, ha⟩ := Projectivization.exists_smul_eq_mk_rep ℂ x hx
+  obtain ⟨b, hb⟩ := Projectivization.exists_smul_eq_mk_rep ℂ y hy
+  unfold transitionProb
+  rw [← ha, ← hb, Units.smul_def, Units.smul_def, inner_smul_left, inner_smul_right, norm_smul,
+    norm_smul, norm_mul, norm_mul, Complex.norm_conj]
+  have ha0 : ‖(a : ℂ)‖ ≠ 0 := by simp
+  have hb0 : ‖(b : ℂ)‖ ≠ 0 := by simp
+  have hx0 : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+  have hy0 : ‖y‖ ≠ 0 := norm_ne_zero_iff.mpr hy
+  field_simp
+
+/-- A ray map induced, vector by vector up to phases, by a (semi)linear isometry `U` is the
+projectivization of `U`. -/
+private lemma proj_of_vec {σ : ℂ →+* ℂ} [RingHomIsometric σ]
+    (f : Projectivization ℂ H → Projectivization ℂ H) (T : H → H)
+    (hTdef : ∀ x (hx : x ≠ 0), T x = ((‖x‖ / ‖(f (Projectivization.mk ℂ x hx)).rep‖ : ℝ) : ℂ) •
+      (f (Projectivization.mk ℂ x hx)).rep)
+    (U : H →ₛₗᵢ[σ] H) (hU : ∀ x, ∃ c : ℂ, ‖c‖ = 1 ∧ T x = c • U x) :
+    ∀ p, f p = Projectivization.map U.toLinearMap U.injective p := by
+  intro p
+  induction p using Projectivization.ind with
+  | h x hx =&gt;
+    obtain ⟨c, -, hcx⟩ := hU x
+    rw [Projectivization.map_mk]
+    have hr0 := Projectivization.rep_nonzero (f (Projectivization.mk ℂ x hx))
+    rw [← Projectivization.mk_rep (f (Projectivization.mk ℂ x hx)),
+      Projectivization.mk_eq_mk_iff']
+    refine ⟨((‖(f (Projectivization.mk ℂ x hx)).rep‖ / ‖x‖ : ℝ) : ℂ) * c, ?_⟩
+    rw [LinearIsometry.coe_toLinearMap, mul_smul, ← hcx, hTdef x hx, smul_smul,
+      ← Complex.ofReal_mul]
+    have h1 : ‖(f (Projectivization.mk ℂ x hx)).rep‖ / ‖x‖ *
+        (‖x‖ / ‖(f (Projectivization.mk ℂ x hx)).rep‖) = 1 := by
+      have : ‖(f (Projectivization.mk ℂ x hx)).rep‖ ≠ 0 := norm_ne_zero_iff.mpr hr0
+      have : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+      field_simp
+    rw [h1, Complex.ofReal_one, one_smul]
+
+/-- **Wigner's theorem** (ray form, as physicists state it). A map on pure states that preserves
+all transition probabilities is induced by a unitary or an antiunitary operator. -/
+theorem wigner_projective [FiniteDimensional ℂ H] (f : Projectivization ℂ H → Projectivization ℂ H)
+    (hf : ∀ p q, transitionProb (f p) (f q) = transitionProb p q) :
+    (∃ U : H →ₗᵢ[ℂ] H, ∀ p, f p = Projectivization.map U.toLinearMap U.injective p) ∨
+    (∃ U : H →ₗᵢ⋆[ℂ] H, ∀ p, f p = Projectivization.map U.toLinearMap U.injective p) := by
+  classical
+  let T : H → H := fun x =&gt; if hx : x = 0 then 0 else
+    ((‖x‖ / ‖(f (Projectivization.mk ℂ x hx)).rep‖ : ℝ) : ℂ) • (f (Projectivization.mk ℂ x hx)).rep
+  have hTdef : ∀ x (hx : x ≠ 0), T x = ((‖x‖ / ‖(f (Projectivization.mk ℂ x hx)).rep‖ : ℝ) : ℂ) •
+      (f (Projectivization.mk ℂ x hx)).rep := fun x hx =&gt; by simp [T, hx]
+  have hT0 : T 0 = 0 := by simp [T]
+  have hT : ∀ x y, ‖⟪T x, T y⟫_ℂ‖ = ‖⟪x, y⟫_ℂ‖ := by
+    intro x y
+    by_cases hx : x = 0
+    · rw [hx, hT0]; simp
+    by_cases hy : y = 0
+    · rw [hy, hT0]; simp
+    have h := hf (Projectivization.mk ℂ x hx) (Projectivization.mk ℂ y hy)
+    rw [transitionProb_mk hx hy] at h
+    unfold transitionProb at h
+    rw [hTdef x hx, hTdef y hy]
+    obtain ⟨r, hr⟩ : ∃ r, r = (f (Projectivization.mk ℂ x hx)).rep := ⟨_, rfl⟩
+    obtain ⟨s, hs⟩ : ∃ s, s = (f (Projectivization.mk ℂ y hy)).rep := ⟨_, rfl⟩
+    have hr0 : ‖r‖ ≠ 0 := by rw [hr]; exact norm_ne_zero_iff.mpr (Projectivization.rep_nonzero _)
+    have hs0 : ‖s‖ ≠ 0 := by rw [hs]; exact norm_ne_zero_iff.mpr (Projectivization.rep_nonzero _)
+    have hx0 : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+    have hy0 : ‖y‖ ≠ 0 := norm_ne_zero_iff.mpr hy
+    rw [← hr, ← hs] at h ⊢
+    rw [inner_smul_left, inner_smul_right, norm_mul, norm_mul, Complex.norm_conj,
+      Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
+      abs_of_nonneg (by positivity), abs_of_nonneg (by positivity)]
+    have key : ‖⟪r, s⟫_ℂ‖ / (‖r‖ * ‖s‖) = ‖⟪x, y⟫_ℂ‖ / (‖x‖ * ‖y‖) := by
+      have h' : (‖⟪r, s⟫_ℂ‖ / (‖r‖ * ‖s‖)) ^ 2 = (‖⟪x, y⟫_ℂ‖ / (‖x‖ * ‖y‖)) ^ 2 := by
+        rw [div_pow, div_pow, mul_pow, mul_pow]; exact h
+      exact (pow_left_inj₀ (by positivity) (by positivity) two_ne_zero).mp h'
+    calc ‖x‖ / ‖r‖ * (‖y‖ / ‖s‖ * ‖⟪r, s⟫_ℂ‖)
+        = (‖x‖ * ‖y‖) * (‖⟪r, s⟫_ℂ‖ / (‖r‖ * ‖s‖)) := by ring
+      _ = (‖x‖ * ‖y‖) * (‖⟪x, y⟫_ℂ‖ / (‖x‖ * ‖y‖)) := by rw [key]
+      _ = ‖⟪x, y⟫_ℂ‖ := by field_simp
+  rcases wigner T hT with ⟨U, hU⟩ | ⟨U, hU⟩
+  · exact Or.inl ⟨U, proj_of_vec f T hTdef U hU⟩
+  · exact Or.inr ⟨U, proj_of_vec f T hTdef U hU⟩
+
+end Physics
+
+#print axioms Physics.wigner
+#print axioms Physics.transitionProb
+#print axioms Physics.wigner_projective
+</pre></details></section>
+<section class="file"><h3>Kramers degeneracy <span class="fn">Kramers.lean</span></h3>
+<p>107 lines. Energy levels of a Hamiltonian commuting with an antiunitary Θ with Θ² = -1 have even degeneracy (<code>kramers</code>). Accompanies <a href="../wigner-symmetry-theorem.html">Wigner's symmetry theorem</a>. <a href="files/Kramers.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Mathlib
+
+/-!
+# Kramers degeneracy
+
+For an antiunitary `Θ` (a conjugate-linear isometry) with `Θ² = -1`, every `Θ`-invariant
+subspace has even complex dimension. The proof: the form `ω(a, b) = ⟪Θ a, b⟫` is complex bilinear,
+antisymmetric and nondegenerate on such a subspace, so its Gram matrix `M` in any basis is
+invertible with `Mᵀ = -M`; then `det M = (-1)^n det M` forces `n` even.
+-/
+
+open scoped InnerProductSpace ComplexConjugate
+
+namespace Physics
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+
+/-- An antiunitary map reverses inner products: `⟪Θ x, Θ y⟫ = ⟪y, x⟫`. -/
+theorem antiunitary_inner (Θ : H →ₗᵢ⋆[ℂ] H) (x y : H) : ⟪Θ x, Θ y⟫_ℂ = ⟪y, x⟫_ℂ := by
+  have hre : ∀ a b : H, (⟪Θ a, Θ b⟫_ℂ).re = (⟪a, b⟫_ℂ).re := by
+    intro a b
+    have h1 := re_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two
+      (𝕜 := ℂ) (Θ a) (Θ b)
+    have h2 := re_inner_eq_norm_add_mul_self_sub_norm_mul_self_sub_norm_mul_self_div_two
+      (𝕜 := ℂ) a b
+    rw [← map_add, LinearIsometry.norm_map, LinearIsometry.norm_map,
+      LinearIsometry.norm_map] at h1
+    simpa [← h2] using h1
+  have him := hre x (Complex.I • y)
+  rw [LinearIsometry.map_smulₛₗ, inner_smul_right, inner_smul_right] at him
+  have hr := hre x y
+  have hc : ⟪y, x⟫_ℂ = conj ⟪x, y⟫_ℂ := (inner_conj_symm y x).symm
+  simp only [Complex.conj_I, Complex.mul_re, Complex.neg_re, Complex.I_re,
+    Complex.neg_im, Complex.I_im] at him
+  apply Complex.ext
+  · rw [hc, Complex.conj_re]; exact hr
+  · rw [hc, Complex.conj_im]; linarith
+
+/-- With `Θ² = -1`, the bilinear form `⟪Θ a, b⟫` is antisymmetric. -/
+theorem antiunitary_inner_antisymm (Θ : H →ₗᵢ⋆[ℂ] H) (hΘ : ∀ x, Θ (Θ x) = -x) (a c : H) :
+    ⟪Θ a, c⟫_ℂ = -⟪Θ c, a⟫_ℂ := by
+  have h := antiunitary_inner Θ c (Θ a)
+  rw [hΘ, inner_neg_right] at h
+  exact h.symm
+
+/-- Every `Θ`-invariant subspace has even dimension, when `Θ` is antiunitary with `Θ² = -1`. -/
+theorem even_finrank_of_antiunitary_invariant [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H)
+    (hΘ : ∀ x, Θ (Θ x) = -x) (W : Submodule ℂ H) (hW : ∀ x ∈ W, Θ x ∈ W) :
+    Even (Module.finrank ℂ W) := by
+  classical
+  set n := Module.finrank ℂ W with hn
+  let b : Module.Basis (Fin n) ℂ W := Module.finBasis ℂ W
+  let M : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j =&gt; ⟪Θ (b i : H), (b j : H)⟫_ℂ
+  have hMt : M.transpose = -M := by
+    ext i j
+    simp [M, antiunitary_inner_antisymm Θ hΘ (b j : H) (b i : H)]
+  have hdet : M.det ≠ 0 := by
+    intro h0
+    obtain ⟨v, hv0, hv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h0
+    set y : W := ∑ j, v j • b j with hy
+    have hyH : (y : H) = ∑ j, v j • (b j : H) := by simp [hy]
+    let φ : W →ₗ[ℂ] ℂ :=
+      { toFun := fun w =&gt; ⟪Θ (w : H), (y : H)⟫_ℂ
+        map_add' := by intro w w'; simp
+        map_smul' := by intro c w; simp [LinearIsometry.map_smulₛₗ, mul_comm] }
+    have hφb : ∀ i, φ (b i) = 0 := by
+      intro i
+      have h := congrFun hv i
+      simp only [Matrix.mulVec, dotProduct, M, Matrix.of_apply, Pi.zero_apply] at h
+      show ⟪Θ (b i : H), (y : H)⟫_ℂ = 0
+      rw [hyH, inner_sum]
+      simpa [inner_smul_right, mul_comm] using h
+    have hφ : φ = 0 := b.ext fun i =&gt; by rw [hφb i]; rfl
+    have hyW : Θ (y : H) ∈ W := hW _ y.2
+    have h1 : φ ⟨Θ y, hyW⟩ = 0 := by rw [hφ]; rfl
+    have hy0 : (y : H) = 0 := by
+      change ⟪Θ (Θ (y : H)), (y : H)⟫_ℂ = 0 at h1
+      rwa [hΘ, inner_neg_left, neg_eq_zero, inner_self_eq_zero] at h1
+    have hy0' : ∑ j, v j • b j = 0 := by
+      rw [← hy]; exact Subtype.ext hy0
+    exact hv0 (funext fun i =&gt; Fintype.linearIndependent_iff.mp b.linearIndependent v hy0' i)
+  have h1 : (-M).det = M.det := by rw [← hMt, Matrix.det_transpose]
+  rw [Matrix.det_neg, Fintype.card_fin] at h1
+  have h2 : ((-1 : ℂ) ^ n) = 1 := mul_right_cancel₀ hdet (h1.trans (one_mul _).symm)
+  exact (neg_one_pow_eq_one_iff_even (by norm_num)).mp h2
+
+/-- **Kramers degeneracy.** Let `Θ` be antiunitary (a conjugate-linear isometry) with `Θ² = -1`,
+as time reversal is for an odd number of spin-1/2 particles, and let `Hm` commute with `Θ`.
+Then every eigenspace of `Hm` with a real eigenvalue has even complex dimension. -/
+theorem kramers [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H) (hΘ : ∀ x, Θ (Θ x) = -x)
+    (Hm : H →ₗ[ℂ] H) (hcomm : ∀ x, Θ (Hm x) = Hm (Θ x)) (E : ℝ) :
+    Even (Module.finrank ℂ (Module.End.eigenspace Hm (E : ℂ))) := by
+  apply even_finrank_of_antiunitary_invariant Θ hΘ
+  intro x hx
+  rw [Module.End.mem_eigenspace_iff] at hx ⊢
+  rw [← hcomm, hx, LinearIsometry.map_smulₛₗ, Complex.conj_ofReal]
+
+/-- Corollary: a space carrying such a `Θ` has even dimension. -/
+theorem finrank_even_of_antiunitary_sq_neg_one [FiniteDimensional ℂ H] (Θ : H →ₗᵢ⋆[ℂ] H)
+    (hΘ : ∀ x, Θ (Θ x) = -x) : Even (Module.finrank ℂ H) := by
+  have h := even_finrank_of_antiunitary_invariant Θ hΘ ⊤ fun x _ =&gt; Submodule.mem_top
+  rwa [finrank_top] at h
+
+end Physics
+
+#print axioms Physics.kramers
+#print axioms Physics.finrank_even_of_antiunitary_sq_neg_one
+</pre></details></section>
+<section class="file"><h3>Liouville's theorem and Poincar&eacute; recurrence <span class="fn">Liouville.lean</span></h3>
+<p>565 lines. Hamiltonian flows preserve phase-space volume (<code>liouville</code>), the flow exists (<code>exists_hamiltonianFlow</code>), and bounded energy regions are recurrent (<code>poincare_recurrence</code>). Accompanies <a href="../liouville-recurrence.html">Liouville's theorem and Poincar&eacute; recurrence</a>. <a href="files/Liouville.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Mathlib
+
+/-!
+# Liouville's theorem and Poincare recurrence for Hamiltonian systems
+
+Proofs of the statements fixed in `Physics/Spec/LiouvilleSpec.lean` (definitions and statements
+copied verbatim). Phase space is `(Fin n → ℝ) × (Fin n → ℝ)` with Lebesgue measure `volume`.
+
+Proof outline.
+* Flow property `φ (s + t) = φ s ∘ φ t` from uniqueness of ODE solutions; hence `φ t` is a
+  bijection with inverse `φ (-t)`.
+* Differentiability in the initial point (`LiouvilleAux.hasFDerivAt_flow`): the solution `D` of
+  the variational equation `D' = DX(φ s z) ∘ D`, `D 0 = id` (from Picard-Lindelöf on a short
+  time interval) is the derivative of `φ t` at `z`; the remainder is controlled by Gronwall's
+  inequality and uniform differentiability of `X` near the compact trajectory segment.
+* `DX` is infinitesimally symplectic (symmetry of second derivatives of `H`), so `D t` preserves
+  the symplectic form `ω` and therefore `|det (D t)| = 1` (`LiouvilleAux.abs_det_eq_one_of_symp`).
+* Change of variables gives measure preservation for `0 ≤ t ≤ tstep K`; the reversed flow
+  `s ↦ φ (-s)` (flow of `-X`) handles small negative times, and `φ t = (φ (t / N))^[N]` all times.
+* Global existence: uniform-time local Picard-Lindelöf solutions, glued by Mathlib's uniform time
+  lemma for integral curves (`exists_isMIntegralCurve_of_isMIntegralCurveOn`).
+* Poincare recurrence: energy is conserved, so `φ τ` preserves the finite measure
+  `volume.restrict {H ≤ E₀}`; apply `Conservative.ae_frequently_mem_of_mem_nhds`.
+-/
+
+open MeasureTheory Filter Topology
+
+namespace Physics
+
+/-- Phase space for `n` degrees of freedom: (positions, momenta). -/
+abbrev PhaseSpace (n : ℕ) := (Fin n → ℝ) × (Fin n → ℝ)
+
+/-- Hamilton's vector field `(∂H/∂p, -∂H/∂q)`. -/
+noncomputable def hamiltonVectorField {n : ℕ} (H : PhaseSpace n → ℝ) (z : PhaseSpace n) :
+    PhaseSpace n :=
+  (fun i =&gt; fderiv ℝ H z (0, Pi.single i 1), fun i =&gt; -fderiv ℝ H z (Pi.single i 1, 0))
+
+/-- `φ` is a flow of Hamilton's equations: `φ 0 = id` and every `t ↦ φ t z` solves
+`dz/dt = X_H(z)`. -/
+def IsHamiltonianFlow {n : ℕ} (H : PhaseSpace n → ℝ) (φ : ℝ → PhaseSpace n → PhaseSpace n) :
+    Prop :=
+  (∀ z, φ 0 z = z) ∧ ∀ z t, HasDerivAt (fun s =&gt; φ s z) (hamiltonVectorField H (φ t z)) t
+
+namespace LiouvilleAux
+
+open Set Metric
+open scoped Manifold
+
+section General
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Flow property, from uniqueness of solutions. -/
+lemma flow_add {X : E → E} {K : NNReal} (hK : LipschitzWith K X) {φ : ℝ → E → E}
+    (hφ : ∀ z t, HasDerivAt (fun s =&gt; φ s z) (X (φ t z)) t) (hφ0 : ∀ z, φ 0 z = z)
+    (s t : ℝ) (z : E) : φ (s + t) z = φ s (φ t z) := by
+  have := ODE_solution_unique_univ (v := fun _ =&gt; X) (s := fun _ =&gt; univ) (K := K) (t₀ := 0)
+    (f := fun s =&gt; φ (s + t) z) (g := fun s =&gt; φ s (φ t z))
+    (fun _ =&gt; hK.lipschitzOnWith)
+    (fun s =&gt; ⟨HasDerivAt.comp_add_const s t (hφ z (s + t)), trivial⟩)
+    (fun s =&gt; ⟨hφ (φ t z) s, trivial⟩)
+    (by simp [hφ0])
+  exact congrFun this s
+
+lemma flow_neg_hasDerivAt {X : E → E} {φ : ℝ → E → E}
+    (hφ : ∀ z t, HasDerivAt (fun s =&gt; φ s z) (X (φ t z)) t) (z : E) (t : ℝ) :
+    HasDerivAt (fun s =&gt; φ (-s) z) (-X (φ (-t) z)) t := by
+  have := HasDerivAt.scomp t (hφ z (-t)) (hasDerivAt_neg t)
+  rw [neg_one_smul] at this
+  exact this
+
+/-- Time step used for the small-time argument. -/
+noncomputable def tstep (K : NNReal) : ℝ := 1 / (2 * K + 1)
+
+lemma tstep_pos (K : NNReal) : 0 &lt; tstep K := by unfold tstep; positivity
+
+/-- Local existence for the variational equation `D' = A(s) ∘ D`, `D 0 = id`, on `[0, tstep K]`. -/
+lemma exists_variational [CompleteSpace E] (A : ℝ → E →L[ℝ] E) (hA : Continuous A) (K : NNReal)
+    (hAK : ∀ s, ‖A s‖ ≤ K) :
+    ∃ D : ℝ → E →L[ℝ] E, D 0 = ContinuousLinearMap.id ℝ E ∧
+      ∀ s ∈ Icc 0 (tstep K), HasDerivWithinAt D ((A s).comp (D s)) (Icc 0 (tstep K)) s := by
+  have h0 : (0:ℝ) ∈ Icc (0:ℝ) (tstep K) := ⟨le_rfl, (tstep_pos K).le⟩
+  have hPL : IsPicardLindelof (fun s (M : E →L[ℝ] E) =&gt; (A s).comp M)
+      (⟨0, h0⟩ : Icc (0:ℝ) (tstep K)) (ContinuousLinearMap.id ℝ E) 1 0 (2 * K) K := by
+    refine ⟨fun s _ =&gt; ?_, fun M _ =&gt; ?_, fun s _ M hM =&gt; ?_, ?_⟩
+    · apply LipschitzWith.lipschitzOnWith
+      apply LipschitzWith.of_dist_le_mul
+      intro M M'
+      rw [dist_eq_norm, dist_eq_norm, ← ContinuousLinearMap.comp_sub]
+      exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+        (mul_le_mul_of_nonneg_right (hAK s) (norm_nonneg _))
+    · exact (hA.clm_comp continuous_const).continuousOn
+    · have hM' : ‖M‖ ≤ 2 := by
+        have h1 : ‖M - ContinuousLinearMap.id ℝ E‖ ≤ 1 := by
+          simpa [mem_closedBall, dist_eq_norm] using hM
+        have h2 := ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := E)
+        calc ‖M‖ = ‖(M - ContinuousLinearMap.id ℝ E) + ContinuousLinearMap.id ℝ E‖ := by simp
+          _ ≤ ‖M - ContinuousLinearMap.id ℝ E‖ + ‖ContinuousLinearMap.id ℝ E‖ := norm_add_le _ _
+          _ ≤ 2 := by linarith
+      calc ‖(A s).comp M‖ ≤ ‖A s‖ * ‖M‖ := ContinuousLinearMap.opNorm_comp_le _ _
+        _ ≤ K * 2 := mul_le_mul (hAK s) hM' (norm_nonneg _) K.2
+        _ = ((2 * K : NNReal) : ℝ) := by push_cast; ring
+    · show ((2 * K : NNReal) : ℝ) * max (tstep K - 0) (0 - 0) ≤ ((1 : NNReal) : ℝ) - ((0 : NNReal) : ℝ)
+      rw [sub_zero, sub_self, max_eq_left (tstep_pos K).le]
+      push_cast
+      unfold tstep
+      rw [mul_one_div, div_le_iff₀ (by positivity)]
+      linarith
+  obtain ⟨D, hD0, hD⟩ := hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
+  exact ⟨D, hD0, hD⟩
+
+/-- A `C¹` map is uniformly differentiable near a compact set. -/
+lemma unif_diff [FiniteDimensional ℝ E] {X : E → E} (hX : ContDiff ℝ 1 X) {C : Set E}
+    (hC : IsCompact C) {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ δ &gt; 0, ∀ x ∈ C, ∀ y, ‖y - x‖ &lt; δ →
+      ‖X y - X x - fderiv ℝ X x (y - x)‖ ≤ ε * ‖y - x‖ := by
+  have hC' : IsCompact (cthickening 1 C) := hC.cthickening
+  have hcont : Continuous (fderiv ℝ X) := hX.continuous_fderiv one_ne_zero
+  obtain ⟨δ, hδ, hδ'⟩ := Metric.uniformContinuousOn_iff.mp
+    (hC'.uniformContinuousOn_of_continuous hcont.continuousOn) ε hε
+  refine ⟨min δ 1, by positivity, fun x hx y hy =&gt; ?_⟩
+  have hdiff : ∀ ξ ∈ ball x (min δ 1), HasFDerivWithinAt X (fderiv ℝ X ξ) (ball x (min δ 1)) ξ :=
+    fun ξ _ =&gt; ((hX.differentiable one_ne_zero) ξ).hasFDerivAt.hasFDerivWithinAt
+  have hbound : ∀ ξ ∈ ball x (min δ 1), ‖fderiv ℝ X ξ - fderiv ℝ X x‖ ≤ ε := by
+    intro ξ hξ
+    have hξ' : dist ξ x &lt; min δ 1 := hξ
+    have h1 : ξ ∈ cthickening 1 C :=
+      mem_cthickening_of_dist_le ξ x 1 C hx (by linarith [min_le_right δ 1])
+    have h2 : x ∈ cthickening 1 C := self_subset_cthickening C hx
+    rw [← dist_eq_norm]
+    exact (hδ' ξ h1 x h2 (lt_of_lt_of_le hξ' (min_le_left _ _))).le
+  exact (convex_ball x (min δ 1)).norm_image_sub_le_of_norm_hasFDerivWithin_le' hdiff hbound
+    (mem_ball_self (by positivity)) (by rwa [mem_ball, dist_eq_norm])
+
+lemma gronwallBound_zero_left (K e x : ℝ) :
+    gronwallBound 0 K e x = e * gronwallBound 0 K 1 x := by
+  unfold gronwallBound; split_ifs &lt;;&gt; ring
+
+/-- Differentiability of the flow in the initial point, given a solution of the variational
+equation along the trajectory. -/
+lemma hasFDerivAt_flow [FiniteDimensional ℝ E] {X : E → E} (hX : ContDiff ℝ 1 X) {K : NNReal}
+    (hK : LipschitzWith K X) {φ : ℝ → E → E} (hφ0 : ∀ z, φ 0 z = z)
+    (hφ : ∀ z t, HasDerivAt (fun s =&gt; φ s z) (X (φ t z)) t) (z : E) {t : ℝ} (ht : 0 ≤ t)
+    {D : ℝ → E →L[ℝ] E} (hD0 : D 0 = ContinuousLinearMap.id ℝ E)
+    (hDc : ContinuousOn D (Icc 0 t))
+    (hD : ∀ s ∈ Ico 0 t, HasDerivWithinAt D ((fderiv ℝ X (φ s z)).comp (D s)) (Ici s) s) :
+    HasFDerivAt (φ t) (D t) z := by
+  have hcont : ∀ w, Continuous fun s =&gt; φ s w := fun w =&gt;
+    continuous_iff_continuousAt.2 fun s =&gt; (hφ w s).continuousAt
+  have hAK : ∀ x, ‖fderiv ℝ X x‖ ≤ K := fun x =&gt; norm_fderiv_le_of_lipschitz ℝ hK
+  rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
+  intro c hc
+  set C1 := Real.exp (K * t) with hC1
+  have hC1pos : 0 &lt; C1 := Real.exp_pos _
+  set G := gronwallBound 0 K 1 t
+  set ε := c / (C1 * (|G| + 1)) with hε_def
+  have hε : 0 &lt; ε := by positivity
+  have hcomp : IsCompact ((fun s =&gt; φ s z) '' Icc 0 t) := isCompact_Icc.image (hcont z)
+  obtain ⟨δ, hδ, hud⟩ := unif_diff hX hcomp hε
+  have hball : ball (0:E) (δ / C1) ∈ 𝓝 (0:E) := ball_mem_nhds _ (by positivity)
+  filter_upwards [hball] with v hv
+  rw [mem_ball_zero_iff] at hv
+  have htraj : ∀ s ∈ Icc 0 t, ‖φ s (z + v) - φ s z‖ ≤ ‖v‖ * C1 := by
+    intro s hs
+    have := dist_le_of_trajectories_ODE (v := fun _ =&gt; X) (K := K) (fun _ =&gt; hK)
+      (hcont (z + v)).continuousOn (fun s _ =&gt; (hφ (z + v) s).hasDerivWithinAt)
+      (hcont z).continuousOn (fun s _ =&gt; (hφ z s).hasDerivWithinAt)
+      (δ := ‖v‖) (by simp [hφ0, dist_eq_norm]) s hs
+    rw [dist_eq_norm] at this
+    refine this.trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg v))
+    exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (by linarith [hs.2]) K.2)
+  set r : ℝ → E := fun s =&gt; φ s (z + v) - φ s z - D s v with hr
+  have hr0 : r 0 = 0 := by simp [hr, hφ0, hD0]
+  have hrc : ContinuousOn r (Icc 0 t) :=
+    ((hcont (z + v)).continuousOn.sub (hcont z).continuousOn).sub
+      (hDc.clm_apply continuousOn_const)
+  have hr' : ∀ s ∈ Ico 0 t, HasDerivWithinAt r
+      (X (φ s (z + v)) - X (φ s z) - fderiv ℝ X (φ s z) (D s v)) (Ici s) s := by
+    intro s hs
+    have h3 := (hD s hs).clm_apply (hasDerivWithinAt_const s (Ici s) v)
+    simp only [map_zero, add_zero, ContinuousLinearMap.comp_apply] at h3
+    exact ((hφ (z + v) s).hasDerivWithinAt.sub (hφ z s).hasDerivWithinAt).sub h3
+  have hbound : ∀ s ∈ Ico 0 t,
+      ‖X (φ s (z + v)) - X (φ s z) - fderiv ℝ X (φ s z) (D s v)‖ ≤
+        K * ‖r s‖ + ε * C1 * ‖v‖ := by
+    intro s hs
+    have hs' : s ∈ Icc 0 t := Ico_subset_Icc_self hs
+    have hy := htraj s hs'
+    have hlt : ‖φ s (z + v) - φ s z‖ &lt; δ := by
+      calc _ ≤ ‖v‖ * C1 := hy
+        _ &lt; δ / C1 * C1 := by gcongr
+        _ = δ := by field_simp
+    have h1 := hud (φ s z) (mem_image_of_mem _ hs') (φ s (z + v)) hlt
+    have heq : X (φ s (z + v)) - X (φ s z) - fderiv ℝ X (φ s z) (D s v) =
+        (X (φ s (z + v)) - X (φ s z) - fderiv ℝ X (φ s z) (φ s (z + v) - φ s z)) +
+          fderiv ℝ X (φ s z) (r s) := by
+      simp only [hr, map_sub]; abel
+    rw [heq]
+    calc _ ≤ ‖X (φ s (z + v)) - X (φ s z) - fderiv ℝ X (φ s z) (φ s (z + v) - φ s z)‖ +
+          ‖fderiv ℝ X (φ s z) (r s)‖ := norm_add_le _ _
+      _ ≤ ε * (‖v‖ * C1) + K * ‖r s‖ := by
+          gcongr
+          · exact h1.trans (by gcongr)
+          · exact (ContinuousLinearMap.le_opNorm _ _).trans
+              (mul_le_mul_of_nonneg_right (hAK _) (norm_nonneg _))
+      _ = K * ‖r s‖ + ε * C1 * ‖v‖ := by ring
+  have hgr := norm_le_gronwallBound_of_norm_deriv_right_le (δ := 0) hrc hr' (by simp [hr0]) hbound t
+    ⟨ht, le_rfl⟩
+  rw [sub_zero, gronwallBound_zero_left] at hgr
+  calc ‖φ t (z + v) - φ t z - D t v‖ = ‖r t‖ := rfl
+    _ ≤ ε * C1 * ‖v‖ * G := hgr
+    _ ≤ ε * C1 * ‖v‖ * (|G| + 1) := by gcongr; linarith [le_abs_self G]
+    _ = c * ‖v‖ := by rw [hε_def]; field_simp
+
+end General
+
+
+section Symplectic
+
+/-- The symplectic form `ω((q,p),(q',p')) = Σ qᵢ p'ᵢ - pᵢ q'ᵢ` as a continuous bilinear map. -/
+noncomputable def symp (n : ℕ) : PhaseSpace n →L[ℝ] PhaseSpace n →L[ℝ] ℝ :=
+  ∑ i : Fin n,
+    ((((ContinuousLinearMap.proj i).comp (ContinuousLinearMap.fst ℝ _ _)).smulRight
+      ((ContinuousLinearMap.proj i).comp (ContinuousLinearMap.snd ℝ _ _))) -
+    (((ContinuousLinearMap.proj i).comp (ContinuousLinearMap.snd ℝ _ _)).smulRight
+      ((ContinuousLinearMap.proj i).comp (ContinuousLinearMap.fst ℝ _ _))) :
+      PhaseSpace n →L[ℝ] PhaseSpace n →L[ℝ] ℝ)
+
+lemma symp_apply {n : ℕ} (a b : PhaseSpace n) :
+    symp n a b = ∑ i, (a.1 i * b.2 i - a.2 i * b.1 i) := by
+  simp [symp]
+
+lemma symp_anti {n : ℕ} (a b : PhaseSpace n) : symp n a b = - symp n b a := by
+  rw [symp_apply, symp_apply, ← Finset.sum_neg_distrib]
+  exact Finset.sum_congr rfl fun i _ =&gt; by ring
+
+/-- The linear map sending a covector `f` to its Hamiltonian vector. -/
+noncomputable def hamL (n : ℕ) : (PhaseSpace n →L[ℝ] ℝ) →L[ℝ] PhaseSpace n :=
+  (ContinuousLinearMap.pi fun i =&gt;
+      ContinuousLinearMap.apply ℝ ℝ ((0 : Fin n → ℝ), (Pi.single i 1 : Fin n → ℝ))).prod
+    (ContinuousLinearMap.pi fun i =&gt;
+      -ContinuousLinearMap.apply ℝ ℝ ((Pi.single i 1 : Fin n → ℝ), (0 : Fin n → ℝ)))
+
+lemma hamL_apply {n : ℕ} (f : PhaseSpace n →L[ℝ] ℝ) :
+    hamL n f = (fun i =&gt; f (0, Pi.single i 1), fun i =&gt; -f (Pi.single i 1, 0)) := rfl
+
+lemma hamiltonVectorField_eq {n : ℕ} (H : PhaseSpace n → ℝ) :
+    hamiltonVectorField H = fun z =&gt; hamL n (fderiv ℝ H z) := rfl
+
+lemma symp_hamL {n : ℕ} (f : PhaseSpace n →L[ℝ] ℝ) (b : PhaseSpace n) :
+    symp n (hamL n f) b = f b := by
+  classical
+  have hb : b = (b.1, 0) + (0, b.2) := by simp
+  have hs : ∀ i : Fin n, (Pi.single i (1:ℝ) : Fin n → ℝ) = fun j =&gt; if i = j then 1 else 0 := by
+    intro i; funext j; simp [Pi.single_apply, eq_comm]
+  have h1 : ∀ x : Fin n → ℝ, f (x, 0) = ∑ i, x i * f (Pi.single i 1, 0) := by
+    intro x
+    have := LinearMap.pi_apply_eq_sum_univ ((f : PhaseSpace n →L[ℝ] ℝ).toLinearMap.comp
+      (LinearMap.inl ℝ (Fin n → ℝ) (Fin n → ℝ))) x
+    simpa [hs] using this
+  have h2 : ∀ x : Fin n → ℝ, f (0, x) = ∑ i, x i * f (0, Pi.single i 1) := by
+    intro x
+    have := LinearMap.pi_apply_eq_sum_univ ((f : PhaseSpace n →L[ℝ] ℝ).toLinearMap.comp
+      (LinearMap.inr ℝ (Fin n → ℝ) (Fin n → ℝ))) x
+    simpa [hs] using this
+  conv_rhs =&gt; rw [hb, map_add, h1, h2]
+  rw [symp_apply, hamL_apply, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i _ =&gt; by simp only; ring
+
+lemma hamL_self {n : ℕ} (f : PhaseSpace n →L[ℝ] ℝ) : f (hamL n f) = 0 := by
+  have h := symp_anti (hamL n f) (hamL n f)
+  rw [symp_hamL] at h
+  linarith
+
+end Symplectic
+
+instance instIsAddHaarVolume (n : ℕ) : (volume : Measure (PhaseSpace n)).IsAddHaarMeasure :=
+  Measure.prod.instIsAddHaarMeasure (volume : Measure (Fin n → ℝ)) (volume : Measure (Fin n → ℝ))
+
+/-- Along a solution of `D' = A ∘ D` with `A` infinitesimally symplectic, `D` preserves `ω`. -/
+lemma symp_preserved {n : ℕ} {A : ℝ → PhaseSpace n →L[ℝ] PhaseSpace n}
+    (hA : ∀ s a b, symp n (A s a) b + symp n a (A s b) = 0) {t : ℝ} (ht : 0 ≤ t)
+    {D : ℝ → PhaseSpace n →L[ℝ] PhaseSpace n} (hD0 : D 0 = ContinuousLinearMap.id ℝ _)
+    (hDc : ContinuousOn D (Icc 0 t))
+    (hD : ∀ s ∈ Ico 0 t, HasDerivWithinAt D ((A s).comp (D s)) (Ici s) s) (u w : PhaseSpace n) :
+    symp n (D t u) (D t w) = symp n u w := by
+  have hc : ContinuousOn (fun s =&gt; symp n (D s u) (D s w)) (Icc 0 t) := by
+    have h1 := hDc.clm_apply (continuousOn_const (c := u))
+    have h2 := hDc.clm_apply (continuousOn_const (c := w))
+    exact ((symp n).continuous.comp_continuousOn h1).clm_apply h2
+  have hd : ∀ s ∈ Ico 0 t, HasDerivWithinAt (fun s =&gt; symp n (D s u) (D s w)) 0 (Ici s) s := by
+    intro s hs
+    have h1 := (hD s hs).clm_apply (hasDerivWithinAt_const s (Ici s) u)
+    have h2 := (hD s hs).clm_apply (hasDerivWithinAt_const s (Ici s) w)
+    simp only [map_zero, add_zero, ContinuousLinearMap.comp_apply] at h1 h2
+    have := (symp n).hasDerivWithinAt_of_bilinear h1 h2
+    convert this using 1
+    rw [add_comm]; exact (hA s _ _).symm
+  have := constant_of_has_deriv_right_zero hc hd t ⟨ht, le_rfl⟩
+  simpa [hD0] using this
+
+/-- A linear map preserving the symplectic form has determinant `±1`. -/
+lemma abs_det_eq_one_of_symp {n : ℕ} (D : PhaseSpace n →L[ℝ] PhaseSpace n)
+    (hD : ∀ u w, symp n (D u) (D w) = symp n u w) : |D.det| = 1 := by
+  classical
+  let b : Module.Basis (Fin n ⊕ Fin n) ℝ (PhaseSpace n) :=
+    (Pi.basisFun ℝ (Fin n)).prod (Pi.basisFun ℝ (Fin n))
+  let B : PhaseSpace n →ₗ[ℝ] PhaseSpace n →ₗ[ℝ] ℝ :=
+    (ContinuousLinearMap.coeLM ℝ).comp (symp n).toLinearMap
+  have hB : ∀ u w, B u w = symp n u w := fun u w =&gt; rfl
+  have hcomp : B.compl₁₂ (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n) (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n)
+      = B := by
+    refine LinearMap.ext fun u =&gt; LinearMap.ext fun w =&gt; ?_
+    rw [LinearMap.compl₁₂_apply, hB, hB]
+    exact hD u w
+  have hsep : B.SeparatingLeft := by
+    intro x hx
+    have h1 : ∀ i, x.1 i = 0 := by
+      intro i
+      have := hx (0, Pi.single i 1)
+      rw [hB, symp_apply] at this
+      simpa [Pi.single_apply] using this
+    have h2 : ∀ i, x.2 i = 0 := by
+      intro i
+      have := hx (Pi.single i 1, 0)
+      rw [hB, symp_apply] at this
+      simpa [Pi.single_apply] using this
+    exact Prod.ext (funext fun i =&gt; by simp [h1]) (funext fun i =&gt; by simp [h2])
+  have hne : (LinearMap.toMatrix₂ b b B).det ≠ 0 :=
+    (LinearMap.separatingLeft_iff_det_ne_zero b).1 hsep
+  have hmat := LinearMap.toMatrix₂_compl₁₂ b b b b B (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n)
+    (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n)
+  rw [hcomp] at hmat
+  have hdet := congrArg Matrix.det hmat
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, LinearMap.det_toMatrix] at hdet
+  have hsq : LinearMap.det (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n) ^ 2 = 1 := by
+    have h' : (LinearMap.toMatrix₂ b b B).det * (LinearMap.det (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n) ^ 2 - 1) = 0 := by
+      linear_combination -hdet
+    rcases mul_eq_zero.1 h' with h | h
+    · exact absurd h hne
+    · linarith
+  have hD' : D.det = LinearMap.det (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n) := rfl
+  rw [hD']
+  have h3 : (|LinearMap.det (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n)| - 1) *
+      (|LinearMap.det (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n)| + 1) = 0 := by
+    have := sq_abs (LinearMap.det (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n))
+    nlinarith
+  rcases mul_eq_zero.1 h3 with h | h
+  · linarith
+  · linarith [abs_nonneg (LinearMap.det (D : PhaseSpace n →ₗ[ℝ] PhaseSpace n))]
+
+/-- Liouville for small nonnegative times, for any `C¹`, Lipschitz, infinitesimally symplectic
+vector field. -/
+lemma small_time {n : ℕ} {X : PhaseSpace n → PhaseSpace n} (hX : ContDiff ℝ 1 X) {K : NNReal}
+    (hK : LipschitzWith K X)
+    (hω : ∀ x a b, symp n (fderiv ℝ X x a) b + symp n a (fderiv ℝ X x b) = 0)
+    {φ : ℝ → PhaseSpace n → PhaseSpace n} (hφ0 : ∀ z, φ 0 z = z)
+    (hφ : ∀ z t, HasDerivAt (fun s =&gt; φ s z) (X (φ t z)) t) {t : ℝ} (ht0 : 0 ≤ t)
+    (ht : t ≤ tstep K) :
+    MeasurePreserving (φ t) volume volume := by
+  have hderiv : ∀ z, ∃ D' : PhaseSpace n →L[ℝ] PhaseSpace n,
+      HasFDerivAt (φ t) D' z ∧ |D'.det| = 1 := by
+    intro z
+    have hcz : Continuous fun s =&gt; φ s z :=
+      continuous_iff_continuousAt.2 fun s =&gt; (hφ z s).continuousAt
+    obtain ⟨D, hD0, hD⟩ := exists_variational (fun s =&gt; fderiv ℝ X (φ s z))
+      ((hX.continuous_fderiv one_ne_zero).comp hcz) K
+      (fun s =&gt; norm_fderiv_le_of_lipschitz ℝ hK)
+    have hDc : ContinuousOn D (Icc 0 t) := fun s hs =&gt;
+      ((hD s ⟨hs.1, hs.2.trans ht⟩).continuousWithinAt).mono (Icc_subset_Icc le_rfl ht)
+    have hD' : ∀ s ∈ Ico 0 t,
+        HasDerivWithinAt D ((fderiv ℝ X (φ s z)).comp (D s)) (Ici s) s :=
+      fun s hs =&gt; (hD s ⟨hs.1, hs.2.le.trans ht⟩).mono_of_mem_nhdsWithin
+        (Icc_mem_nhdsGE_of_mem ⟨hs.1, hs.2.trans_le ht⟩)
+    exact ⟨D t, hasFDerivAt_flow hX hK hφ0 hφ z ht0 hD0 hDc hD',
+      abs_det_eq_one_of_symp _ (symp_preserved (fun s =&gt; hω _) ht0 hD0 hDc hD')⟩
+  choose D' hD' hdet using hderiv
+  have hdiff : Differentiable ℝ (φ t) := fun z =&gt; (hD' z).differentiableAt
+  have hmeas : Measurable (φ t) := hdiff.continuous.measurable
+  have hinv1 : ∀ z, φ (-t) (φ t z) = z := fun z =&gt; by
+    rw [← flow_add hK hφ hφ0, neg_add_cancel, hφ0]
+  have hinv2 : ∀ z, φ t (φ (-t) z) = z := fun z =&gt; by
+    rw [← flow_add hK hφ hφ0, add_neg_cancel, hφ0]
+  have hinj : Function.Injective (φ t) := Function.LeftInverse.injective hinv1
+  have hsurj : Function.Surjective (φ t) := Function.RightInverse.surjective hinv2
+  refine ⟨hmeas, ?_⟩
+  ext S hS
+  rw [Measure.map_apply hmeas hS]
+  have hS' : MeasurableSet (φ t ⁻¹' S) := hmeas hS
+  have := lintegral_abs_det_fderiv_eq_addHaar_image volume hS'
+    (fun x _ =&gt; (hD' x).hasFDerivWithinAt) hinj.injOn
+  rw [Set.image_preimage_eq S hsurj] at this
+  simp only [hdet, ENNReal.ofReal_one, setLIntegral_one] at this
+  exact this
+
+/-- Global existence of integral curves for a `C¹`, globally Lipschitz autonomous vector field. -/
+lemma exists_global_flow {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {X : E → E} (hX : ContDiff ℝ 1 X) {K : NNReal} (hK : LipschitzWith K X) :
+    ∃ φ : ℝ → E → E, (∀ z, φ 0 z = z) ∧ ∀ z t, HasDerivAt (fun s =&gt; φ s z) (X (φ t z)) t := by
+  set ε : ℝ := 1 / (2 * (K + 1)) with hε_def
+  have hε : 0 &lt; ε := by positivity
+  have hloc : ∀ x : E, ∃ γ : ℝ → E, γ 0 = x ∧
+      ∀ t ∈ Icc (-ε) ε, HasDerivWithinAt γ (X (γ t)) (Icc (-ε) ε) t := by
+    intro x
+    have h0 : (0:ℝ) ∈ Icc (-ε) ε := ⟨by linarith, hε.le⟩
+    set a : NNReal := ‖X x‖₊ + 1 with ha
+    have hPL : IsPicardLindelof (fun _ =&gt; X) (⟨0, h0⟩ : Icc (-ε) ε) x a 0
+        (‖X x‖₊ + K * a) K := by
+      apply IsPicardLindelof.of_time_independent
+      · intro y hy
+        rw [mem_closedBall] at hy
+        have h1 := hK.dist_le_mul y x
+        rw [dist_eq_norm] at h1
+        calc ‖X y‖ = ‖(X y - X x) + X x‖ := by rw [sub_add_cancel]
+          _ ≤ ‖X y - X x‖ + ‖X x‖ := norm_add_le _ _
+          _ ≤ K * dist y x + ‖X x‖ := by linarith
+          _ ≤ K * a + ‖X x‖ := by gcongr
+          _ = ((‖X x‖₊ + K * a : NNReal) : ℝ) := by push_cast; ring
+      · exact hK.lipschitzOnWith
+      · show ((‖X x‖₊ + K * a : NNReal) : ℝ) * max (ε - 0) (0 - -ε) ≤ (a : ℝ) - ((0 : NNReal) : ℝ)
+        rw [sub_zero, sub_neg_eq_add, zero_add, max_self, ha]
+        push_cast
+        have hK0 : (0:ℝ) ≤ K := K.2
+        have hm : (0:ℝ) ≤ ‖X x‖ := norm_nonneg _
+        rw [hε_def, mul_one_div, div_le_iff₀ (by positivity)]
+        nlinarith
+    obtain ⟨γ, hγ0, hγ⟩ := hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
+    exact ⟨γ, hγ0, hγ⟩
+  have hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1
+      (fun x =&gt; (⟨x, X x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
+    contMDiff_vectorSpace_iff_contDiff.2 hX
+  have hloc' : ∀ x : E, ∃ γ : ℝ → E, γ 0 = x ∧
+      IsMIntegralCurveOn (I := 𝓘(ℝ, E)) γ X (Ioo (-ε) ε) := by
+    intro x
+    obtain ⟨γ, hγ0, hγ⟩ := hloc x
+    refine ⟨γ, hγ0, fun t ht =&gt; ?_⟩
+    have h1 : HasDerivAt γ (X (γ t)) t :=
+      (hγ t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+    exact hasMFDerivWithinAt_iff_hasFDerivWithinAt.2 h1.hasDerivWithinAt.hasFDerivWithinAt
+  choose γ hγ0 hγ using fun x =&gt; exists_isMIntegralCurve_of_isMIntegralCurveOn hv hε hloc' x
+  refine ⟨fun t x =&gt; γ x t, hγ0, fun z t =&gt; ?_⟩
+  exact hasDerivAt_iff_hasFDerivAt.2 (hasMFDerivAt_iff_hasFDerivAt.1 (hγ z t))
+
+/-- Facts about `X_H` for a `C²` Hamiltonian: it is `C¹` and infinitesimally symplectic. -/
+lemma hamiltonVectorField_facts {n : ℕ} {H : PhaseSpace n → ℝ} (hH : ContDiff ℝ 2 H) :
+    ContDiff ℝ 1 (hamiltonVectorField H) ∧
+      ∀ x a b, symp n (fderiv ℝ (hamiltonVectorField H) x a) b +
+        symp n a (fderiv ℝ (hamiltonVectorField H) x b) = 0 := by
+  have hfd : ContDiff ℝ 1 (fderiv ℝ H) := hH.fderiv_right (by norm_num)
+  have hXe : hamiltonVectorField H = (hamL n) ∘ fderiv ℝ H := rfl
+  refine ⟨by rw [hXe]; exact (hamL n).contDiff.comp hfd, fun x a b =&gt; ?_⟩
+  have hfX : fderiv ℝ (hamiltonVectorField H) x = (hamL n).comp (fderiv ℝ (fderiv ℝ H) x) := by
+    rw [hXe]
+    exact ((hamL n).hasFDerivAt.comp x ((hfd.differentiable one_ne_zero) x).hasFDerivAt).fderiv
+  have hsym := (hH.contDiffAt (x := x)).isSymmSndFDerivAt
+    (by simp [minSmoothness_of_isRCLikeNormedField]) a b
+  rw [hfX, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, symp_hamL,
+    symp_anti a, symp_hamL]
+  linarith
+
+/-- Energy is conserved along a Hamiltonian flow. -/
+lemma energy_conserved {n : ℕ} {H : PhaseSpace n → ℝ} (hH : ContDiff ℝ 2 H)
+    {φ : ℝ → PhaseSpace n → PhaseSpace n} (hφ : IsHamiltonianFlow H φ) (s : ℝ) (z : PhaseSpace n) :
+    H (φ s z) = H z := by
+  have hd : ∀ u, HasDerivAt (fun s =&gt; H (φ s z)) 0 u := by
+    intro u
+    have h1 := ((hH.differentiable two_ne_zero) (φ u z)).hasFDerivAt.comp_hasDerivAt u (hφ.2 z u)
+    have h2 : fderiv ℝ H (φ u z) (hamiltonVectorField H (φ u z)) = 0 := hamL_self _
+    rw [h2] at h1
+    exact h1
+  have := is_const_of_deriv_eq_zero (fun u =&gt; (hd u).differentiableAt) (fun u =&gt; (hd u).deriv) s 0
+  simpa [hφ.1] using this
+
+end LiouvilleAux
+
+open LiouvilleAux
+
+/-- **Liouville's theorem.** For a `C²` Hamiltonian whose vector field is globally Lipschitz,
+each time-`t` map of the Hamiltonian flow preserves phase-space volume. -/
+theorem liouville {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff ℝ 2 H) (K : NNReal)
+    (hK : LipschitzWith K (hamiltonVectorField H)) (φ : ℝ → PhaseSpace n → PhaseSpace n)
+    (hφ : IsHamiltonianFlow H φ) (t : ℝ) :
+    MeasurePreserving (φ t) volume volume := by
+  obtain ⟨hX, hω⟩ := hamiltonVectorField_facts hH
+  set X := hamiltonVectorField H with hXdef
+  -- the reversed flow `s ↦ φ (-s)` is the flow of `-X`
+  have hK' : LipschitzWith K (fun y =&gt; -X y) :=
+    LipschitzWith.of_dist_le_mul fun x y =&gt; by simpa [dist_neg_neg] using hK.dist_le_mul x y
+  have hX' : ContDiff ℝ 1 (fun y =&gt; -X y) := hX.neg
+  have hω' : ∀ x a b, symp n (fderiv ℝ (fun y =&gt; -X y) x a) b +
+      symp n a (fderiv ℝ (fun y =&gt; -X y) x b) = 0 := by
+    intro x a b
+    rw [fderiv_fun_neg]
+    simp only [neg_apply, map_neg]
+    linarith [hω x a b]
+  have hψ0 : ∀ z, φ (-0) z = z := fun z =&gt; by simp [hφ.1]
+  have hsmall : ∀ s, |s| ≤ tstep K → MeasurePreserving (φ s) volume volume := by
+    intro s hs
+    rcases le_total 0 s with h | h
+    · exact small_time hX hK hω hφ.1 hφ.2 h (le_of_abs_le hs)
+    · have := small_time (φ := fun s z =&gt; φ (-s) z) hX' hK' hω' hψ0
+        (flow_neg_hasDerivAt hφ.2) (neg_nonneg.2 h) (by rwa [abs_of_nonpos h] at hs)
+      simpa using this
+  obtain ⟨N, hN⟩ := exists_nat_gt (|t| / tstep K)
+  have hNpos : (0:ℝ) &lt; N := lt_of_le_of_lt (div_nonneg (abs_nonneg t) (tstep_pos K).le) hN
+  have hs : |t / N| ≤ tstep K := by
+    rw [abs_div, abs_of_pos hNpos, div_le_iff₀ hNpos]
+    rw [div_lt_iff₀ (tstep_pos K)] at hN
+    linarith
+  have hit : ∀ k : ℕ, φ (k * (t / N)) = (φ (t / N))^[k] := by
+    intro k
+    induction k with
+    | zero =&gt; funext z; simp [hφ.1]
+    | succ k ih =&gt;
+      funext z
+      rw [Function.iterate_succ_apply', ← ih, ← flow_add hK hφ.2 hφ.1]
+      congr 1
+      push_cast
+      ring
+  have hφt : φ t = (φ (t / N))^[N] := by rw [← hit, mul_div_cancel₀ t hNpos.ne']
+  rw [hφt]
+  exact (hsmall _ hs).iterate N
+
+/-- The hypotheses are not vacuous: such a Hamiltonian has a flow. -/
+theorem exists_hamiltonianFlow {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff ℝ 2 H) (K : NNReal)
+    (hK : LipschitzWith K (hamiltonVectorField H)) :
+    ∃ φ : ℝ → PhaseSpace n → PhaseSpace n, IsHamiltonianFlow H φ :=
+  exists_global_flow (hamiltonVectorField_facts hH).1 hK
+
+/-- **Poincare recurrence for Hamiltonian systems.** If the energy region `{H ≤ E₀}` is bounded,
+then for every time step `τ`, almost every state in it returns arbitrarily close to itself
+infinitely often along the times `k τ`. -/
+theorem poincare_recurrence {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff ℝ 2 H) (K : NNReal)
+    (hK : LipschitzWith K (hamiltonVectorField H)) (φ : ℝ → PhaseSpace n → PhaseSpace n)
+    (hφ : IsHamiltonianFlow H φ) (E₀ : ℝ) (hbdd : Bornology.IsBounded {z | H z ≤ E₀}) (τ : ℝ) :
+    ∀ᵐ z ∂volume, H z ≤ E₀ → ∀ U ∈ 𝓝 z, ∃ᶠ k : ℕ in atTop, φ (k * τ) z ∈ U := by
+  set S := {z | H z ≤ E₀} with hS
+  have hSm : MeasurableSet S := (isClosed_le hH.continuous continuous_const).measurableSet
+  have hSfin : volume S ≠ ⊤ := hbdd.measure_lt_top.ne
+  have hpre : φ τ ⁻¹' S = S := by
+    ext z
+    simp [hS, energy_conserved hH hφ]
+  have hMP : MeasurePreserving (φ τ) (volume.restrict S) (volume.restrict S) := by
+    have := (liouville H hH K hK φ hφ τ).restrict_preimage hSm
+    rwa [hpre] at this
+  have : IsFiniteMeasure (volume.restrict S) := isFiniteMeasure_restrict.2 hSfin
+  have hae := hMP.conservative.ae_frequently_mem_of_mem_nhds
+  rw [ae_restrict_iff' hSm] at hae
+  have hit : ∀ (k : ℕ) (z : PhaseSpace n), (φ τ)^[k] z = φ (k * τ) z := by
+    intro k
+    induction k with
+    | zero =&gt; intro z; simp [hφ.1]
+    | succ k ih =&gt;
+      intro z
+      rw [Function.iterate_succ_apply', ih, ← flow_add hK hφ.2 hφ.1]
+      congr 1
+      push_cast
+      ring
+  filter_upwards [hae] with z hz hzS U hU
+  simpa [hit] using hz hzS U hU
+
+end Physics
+
+#print axioms Physics.liouville
+#print axioms Physics.exists_hamiltonianFlow
+#print axioms Physics.poincare_recurrence
 </pre></details></section>
 <footer><p style="margin:0"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC</b>. Lean code under the Apache License 2.0. Prepared with Claude.</p></footer>
 </main>

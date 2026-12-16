@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liouville's theorem and Poincaré recurrence for Hamiltonian systems: an independent machine-checked proof · luppiter Group</title>
+<meta name="claude:search" content="A research note: an independent Lean 4 proof that Hamiltonian flows on R^2n preserve phase-space volume, that the flow exists for all times, and that bounded energy regions are recurrent, with related formal work credited.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Liouville's theorem and Poincar&eacute; recurrence for Hamiltonian systems: an independent machine-checked proof</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib. Closely related formalizations exist and are credited in &sect;2.</p>
+<nav><a href="#result">1. The results</a><a href="#prior">2. Related formalizations</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+<div class="abstract">
+<p><b>Summary.</b> Liouville's theorem says that Hamilton's equations never change phase-space volume: a blob of initial states can stretch and fold, but its volume stays the same. It is the foundation of statistical mechanics. Combined with Poincar&eacute;'s recurrence argument, it gives a famous consequence. A confined mechanical system, such as a gas in a box with smooth walls, returns arbitrarily close to almost every starting state, infinitely often.</p>
+<p><b>Independent proof: passed.</b> We proved three results in Lean 4 on phase space \(\mathbb R^n\times\mathbb R^n\), for a twice continuously differentiable Hamiltonian with a globally Lipschitz vector field. First, Liouville's theorem. Second, existence of the Hamiltonian flow for all times, so the theorem is never empty. Third, Poincar&eacute; recurrence for bounded energy regions. The file is 565 lines on top of Mathlib and uses only Lean's three standard axioms.</p>
+<p><b>Relation to earlier work.</b> Volume preservation has been formalized for one degree of freedom, and a large symplectic-geometry library contains the pieces for compactly supported Hamiltonians on manifolds (&sect;2). We found no earlier formal proof of the theorem in the form given here: \(n\) degrees of freedom, Hamiltonians without compact support, with the global flow and recurrence.</p>
+</div>
+
+<h2 id="result">1. The results</h2>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">abbrev PhaseSpace (n : ℕ) := (Fin n → ℝ) × (Fin n → ℝ)
+
+noncomputable def hamiltonVectorField {n : ℕ} (H : PhaseSpace n → ℝ) (z : PhaseSpace n) :
+    PhaseSpace n :=
+  (fun i => fderiv ℝ H z (0, Pi.single i 1), fun i => -fderiv ℝ H z (Pi.single i 1, 0))
+
+def IsHamiltonianFlow {n : ℕ} (H : PhaseSpace n → ℝ) (φ : ℝ → PhaseSpace n → PhaseSpace n) :
+    Prop :=
+  (∀ z, φ 0 z = z) ∧ ∀ z t, HasDerivAt (fun s => φ s z) (hamiltonVectorField H (φ t z)) t
+
+theorem liouville {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff ℝ 2 H) (K : NNReal)
+    (hK : LipschitzWith K (hamiltonVectorField H)) (φ : ℝ → PhaseSpace n → PhaseSpace n)
+    (hφ : IsHamiltonianFlow H φ) (t : ℝ) :
+    MeasurePreserving (φ t) volume volume
+
+theorem exists_hamiltonianFlow {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff ℝ 2 H) (K : NNReal)
+    (hK : LipschitzWith K (hamiltonVectorField H)) :
+    ∃ φ : ℝ → PhaseSpace n → PhaseSpace n, IsHamiltonianFlow H φ
+
+theorem poincare_recurrence {n : ℕ} (H : PhaseSpace n → ℝ) (hH : ContDiff ℝ 2 H) (K : NNReal)
+    (hK : LipschitzWith K (hamiltonVectorField H)) (φ : ℝ → PhaseSpace n → PhaseSpace n)
+    (hφ : IsHamiltonianFlow H φ) (E₀ : ℝ) (hbdd : Bornology.IsBounded {z | H z ≤ E₀}) (τ : ℝ) :
+    ∀ᵐ z ∂volume, H z ≤ E₀ → ∀ U ∈ 𝓝 z, ∃ᶠ k : ℕ in atTop, φ (k * τ) z ∈ U</pre>
+<ul>
+<li>The vector field is Hamilton's \((\partial H/\partial p,\,-\partial H/\partial q)\), and a flow starts at the identity and solves Hamilton's equations.</li>
+<li><code>liouville</code>: every time-\(t\) map preserves Lebesgue measure on phase space.</li>
+<li><code>exists_hamiltonianFlow</code>: such a flow always exists.</li>
+<li><code>poincare_recurrence</code>: if \(\{H\le E_0\}\) is bounded, almost every state in it returns to every neighbourhood of itself at infinitely many of the times \(\tau,2\tau,3\tau,\dots\).</li>
+<li>The hypotheses cover the harmonic oscillator, the pendulum, and particles in smooth potentials of bounded curvature.</li>
+</ul>
+
+<h2 id="prior">2. Related formalizations</h2>
+<ul>
+<li><a href="https://github.com/phierhager/hamiltonian_metric_graphs_lean">phierhager/hamiltonian_metric_graphs_lean</a> (October 2026) proves volume preservation for one degree of freedom, for mechanical Hamiltonians \(p^2/2+V(q)\) on the edges of a metric graph, by the same textbook route (differentiate the flow, show the volume factor is 1, change variables).</li>
+<li>The FormalCommons <a href="https://github.com/FormalCommons/symplectic-geometry">symplectic-geometry</a> library, built on the Tau Ceti library, proves two relevant facts on symplectic manifolds. Symplectic maps preserve the Liouville measure. Compactly supported Hamiltonian diffeotopies preserve the symplectic form. Together these give Liouville's theorem for compactly supported Hamiltonians.</li>
+<li>Mathlib has Poincar&eacute; recurrence for abstract measure-preserving maps, which we use.</li>
+<li>We did not build or reuse any of this code. Our proof was written independently. It confirms the classical result in a setting none of these covers directly: \(n\) degrees of freedom on \(\mathbb R^{2n}\), Hamiltonians that need not have compact support, with the global flow and recurrence.</li>
+</ul>
+
+<h2 id="route">3. The proof</h2>
+<ol>
+<li><b>Flow.</b> Solutions are unique, so the flow composes in time, and each time-\(t\) map is a bijection with inverse "run backwards". Gronwall's inequality makes it Lipschitz. A flow defined for all times is built by gluing local solutions of a fixed length.</li>
+<li><b>Derivative of the flow.</b> Mathlib has no theorem that flows are differentiable in the starting point, so the file proves it for short times. The derivative solves the linearized equation, and a Gronwall estimate controls the remainder.</li>
+<li><b>Volume factor 1.</b> The textbook argument is that a Hamiltonian vector field has zero divergence. The file uses an equivalent route. The derivative \(D\) preserves the symplectic form, because the second derivative of \(H\) is symmetric. In matrix form this reads \(D^{\mathsf T}\Omega D=\Omega\), so \((\det D)^2=1\) and the volume factor \(|\det D|\) is 1.</li>
+<li><b>Volume.</b> Mathlib's change-of-variables formula turns this into volume preservation for short times, and every time is a composition of short steps.</li>
+<li><b>Recurrence.</b> Energy is conserved, so the bounded region \(\{H\le E_0\}\) is mapped into itself and has finite volume. A volume-preserving map of a finite-volume region is recurrent, by Mathlib's theorem.</li>
+</ol>
+
+<h2 id="scope">4. What it establishes</h2>
+<ul>
+<li><b>Trust base.</b> The three theorems are checked by Lean's kernel, using only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library. The work is not peer reviewed.</li>
+<li><b>Statements fixed in advance.</b> The statements were written before any proof. An audit file restates all three, with Hamilton's vector field written out again from scratch, and closes them with the proofs.</li>
+<li><b>Scope.</b> A globally Lipschitz Hamiltonian vector field is assumed. That excludes, for example, quartic potentials and gravity at zero distance. Phase space is flat \(\mathbb R^{2n}\), not a general symplectic manifold. The file adds one proved instance, that Lebesgue measure on phase space is a Haar measure, which Lean did not find automatically.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The file is at <a href="https://jupitergroup.org/papers/lean-physics/">jupitergroup.org/papers/lean-physics</a>, Apache-2.0. <code>Liouville.lean</code> imports only Mathlib.</li>
+<li>Use Lean v4.34.1 with Mathlib at commit <code>d13f23b</code> (September 24, 2026) and run <code>lake env lean Liouville.lean</code>.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>J. Liouville (1838). H. Poincar&eacute;, "Sur le probl&egrave;me des trois corps et les &eacute;quations de la dynamique", Acta Math. 13 (1890). V. I. Arnold, <i>Mathematical Methods of Classical Mechanics</i>, Section 16.</li>
+<li>Related Lean work: P. Hierhager (hamiltonian_metric_graphs_lean); the FormalCommons and Tau Ceti libraries.</li>
+<li>Mathlib: ODE existence and uniqueness, Gronwall's inequality, the change-of-variables formula, Poincar&eacute; recurrence for measure-preserving maps.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
+</main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
