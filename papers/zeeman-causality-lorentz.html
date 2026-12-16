@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causality implies the Lorentz group: a machine-checked proof of Zeeman's theorem · luppiter Group</title>
+<meta name="claude:search" content="A research note: a Lean 4 proof of Zeeman&#x27;s 1964 theorem that every bijection of Minkowski spacetime (at least two space dimensions) preserving the causal order is a Lorentz transformation up to scale and translation, with its converse and the 1+1 counterexample.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Causality implies the Lorentz group: a machine-checked proof of Zeeman's theorem</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Built on Mathlib.</p>
+<nav><a href="#result">1. The result</a><a href="#why">2. Why it matters</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+<div class="abstract">
+<p><b>Abstract.</b> In 1964 E. C. Zeeman proved that the causal structure of spacetime alone determines the symmetries of special relativity. Keep only the knowledge of which events can send a signal, at most at the speed of light, to which other events. Assume nothing about clocks, rulers, linearity or continuity. Then every one-to-one reshuffling of events that respects causality exactly is a Lorentz transformation, up to a uniform change of scale and a shift, provided space has at least two dimensions. We give a Lean 4 proof of this theorem, its converse, and the counterexample showing that the dimension condition is needed. The proof is 977 lines on top of Mathlib and uses only Lean's three standard axioms. We found no earlier formal proof of Zeeman's theorem.</p>
+</div>
+
+<h2 id="result">1. The result</h2>
+<p>Spacetime with \(n\) space dimensions is \(\mathbb R\times\mathbb R^n\) (time, space), in units where the speed of light is 1. Event \(x\) causally precedes event \(y\) when \(y\) lies in or on the future light cone of \(x\), that is, \(\|y_{\text{space}}-x_{\text{space}}\|\le y_{\text{time}}-x_{\text{time}}\). In <code>Zeeman.lean</code>:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">abbrev Spacetime (n : ℕ) := ℝ × EuclideanSpace ℝ (Fin n)
+def CausalLE {n : ℕ} (x y : Spacetime n) : Prop := ‖y.2 - x.2‖ ≤ y.1 - x.1
+noncomputable def minkowskiQuad {n : ℕ} (v : Spacetime n) : ℝ := v.1 ^ 2 - ‖v.2‖ ^ 2
+def IsOrthochronousLorentz {n : ℕ} (L : Spacetime n →ₗ[ℝ] Spacetime n) : Prop :=
+  (∀ v, minkowskiQuad (L v) = minkowskiQuad v) ∧ 0 &lt; (L (1, 0)).1
+
+theorem zeeman {n : ℕ} (hn : 2 ≤ n) (f : Spacetime n → Spacetime n) (hf : Function.Bijective f)
+    (h : ∀ x y, CausalLE x y ↔ CausalLE (f x) (f y)) :
+    ∃ a : ℝ, 0 &lt; a ∧ ∃ L : Spacetime n →ₗ[ℝ] Spacetime n, IsOrthochronousLorentz L ∧
+      ∃ b : Spacetime n, ∀ x, f x = a • L x + b
+
+theorem causal_of_lorentz {n : ℕ} (a : ℝ) (ha : 0 &lt; a) (L : Spacetime n →ₗ[ℝ] Spacetime n)
+    (hL : IsOrthochronousLorentz L) (b : Spacetime n) :
+    Function.Bijective (fun x => a • L x + b) ∧
+      ∀ x y, CausalLE x y ↔ CausalLE (a • L x + b) (a • L y + b)
+
+theorem zeeman_fails_one_space_dim :
+    ∃ f : Spacetime 1 → Spacetime 1, Function.Bijective f ∧
+      (∀ x y, CausalLE x y ↔ CausalLE (f x) (f y)) ∧
+      ¬ ∃ (L : Spacetime 1 →ₗ[ℝ] Spacetime 1) (b : Spacetime 1), ∀ x, f x = L x + b</pre>
+<ul>
+<li><code>zeeman</code>: with at least two space dimensions, a bijection that preserves the causal order in both directions is a positive multiple of an orthochronous Lorentz transformation, followed by a translation.</li>
+<li><code>causal_of_lorentz</code>: conversely, every such map is a bijection that preserves the causal order. So these maps are exactly the causal symmetries of spacetime.</li>
+<li><code>zeeman_fails_one_space_dim</code>: with one space dimension the conclusion fails. In light-cone coordinates \(u=t+x\), \(w=t-x\), causality says only \(\Delta u\ge0\) and \(\Delta w\ge0\). Stretching \(u\) by any increasing bijection, here \(u\mapsto u+\max(u,0)\), keeps causality but is not affine.</li>
+</ul>
+
+<h2 id="why">2. Why it matters</h2>
+<p>Textbooks derive the Lorentz transformations from the constancy of the speed of light together with an assumption that the transformations are linear. Zeeman's theorem removes the assumption. The causal order, a purely qualitative relation of "can influence", already forces linearity and the whole Lorentz group up to scale. The result is a standard motivation for causal-set approaches to quantum gravity, which take causal order as the basic structure of spacetime. It also gives a precise answer to a question in the philosophy of physics: how much of the geometry of spacetime is already contained in its causal structure.</p>
+
+<h2 id="route">3. The proof, in six steps</h2>
+<p>After a translation we may assume \(f(0)=0\). Write \(Q\) for the Minkowski form \(t^2-\|x\|^2\).</p>
+<ol>
+<li><b>Light-speed separation is visible in the order.</b> If \(x\) precedes \(y\), then \(y-x\) lies on the light cone exactly when every two events between \(x\) and \(y\) are comparable. When \(y-x\) is timelike, two events just off the midpoint are spacelike to each other. So \(f\) and its inverse preserve the relation "on each other's light cone".</li>
+<li><b>Light rays go onto light rays.</b> The light ray through two light-separated events is the intersection of their light cones. This rests on an elementary fact: a light-cone vector orthogonal, in the Minkowski sense, to another nonzero light-cone vector is a multiple of it.</li>
+<li><b>Parallel light rays stay parallel.</b> For two parallel light rays in a timelike plane, each event of one ray is light-separated from exactly one event of the other. For non-parallel rays this fails at one explicit event. The property is expressed in terms of the order, so it transfers through \(f\), and \(f\) maps every parallelogram with light-cone sides to a parallelogram. This step replaces Zeeman's projective-geometry argument with a short algebraic one.</li>
+<li><b>Additivity.</b> With at least two space dimensions, the light-cone directions not parallel to a given one still span spacetime. Together with step 3 this makes \(f(x+u)-f(x)\) independent of \(x\), so \(f\) is additive. This is exactly where one space dimension fails.</li>
+<li><b>Linearity, without continuity.</b> An additive map is linear over the rationals. Since \(f\) also maps the future cone into itself, a squeeze between rational multiples gives linearity over the reals.</li>
+<li><b>Lorentz form.</b> A linear map sending light-cone vectors to light-cone vectors satisfies \(Q(Lv)=Q(Le_0)\,Q(v)\) with \(Q(Le_0)&gt;0\). Dividing by \(\sqrt{Q(Le_0)}\) leaves an orthochronous Lorentz transformation.</li>
+</ol>
+<p>The converse uses the reverse Cauchy-Schwarz inequality: two future-pointing causal vectors have non-negative Minkowski product.</p>
+
+<h2 id="scope">4. What it establishes</h2>
+<ul>
+<li><b>Trust base.</b> The three theorems are checked by Lean's kernel, using only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library. The work is not peer reviewed.</li>
+<li><b>Statements fixed in advance.</b> The definitions and theorem statements were written before any proof, in a separate statement file. The proof file contains them verbatim. An audit file restates every definition and theorem from scratch with standard Mathlib names and closes each with the proof, so a changed statement or a shadowed name would fail to compile.</li>
+<li><b>Scope.</b> Flat (Minkowski) spacetime only. The curved-spacetime generalizations of Hawking, King and McCarthy and of Malament are not covered. The order used is the causal order, including light-like separation. Zeeman's version for the strictly timelike (chronological) order is not formalized here.</li>
+<li><b>Prior work.</b> We found no earlier formal proof of Zeeman's theorem or of the Alexandrov-Zeeman theorem. On December 16, 2026 we searched Mathlib, Physlib (including its open pull requests), the Tau Ceti and FormalCommons libraries, the Isabelle Archive of Formal Proofs, the Lean FRO's formalization leaderboard, and the web. The closest work is a Coq thesis on special relativity (Harvard) that proves transitivity of a causal relation as a first step toward the Alexandrov-Zeeman theorem. Physlib proves the converse direction, that Poincar&eacute; transformations preserve causality. Tau Ceti has Minkowski space and orthochronous isometries, but not this theorem. Corrections are welcome if we missed something.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The file is at <a href="https://jupitergroup.org/papers/lean-physics/">jupitergroup.org/papers/lean-physics</a>, Apache-2.0. <code>Zeeman.lean</code> imports only Mathlib.</li>
+<li>Use Lean v4.34.1 with Mathlib at commit <code>d13f23b</code> (September 24, 2026). In a Lake project that requires that Mathlib, run <code>lake env lean Zeeman.lean</code>. It takes about 30 seconds after Mathlib is built and ends by printing the axioms of the three theorems.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>E. C. Zeeman, "Causality implies the Lorentz group", J. Math. Phys. 5 (1964) 490-493. A. D. Alexandrov's earlier work on maps preserving light cones.</li>
+<li>Mathlib: Euclidean spaces, linear algebra, and the real numbers.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
