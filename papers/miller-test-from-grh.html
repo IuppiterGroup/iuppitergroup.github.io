@@ -59,7 +59,7 @@ a{color:var(--acc)}
 </div></nav>
 <main>
 <h1>Miller's primality test from GRH: a machine-checked proof</h1>
-<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Built on the PNT+ project of Kontorovich, Tao and contributors, on Mathlib, and on OpenAI's formalization of the generalized Riemann hypothesis.</p>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Corrected December 15, 2026: an earlier version wrongly called this the first formal proof of Miller's theorem (see &sect;4). Built on the PNT+ project of Kontorovich, Tao and contributors, on Mathlib, and on OpenAI's formalization of the generalized Riemann hypothesis.</p>
 <nav><a href="#result">1. The result</a><a href="#chain">2. The chain to OpenAI's GRH</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
 
 <div class="abstract">
@@ -69,7 +69,7 @@ a{color:var(--acc)}
 <li>Under the same hypothesis, every odd composite \(n\) has a Miller–Rabin witness \(a\le C(\log n\,\log\log n+1)^2\).</li>
 <li>Without any hypothesis, every odd prime passes the test for every base it does not divide.</li>
 </ul>
-<p>OpenAI's Lean formalization proves GRH for primitive Dirichlet characters. A short bridge, checked in their environment, derives exactly our hypothesis from their theorem. So the deterministic Miller test is machine-checked end to end, across two Lean versions, using only Lean's three standard axioms. As far as we know, this is the first formal proof of Miller's theorem, conditional or not. Its mathematical status is that of OpenAI's GRH proof, which is not peer reviewed.</p>
+<p>OpenAI's Lean formalization proves GRH for primitive Dirichlet characters. A short bridge, checked in their environment, derives exactly our hypothesis from their theorem. So the deterministic Miller test is machine-checked end to end, across two Lean versions, using only Lean's three standard axioms. It is an independent formalization, not a first: grh-miller formalized Miller's test with Bach's sharper constant in November 2026, and others followed (see §4). Its mathematical status is that of OpenAI's GRH proof, which is not peer reviewed.</p>
 </div>
 
 <h2 id="result">1. The result</h2>
@@ -141,7 +141,7 @@ theorem prime_strongProbablePrime (p a : ℕ) (hp : p.Prime) (hodd : Odd p) (ha 
 <li><b>Trust base.</b> All results are checked by Lean's kernel, using only the three standard axioms. They rely on Mathlib and PNT+ as libraries, and for the unconditional reading on OpenAI's GRH. We built that independently and replayed it through the kernel. It is not peer reviewed.</li>
 <li><b>Two builds, not one.</b> The chain runs through two Lean environments. Their link is the bridge theorem plus the comparison of Mathlib's definitions in §2, not a single compiled term.</li>
 <li><b>Constants.</b> The constant \(C\) exists, but we did not compute it. Bach (1990) proved the sharper explicit bound \(2\log^2 n\). Our bound carries an extra \(\log\log\) factor because of the simplified contour argument in step 3. Removing it needs the sum over zeros, and an explicit constant needs explicit versions of steps 1 and 2.</li>
-<li><b>Novelty.</b> We know of no earlier formal proof of Miller's theorem, of Ankeny's bound or of a GRH-conditional prime-in-subgroup bound. The milestone-1 growth bound and the milestone-2 zero counting for Dirichlet L-functions also appear to be new to Lean libraries. We may have missed work.</li>
+<li><b>Prior work.</b> This is not the first formal proof of Miller's theorem. <a href="https://github.com/amrehan/grh-miller">amrehan/grh-miller</a> (v1.0.0, November 23, 2026) reports Bach's explicit bound \(2\log^2 n\), unconditional through Alpöge's Lean proof of GRH, which is stronger than our result. <a href="https://github.com/anthem87/arcs-miller">anthem87/arcs-miller</a> (December 11, 2026) and <a href="https://github.com/michielkosters/lean">michielkosters/lean</a> (<code>MillerAnkenyLinnik.lean</code>, December 14, 2026) also formalize the deterministic test under GRH, and <a href="https://github.com/cslib-community/cslib-frontier/pull/7077">cslib-frontier PR #7077</a> (November 25, 2026) proves it given a character-witness bound. We have not audited those projects. Ours is an independent route through PNT+ and OpenAI's GRH. An earlier version of this note claimed a first; that was wrong, and we corrected it on December 15, 2026.</li>
 </ul>
 
 <h2 id="repro">5. Reproducing</h2>

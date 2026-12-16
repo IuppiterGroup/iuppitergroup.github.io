@@ -59,7 +59,7 @@ a{color:var(--acc)}
 </div></nav>
 <main>
 <h1>A machine-checked lower bound for the determinant</h1>
-<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Builds on OpenAI's formalized matrix multiplication exponent, "The matrix multiplication exponent is nine fourths" (November 24, 2026).</p>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Corrected December 15, 2026: an earlier version wrongly called this the first formal proof of Baur&ndash;Strassen (see &sect;6). Builds on OpenAI's formalized matrix multiplication exponent, "The matrix multiplication exponent is nine fourths" (November 24, 2026).</p>
 <nav><a href="#result">1. The result</a><a href="#proof">2. The argument</a><a href="#bs">3. Formalizing Baur–Strassen</a><a href="#block">4. The block reduction</a><a href="#exp">5. From programs to exponents</a><a href="#scope">6. What it establishes</a><a href="#repro">7. Reproducing</a></nav>
 
 <div class="abstract">
@@ -69,7 +69,7 @@ a{color:var(--acc)}
 <li>The classical reduction from \(N\times N\) matrix multiplication to the determinant at size \(3N\).</li>
 <li>OpenAI's formalized theorem that the matrix multiplication exponent is \(9/4\).</li>
 </ul>
-<p>The proof is 892 lines, checks in under a minute, and depends only on Lean's three standard axioms. As far as we know, it is the first machine-checked lower bound above the input size for the determinant in a general arithmetic circuit model, and the first formal proof of Baur–Strassen for arithmetic circuits. All the mathematical depth is in OpenAI's lower bound, which is not peer reviewed. Our contribution is the formal chain from it to the determinant.</p>
+<p>The proof is 892 lines, checks in under a minute, and depends only on Lean's three standard axioms. It is an independent formalization, not a first. Baur–Strassen was already formalized in cslib-frontier in November 2026, and michielkosters/lean derived determinant and inverse exponent bounds from OpenAI's theorem a day before us, taking that theorem as a hypothesis (see §6). Ours is compiled against OpenAI's actual proof, in OpenAI's own program model. All the mathematical depth is in OpenAI's lower bound, which is not peer reviewed. Our contribution is a second, independent formal chain from it to the determinant.</p>
 </div>
 
 <h2 id="result">1. The result</h2>
@@ -146,7 +146,7 @@ Substituting \(X=M(A,B)\) into the gradient program gives a program whose regist
 <li><b>Model.</b> The theorem covers division-free circuits that count additions. The stronger statement for circuits with division gates and only nonscalar operations counted follows from the paper's lower bound by the same argument plus a generic change of variables (see the companion note, §3). That version is not formalized.</li>
 <li><b>Exponents only.</b> OpenAI's Lean states exponents, not explicit sizes, so we prove the exponent bound. The paper's per-size bound \(\lceil n^{9/4}/2\rceil\) would give roughly \(\lfloor N/3\rfloor^{9/4}/10\) operations for the determinant in this model.</li>
 <li><b>Not covered.</b> Matrix inversion is not a polynomial map, so it has no division-free program. The characteristic polynomial follows at once, because its constant term is \(\pm\det\), but we did not formalize that step.</li>
-<li><b>Novelty.</b> We know of no earlier formal proof of Baur–Strassen for arithmetic circuits. Verified reverse-mode differentiation exists in other forms, and we may have missed work. The reduction itself is textbook.</li>
+<li><b>Prior work.</b> This is not the first formal proof of Baur–Strassen. <a href="https://github.com/cslib-community/cslib-frontier/pull/2945">cslib-frontier PR #2945</a> (merged November 7, 2026) formalizes the reverse-mode gradient circuit, with at most \(5s+2\) gates, and the transfer from determinant to adjugate. <a href="https://github.com/michielkosters/lean">michielkosters/lean</a> (<code>BaurStrassenDetInv.lean</code>, December 14, 2026) proves determinant and inverse exponent bounds from OpenAI's matrix multiplication theorem, stated there as an explicit hypothesis. Our version is compiled against OpenAI's actual proof. We have not audited those projects. An earlier version of this note claimed a first; that was wrong, and we corrected it on December 15, 2026. The reduction itself is textbook.</li>
 </ul>
 
 <h2 id="repro">7. Reproducing</h2>
