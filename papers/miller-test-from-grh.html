@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miller's primality test from GRH: a machine-checked proof · luppiter Group</title>
+<meta name="claude:search" content="A research note: a Lean 4 proof, built on the PNT+ project, that under the generalized Riemann hypothesis every proper subgroup of the units mod q misses a small prime and every odd composite has a small Miller-Rabin witness, connected to OpenAI's formalized GRH so that the deterministic Miller primality test is machine-checked end to end.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Miller's primality test from GRH: a machine-checked proof</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 15, 2026, prepared with Claude. Built on the PNT+ project of Kontorovich, Tao and contributors, on Mathlib, and on OpenAI's formalization of the generalized Riemann hypothesis.</p>
+<nav><a href="#result">1. The result</a><a href="#chain">2. The chain to OpenAI's GRH</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+
+<div class="abstract">
+<p><b>Abstract.</b> In 1976 Miller showed that, if the generalized Riemann hypothesis (GRH) holds, a composite number always fails his primality test for some small base. That made the test deterministic and polynomial-time, with no randomness needed. We give a Lean 4 proof, about 2,400 lines on top of Mathlib and the PNT+ project, of these statements:</p>
+<ul>
+<li>Assuming GRH for primitive Dirichlet L-functions, every proper subgroup of \((\mathbb Z/q)^\times\) misses a prime \(p\le C(\log q\,\log\log q+1)^2\).</li>
+<li>Under the same hypothesis, every odd composite \(n\) has a Miller–Rabin witness \(a\le C(\log n\,\log\log n+1)^2\).</li>
+<li>Without any hypothesis, every odd prime passes the test for every base it does not divide.</li>
+</ul>
+<p>OpenAI's Lean formalization proves GRH for primitive Dirichlet characters. A short bridge, checked in their environment, derives exactly our hypothesis from their theorem. So the deterministic Miller test is machine-checked end to end, across two Lean versions, using only Lean's three standard axioms. As far as we know, this is the first formal proof of Miller's theorem, conditional or not. Its mathematical status is that of OpenAI's GRH proof, which is not peer reviewed.</p>
+</div>
+
+<h2 id="result">1. The result</h2>
+<p>In <code>Miller.lean</code>, with Mathlib's <code>DirichletCharacter.LFunction</code>:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">def GRHFor {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) : Prop :=
+  ∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 &lt; ρ.re → ρ.re &lt; 1 → ρ.re = 1 / 2
+
+def GRHAll : Prop :=
+  ∀ (m : ℕ) [NeZero m] (χ : DirichletCharacter ℂ m), χ.IsPrimitive → GRHFor χ
+
+theorem prime_outside_subgroup_GRH :
+    ∃ C : ℝ, 0 &lt; C ∧ ∀ (q : ℕ) (hq : 2 ≤ q) (H : Subgroup (ZMod q)ˣ), GRHAll → H ≠ ⊤ →
+      ∃ (p : ℕ) (hp : p.Prime) (hpq : p.Coprime q), ZMod.unitOfCoprime p hpq ∉ H ∧
+        (p : ℝ) ≤ C * (Real.log q * Real.log (Real.log q + 2) + 1) ^ 2
+
+def StrongProbablePrime (n a : ℕ) : Prop :=
+  let s := (n - 1).factorization 2
+  let d := (n - 1) / 2 ^ s
+  (a : ZMod n) ^ d = 1 ∨ ∃ r &lt; s, (a : ZMod n) ^ (2 ^ r * d) = -1
+
+theorem miller_GRH :
+    ∃ C : ℝ, 0 &lt; C ∧ ∀ n : ℕ, GRHAll → 3 ≤ n → Odd n → ¬ n.Prime →
+      ∃ a : ℕ, 1 ≤ a ∧ (a : ℝ) ≤ C * (Real.log n * Real.log (Real.log n + 2) + 1) ^ 2 ∧
+        ¬ StrongProbablePrime n a
+
+theorem prime_strongProbablePrime (p a : ℕ) (hp : p.Prime) (hodd : Odd p) (ha : ¬ p ∣ a) :
+    StrongProbablePrime p a</pre>
+<p>Together, <code>miller_GRH</code> and <code>prime_strongProbablePrime</code> give the test itself. Write \(n-1=2^sd\) with \(d\) odd. Then an odd \(n\ge3\) is prime if and only if it is a strong probable prime to every base \(a\le C(\log n\log\log n+1)^2\). Each check is a modular exponentiation, so the test runs in time polynomial in \(\log n\).</p>
+
+<h2 id="chain">2. The chain to OpenAI's GRH</h2>
+<ul>
+<li><b>Two environments.</b> OpenAI's formalization uses Lean v4.34.1 and its pinned Mathlib. PNT+, which we build on, uses Lean v4.36.0. Instead of porting either one, we connect them.</li>
+<li><b>The bridge.</b> <code>BridgeGRH.lean</code>, compiled in OpenAI's environment, restates <code>GRHFor</code> and <code>GRHAll</code> verbatim and proves <code>grhAll : GRHAll</code> from OpenAI's <code>generalized_riemann_hypothesis</code>. The proof only notes that OpenAI's trivial zeros are non-positive integers, so they cannot have positive real part. It depends on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> only.</li>
+<li><b>Same definitions.</b> The two statements of <code>GRHAll</code> mean the same thing if Mathlib's definitions of Dirichlet L-functions and primitivity agree in the two Mathlib versions. We compared the source files that define them in the two versions:
+<ul>
+<li><code>DirichletContinuation</code>, <code>DirichletCharacter/Basic</code>, <code>LSeries/ZMod</code>, <code>HurwitzZeta</code>, <code>HurwitzZetaEven</code>, <code>HurwitzZetaOdd</code>, <code>MulChar/Basic</code>.</li>
+<li>Only imports, proof scripts and one added instance differ. No definition changed.</li>
+</ul></li>
+</ul>
+
+<h2 id="route">3. The proof, in four milestones</h2>
+<ol>
+<li><b>Growth</b> (<code>primitive_LFunction_growth</code>). Uniformly in the modulus \(q\), \(\big|\tfrac{s-1}{s+2}L(s,\chi)\big|\le C\,(q(|t|+2))^2\) on \(-1\le\Re s\le2\) for primitive \(\chi\).
+<ul>
+<li>The right edge follows from the Dirichlet series.</li>
+<li>On the left edge \(\Re s=-3/2\) the functional equation applies, and the Gamma-factor ratio is exact there. Two uses of \(\Gamma_{\mathbb R}(z+2)=\Gamma_{\mathbb R}(z)\,z/2\pi\) compute it, with no Stirling formula needed.</li>
+<li>Phragmén–Lindelöf fills in the strip. The a priori growth bound it needs comes from the Mellin representation of the completed L-function.</li>
+</ul></li>
+<li><b>Zeros</b> (<code>zero_count_window</code>, <code>logDeriv_approx</code>).
+<ul>
+<li>Jensen's formula from Mathlib bounds the number of zeros, counted with multiplicity, in a disc of radius 3 around \(2+iT\) by \(C\log(q(|T|+2))\).</li>
+<li>Landau's lemma, through PNT+'s <code>FinalBound</code> (built on its Borel–Carathéodory theory), shows that \(L'/L\) equals the sum over those nearby zeros up to \(O(\log(q(|T|+2)))\) on \(-\tfrac12\le\Re s\le2\).</li>
+</ul></li>
+<li><b>Primes</b> (<code>cesaro_bound_GRH</code>). Under GRH,
+\[\Big|\sum_{n\le x}\Lambda(n)\chi(n)\big(1-\tfrac nx\big)-[\chi=1]\tfrac x2\Big|\le C\sqrt x\,\log x\,\log(q+2).\]
+<ul>
+<li>Perron's formula with the kernel \(x^s/(s(s+1))\) comes from PNT+.</li>
+<li>The contour moves to \(\Re s=\tfrac12+1/\log x\). Under GRH no zero lies to the right of that line, so no sum over zeros is needed, at the cost of a factor \(\log x\).</li>
+</ul></li>
+<li><b>Groups and Miller.</b>
+<ul>
+<li>Suppose every small prime lies in a proper subgroup \(H\). Then a character trivial on \(H\) has the same weighted prime sum as the principal character, up to the primes dividing \(q\). Comparing the two bounds from step 3 forces \(x\ll(\log q\log\log q)^2\).</li>
+<li>For Miller's test, the bases that pass for an odd composite \(n\) lie in a proper subgroup of \((\mathbb Z/n)^\times\). This is the standard subgroup \(\{u: u^{2^jd}=\pm1\}\), shown proper separately when \(p^2\mid n\) and, using the Chinese remainder theorem, otherwise.</li>
+</ul></li>
+</ol>
+
+<h2 id="scope">4. What it establishes, and what it does not</h2>
+<ul>
+<li><b>Trust base.</b> All results are checked by Lean's kernel, using only the three standard axioms. They rely on Mathlib and PNT+ as libraries, and for the unconditional reading on OpenAI's GRH. We built that independently and replayed it through the kernel. It is not peer reviewed.</li>
+<li><b>Two builds, not one.</b> The chain runs through two Lean environments. Their link is the bridge theorem plus the comparison of Mathlib's definitions in §2, not a single compiled term.</li>
+<li><b>Constants.</b> The constant \(C\) exists, but we did not compute it. Bach (1990) proved the sharper explicit bound \(2\log^2 n\). Our bound carries an extra \(\log\log\) factor because of the simplified contour argument in step 3. Removing it needs the sum over zeros, and an explicit constant needs explicit versions of steps 1 and 2.</li>
+<li><b>Novelty.</b> We know of no earlier formal proof of Miller's theorem, of Ankeny's bound or of a GRH-conditional prime-in-subgroup bound. The milestone-1 growth bound and the milestone-2 zero counting for Dirichlet L-functions also appear to be new to Lean libraries. We may have missed work.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The files are at <a href="https://jupitergroup.org/papers/lean/">jupitergroup.org/papers/lean</a>, Apache-2.0. <code>Miller.lean</code>, 2,371 lines, contains all four milestones. <code>BridgeGRH.lean</code> is the bridge.</li>
+<li><b>PNT+ side.</b> Check out PNT+ at commit <code>471f10c</code> (Lean v4.36.0) and run <code>lake build PrimeNumberTheoremAnd.StrongPNT PrimeNumberTheoremAnd.PerronFormula Mathlib.Analysis.Complex.PhragmenLindelof</code>. Then from the PNT+ root, <code>lake env lean Miller.lean</code> takes about 30 seconds.</li>
+<li><b>OpenAI side.</b> In the environment for OpenAI's formalization described on the Lean page, run <code>lake env lean BridgeGRH.lean</code>.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>PNT+ (Apache-2.0) by A. Kontorovich, T. Tao and contributors. We used its Perron formula for \(x^s/(s(s+1))\), its vertical-shift lemmas, and the Landau-type bound <code>FinalBound</code> from its strong PNT development, which rests on its Borel–Carathéodory theory (M. Radziwiłł).</li>
+<li>Mathlib: Dirichlet L-functions and their functional equation, Jensen's formula, Phragmén–Lindelöf.</li>
+<li>OpenAI: the formal proof of GRH for primitive Dirichlet characters.</li>
+<li>G. L. Miller, "Riemann's hypothesis and tests for primality", J. Comput. System Sci. 13 (1976). N. C. Ankeny, Ann. of Math. 55 (1952). E. Bach, "Explicit bounds for primality testing and related problems", Math. Comp. 55 (1990).</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Conditional on OpenAI's unreviewed proof of GRH for its unconditional reading. Corrections are welcome.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>

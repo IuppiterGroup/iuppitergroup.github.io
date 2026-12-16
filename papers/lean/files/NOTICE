@@ -7,3 +7,5 @@ Check94.lean contains definitions copied verbatim from openai/math
 lean/OAI/LinearAlgebra/Determinant/Jacobi.lean; both are licensed under Apache-2.0.
 The OpenAI Lean files these checks import are not redistributed here; fetch them
 from https://github.com/openai/math with fetch_closure.py.
+Miller.lean builds on the PNT+ project (Apache-2.0),
+https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, which is not redistributed here either.
