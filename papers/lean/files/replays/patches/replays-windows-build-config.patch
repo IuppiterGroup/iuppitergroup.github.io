@@ -1,0 +1,67 @@
+diff --git a/HexArith/lakefile.lean b/HexArith/lakefile.lean
+index f01d348..c9f554a 100644
+--- a/HexArith/lakefile.lean
++++ b/HexArith/lakefile.lean
+@@ -27,5 +27,5 @@ extern_lib hexarithffi (pkg) := do
+ 
+ @[default_target]
+ lean_lib HexArith where
+-  precompileModules := true
++  precompileModules := false -- replays: Windows build without a system C compiler
+   moreLinkArgs := #["-lgmp"]
+diff --git a/HexBareiss/lakefile.toml b/HexBareiss/lakefile.toml
+index c041153..2bb1dfc 100644
+--- a/HexBareiss/lakefile.toml
++++ b/HexBareiss/lakefile.toml
+@@ -28,4 +28,4 @@ rev = "v0.5.0"
+ 
+ [[lean_lib]]
+ name = "HexBareiss"
+-precompileModules = true
++precompileModules = false  # replays: Windows build without a system C compiler
+diff --git a/HexDeterminant/lakefile.toml b/HexDeterminant/lakefile.toml
+index c5a744e..b019db2 100644
+--- a/HexDeterminant/lakefile.toml
++++ b/HexDeterminant/lakefile.toml
+@@ -18,4 +18,4 @@ rev = "v0.5.0"
+ 
+ [[lean_lib]]
+ name = "HexDeterminant"
+-precompileModules = true
++precompileModules = false  # replays: Windows build without a system C compiler
+diff --git a/HexLLL/lakefile.lean b/HexLLL/lakefile.lean
+index 2dcb981..6516d4f 100644
+--- a/HexLLL/lakefile.lean
++++ b/HexLLL/lakefile.lean
+@@ -25,8 +25,9 @@ extern_lib hexlllffi (pkg) := do
+ 
+ @[default_target]
+ lean_lib HexLLL where
+-  precompileModules := true
+-  extraDepTargets := #[`hexlllffi]
++  precompileModules := false -- replays: Windows build without a system C compiler
++  -- replays: the optional native reducer hook is not built (no system C compiler)
++  -- extraDepTargets := #[`hexlllffi]
+   moreLinkArgs :=
+     if System.Platform.isOSX then
+       #[]
+diff --git a/HexMatrix/lakefile.toml b/HexMatrix/lakefile.toml
+index 2db2ecf..a608d8f 100644
+--- a/HexMatrix/lakefile.toml
++++ b/HexMatrix/lakefile.toml
+@@ -13,4 +13,4 @@ rev = "v0.5.0"
+ 
+ [[lean_lib]]
+ name = "HexMatrix"
+-precompileModules = true
++precompileModules = false  # replays: Windows build without a system C compiler
+diff --git a/HexRowReduce/lakefile.toml b/HexRowReduce/lakefile.toml
+index 67fa806..83c160d 100644
+--- a/HexRowReduce/lakefile.toml
++++ b/HexRowReduce/lakefile.toml
+@@ -18,4 +18,4 @@ rev = "v0.5.0"
+ 
+ [[lean_lib]]
+ name = "HexRowReduce"
+-precompileModules = true
++precompileModules = false  # replays: Windows build without a system C compiler

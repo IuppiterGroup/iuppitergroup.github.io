@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four checks on the December 2026 releases · luppiter Group</title>
+<meta name="claude:search" content="A research note with four Lean results built on OpenAI's December 2026 formalizations: a machine-checked refutation of Strassen's asymptotic rank conjecture for tight tensors, a bridge that discharges the GRH hypotheses of effective Chebotarev and Odlyzko-Serre theorems for every number field, a vacuity and faithfulness audit of the abc and Vojta statements, and independent rebuilds of the Hirsch, linear programming and VP-versus-VNP proofs, noting that the linear programming proof covers rational data only.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Four checks on the December 2026 releases</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 16, 2026, prepared with Claude. Builds on OpenAI's Lean formalizations in <a href="https://github.com/openai/math">openai/math</a> (HEAD d8a83e95f, December 14, 2026) and on conditional Lean theorems by T. Ursin, S. Niedzielski and AxiomMath.</p>
+<nav><a href="#strassen">1. Strassen's conjecture</a><a href="#cheb">2. Chebotarev, unconditional</a><a href="#audit">3. abc and Vojta audit</a><a href="#replays">4. Three rebuilds</a><a href="#scope">5. What this establishes</a><a href="#repro">6. Reproducing</a></nav>
+<p class="abstract"><b>Summary.</b> Four pieces of Lean work, each checked with only Lean's three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+(1) From OpenAI's formal theorem that the matrix multiplication exponent is \(9/4\), Strassen's 1994 asymptotic rank conjecture for tight tensors is false over every field: the \(2\times2\) matrix multiplication tensor is concise and tight in \(F^4\otimes F^4\otimes F^4\), with asymptotic rank \(2^{9/4}\approx4.76>4\).
+(2) OpenAI's formal ERH discharges, for every number field, the GRH hypotheses of existing conditional Lean theorems: effective Chebotarev with the Bach–Sorenson constants, the Odlyzko–Serre–Poitou discriminant bounds, the Tsfasman–Vlăduţ inequalities and counts of completely split primes.
+(3) An audit of OpenAI's abc and Vojta statements finds no sign that any is vacuous, and answers in Lean a published worry about one Vojta statement.
+(4) Independent rebuilds and kernel replays of OpenAI's Hirsch, linear programming and VP \(\ne\) VNP proofs pass, and their statements match the standard problems, except that the linear programming theorem covers rational data only, not the real coefficients its abstract claims. Every mathematical result here rests on OpenAI's unreviewed proofs.</p>
+
+<h2 id="strassen">1. Strassen's asymptotic rank conjecture fails, given OpenAI's \(\omega=9/4\)</h2>
+<p>A tensor is <i>tight</i> (Strassen) if in some coordinates there are injective integer weights \(\alpha,\beta,\gamma\) on the three index sets with \(\alpha(x)+\beta(y)+\gamma(z)=0\) on the support, and <i>concise</i> if no leg can be restricted to a proper subspace. Strassen conjectured that a concise tight tensor in \(F^m\otimes F^m\otimes F^m\) has asymptotic rank \(m\) ("Algebra and complexity", 1994, Conj. 5.3). The matrix multiplication tensor \(T_n\) is concise and tight with legs of dimension \(n^2\) and asymptotic rank \(n^\omega\), so the conjecture implies \(\omega=2\). OpenAI's preprint notes that \(\omega=9/4\) therefore refutes it (§2.4).</p>
+<p><code>StrassenTight.lean</code> (115 lines) makes this a Lean theorem. It defines <code>Tight</code>, <code>Concise</code> and the conjecture in the weakest form any version implies: every concise tight tensor has asymptotic rank at most its largest dimension. Asymptotic rank is OpenAI's <code>asymptoticRank</code>, the infimum of \(\operatorname{rank}(T^{\otimes k})^{1/k}\).</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">theorem matrixTensor_two_tight : Tight (matrixTensor F 2 2 2)
+theorem matrixTensor_concise (n : ℕ) [NeZero n] : Concise (matrixTensor F n n n)
+theorem asymptoticRank_matrixTensor_two :
+    asymptoticRank (matrixTensor F 2 2 2) = (2 : ℝ) ^ ((9 : ℝ) / 4)
+theorem not_strassenTightConjecture (F : Type*) [Field F] : ¬ StrassenTightConjecture F</pre>
+<p>The weights are \(4a+b\), \(2c-b\) and \(-(2c+4a)\) on the coordinates \((a,b),(b,c),(c,a)\) of the support \(e_{ab}\otimes e_{bc}\otimes e_{ca}\). The rank value comes from OpenAI's <code>square_asymptoticRank_eq_rpow_formalOmega</code> and <code>square_exponent</code>. H. Zhou (arXiv 2611.38525, v1 November 28, §1.5) and Tomar (Hexagon 2612.00226) also state the refutation, informally. Tau Ceti formalizes the related theory of Strassen's asymptotic spectrum (<code>IsStrassenPreorder</code>).</p>
+
+<h2 id="cheb">2. Effective Chebotarev and discriminant bounds for every number field</h2>
+<p>Several public Lean developments prove classical consequences of GRH with GRH as a hypothesis. <code>BridgeChebotarev.lean</code> (672 lines), compiled in OpenAI's environment, proves those hypotheses from OpenAI's formal ERH for every number field. It first proves GRH for \(\zeta_K\) in Mathlib's terms: every entire function equal to \((s-1)\zeta_K(s)\) on \(\Re s>1\) has no zero with \(\Re s>\tfrac12\). The strip comes from OpenAI's ERH, and \(\Re s\ge1\) from OpenAI's prime ideal theorem machinery. It then copies verbatim the definitions each hypothesis uses (a script compared every copy with its source) and proves:</p>
+<ul>
+<li><code>chebotarev_hypothesis</code>: the hypothesis <code>hGRH</code> of <code>Chebotarev.bach_sorenson_of_GRH</code> (ToukoUrsin/chebotarev, Apache-2.0). So, for every Galois extension \(L/K\) with \(L\ne\mathbb Q\) and every \(\sigma\in\operatorname{Gal}(L/K)\), there is an unramified degree-one prime \(\mathfrak p\) of \(K\) with Frobenius \(\sigma\) and \(N\mathfrak p\le(4\log|d_L|+2.5[L:\mathbb Q]+5)^2\).</li>
+<li><code>odlyzko_zetaGRH</code>: the hypothesis of the eleven <code>Odlyzko.*_of_zetaGRH</code> theorems (ToukoUrsin/odlyzko-discriminant). For example, root discriminants of number fields of large degree are at least \(8\pi e^{\gamma}-\varepsilon\approx44.76\), those of totally real fields at least \(8\pi e^{\gamma+\pi/2}-\varepsilon\approx215.33\), and \(\log|d_K|\ge r_1(\gamma+\log8\pi-\tfrac\pi2)+2r_2(\gamma+\log8\pi-2)-\tfrac{16}3\) in every degree.</li>
+<li><code>brauerSiegel_zetaGRH</code>: the hypothesis of the six Tsfasman–Vlăduţ theorems (ToukoUrsin/brauer-siegel), including the generalized Brauer–Siegel theorem and the Basic Inequality.</li>
+<li><code>niedzielski_ERH</code>: the hypothesis of S. Niedzielski's four completely-split-prime theorems (Palomar PALOMAR-2026-12-11-000045), which is OpenAI's ERH statement word for word. Niedzielski had already discharged it himself, in a single environment: ChironTheCentaur/formal-conjectures-proofs, branch <code>feat/oai-erh-mills-chebotarev</code> (December 13), theorem <code>ChebotarevSplitERH.oai_erh</code>. Ours repeats it.</li>
+</ul>
+<p>The conditional theorems live on other Lean and Mathlib versions (Ursin's on v4.36.0 / fc4f59e, Niedzielski's on v4.35.0 / 56a0058). As with our earlier Miller bridge, the link is a verbatim restatement plus a comparison of the Mathlib definitions involved. One changed (<code>Ideal.absNorm</code>), and <code>absNorm_eq_newDef</code> shows the two versions agree on every ideal of \(\mathcal O_K\). <b>Not yet done:</b> we have not rebuilt the conditional repositories themselves, because a vendored dependency has file paths longer than Windows allows here; their authors report clean builds. Related work: LeanPool PR #1342 (merged December 15) packages OpenAI's ERH as a library and is a natural single-environment home for this check, and Tau Ceti proves the Chebotarev density theorem in its qualitative form, which needs no Riemann hypothesis. Bach's class-group bound for every field is not reachable this way: the available formalization (ToukoUrsin/bach-classgroup) is for totally real fields and rests on further axioms.</p>
+
+<h2 id="audit">3. No sign that the abc and Vojta statements are vacuous</h2>
+<p>A Comparator pass shows that a proof proves its stated theorem, not that the statement means what the paper claims. We audited OpenAI's challenge statements for abc and Vojta (December 11–12), as of commit <code>d8a83e95f</code> (December 14), which added instance-priority lines to three of the Vojta files without changing the text of any definition or statement, for faithfulness and, above all, for vacuity: a custom definition that silently degenerates could make a theorem trivially true.</p>
+<div class="scroll"><table>
+<thead><tr><th>Challenge</th><th>Verdict</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>ClassicalABC</td><td>Faithful; identical to formal-conjectures' abc statements</td><td>Previously audited by T. Eto (Hexagon 2612.01760); our equivalence lemmas agree</td></tr>
+<tr><td>EffectiveABC</td><td>Faithful; its constant is smaller than the preprint's</td><td><code>cutoff_le_tow6</code>; both preprint forms follow (<code>logRadical_imp_paperTower</code>, <code>explicit_imp_paperMultiplier</code>)</td></tr>
+<tr><td>SharpHigherABC</td><td>Faithful; implies abc</td><td><code>challenge_imp_constMul</code>; its <code>run_cmd</code> only clears a proof cache</td></tr>
+<tr><td>TruncatedVojta</td><td>Faithful; not vacuous</td><td><code>slopeThreshold_pos</code>, <code>E_closed_ne_univ</code>, <code>weil_heights_exist</code></td></tr>
+<tr><td>UnboundedVojta, EffectiveVojta</td><td>Faithful by reading; no degenerate definitions found</td><td><code>charge_nonneg</code>, <code>valueLists_nonempty_of_realizes</code></td></tr>
+<tr><td>Schanuel</td><td>Identical to formal-conjectures' statement</td><td>Text comparison</td></tr>
+</tbody></table></div>
+<p>Sutherland's verification of these challenges (MIT, December 12–15) found that every check that completed passes, and notes that whether the statements say what the papers claim is a separate question. A Substack post by M. Smith, since taken down, argued that TruncatedVojta might be vacuous, since its statements never assert that the slope threshold \(\tau\) is positive or that the exceptional set \(E\) is closed and proper; her Zenodo record 25240652 (v2, December 15) makes the point about \(E\). That is right about the challenge file, and our lemmas show it would matter: with \(\tau=0\) one theorem would be vacuous (<code>slopeThreshold_eq_zero</code>). But OpenAI's library has a separate public theorem, <code>geometric_and_arithmetic_setup</code>, written in the same definitions. We built its 1,266-file closure from source and derived from it, for every datum meeting the geometric hypotheses, \(\tau>0\), \(E\) closed and \(E\ne\) everything. One limit: no concrete variety meeting those hypotheses is constructed in Lean, which is beyond current Mathlib.</p>
+
+<h2 id="replays">4. Independent rebuilds of the Hirsch, linear programming and VP \(\ne\) VNP proofs</h2>
+<p>OpenAI's November 23–24 releases include Lean proofs that the polynomial Hirsch conjecture is false, that linear programming has a strongly polynomial algorithm, and that VP \(\ne\) VNP. We rebuilt all three from source at commit <code>d8a83e95f</code>, with the Lean and Mathlib versions OpenAI pins, and checked each in four ways: the axioms used; a check file that restates the challenge with copied definitions and closes it with OpenAI's theorem; a comparison of every constant the challenge statement reaches against the solution, in the manner of the official Comparator; and a replay of every declaration through Lean's kernel with <code>leanchecker --fresh</code>.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Hirsch</th><th>Linear programming</th><th>VP \(\ne\) VNP</th></tr></thead>
+<tbody>
+<tr><td>Build</td><td>158 modules, 0 errors, 40 min</td><td>1,644 modules, 0 errors, 88 min</td><td>3,247 modules, 0 errors, 3 h 9 min</td></tr>
+<tr><td>Axioms</td><td colspan="3">only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td></tr>
+<tr><td>Statement comparison</td><td>agree, 172 constants</td><td>agree, 184 constants</td><td>agree, 92 constants</td></tr>
+<tr><td>Kernel replay</td><td>passed, 7 min</td><td>passed, 40 min</td><td>passed, 71 min</td></tr>
+</tbody></table></div>
+<p>As a control, a file holding a false theorem whose kernel check was skipped builds without complaint, and the replay rejects it.</p>
+<p><b>Hirsch.</b> The definitions are the usual ones: facets are counted geometrically, not as inequalities, and adjacency at level one is exactly the edge graph. <code>not_polynomialHirsch</code> rules out any bound \(C(n+1)^k\) on the diameter of simple polytopes with \(n\) facets, which refutes the polynomial Hirsch conjecture in its \(f(n)\) form. The \(f(n,d)\) form follows because \(d&lt;n\), a step not in Lean.</p>
+<p><b>Linear programming.</b> The model is a finite program on an algebraic random-access machine. Data reach control flow only through comparisons; the step count is polynomial in the dimensions alone; and every intermediate number has polynomially many bits. This is the textbook meaning of strongly polynomial, and the outputs carry Farkas and duality certificates. But the theorems quantify over rational data only. A program correct on every rational input can fail on real ones, so the Lean proof does not cover the real-coefficient claim in the paper's abstract, or Smale's 9th problem. It does cover the rational problem, which was itself open. OpenAI's scope notes say "rational" correctly, and the gap between paper and Lean was pointed out on November 26 in jsboige/CoursIA issue #28738.</p>
+<p><b>VP \(\ne\) VNP.</b> The classes are Valiant's, as in Bürgisser's book, over every field. Circuits are division-free with free constants, and VNP is defined by exponential sums of VP families. We proved in Lean, independently of OpenAI's proof, that VP \(\subseteq\) VNP under the challenge's own definitions, so the inequality says exactly that some VNP family lies outside VP. We also proved that VP contains a family of degree \(n\), so it is not degenerate. barangaroo gives a Lean proof that OpenAI's statement is equivalent to Anthropic's (anthropics/formal-math issue #63, open).</p>
+<p><b>Limits.</b> The replay uses Lean's own kernel, not an independent one. For linear programming, six dependency packages were built without native precompilation, because their build scripts need a C compiler this machine lacks. That changes build settings only, not Lean source. We did not read the proofs; the kernel checked them. M. Klamkin built the linear programming proof from source, with his own patches, from November 25 (klamike/stronglypolynomial), and Anthropic's separate VP \(\ne\) VNP proof has been checked several times, including by an independent kernel.</p>
+
+<h2 id="scope">5. What this establishes</h2>
+<ul>
+<li><b>Trust base.</b> Everything here depends on OpenAI's proofs of \(\omega=9/4\) and of ERH, which we built from source and replayed in Lean's kernel but which are not peer reviewed. Section 2 also depends on the conditional theorems compiling as their authors report.</li>
+<li><b>Two environments.</b> The bridges in section 2 join developments on different Lean versions by verbatim restatement and a definition comparison, not by one compiled term.</li>
+<li><b>Not firsts.</b> Section 1's refutation is a remark in OpenAI's paper, made formal. Section 2 applies other authors' theorems, and its split-prime part repeats Niedzielski's own discharge. Section 3 extends Eto's audit of the classical abc statement. Section 4 repeats checks others can run.</li>
+</ul>
+
+<h2 id="repro">6. Reproducing</h2>
+<ul>
+<li>The Lean files are at <a href="lean/">jupitergroup.org/papers/lean</a> under the Apache License 2.0. Copied material keeps its authors' notices.</li>
+<li><code>StrassenTight.lean</code> and <code>BridgeChebotarev.lean</code> compile with <code>lake env lean</code> in the environment for OpenAI's formalizations (Lean v4.34.1, Mathlib d13f23b), each in about a minute.</li>
+<li>The audit files compile in the same environment. The Vojta setup lemmas need OpenAI's Vojta library built, which takes about 30 minutes.</li>
+<li>The section 4 replays are a separate Lake project that uses OpenAI's pinned dependencies and its own dependency patches, plus our check files, comparison tool and logs. On a hard disk, building took about 5 hours and the kernel replays about 2 hours.</li>
+</ul>
+<h3>Credits</h3>
+<ul>
+<li>OpenAI, the Lean formalizations in openai/math (Apache-2.0).</li>
+<li>T. Ursin: chebotarev, odlyzko-discriminant, brauer-siegel (Apache-2.0). S. Niedzielski: ChebotarevSplitERH and its discharge from OpenAI's ERH (ChironTheCentaur/formal-conjectures-proofs, Apache-2.0). AxiomMath: DedekindZetaZeroFree (D. Cureton and J. Thorner, Apache-2.0) and erh-totally-real (Anthropic, PBC, Apache-2.0).</li>
+<li>The packages the section 4 proofs depend on: Hex, cslib, complexitylib and lemmata, under their own licenses. P. Bürgisser, <i>Completeness and Reduction in Algebraic Complexity Theory</i> (2000).</li>
+<li>A. Sutherland, verification pages for OpenAI's abc, Vojta and ERH proofs (MIT). jsboige/CoursIA issue #28738. Tau Ceti (TauCetiProject/TauCeti). H. Zhou, arXiv 2611.38525. M. Klamkin, klamike/stronglypolynomial. barangaroo, anthropics/formal-math issue #63. M. Smith, Zenodo 25240652.</li>
+<li>T. Eto, audit of ClassicalABC (Hexagon 2612.01760). V. Strassen, "Algebra and complexity" (1994). E. Bach and J. Sorenson, Math. Comp. 65 (1996).</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Conditional on OpenAI's unreviewed proofs. Corrections are welcome.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
