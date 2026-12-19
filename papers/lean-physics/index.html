@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lean files: physics research notes · luppiter Group</title>
-<meta name="claude:search" content="Lean 4 source files for the luppiter Group physics research notes: Zeeman&#x27;s theorem, Bertrand&#x27;s theorem, Wigner&#x27;s theorem with Kramers degeneracy, and Liouville&#x27;s theorem with Poincaré recurrence, under the Apache License 2.0.">
+<meta name="claude:search" content="Lean 4 source files for the luppiter Group physics research notes: Zeeman&#x27;s theorem, Bertrand&#x27;s theorem, Wigner&#x27;s theorem with Kramers degeneracy, Liouville&#x27;s theorem with Poincaré recurrence, Malament&#x27;s simultaneity theorem, Sundman&#x27;s total-collision theorem and Fine&#x27;s theorem, under the Apache License 2.0.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
@@ -60,12 +60,13 @@ a{color:var(--acc)}
 <main>
 <h1>Lean files: physics research notes</h1>
 <p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Prepared with Claude. Apache License 2.0 (<a href="files/LICENSE">LICENSE</a>, <a href="files/NOTICE">NOTICE</a>).</p>
-<p>These are the Lean 4 files behind our physics research notes. Each file imports only Mathlib (and, for Bertrand, its own companion files) and ends by printing the axioms its main theorems depend on, which must be exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>These are the Lean 4 files behind our physics research notes. Each file imports only Mathlib (and, for Bertrand and Malament, other files in the <code>Physics</code> folder) and ends by printing the axioms its main theorems depend on, which must be exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 <h2>How to check</h2>
 <ul>
 <li>Install Lean v4.34.1 and create a Lake project that requires Mathlib at commit <code>d13f23b723b8a846827a245b89c10fc7d3f11612</code> (September 24, 2026). Build Mathlib, or fetch its cache with <code>lake exe cache get</code>.</li>
-<li>Single-file results (<code>Zeeman.lean</code>, <code>Wigner.lean</code>, <code>Kramers.lean</code>, <code>Liouville.lean</code>): copy the file into the project and run <code>lake env lean Zeeman.lean</code>.</li>
+<li>Single-file results (<code>Zeeman.lean</code>, <code>Wigner.lean</code>, <code>Kramers.lean</code>, <code>Liouville.lean</code>, <code>Sundman.lean</code>, <code>Fine.lean</code>): copy the file into the project and run <code>lake env lean Zeeman.lean</code>.</li>
 <li>Bertrand: copy the <code>Physics</code> folder to the project root, declare a library <code>Physics</code> in the lakefile, and run <code>lake build Physics.Bertrand</code>.</li>
+<li>Malament: the same <code>Physics</code> folder holds <code>Malament.lean</code> and the copy of <code>Zeeman.lean</code> it imports; run <code>lake build Physics.Malament</code>.</li>
 </ul>
 <h2>Files</h2>
 <section class="file"><h3>Zeeman's theorem <span class="fn">Zeeman.lean</span></h3>
@@ -3919,6 +3920,1867 @@ end Physics
 #print axioms Physics.liouville
 #print axioms Physics.exists_hamiltonianFlow
 #print axioms Physics.poincare_recurrence
+</pre></details></section>
+<section class="file"><h3>Malament's theorem <span class="fn">Physics/Malament.lean</span></h3>
+<p>713 lines; imports <code>Physics.Zeeman</code> (an identical copy of <code>Zeeman.lean</code> is in the same folder, <a href="files/Physics/Zeeman.lean" download>Physics/Zeeman.lean</a>). Malament's theorem (<code>malament</code>, <code>malament_causal</code>), the fact that standard simultaneity meets its hypotheses (<code>stdSimul_properties</code>), and the failure of uniqueness without time reversal (<code>malament_needs_time_reversal</code>). Accompanies <a href="../malament-simultaneity.html">Simultaneity from causal structure</a>. <a href="files/Physics/Malament.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Physics.Zeeman
+
+/-!
+# Malament's theorem on simultaneity
+
+D. Malament, *Causal theories of time and the conventionality of simultaneity*, Noûs 11 (1977)
+293-300. S. Sarkar and J. Stachel, *Did Malament prove the non-conventionality of simultaneity in
+the special theory of relativity?*, Philosophy of Science 66 (1999) 208-220.
+
+Spacetime is `ℝ × ℝⁿ` from `Physics/Zeeman.lean` (time, space; `c = 1`). An inertial observer has
+the straight worldline `{a + s u}` with `u` timelike. Einstein's standard simultaneity for the
+observer: `x` and `y` are simultaneous when `y - x` is Minkowski-orthogonal to `u`.
+
+Malament's theorem: the only equivalence relation that can be defined from the causal structure
+and the observer's worldline, and is neither trivial nor universal, is standard simultaneity.
+"Can be defined" is made precise as invariance under the symmetries that keep the worldline. We
+prove the uniqueness under invariance by a small group (similarities that keep the worldline),
+which gives Malament's form (invariance under every causal automorphism that keeps the
+worldline) at once, and we show that standard simultaneity has all the properties. Sarkar and
+Stachel pointed out that Malament's causal relation has no time direction, so time reversal
+counts as a symmetry; the last statement shows that with a time direction the uniqueness fails.
+The definitions and the five statements below are copied verbatim from
+`Physics/Spec/MalamentSpec.lean`.
+
+## Route of the proof of `malament`
+
+Write `B` for the Minkowski bilinear form, `Q` for its quadratic form and `O` for the worldline.
+Every vector is `s u + w` with `B w u = 0`, and a nonzero such `w` has `Q w &lt; 0`. Four kinds of
+similarity keep `O`: translation along `u`, dilation about a point of `O`, the time reflection
+`v ↦ v - (2 B v u / Q u) u` about a point of `O`, and the Householder reflection in a direction
+`d` orthogonal to `u` (which swaps two orthogonal vectors of equal `Q` when `d` is their
+difference).
+
+1. If a point `p` of `O` is related to another point of `O`, then by dilation and time
+   reflection it is related to all of `O`; with the off-line pair from the hypothesis, dilation,
+   a Householder reflection and a translation it is related to everything, which is excluded.
+2. Hence if `p ∈ O` is related to `p + s u + w` with `B w u = 0`, then `s = 0` (reflect in time
+   and translate by `2 s u`).
+3. So `p ∈ O` is related to every `p + w` with `B w u = 0`, and the class of `p` is exactly the
+   hyperplane through `p` orthogonal to `u`.
+
+`malament_causal` follows since every such similarity is a causal automorphism. For
+`malament_needs_time_reversal`, light from every event reaches the worldline at exactly one
+event (a quadratic equation, and future null plus future timelike is timelike), and Zeeman's
+theorem shows that every time-oriented causal automorphism is a Lorentz similarity.
+-/
+
+namespace Physics
+
+variable {n : ℕ}
+
+/-- The Minkowski inner product `v₀ w₀ - v⃗ · w⃗`; its quadratic form is `minkowskiQuad`. -/
+noncomputable def minkowskiInner (v w : Spacetime n) : ℝ := v.1 * w.1 - inner ℝ v.2 w.2
+
+/-- Causal connectibility (Malament's relation `κ`): `y - x` is timelike or null, in either time
+direction. -/
+def CausallyConnectible (x y : Spacetime n) : Prop := 0 ≤ minkowskiQuad (y - x)
+
+/-- The worldline of the inertial observer through `a` with velocity `u`. -/
+def worldline (a u : Spacetime n) : Set (Spacetime n) := Set.range fun s : ℝ =&gt; a + s • u
+
+/-- Standard (Einstein-Poincaré) simultaneity for an observer with velocity `u`. -/
+def StdSimul (u x y : Spacetime n) : Prop := minkowskiInner (y - x) u = 0
+
+/-- A similarity of spacetime that keeps the observer's worldline: a Minkowski isometry (possibly
+reversing time or space), followed by a positive scaling and a shift, mapping the worldline onto
+itself. -/
+def IsObserverSimilarity (a u : Spacetime n) (f : Spacetime n → Spacetime n) : Prop :=
+  (∃ c : ℝ, 0 &lt; c ∧ ∃ L : Spacetime n →ₗ[ℝ] Spacetime n, (∀ w, minkowskiQuad (L w) = minkowskiQuad w) ∧
+    ∃ b : Spacetime n, ∀ x, f x = b + c • L x) ∧
+  f '' worldline a u = worldline a u
+
+/-- A causal automorphism that keeps the observer's worldline (Malament's symmetries). -/
+def IsObserverAut (a u : Spacetime n) (f : Spacetime n → Spacetime n) : Prop :=
+  Function.Bijective f ∧ (∀ x y, CausallyConnectible x y ↔ CausallyConnectible (f x) (f y)) ∧
+    f '' worldline a u = worldline a u
+
+namespace MalamentAux
+
+open ZeemanAux
+
+/-! ### The worldline and the splitting along `u` -/
+
+lemma mInner_eq (v w : Spacetime n) : minkowskiInner v w = mB v w := rfl
+
+lemma wl_iff {a u x : Spacetime n} : x ∈ worldline a u ↔ ∃ s : ℝ, x = a + s • u := by
+  constructor
+  · rintro ⟨s, h⟩; exact ⟨s, h.symm⟩
+  · rintro ⟨s, h⟩; exact ⟨s, h.symm⟩
+
+lemma wl_mem (a u : Spacetime n) (s : ℝ) : a + s • u ∈ worldline a u := ⟨s, rfl⟩
+
+lemma wl_zero (a u : Spacetime n) : a ∈ worldline a u := ⟨0, by simp⟩
+
+lemma wl_of_add_smul {a u y : Spacetime n} {c : ℝ} (h : y + c • u ∈ worldline a u) :
+    y ∈ worldline a u := by
+  obtain ⟨t, ht⟩ := wl_iff.1 h
+  refine wl_iff.2 ⟨t - c, ?_⟩
+  have e : y = (y + c • u) - c • u := by abel
+  rw [e, ht]; module
+
+/-- A nonzero vector Minkowski-orthogonal to a timelike vector is spacelike. -/
+lemma quad_neg_of_orth {u w : Spacetime n} (hu : 0 &lt; minkowskiQuad u) (hw : mB w u = 0)
+    (hw0 : w ≠ 0) : minkowskiQuad w &lt; 0 := by
+  simp only [minkowskiQuad] at hu ⊢
+  simp only [mB] at hw
+  have hcs : inner ℝ w.2 u.2 * inner ℝ w.2 u.2 ≤ ‖w.2‖ ^ 2 * ‖u.2‖ ^ 2 := by
+    have := real_inner_mul_inner_self_le w.2 u.2
+    rwa [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at this
+  have hi : inner ℝ w.2 u.2 = w.1 * u.1 := by linarith
+  rw [hi] at hcs
+  by_contra hc
+  have hc' := not_lt.1 hc
+  have h1 : ‖w.2‖ ^ 2 * ‖u.2‖ ^ 2 ≤ w.1 ^ 2 * ‖u.2‖ ^ 2 :=
+    mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
+  have h2 : w.1 ^ 2 * (u.1 ^ 2 - ‖u.2‖ ^ 2) ≤ 0 := by nlinarith
+  have h3 : w.1 ^ 2 ≤ 0 := by
+    by_contra h
+    have := mul_pos (not_le.1 h) hu
+    linarith
+  have h4 : w.1 = 0 := (pow_eq_zero_iff two_ne_zero).1 (le_antisymm h3 (sq_nonneg _))
+  have h5 : ‖w.2‖ ^ 2 ≤ 0 := by linarith
+  have h6 : w.2 = 0 :=
+    norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 (le_antisymm h5 (sq_nonneg _)))
+  exact hw0 (Prod.ext h4 h6)
+
+lemma orth_quad_nonpos {u w : Spacetime n} (hu : 0 &lt; minkowskiQuad u) (hw : mB w u = 0) :
+    minkowskiQuad w ≤ 0 := by
+  by_cases h : w = 0
+  · exact le_of_eq (by rw [h, quad_eq_mB, mB_zero_left])
+  · exact (quad_neg_of_orth hu hw h).le
+
+/-- The part of `v` Minkowski-orthogonal to `u`. -/
+noncomputable def perpU (u v : Spacetime n) : Spacetime n := v - (mB v u / minkowskiQuad u) • u
+
+lemma perpU_orth {u : Spacetime n} (hQ : minkowskiQuad u ≠ 0) (v : Spacetime n) :
+    mB (perpU u v) u = 0 := by
+  rw [perpU, mB_sub_left, mB_smul_left, ← quad_eq_mB, div_mul_cancel₀ _ hQ, sub_self]
+
+lemma perpU_decomp (u v : Spacetime n) : v = (mB v u / minkowskiQuad u) • u + perpU u v := by
+  unfold perpU; abel
+
+lemma decomp_pt {u : Spacetime n} (hQ : minkowskiQuad u ≠ 0) (p z : Spacetime n) :
+    ∃ (s : ℝ) (w : Spacetime n), mB w u = 0 ∧ z = p + (s • u + w) :=
+  ⟨mB (z - p) u / minkowskiQuad u, perpU u (z - p), perpU_orth hQ _, by
+    rw [← perpU_decomp u (z - p)]; abel⟩
+
+lemma wl_add_iff {a u p : Spacetime n} (hQ : minkowskiQuad u ≠ 0) (hp : p ∈ worldline a u)
+    {s : ℝ} {w : Spacetime n} (hw : mB w u = 0) :
+    p + (s • u + w) ∈ worldline a u ↔ w = 0 := by
+  obtain ⟨s₀, rfl⟩ := wl_iff.1 hp
+  constructor
+  · intro h
+    obtain ⟨t, ht⟩ := wl_iff.1 h
+    have hw' : w = (t - s₀ - s) • u := by
+      have e : w = a + s₀ • u + (s • u + w) - (a + s₀ • u) - s • u := by abel
+      rw [e, ht]; module
+    rw [hw', mB_smul_left, ← quad_eq_mB] at hw
+    rw [hw', (mul_eq_zero.1 hw).resolve_right hQ, zero_smul]
+  · rintro rfl
+    exact wl_iff.2 ⟨s₀ + s, by module⟩
+
+/-! ### Reflections -/
+
+/-- The Minkowski reflection `v ↦ v - (2 B v d / Q d) d` in the direction `d`. -/
+noncomputable def mrefl (d : Spacetime n) : Spacetime n →ₗ[ℝ] Spacetime n where
+  toFun v := v - (2 * mB v d / minkowskiQuad d) • d
+  map_add' v w := by
+    simp only [mB_add_left]
+    module
+  map_smul' c v := by
+    simp only [RingHom.id_apply, mB_smul_left]
+    module
+
+lemma mrefl_apply (d v : Spacetime n) :
+    mrefl d v = v - (2 * mB v d / minkowskiQuad d) • d := rfl
+
+lemma quad_mrefl {d : Spacetime n} (hd : minkowskiQuad d ≠ 0) (v : Spacetime n) :
+    minkowskiQuad (mrefl d v) = minkowskiQuad v := by
+  have hk : 2 * mB v d / minkowskiQuad d * minkowskiQuad d = 2 * mB v d := div_mul_cancel₀ _ hd
+  rw [mrefl_apply, quad_sub, quad_smul, mB_smul_right]
+  linear_combination (2 * mB v d / minkowskiQuad d) * hk
+
+lemma mrefl_self {d : Spacetime n} (hd : minkowskiQuad d ≠ 0) : mrefl d d = (-1 : ℝ) • d := by
+  rw [mrefl_apply, ← quad_eq_mB, mul_div_assoc, div_self hd, mul_one]; module
+
+lemma mrefl_of_orth {d v : Spacetime n} (h : mB v d = 0) : mrefl d v = v := by
+  rw [mrefl_apply, h, mul_zero, zero_div, zero_smul, sub_zero]
+
+lemma mrefl_swap {x y : Spacetime n} (hQ : minkowskiQuad x = minkowskiQuad y)
+    (hd : minkowskiQuad (x - y) ≠ 0) : mrefl (x - y) x = y := by
+  have h1 : 2 * mB x (x - y) = minkowskiQuad (x - y) := by
+    rw [mB_sub_right, quad_sub, ← quad_eq_mB, ← hQ]; ring
+  rw [mrefl_apply, h1, div_self hd, one_smul, sub_sub_cancel]
+
+lemma mrefl_u_apply {u : Spacetime n} (hQ : minkowskiQuad u ≠ 0) (t : ℝ) {w : Spacetime n}
+    (hw : mB w u = 0) : mrefl u (t • u + w) = (-t) • u + w := by
+  rw [map_add, map_smul, mrefl_self hQ, mrefl_of_orth hw]; module
+
+/-! ### Similarities that keep the worldline -/
+
+lemma isSim_of {a u p q : Spacetime n} (hp : p ∈ worldline a u) (hq : q ∈ worldline a u)
+    {c μ : ℝ} (hc : 0 &lt; c) (L : Spacetime n →ₗ[ℝ] Spacetime n)
+    (hL : ∀ w, minkowskiQuad (L w) = minkowskiQuad w) (hLu : L u = μ • u) (hμ : μ ≠ 0) :
+    IsObserverSimilarity a u (fun x =&gt; q + c • L (x - p)) := by
+  obtain ⟨s₀, rfl⟩ := wl_iff.1 hp
+  obtain ⟨s₁, rfl⟩ := wl_iff.1 hq
+  refine ⟨⟨c, hc, L, hL, (a + s₁ • u) - c • L (a + s₀ • u), fun x =&gt; ?_⟩, ?_⟩
+  · simp only [map_sub, smul_sub]; abel
+  · ext y
+    simp only [Set.mem_image]
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      obtain ⟨s, rfl⟩ := wl_iff.1 hx
+      refine wl_iff.2 ⟨s₁ + c * μ * (s - s₀), ?_⟩
+      have e : a + s • u - (a + s₀ • u) = (s - s₀) • u := by module
+      rw [e, map_smul, hLu]; module
+    · intro hy
+      obtain ⟨t, rfl⟩ := wl_iff.1 hy
+      have hc0 : c ≠ 0 := hc.ne'
+      obtain ⟨k, hk⟩ : ∃ k : ℝ, c * (k * μ) = t - s₁ := ⟨(t - s₁) / c / μ, by
+        rw [div_mul_cancel₀ _ hμ, mul_comm, div_mul_cancel₀ _ hc0]⟩
+      refine ⟨a + (s₀ + k) • u, wl_mem a u _, ?_⟩
+      have e : a + (s₀ + k) • u - (a + s₀ • u) = k • u := by module
+      have e2 : c • k • μ • u = (t - s₁) • u := by rw [← hk]; module
+      rw [e, map_smul, hLu, e2]; module
+
+/-- The hypotheses of `malament` that the lemmas below use. -/
+structure Hyp (a u : Spacetime n) (S : Spacetime n → Spacetime n → Prop) : Prop where
+  hu : 0 &lt; minkowskiQuad u
+  eqv : Equivalence S
+  invar : ∀ f, IsObserverSimilarity a u f → ∀ x y, S x y ↔ S (f x) (f y)
+
+variable {a u : Spacetime n} {S : Spacetime n → Spacetime n → Prop}
+
+lemma Hyp.transl (H : Hyp a u S) (t : ℝ) {x y : Spacetime n} (h : S x y) :
+    S (x + t • u) (y + t • u) := by
+  have key : S (a + t • u + (1 : ℝ) • (x - a)) (a + t • u + (1 : ℝ) • (y - a)) :=
+    (H.invar _ (isSim_of (wl_zero a u) (wl_mem a u t) one_pos LinearMap.id (fun _ =&gt; rfl)
+      (one_smul ℝ u).symm one_ne_zero) x y).1 h
+  have e : ∀ z : Spacetime n, a + t • u + (1 : ℝ) • (z - a) = z + t • u := by
+    intro z; rw [one_smul]; abel
+  rwa [e, e] at key
+
+lemma Hyp.fix (H : Hyp a u S) {p : Spacetime n} (hp : p ∈ worldline a u) {c μ : ℝ}
+    (hc : 0 &lt; c) (L : Spacetime n →ₗ[ℝ] Spacetime n)
+    (hL : ∀ w, minkowskiQuad (L w) = minkowskiQuad w) (hLu : L u = μ • u) (hμ : μ ≠ 0)
+    {v : Spacetime n} (h : S p (p + v)) : S p (p + c • L v) := by
+  have key : S (p + c • L (p - p)) (p + c • L (p + v - p)) :=
+    (H.invar _ (isSim_of hp hp hc L hL hLu hμ) p (p + v)).1 h
+  rwa [sub_self, map_zero, smul_zero, add_zero, add_sub_cancel_left] at key
+
+/-- Dilation about a point of the worldline. -/
+lemma Hyp.dil (H : Hyp a u S) {p : Spacetime n} (hp : p ∈ worldline a u) {r : ℝ} (hr : 0 &lt; r)
+    {v : Spacetime n} (h : S p (p + v)) : S p (p + r • v) :=
+  H.fix hp (μ := 1) hr LinearMap.id (fun _ =&gt; rfl) (one_smul ℝ u).symm one_ne_zero h
+
+/-- Time reflection about a point of the worldline. -/
+lemma Hyp.rev (H : Hyp a u S) {p : Spacetime n} (hp : p ∈ worldline a u)
+    {v : Spacetime n} (h : S p (p + v)) : S p (p + mrefl u v) := by
+  have := H.fix hp (c := 1) (μ := -1) one_pos (mrefl u) (quad_mrefl H.hu.ne')
+    (mrefl_self H.hu.ne') (by norm_num) h
+  rwa [one_smul] at this
+
+/-- Householder reflection in a direction orthogonal to `u`, about a point of the worldline. -/
+lemma Hyp.hh (H : Hyp a u S) {p : Spacetime n} (hp : p ∈ worldline a u) {d : Spacetime n}
+    (hd : mB d u = 0) (hd0 : d ≠ 0) {v : Spacetime n} (h : S p (p + v)) :
+    S p (p + mrefl d v) := by
+  have hQd := (quad_neg_of_orth H.hu hd hd0).ne
+  have hud : mB u d = 0 := by rw [mB_comm]; exact hd
+  have hfix : mrefl d u = (1 : ℝ) • u := by rw [one_smul]; exact mrefl_of_orth hud
+  have := H.fix hp (c := 1) (μ := 1) one_pos (mrefl d) (quad_mrefl hQd) hfix one_ne_zero h
+  rwa [one_smul] at this
+
+/-- Move the orthogonal part of a related point to any other nonzero orthogonal vector. -/
+lemma Hyp.move (H : Hyp a u S) {p : Spacetime n} (hp : p ∈ worldline a u) {r : ℝ}
+    {w₁ w : Spacetime n} (hw₁ : mB w₁ u = 0) (hw₁0 : w₁ ≠ 0) (hw : mB w u = 0) (hw0 : w ≠ 0)
+    (h : S p (p + (r • u + w₁))) : ∃ k : ℝ, 0 &lt; k ∧ S p (p + ((k * r) • u + w)) := by
+  have hQ1 := quad_neg_of_orth H.hu hw₁ hw₁0
+  have hQ := quad_neg_of_orth H.hu hw hw0
+  have hpos : 0 &lt; minkowskiQuad w / minkowskiQuad w₁ := div_pos_of_neg_of_neg hQ hQ1
+  obtain ⟨k, hk0, hk2⟩ : ∃ k : ℝ, 0 &lt; k ∧ k ^ 2 = minkowskiQuad w / minkowskiQuad w₁ :=
+    ⟨Real.sqrt _, Real.sqrt_pos.2 hpos, Real.sq_sqrt hpos.le⟩
+  have h1 := H.dil hp hk0 h
+  have e1 : k • (r • u + w₁) = (k * r) • u + k • w₁ := by module
+  rw [e1] at h1
+  refine ⟨k, hk0, ?_⟩
+  by_cases hd : k • w₁ - w = 0
+  · rwa [sub_eq_zero.1 hd] at h1
+  · have hdu : mB (k • w₁ - w) u = 0 := by rw [mB_sub_left, mB_smul_left, hw₁, hw]; ring
+    have hud : mB u (k • w₁ - w) = 0 := by rw [mB_comm]; exact hdu
+    have hQeq : minkowskiQuad (k • w₁) = minkowskiQuad w := by
+      rw [quad_smul, hk2, div_mul_cancel₀ _ hQ1.ne]
+    have hQd := (quad_neg_of_orth H.hu hdu hd).ne
+    have h2 := H.hh hp hdu hd h1
+    rwa [map_add, mrefl_swap hQeq hQd, map_smul, mrefl_of_orth hud] at h2
+
+lemma Hyp.base (H : Hyp a u S) (hnt : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    {p : Spacetime n} (hp : p ∈ worldline a u) :
+    ∃ (r : ℝ) (w₁ : Spacetime n), mB w₁ u = 0 ∧ w₁ ≠ 0 ∧ S p (p + (r • u + w₁)) := by
+  have hQ := H.hu.ne'
+  obtain ⟨x, hx, y, hy, hxy⟩ := hnt
+  obtain ⟨sx, rfl⟩ := wl_iff.1 hx
+  obtain ⟨s₀, rfl⟩ := wl_iff.1 hp
+  have h1 := H.transl (s₀ - sx) hxy
+  have e : a + sx • u + (s₀ - sx) • u = a + s₀ • u := by module
+  rw [e] at h1
+  obtain ⟨r, w₁, hw₁, hy'⟩ := decomp_pt hQ (a + s₀ • u) (y + (s₀ - sx) • u)
+  rw [hy'] at h1
+  refine ⟨r, w₁, hw₁, ?_, h1⟩
+  rintro rfl
+  apply hy
+  have hmem := (wl_add_iff hQ hp (s := r) hw₁).2 rfl
+  rw [← hy'] at hmem
+  exact wl_of_add_smul hmem
+
+/-- Step A: a point of the worldline is related to no other point of the worldline. -/
+lemma Hyp.stepA (H : Hyp a u S) (hnt : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    (hnu : ∃ x y, ¬ S x y) {p : Spacetime n} (hp : p ∈ worldline a u) {t : ℝ} (ht : t ≠ 0)
+    (h : S p (p + t • u)) : False := by
+  have hQ := H.hu.ne'
+  have h' : S p (p + (-t) • u) := by
+    have := H.rev hp h
+    rwa [map_smul, mrefl_self hQ, smul_smul, mul_neg_one] at this
+  have hall : ∀ r : ℝ, S p (p + r • u) := by
+    intro r
+    rcases lt_trichotomy (r / t) 0 with hneg | hzero | hpos
+    · have hpos' : 0 &lt; r / (-t) := by rw [div_neg]; linarith
+      have := H.dil hp hpos' h'
+      rwa [smul_smul, div_mul_cancel₀ _ (neg_ne_zero.2 ht)] at this
+    · have hr : r = 0 := (div_eq_zero_iff.1 hzero).resolve_right ht
+      rw [hr, zero_smul, add_zero]; exact H.eqv.refl p
+    · have := H.dil hp hpos h
+      rwa [smul_smul, div_mul_cancel₀ _ ht] at this
+  obtain ⟨r₁, w₁, hw₁, hw₁0, h1⟩ := H.base hnt hp
+  have huniv : ∀ z, S p z := by
+    intro z
+    obtain ⟨s, w, hw, rfl⟩ := decomp_pt hQ p z
+    by_cases hw0 : w = 0
+    · rw [hw0, add_zero]; exact hall s
+    · obtain ⟨k, -, h2⟩ := H.move hp hw₁ hw₁0 hw hw0 h1
+      have h3 := H.transl (s - k * r₁) h2
+      have e : p + ((k * r₁) • u + w) + (s - k * r₁) • u = p + (s • u + w) := by module
+      rw [e] at h3
+      exact H.eqv.trans (hall _) h3
+  obtain ⟨x, y, hxy⟩ := hnu
+  exact hxy (H.eqv.trans (H.eqv.symm (huniv x)) (huniv y))
+
+/-- Step B: a related point has no component along `u`. -/
+lemma Hyp.stepB (H : Hyp a u S) (hnt : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    (hnu : ∃ x y, ¬ S x y) {p : Spacetime n} (hp : p ∈ worldline a u) {s : ℝ}
+    {w : Spacetime n} (hw : mB w u = 0) (h : S p (p + (s • u + w))) : s = 0 := by
+  by_contra hs
+  have h1 := H.rev hp h
+  rw [mrefl_u_apply H.hu.ne' s hw] at h1
+  have h2 := H.transl (2 * s) h1
+  have e : p + ((-s) • u + w) + (2 * s) • u = p + (s • u + w) := by module
+  rw [e] at h2
+  exact H.stepA hnt hnu hp (mul_ne_zero two_ne_zero hs) (H.eqv.trans h (H.eqv.symm h2))
+
+/-- Step C: a point of the worldline is related to its whole orthogonal hyperplane. -/
+lemma Hyp.stepC (H : Hyp a u S) (hnt : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    (hnu : ∃ x y, ¬ S x y) {p : Spacetime n} (hp : p ∈ worldline a u) {w : Spacetime n}
+    (hw : mB w u = 0) : S p (p + w) := by
+  obtain ⟨r, w₁, hw₁, hw₁0, h1⟩ := H.base hnt hp
+  have hr := H.stepB hnt hnu hp hw₁ h1
+  by_cases hw0 : w = 0
+  · rw [hw0, add_zero]; exact H.eqv.refl p
+  · obtain ⟨k, -, h2⟩ := H.move hp hw₁ hw₁0 hw hw0 h1
+    rwa [hr, mul_zero, zero_smul, zero_add] at h2
+
+/-! ### Similarities are causal automorphisms -/
+
+lemma inj_of_quad {L : Spacetime n →ₗ[ℝ] Spacetime n}
+    (hL : ∀ w, minkowskiQuad (L w) = minkowskiQuad w) : Function.Injective L := by
+  rw [injective_iff_map_eq_zero]
+  intro v hv
+  have h1 : ∀ w, mB v w = 0 := fun w =&gt; by
+    rw [← lorentz_mB hL, hv, mB_zero_left]
+  have e1 := h1 (1, 0)
+  have e2 := h1 (0, v.2)
+  simp only [mB, mul_one, mul_zero, inner_zero_right, sub_zero, zero_sub,
+    real_inner_self_eq_norm_sq, neg_eq_zero] at e1 e2
+  exact Prod.ext e1 (norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp e2))
+
+lemma aut_of_sim {f : Spacetime n → Spacetime n} (hf : IsObserverSimilarity a u f) :
+    IsObserverAut a u f := by
+  obtain ⟨⟨c, hc, L, hL, b, hfx⟩, himg⟩ := hf
+  have hinj := inj_of_quad hL
+  have hsurj : Function.Surjective L := LinearMap.injective_iff_surjective.mp hinj
+  refine ⟨⟨fun x y hxy =&gt; ?_, fun z =&gt; ?_⟩, fun x y =&gt; ?_, himg⟩
+  · rw [hfx, hfx] at hxy
+    have h1 : c • L x = c • L y := add_left_cancel hxy
+    have h2 : L x = L y := by
+      have := congrArg (fun z =&gt; c⁻¹ • z) h1
+      simpa [smul_smul, inv_mul_cancel₀ hc.ne'] using this
+    exact hinj h2
+  · obtain ⟨x, hx⟩ := hsurj (c⁻¹ • (z - b))
+    refine ⟨x, ?_⟩
+    rw [hfx, hx, smul_smul, mul_inv_cancel₀ hc.ne', one_smul]; abel
+  · show 0 ≤ minkowskiQuad (y - x) ↔ 0 ≤ minkowskiQuad (f y - f x)
+    have e : f y - f x = c • L (y - x) := by rw [hfx, hfx, map_sub, smul_sub]; abel
+    rw [e, quad_smul, hL]
+    have hc2 : 0 &lt; c ^ 2 := pow_pos hc 2
+    constructor
+    · intro h; exact mul_nonneg hc2.le h
+    · intro h
+      by_contra hneg
+      have := mul_neg_of_pos_of_neg hc2 (not_le.1 hneg)
+      linarith
+
+end MalamentAux
+
+open MalamentAux ZeemanAux in
+/-- **Malament's theorem, strong form.** An equivalence relation that is invariant under every
+similarity keeping the worldline, relates some point of the worldline to some point off it, and
+is not universal, is standard simultaneity. -/
+theorem malament (a u : Spacetime n) (hu : 0 &lt; minkowskiQuad u)
+    (S : Spacetime n → Spacetime n → Prop) (hS : Equivalence S)
+    (hinv : ∀ f, IsObserverSimilarity a u f → ∀ x y, S x y ↔ S (f x) (f y))
+    (hnontriv : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    (hnotuniv : ∃ x y, ¬ S x y) :
+    ∀ x y, S x y ↔ StdSimul u x y := by
+  have H : Hyp a u S := ⟨hu, hS, hinv⟩
+  have hQ := hu.ne'
+  intro x y
+  obtain ⟨sx, wx, hwx, rfl⟩ := decomp_pt hQ a x
+  obtain ⟨sy, wy, hwy, rfl⟩ := decomp_pt hQ a y
+  have hpx := wl_mem a u sx
+  have cx := H.stepC hnontriv hnotuniv hpx hwx
+  have cy := H.stepC hnontriv hnotuniv (wl_mem a u sy) hwy
+  have ex : a + (sx • u + wx) = a + sx • u + wx := (add_assoc _ _ _).symm
+  have ey : a + (sy • u + wy) = a + sy • u + wy := (add_assoc _ _ _).symm
+  rw [ex, ey]
+  have hstd : StdSimul u (a + sx • u + wx) (a + sy • u + wy) ↔ sy = sx := by
+    unfold StdSimul
+    rw [mInner_eq]
+    have e : a + sy • u + wy - (a + sx • u + wx) = (sy - sx) • u + (wy - wx) := by module
+    rw [e, mB_add_left, mB_smul_left, mB_sub_left, hwx, hwy, ← quad_eq_mB, sub_self, add_zero,
+      mul_eq_zero, sub_eq_zero]
+    exact ⟨fun h =&gt; h.resolve_right hQ, Or.inl⟩
+  rw [hstd]
+  constructor
+  · intro h
+    by_contra hne
+    have h' : S (a + sx • u) (a + sx • u + (sy - sx) • u) := by
+      have e : a + sx • u + (sy - sx) • u = a + sy • u := by module
+      rw [e]; exact hS.trans cx (hS.trans h (hS.symm cy))
+    exact H.stepA hnontriv hnotuniv hpx (sub_ne_zero.2 hne) h'
+  · intro h
+    subst h
+    exact hS.trans (hS.symm cx) cy
+
+/-- **Malament's theorem (1977)**, in his form: invariance under every causal automorphism that
+keeps the worldline. -/
+theorem malament_causal (a u : Spacetime n) (hu : 0 &lt; minkowskiQuad u)
+    (S : Spacetime n → Spacetime n → Prop) (hS : Equivalence S)
+    (hinv : ∀ f, IsObserverAut a u f → ∀ x y, S x y ↔ S (f x) (f y))
+    (hnontriv : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    (hnotuniv : ∃ x y, ¬ S x y) :
+    ∀ x y, S x y ↔ StdSimul u x y :=
+  malament a u hu S hS (fun f hf =&gt; hinv f (MalamentAux.aut_of_sim hf)) hnontriv hnotuniv
+
+open MalamentAux ZeemanAux in
+/-- Standard simultaneity has all the properties in `malament` (so the theorem is not vacuous). -/
+theorem stdSimul_properties (hn : 1 ≤ n) (a u : Spacetime n) (hu : 0 &lt; minkowskiQuad u) :
+    Equivalence (StdSimul u) ∧
+    (∀ f, IsObserverSimilarity a u f → ∀ x y, StdSimul u x y ↔ StdSimul u (f x) (f y)) ∧
+    (∃ x ∈ worldline a u, ∃ y ∉ worldline a u, StdSimul u x y) ∧
+    (∃ x y, ¬ StdSimul u x y) := by
+  have hQ := hu.ne'
+  refine ⟨⟨fun x =&gt; ?_, fun {x y} h =&gt; ?_, fun {x y z} h1 h2 =&gt; ?_⟩, ?_, ?_, ?_⟩
+  · show mB (x - x) u = 0
+    rw [sub_self, mB_zero_left]
+  · have h' : mB (y - x) u = 0 := h
+    show mB (x - y) u = 0
+    rw [← neg_sub, mB_neg_left, h', neg_zero]
+  · have h1' : mB (y - x) u = 0 := h1
+    have h2' : mB (z - y) u = 0 := h2
+    show mB (z - x) u = 0
+    have e : z - x = (z - y) + (y - x) := by abel
+    rw [e, mB_add_left, h1', h2', add_zero]
+  · intro f hf x y
+    obtain ⟨⟨c, hc, L, hL, b, hfx⟩, himg⟩ := hf
+    have hmem : ∀ s : ℝ, f (a + s • u) ∈ worldline a u := by
+      intro s; rw [← himg]; exact Set.mem_image_of_mem f (wl_mem a u s)
+    obtain ⟨t₀, ht₀⟩ := wl_iff.1 (hmem 0)
+    obtain ⟨t₁, ht₁⟩ := wl_iff.1 (hmem 1)
+    have hLu : c • L u = (t₁ - t₀) • u := by
+      have e : f (a + (1 : ℝ) • u) - f (a + (0 : ℝ) • u) = c • L u := by
+        rw [hfx, hfx, one_smul, zero_smul, add_zero, map_add, smul_add]; abel
+      rw [← e, ht₁, ht₀]; module
+    have hu0 : u ≠ 0 := by
+      intro h0; rw [h0, quad_eq_mB, mB_zero_left] at hu; exact lt_irrefl _ hu
+    have hκ : t₁ - t₀ ≠ 0 := by
+      intro h0
+      rw [h0, zero_smul] at hLu
+      have hL0 : L u = 0 := (smul_eq_zero.1 hLu).resolve_left hc.ne'
+      exact hu0 (inj_of_quad hL (hL0.trans (map_zero L).symm))
+    have hu' : u = (c / (t₁ - t₀)) • L u := by
+      rw [div_eq_inv_mul, ← smul_smul, hLu, smul_smul, inv_mul_cancel₀ hκ, one_smul]
+    show mB (y - x) u = 0 ↔ mB (f y - f x) u = 0
+    have e : f y - f x = c • L (y - x) := by rw [hfx, hfx, map_sub, smul_sub]; abel
+    have e2 : mB (c • L (y - x)) u = (c * (c / (t₁ - t₀))) * mB (y - x) u := by
+      conv_lhs =&gt; rw [hu']
+      rw [mB_smul_left, mB_smul_right, lorentz_mB hL]; ring
+    have hcκ : c * (c / (t₁ - t₀)) ≠ 0 := mul_ne_zero hc.ne' (div_ne_zero hc.ne' hκ)
+    rw [e, e2, mul_eq_zero, or_iff_right hcκ]
+  · obtain ⟨e, he⟩ := exists_unit hn
+    obtain ⟨v, hv⟩ : ∃ v : Spacetime n, v = (0, e) := ⟨_, rfl⟩
+    refine ⟨a, wl_zero a u, a + perpU u v, fun hmem =&gt; ?_, ?_⟩
+    · have hmem' : a + ((0 : ℝ) • u + perpU u v) ∈ worldline a u := by
+        rwa [zero_smul, zero_add]
+      have h0 := (wl_add_iff hQ (wl_zero a u) (perpU_orth hQ v)).1 hmem'
+      have hv' : v = (mB v u / minkowskiQuad u) • u := by
+        have := perpU_decomp u v
+        rwa [h0, add_zero] at this
+      have hq : minkowskiQuad v = -1 := by rw [hv]; simp [minkowskiQuad, he]
+      have hq' : 0 ≤ minkowskiQuad v := by
+        rw [hv', quad_smul]; exact mul_nonneg (sq_nonneg _) hu.le
+      linarith
+    · show mB (a + perpU u v - a) u = 0
+      rw [add_sub_cancel_left]; exact perpU_orth hQ v
+  · refine ⟨a, a + u, ?_⟩
+    show ¬ mB (a + u - a) u = 0
+    rw [add_sub_cancel_left, ← quad_eq_mB]; exact hQ
+
+/-- `z` receives a light signal sent from `x`: `z` is on the future light cone of `x`. -/
+def LightReaches (x z : Spacetime n) : Prop := CausalLE x z ∧ minkowskiQuad (z - x) = 0
+
+/-- Simultaneity by received light signals: light from `x` and light from `y` reach the observer
+at the same event. -/
+def SignalSimul (a u : Spacetime n) (x y : Spacetime n) : Prop :=
+  ∃ s : ℝ, LightReaches x (a + s • u) ∧ LightReaches y (a + s • u)
+
+/-- A causal automorphism of the time-oriented causal order that keeps the observer's
+worldline. -/
+def IsOrientedObserverAut (a u : Spacetime n) (f : Spacetime n → Spacetime n) : Prop :=
+  Function.Bijective f ∧ (∀ x y, CausalLE x y ↔ CausalLE (f x) (f y)) ∧
+    f '' worldline a u = worldline a u
+
+namespace MalamentAux
+
+open ZeemanAux
+
+/-! ### Light signals reaching the worldline -/
+
+lemma quad_pos_of {u : Spacetime n} (hu : ‖u.2‖ &lt; u.1) : 0 &lt; minkowskiQuad u := by
+  have h0 := norm_nonneg u.2
+  have : 0 &lt; (u.1 - ‖u.2‖) * (u.1 + ‖u.2‖) := mul_pos (by linarith) (by linarith)
+  unfold minkowskiQuad; nlinarith
+
+lemma mB_pos_of_InK {p u : Spacetime n} (hp : InK p) (hp1 : 0 &lt; p.1) (hu : ‖u.2‖ &lt; u.1) :
+    0 &lt; mB p u := by
+  unfold InK at hp
+  unfold mB
+  have h1 := real_inner_le_norm p.2 u.2
+  have h2 : ‖p.2‖ * ‖u.2‖ ≤ p.1 * ‖u.2‖ := mul_le_mul_of_nonneg_right hp (norm_nonneg _)
+  have h3 : p.1 * ‖u.2‖ &lt; p.1 * u.1 := mul_lt_mul_of_pos_left hu hp1
+  linarith
+
+/-- Light from every event reaches the worldline. -/
+lemma exists_reach {a u : Spacetime n} (hu : ‖u.2‖ &lt; u.1) (x : Spacetime n) :
+    ∃ s : ℝ, LightReaches x (a + s • u) := by
+  have hQu := quad_pos_of hu
+  obtain ⟨α, w, hw, rfl⟩ := decomp_pt hQu.ne' a x
+  have hnn : 0 ≤ -minkowskiQuad w / minkowskiQuad u :=
+    div_nonneg (by linarith [orth_quad_nonpos hQu hw]) hQu.le
+  obtain ⟨σ, hσ0, hσ2⟩ : ∃ σ : ℝ, 0 ≤ σ ∧ σ ^ 2 = -minkowskiQuad w / minkowskiQuad u :=
+    ⟨Real.sqrt _, Real.sqrt_nonneg _, Real.sq_sqrt hnn⟩
+  refine ⟨α + σ, ?_⟩
+  have e : a + (α + σ) • u - (a + (α • u + w)) = σ • u - w := by module
+  have hQ0 : minkowskiQuad (σ • u - w) = 0 := by
+    rw [quad_sub, quad_smul, mB_smul_left, mB_comm u w, hw, hσ2, div_mul_cancel₀ _ hQu.ne']
+    ring
+  have hB : mB (σ • u - w) u = σ * minkowskiQuad u := by
+    rw [mB_sub_left, mB_smul_left, hw, ← quad_eq_mB, sub_zero]
+  have hK : InK (σ • u - w) := by
+    refine InK_of_sq ?_ hQ0.symm.le
+    by_contra hneg
+    have hneg' := not_le.1 hneg
+    have hK' : InK (-(σ • u - w)) :=
+      InK_of_sq (by simp only [Prod.fst_neg]; linarith) (by rw [quad_neg]; exact hQ0.symm.le)
+    have := mB_pos_of_InK hK' (by simp only [Prod.fst_neg]; linarith) hu
+    rw [mB_neg_left, hB] at this
+    linarith [mul_nonneg hσ0 hQu.le]
+  exact ⟨by rw [causalLE_iff_InK, e]; exact hK, by rw [e]; exact hQ0⟩
+
+lemma reach_not_lt {a u x : Spacetime n} (hu : ‖u.2‖ &lt; u.1) {s t : ℝ}
+    (hs : LightReaches x (a + s • u)) (ht : LightReaches x (a + t • u)) : ¬ s &lt; t := by
+  intro hst
+  have hQu := quad_pos_of hu
+  have huK : InK u := hu.le
+  obtain ⟨hK, hQ0⟩ := hs
+  obtain ⟨-, hQ1⟩ := ht
+  have e : a + t • u - x = (a + s • u - x) + (t - s) • u := by module
+  rw [e, quad_add, hQ0, quad_smul, mB_smul_right] at hQ1
+  have hB : 0 ≤ mB (a + s • u - x) u := mB_nonneg_of_InK ((causalLE_iff_InK _ _).1 hK) huK
+  have h1 : 0 &lt; (t - s) ^ 2 * minkowskiQuad u := mul_pos (pow_pos (sub_pos.2 hst) 2) hQu
+  have h2 : 0 ≤ (t - s) * mB (a + s • u - x) u := mul_nonneg (sub_pos.2 hst).le hB
+  linarith
+
+/-- Light from an event reaches the worldline only once. -/
+lemma reach_unique {a u x : Spacetime n} (hu : ‖u.2‖ &lt; u.1) {s t : ℝ}
+    (hs : LightReaches x (a + s • u)) (ht : LightReaches x (a + t • u)) : s = t :=
+  le_antisymm (not_lt.1 (reach_not_lt hu ht hs)) (not_lt.1 (reach_not_lt hu hs ht))
+
+end MalamentAux
+
+open MalamentAux ZeemanAux in
+/-- **Time reversal is essential (Sarkar-Stachel).** With the time-oriented causal order, the
+uniqueness fails: simultaneity by received light signals is an equivalence relation, invariant
+under every time-oriented causal automorphism keeping the worldline, nontrivial and not
+universal, yet it is not standard simultaneity. -/
+theorem malament_needs_time_reversal (hn : 2 ≤ n) (a u : Spacetime n) (hu : ‖u.2‖ &lt; u.1) :
+    Equivalence (SignalSimul a u) ∧
+    (∀ f, IsOrientedObserverAut a u f →
+      ∀ x y, SignalSimul a u x y ↔ SignalSimul a u (f x) (f y)) ∧
+    (∃ x ∈ worldline a u, ∃ y ∉ worldline a u, SignalSimul a u x y) ∧
+    (∃ x y, ¬ SignalSimul a u x y) ∧
+    ∃ x y, SignalSimul a u x y ∧ ¬ StdSimul u x y := by
+  have hQu := quad_pos_of hu
+  -- a light signal `k` arriving at the event `a + u` of the worldline
+  obtain ⟨e, he⟩ := exists_unit (show 1 ≤ n by omega)
+  obtain ⟨k, hk⟩ : ∃ k : Spacetime n, k = (1, e) := ⟨_, rfl⟩
+  have hkK : InK k := by rw [hk]; exact le_of_eq he
+  have hkQ : minkowskiQuad k = 0 := by rw [hk]; simp [minkowskiQuad, he]
+  have hk1 : 0 &lt; k.1 := by rw [hk]; exact one_pos
+  have hkB : 0 &lt; mB k u := mB_pos_of_InK hkK hk1 hu
+  have hx : LightReaches (a + (1 : ℝ) • u) (a + (1 : ℝ) • u) := by
+    refine ⟨?_, ?_⟩
+    · rw [causalLE_iff_InK, sub_self]; simp [InK]
+    · rw [sub_self, quad_eq_mB, mB_zero_left]
+  have hy : LightReaches (a + (1 : ℝ) • u - k) (a + (1 : ℝ) • u) := by
+    refine ⟨?_, ?_⟩
+    · rw [causalLE_iff_InK, sub_sub_cancel]; exact hkK
+    · rw [sub_sub_cancel]; exact hkQ
+  have hss : SignalSimul a u (a + (1 : ℝ) • u) (a + (1 : ℝ) • u - k) := ⟨1, hx, hy⟩
+  have hyO : a + (1 : ℝ) • u - k ∉ worldline a u := by
+    intro hm
+    obtain ⟨t, ht⟩ := wl_iff.1 hm
+    have hk' : k = (1 - t) • u := by
+      have e' : k = a + (1 : ℝ) • u - (a + (1 : ℝ) • u - k) := by abel
+      rw [e', ht]; module
+    have h0 : (1 - t) ^ 2 * minkowskiQuad u = 0 := by rw [← quad_smul, ← hk', hkQ]
+    have h1 : 1 - t = 0 :=
+      (pow_eq_zero_iff two_ne_zero).1 ((mul_eq_zero.1 h0).resolve_right hQu.ne')
+    rw [h1, zero_smul] at hk'
+    rw [hk'] at hk1
+    exact lt_irrefl _ hk1
+  have hnstd : ¬ StdSimul u (a + (1 : ℝ) • u) (a + (1 : ℝ) • u - k) := by
+    unfold StdSimul
+    rw [mInner_eq, sub_sub_cancel_left, mB_neg_left]
+    exact neg_ne_zero.2 hkB.ne'
+  refine ⟨⟨fun x =&gt; ?_, fun {x y} h =&gt; ?_, fun {x y z} h1 h2 =&gt; ?_⟩, ?_,
+    ⟨_, wl_mem a u 1, _, hyO, hss⟩, ?_, ⟨_, _, hss, hnstd⟩⟩
+  · obtain ⟨s, hs⟩ := exists_reach (a := a) hu x
+    exact ⟨s, hs, hs⟩
+  · obtain ⟨s, h1, h2⟩ := h
+    exact ⟨s, h2, h1⟩
+  · obtain ⟨s, hx1, hy1⟩ := h1
+    obtain ⟨t, hy2, hz2⟩ := h2
+    have hst := reach_unique hu hy1 hy2
+    subst hst
+    exact ⟨s, hx1, hz2⟩
+  · intro f hf x y
+    obtain ⟨hbij, hcaus, himg⟩ := hf
+    obtain ⟨c, hc, L, hL, b, hfx⟩ := zeeman hn f hbij hcaus
+    have hLR : ∀ x z, LightReaches x z ↔ LightReaches (f x) (f z) := by
+      intro x z
+      have e' : f z - f x = c • L (z - x) := by rw [hfx, hfx, map_sub, smul_sub]; abel
+      unfold LightReaches
+      rw [e', quad_smul, hL.1, ← hcaus x z]
+      have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc.ne'
+      constructor
+      · rintro ⟨h1, h2⟩; exact ⟨h1, by rw [h2, mul_zero]⟩
+      · rintro ⟨h1, h2⟩; exact ⟨h1, (mul_eq_zero.1 h2).resolve_left hc2⟩
+    have hmem : ∀ s : ℝ, f (a + s • u) ∈ worldline a u := by
+      intro s; rw [← himg]; exact Set.mem_image_of_mem f (wl_mem a u s)
+    constructor
+    · rintro ⟨s, h1, h2⟩
+      obtain ⟨t, ht⟩ := wl_iff.1 (hmem s)
+      refine ⟨t, ?_, ?_⟩
+      · rw [← ht]; exact (hLR _ _).1 h1
+      · rw [← ht]; exact (hLR _ _).1 h2
+    · rintro ⟨t, h1, h2⟩
+      have hm : a + t • u ∈ f '' worldline a u := by rw [himg]; exact wl_mem a u t
+      obtain ⟨z, hz, hfz⟩ := hm
+      obtain ⟨s, rfl⟩ := wl_iff.1 hz
+      refine ⟨s, (hLR _ _).2 ?_, (hLR _ _).2 ?_⟩
+      · rw [hfz]; exact h1
+      · rw [hfz]; exact h2
+  · refine ⟨a, a + u, ?_⟩
+    rintro ⟨s, ⟨-, h1⟩, ⟨-, h2⟩⟩
+    have e1 : a + s • u - a = s • u := by abel
+    have e2 : a + s • u - (a + u) = (s - 1) • u := by module
+    rw [e1, quad_smul] at h1
+    rw [e2, quad_smul] at h2
+    have hs : s = 0 :=
+      (pow_eq_zero_iff two_ne_zero).1 ((mul_eq_zero.1 h1).resolve_right hQu.ne')
+    have hs' : s - 1 = 0 :=
+      (pow_eq_zero_iff two_ne_zero).1 ((mul_eq_zero.1 h2).resolve_right hQu.ne')
+    linarith
+
+end Physics
+
+#print axioms Physics.malament
+#print axioms Physics.malament_causal
+#print axioms Physics.stdSimul_properties
+#print axioms Physics.malament_needs_time_reversal
+</pre></details></section>
+<section class="file"><h3>Sundman's theorem <span class="fn">Sundman.lean</span></h3>
+<p>656 lines. A total collision of N bodies requires zero angular momentum (<code>sundman</code>), and an explicit collapsing solution (<code>sundman_collapse_exists</code>). Accompanies <a href="../sundman-total-collision.html">No collapse with spin</a>. <a href="files/Sundman.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+import Mathlib
+
+/-!
+# Sundman's theorem on total collapse
+
+Proofs of the statements fixed in `Physics/Spec/SundmanSpec.lean` (structure and statements
+copied verbatim).
+
+Proof outline for `sundman`, on the interval `(t₀, t₁)`:
+* `I = Σ mᵢ ‖qᵢ‖²`, `J = Σ mᵢ ⟪qᵢ, vᵢ⟫`, `K = Σ mᵢ ‖vᵢ‖²` (twice the kinetic energy),
+  `W = Σᵢ Σⱼ mᵢ mⱼ / ‖qᵢ - qⱼ‖` (twice the potential energy, diagonal terms are `0`) and
+  `L = Σ mᵢ (qᵢₖ vᵢₗ - qᵢₗ vᵢₖ)`.
+* `I' = 2 J`, `J' = K - W / 2` (Euler identity `Σ mᵢ ⟪qᵢ, aᵢ⟫ = -W / 2`), `(K - W)' = 0`
+  (energy) and `L' = 0` (angular momentum): each identity reduces to a double sum that is
+  antisymmetric in `(i, j)`.
+* Sundman's inequality `L² ≤ I K` (componentwise bound and Cauchy-Schwarz).
+* Under total collapse the center-of-mass condition forces the collision point to be `0`, so
+  `I → 0⁺`, while `W → ∞`; hence `J' &gt; 0` near `t₁`, and then `J &lt; 0` near `t₁` (otherwise `I`
+  would be nondecreasing near `t₁`).
+* `G = -L² log I + 2 J² - (K - W) I` has `G' = 2 J (K - L² / I) ≤ 0`, so `G` is bounded above near
+  `t₁`, while `G ≥ -L² log I - (K - W) I → ∞` unless `L = 0`.
+
+`sundman_collapse_exists`: two unit masses at `± c (1 - t)^(2/3) e₁` with `c³ = 9/8`.
+-/
+
+namespace Physics
+
+open Filter Topology
+
+/-- Newtonian `N`-body motion on the time interval `(t₀, t₁)`: positive masses, no two bodies at
+the same place, velocities, and Newton's law of gravitation. -/
+structure IsNBodyMotion {ι : Type*} [Fintype ι] {d : ℕ} (m : ι → ℝ)
+    (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t₀ t₁ : ℝ) : Prop where
+  mass_pos : ∀ i, 0 &lt; m i
+  no_collision : ∀ t ∈ Set.Ioo t₀ t₁, ∀ i j, i ≠ j → q i t ≠ q j t
+  velocity : ∀ i, ∀ t ∈ Set.Ioo t₀ t₁, HasDerivAt (q i) (v i t) t
+  newton : ∀ i, ∀ t ∈ Set.Ioo t₀ t₁,
+    HasDerivAt (v i) (∑ j, (m j / ‖q j t - q i t‖ ^ 3) • (q j t - q i t)) t
+
+namespace SundmanAux
+
+open Set
+open scoped InnerProductSpace
+
+/-! ### One-variable calculus on an open interval -/
+
+lemma monotoneOn_Ioo {f f' : ℝ → ℝ} {a b : ℝ}
+    (hf : ∀ t ∈ Ioo a b, HasDerivAt f (f' t) t) (h : ∀ t ∈ Ioo a b, 0 ≤ f' t) :
+    MonotoneOn f (Ioo a b) := by
+  apply monotoneOn_of_deriv_nonneg (convex_Ioo a b)
+  · exact fun t ht =&gt; (hf t ht).continuousAt.continuousWithinAt
+  · rw [interior_Ioo]
+    exact fun t ht =&gt; (hf t ht).differentiableAt.differentiableWithinAt
+  · rw [interior_Ioo]
+    intro t ht
+    rw [(hf t ht).deriv]
+    exact h t ht
+
+lemma antitoneOn_Ioo {f f' : ℝ → ℝ} {a b : ℝ}
+    (hf : ∀ t ∈ Ioo a b, HasDerivAt f (f' t) t) (h : ∀ t ∈ Ioo a b, f' t ≤ 0) :
+    AntitoneOn f (Ioo a b) := by
+  apply antitoneOn_of_deriv_nonpos (convex_Ioo a b)
+  · exact fun t ht =&gt; (hf t ht).continuousAt.continuousWithinAt
+  · rw [interior_Ioo]
+    exact fun t ht =&gt; (hf t ht).differentiableAt.differentiableWithinAt
+  · rw [interior_Ioo]
+    intro t ht
+    rw [(hf t ht).deriv]
+    exact h t ht
+
+lemma eq_of_hasDerivAt_zero {f : ℝ → ℝ} {a b : ℝ} (hf : ∀ t ∈ Ioo a b, HasDerivAt f 0 t)
+    {s t : ℝ} (hs : s ∈ Ioo a b) (ht : t ∈ Ioo a b) : f s = f t := by
+  have h1 := monotoneOn_Ioo (f' := fun _ =&gt; 0) hf fun _ _ =&gt; le_rfl
+  have h2 := antitoneOn_Ioo (f' := fun _ =&gt; 0) hf fun _ _ =&gt; le_rfl
+  rcases le_total s t with hst | hst
+  · exact le_antisymm (h1 hs ht hst) (h2 hs ht hst)
+  · exact le_antisymm (h2 ht hs hst) (h1 ht hs hst)
+
+/-! ### Finite sums and Euclidean space -/
+
+/-- A double sum of an antisymmetric array vanishes. -/
+lemma sum_sum_eq_zero {κ : Type*} [Fintype κ] (F : κ → κ → ℝ) (h : ∀ i j, F j i = -F i j) :
+    ∑ i, ∑ j, F i j = 0 := by
+  have h1 : ∑ i, ∑ j, F i j = ∑ i, ∑ j, F j i := Finset.sum_comm
+  have h2 : ∑ i, ∑ j, F j i = ∑ i, ∑ j, -F i j :=
+    Finset.sum_congr rfl fun i _ =&gt; Finset.sum_congr rfl fun j _ =&gt; h i j
+  rw [h2] at h1
+  simp only [Finset.sum_neg_distrib] at h1
+  linarith
+
+variable {d : ℕ}
+
+lemma hasDerivAt_coord {f : ℝ → EuclideanSpace ℝ (Fin d)} {f' : EuclideanSpace ℝ (Fin d)}
+    {t : ℝ} (h : HasDerivAt f f' t) (k : Fin d) : HasDerivAt (fun s =&gt; f s k) (f' k) t := by
+  have := (EuclideanSpace.proj (𝕜 := ℝ) k).hasFDerivAt.comp_hasDerivAt t h
+  exact this
+
+lemma sum_smul_apply {κ : Type*} [Fintype κ] (c : κ → ℝ) (w : κ → EuclideanSpace ℝ (Fin d))
+    (k : Fin d) : (∑ j, c j • w j) k = ∑ j, c j * w j k := by
+  simp
+
+/-- `|x_k y_l - x_l y_k| ≤ ‖x‖ ‖y‖`. -/
+lemma abs_wedge_le (x y : EuclideanSpace ℝ (Fin d)) (k l : Fin d) :
+    |x k * y l - x l * y k| ≤ ‖x‖ * ‖y‖ := by
+  rcases eq_or_ne k l with rfl | hkl
+  · rw [sub_self, abs_zero]
+    positivity
+  · have hx : x k ^ 2 + x l ^ 2 ≤ ‖x‖ ^ 2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      have := Finset.sum_le_sum_of_subset_of_nonneg (f := fun i =&gt; x i ^ 2)
+        (Finset.subset_univ {k, l}) fun i _ _ =&gt; sq_nonneg _
+      rwa [Finset.sum_pair hkl] at this
+    have hy : y k ^ 2 + y l ^ 2 ≤ ‖y‖ ^ 2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      have := Finset.sum_le_sum_of_subset_of_nonneg (f := fun i =&gt; y i ^ 2)
+        (Finset.subset_univ {k, l}) fun i _ _ =&gt; sq_nonneg _
+      rwa [Finset.sum_pair hkl] at this
+    have hsq : (x k * y l - x l * y k) ^ 2 ≤ (‖x‖ * ‖y‖) ^ 2 := by
+      calc (x k * y l - x l * y k) ^ 2 ≤ (x k ^ 2 + x l ^ 2) * (y k ^ 2 + y l ^ 2) := by
+            nlinarith [sq_nonneg (x k * y k + x l * y l)]
+        _ ≤ ‖x‖ ^ 2 * ‖y‖ ^ 2 := mul_le_mul hx hy (by positivity) (by positivity)
+        _ = (‖x‖ * ‖y‖) ^ 2 := by ring
+    exact (sq_le_sq.mp hsq).trans_eq (abs_of_nonneg (by positivity))
+
+/-- Sundman's inequality, algebraic form: `L² ≤ I K`. -/
+lemma angMom_sq_le {ι : Type*} [Fintype ι] (m : ι → ℝ) (hm : ∀ i, 0 ≤ m i)
+    (x y : ι → EuclideanSpace ℝ (Fin d)) (k l : Fin d) :
+    (∑ i, m i * (x i k * y i l - x i l * y i k)) ^ 2 ≤
+      (∑ i, m i * ‖x i‖ ^ 2) * ∑ i, m i * ‖y i‖ ^ 2 := by
+  have h1 : |∑ i, m i * (x i k * y i l - x i l * y i k)| ≤ ∑ i, m i * (‖x i‖ * ‖y i‖) := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ =&gt; ?_)
+    rw [abs_mul, abs_of_nonneg (hm i)]
+    exact mul_le_mul_of_nonneg_left (abs_wedge_le (x i) (y i) k l) (hm i)
+  have h2 : (∑ i, m i * (‖x i‖ * ‖y i‖)) ^ 2 ≤
+      (∑ i, m i * ‖x i‖ ^ 2) * ∑ i, m i * ‖y i‖ ^ 2 :=
+    Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul _ (fun i _ =&gt; mul_nonneg (hm i) (sq_nonneg _))
+      (fun i _ =&gt; mul_nonneg (hm i) (sq_nonneg _)) (fun i _ =&gt; le_of_eq (by ring))
+  calc (∑ i, m i * (x i k * y i l - x i l * y i k)) ^ 2
+      = |∑ i, m i * (x i k * y i l - x i l * y i k)| ^ 2 := (sq_abs _).symm
+    _ ≤ (∑ i, m i * (‖x i‖ * ‖y i‖)) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) h1 2
+    _ ≤ _ := h2
+
+/-! ### Algebraic identities for the gravitational force -/
+
+variable {ι : Type*} [Fintype ι]
+
+/-- Euler's identity for the homogeneous potential: `Σ mᵢ ⟪xᵢ, aᵢ⟫ = -W / 2`. -/
+lemma euler_identity (m : ι → ℝ) (x : ι → EuclideanSpace ℝ (Fin d)) :
+    ∑ i, m i * ⟪x i, ∑ j, (m j / ‖x j - x i‖ ^ 3) • (x j - x i)⟫_ℝ =
+      -(∑ i, ∑ j, m i * m j / ‖x i - x j‖) / 2 := by
+  have expand : ∑ i, m i * ⟪x i, ∑ j, (m j / ‖x j - x i‖ ^ 3) • (x j - x i)⟫_ℝ =
+      ∑ i, ∑ j, m i * (m j / ‖x j - x i‖ ^ 3 * ⟪x i, x j - x i⟫_ℝ) := by
+    simp only [inner_sum, real_inner_smul_right, Finset.mul_sum]
+  have pt : ∀ i j, 2 * (m i * (m j / ‖x j - x i‖ ^ 3 * ⟪x i, x j - x i⟫_ℝ)) +
+      m i * m j / ‖x i - x j‖ = m i * m j / ‖x i - x j‖ ^ 3 * (‖x j‖ ^ 2 - ‖x i‖ ^ 2) := by
+    intro i j
+    rw [norm_sub_rev (x j) (x i)]
+    have hr : m i * m j / ‖x i - x j‖ = m i * m j * ‖x i - x j‖ ^ 2 / ‖x i - x j‖ ^ 3 := by
+      rcases eq_or_ne ‖x i - x j‖ 0 with h | h
+      · rw [h]
+        simp
+      · rw [div_eq_div_iff h (pow_ne_zero 3 h)]
+        ring
+    rw [hr, norm_sub_sq_real, inner_sub_right, real_inner_self_eq_norm_sq]
+    ring
+  have key : ∑ i, ∑ j, (2 * (m i * (m j / ‖x j - x i‖ ^ 3 * ⟪x i, x j - x i⟫_ℝ)) +
+      m i * m j / ‖x i - x j‖) = 0 := by
+    calc _ = ∑ i, ∑ j, m i * m j / ‖x i - x j‖ ^ 3 * (‖x j‖ ^ 2 - ‖x i‖ ^ 2) :=
+          Finset.sum_congr rfl fun i _ =&gt; Finset.sum_congr rfl fun j _ =&gt; pt i j
+      _ = 0 := sum_sum_eq_zero _ fun i j =&gt; by
+          simp only [norm_sub_rev (x j) (x i)]
+          ring
+  have split : ∑ i, ∑ j, (2 * (m i * (m j / ‖x j - x i‖ ^ 3 * ⟪x i, x j - x i⟫_ℝ)) +
+      m i * m j / ‖x i - x j‖) =
+        2 * ∑ i, ∑ j, m i * (m j / ‖x j - x i‖ ^ 3 * ⟪x i, x j - x i⟫_ℝ) +
+          ∑ i, ∑ j, m i * m j / ‖x i - x j‖ := by
+    simp only [Finset.sum_add_distrib, Finset.mul_sum]
+  rw [expand]
+  linarith
+
+/-- Energy identity: the derivative of `K` equals the derivative of `W`. -/
+lemma energy_identity (m : ι → ℝ) (x y : ι → EuclideanSpace ℝ (Fin d)) :
+    ∑ i, m i * (2 * ⟪y i, ∑ j, (m j / ‖x j - x i‖ ^ 3) • (x j - x i)⟫_ℝ) =
+      ∑ i, ∑ j, -(m i * m j) * ⟪x i - x j, y i - y j⟫_ℝ / ‖x i - x j‖ ^ 3 := by
+  rw [← sub_eq_zero]
+  have expand : ∑ i, m i * (2 * ⟪y i, ∑ j, (m j / ‖x j - x i‖ ^ 3) • (x j - x i)⟫_ℝ) =
+      ∑ i, ∑ j, m i * (2 * (m j / ‖x j - x i‖ ^ 3 * ⟪y i, x j - x i⟫_ℝ)) := by
+    simp only [inner_sum, real_inner_smul_right, Finset.mul_sum]
+  rw [expand, ← Finset.sum_sub_distrib]
+  calc _ = ∑ i, ∑ j, m i * m j / ‖x i - x j‖ ^ 3 *
+          (⟪x j, y i⟫_ℝ - ⟪x i, y i⟫_ℝ - ⟪x i, y j⟫_ℝ + ⟪x j, y j⟫_ℝ) := by
+        refine Finset.sum_congr rfl fun i _ =&gt; ?_
+        rw [← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun j _ =&gt; ?_
+        rw [norm_sub_rev (x j) (x i)]
+        simp only [inner_sub_left, inner_sub_right]
+        rw [real_inner_comm (x j) (y i), real_inner_comm (x i) (y i)]
+        ring
+    _ = 0 := sum_sum_eq_zero _ fun i j =&gt; by
+        simp only [norm_sub_rev (x j) (x i)]
+        ring
+
+/-- The internal torques cancel: `Σ mᵢ (xᵢₖ aᵢₗ - xᵢₗ aᵢₖ) = 0`. -/
+lemma angMom_identity (m : ι → ℝ) (x : ι → EuclideanSpace ℝ (Fin d)) (k l : Fin d) :
+    ∑ i, m i * (x i k * (∑ j, (m j / ‖x j - x i‖ ^ 3) • (x j - x i)) l -
+      x i l * (∑ j, (m j / ‖x j - x i‖ ^ 3) • (x j - x i)) k) = 0 := by
+  simp only [sum_smul_apply, PiLp.sub_apply]
+  calc _ = ∑ i, ∑ j, m i * m j / ‖x i - x j‖ ^ 3 * (x i k * x j l - x i l * x j k) := by
+        refine Finset.sum_congr rfl fun i _ =&gt; ?_
+        simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun j _ =&gt; ?_
+        rw [norm_sub_rev (x j) (x i)]
+        ring
+    _ = 0 := sum_sum_eq_zero _ fun i j =&gt; by
+        simp only [norm_sub_rev (x j) (x i)]
+        ring
+
+/-! ### The physical quantities -/
+
+/-- Moment of inertia `Σ mᵢ ‖qᵢ‖²`. -/
+noncomputable def inertia (m : ι → ℝ) (q : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t : ℝ) : ℝ :=
+  ∑ i, m i * ‖q i t‖ ^ 2
+
+/-- Half the derivative of the moment of inertia, `Σ mᵢ ⟪qᵢ, vᵢ⟫`. -/
+noncomputable def virial (m : ι → ℝ) (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t : ℝ) : ℝ :=
+  ∑ i, m i * ⟪q i t, v i t⟫_ℝ
+
+/-- Twice the kinetic energy, `Σ mᵢ ‖vᵢ‖²`. -/
+noncomputable def kinetic (m : ι → ℝ) (v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t : ℝ) : ℝ :=
+  ∑ i, m i * ‖v i t‖ ^ 2
+
+/-- Twice the (negative of the) potential energy, `Σᵢ Σⱼ mᵢ mⱼ / ‖qᵢ - qⱼ‖`. -/
+noncomputable def potential (m : ι → ℝ) (q : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t : ℝ) : ℝ :=
+  ∑ i, ∑ j, m i * m j / ‖q i t - q j t‖
+
+/-- The `(k, l)` component of the angular momentum. -/
+noncomputable def angMom (m : ι → ℝ) (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (k l : Fin d)
+    (t : ℝ) : ℝ :=
+  ∑ i, m i * (q i t k * v i t l - q i t l * v i t k)
+
+/-- The Lyapunov-type function `-L² log I + 2 J² - H I`. -/
+noncomputable def lyap (m : ι → ℝ) (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (L H u : ℝ) : ℝ :=
+  -L ^ 2 * Real.log (inertia m q u) + 2 * (virial m q v u * virial m q v u) - H * inertia m q u
+
+/-! ### Derivatives along a motion -/
+
+lemma hasDerivAt_inv_norm {f : ℝ → EuclideanSpace ℝ (Fin d)} {f' : EuclideanSpace ℝ (Fin d)}
+    {t : ℝ} (hf : HasDerivAt f f' t) (h0 : f t ≠ 0) :
+    HasDerivAt (fun s =&gt; ‖f s‖⁻¹) (-⟪f t, f'⟫_ℝ / ‖f t‖ ^ 3) t := by
+  have hpos : 0 &lt; ‖f t‖ := norm_pos_iff.mpr h0
+  have hn : HasDerivAt (fun s =&gt; ‖f s‖) (⟪f t, f'⟫_ℝ / ‖f t‖) t := by
+    have h := hf.norm_sq.sqrt (pow_pos hpos 2).ne'
+    simp only [Real.sqrt_sq_eq_abs, abs_norm] at h
+    refine h.congr_deriv ?_
+    ring
+  refine (hn.fun_inv hpos.ne').congr_deriv ?_
+  ring
+
+variable {m : ι → ℝ} {q v : ι → ℝ → EuclideanSpace ℝ (Fin d)} {t₀ t₁ : ℝ}
+
+lemma hasDerivAt_inertia (hM : IsNBodyMotion m q v t₀ t₁) {t : ℝ} (ht : t ∈ Ioo t₀ t₁) :
+    HasDerivAt (inertia m q) (2 * virial m q v t) t := by
+  have h := HasDerivAt.fun_sum (u := Finset.univ) fun i _ =&gt;
+    ((hM.velocity i t ht).norm_sq).const_mul (m i)
+  refine h.congr_deriv ?_
+  rw [virial, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ =&gt; by ring
+
+lemma hasDerivAt_virial (hM : IsNBodyMotion m q v t₀ t₁) {t : ℝ} (ht : t ∈ Ioo t₀ t₁) :
+    HasDerivAt (virial m q v) (kinetic m v t - potential m q t / 2) t := by
+  have h := HasDerivAt.fun_sum (u := Finset.univ) fun i _ =&gt;
+    ((hM.velocity i t ht).inner ℝ (hM.newton i t ht)).const_mul (m i)
+  refine h.congr_deriv ?_
+  have e := euler_identity m fun i =&gt; q i t
+  simp only [mul_add, Finset.sum_add_distrib, real_inner_self_eq_norm_sq]
+  rw [e, kinetic, potential]
+  ring
+
+lemma hasDerivAt_kinetic (hM : IsNBodyMotion m q v t₀ t₁) {t : ℝ} (ht : t ∈ Ioo t₀ t₁) :
+    HasDerivAt (kinetic m v)
+      (∑ i, m i * (2 * ⟪v i t, ∑ j, (m j / ‖q j t - q i t‖ ^ 3) • (q j t - q i t)⟫_ℝ)) t := by
+  show HasDerivAt (fun s =&gt; ∑ i, m i * ‖v i s‖ ^ 2) _ t
+  exact HasDerivAt.fun_sum fun i _ =&gt; ((hM.newton i t ht).norm_sq).const_mul (m i)
+
+lemma hasDerivAt_pair (hM : IsNBodyMotion m q v t₀ t₁) {t : ℝ} (ht : t ∈ Ioo t₀ t₁) (i j : ι) :
+    HasDerivAt (fun s =&gt; m i * m j / ‖q i s - q j s‖)
+      (-(m i * m j) * ⟪q i t - q j t, v i t - v j t⟫_ℝ / ‖q i t - q j t‖ ^ 3) t := by
+  rcases eq_or_ne i j with rfl | hij
+  · simp only [sub_self, norm_zero, div_zero, inner_zero_left, mul_zero, zero_div]
+    exact hasDerivAt_const t 0
+  · have h0 : q i t - q j t ≠ 0 := sub_ne_zero.mpr (hM.no_collision t ht i j hij)
+    have h := (hasDerivAt_inv_norm ((hM.velocity i t ht).fun_sub (hM.velocity j t ht)) h0).const_mul
+      (m i * m j)
+    rw [show (fun s =&gt; m i * m j / ‖q i s - q j s‖) = fun s =&gt; m i * m j * ‖q i s - q j s‖⁻¹ from
+      funext fun s =&gt; div_eq_mul_inv _ _]
+    refine h.congr_deriv ?_
+    ring
+
+lemma hasDerivAt_potential (hM : IsNBodyMotion m q v t₀ t₁) {t : ℝ} (ht : t ∈ Ioo t₀ t₁) :
+    HasDerivAt (potential m q)
+      (∑ i, ∑ j, -(m i * m j) * ⟪q i t - q j t, v i t - v j t⟫_ℝ / ‖q i t - q j t‖ ^ 3) t := by
+  show HasDerivAt (fun s =&gt; ∑ i, ∑ j, m i * m j / ‖q i s - q j s‖) _ t
+  exact HasDerivAt.fun_sum fun i _ =&gt; HasDerivAt.fun_sum fun j _ =&gt; hasDerivAt_pair hM ht i j
+
+/-- Conservation of energy. -/
+lemma hasDerivAt_energy (hM : IsNBodyMotion m q v t₀ t₁) {t : ℝ} (ht : t ∈ Ioo t₀ t₁) :
+    HasDerivAt (fun s =&gt; kinetic m v s - potential m q s) 0 t := by
+  refine ((hasDerivAt_kinetic hM ht).fun_sub (hasDerivAt_potential hM ht)).congr_deriv ?_
+  exact sub_eq_zero.mpr (energy_identity m (fun i =&gt; q i t) fun i =&gt; v i t)
+
+/-- Conservation of angular momentum. -/
+lemma hasDerivAt_angMom (hM : IsNBodyMotion m q v t₀ t₁) {t : ℝ} (ht : t ∈ Ioo t₀ t₁)
+    (k l : Fin d) : HasDerivAt (angMom m q v k l) 0 t := by
+  have h := HasDerivAt.fun_sum (u := Finset.univ) fun i _ =&gt;
+    (((hasDerivAt_coord (hM.velocity i t ht) k).fun_mul
+      (hasDerivAt_coord (hM.newton i t ht) l)).fun_sub
+        ((hasDerivAt_coord (hM.velocity i t ht) l).fun_mul
+          (hasDerivAt_coord (hM.newton i t ht) k))).const_mul (m i)
+  refine h.congr_deriv ?_
+  refine (Finset.sum_congr rfl fun i _ =&gt; ?_).trans (angMom_identity m (fun i =&gt; q i t) k l)
+  ring
+
+/-! ### Sundman's theorem -/
+
+theorem sundman_main (m : ι → ℝ) (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t₀ t₁ : ℝ)
+    (ht : t₀ &lt; t₁) (hM : IsNBodyMotion m q v t₀ t₁)
+    (hcm : ∀ t ∈ Ioo t₀ t₁, ∑ i, m i • q i t = 0)
+    (hcollapse : ∃ c, ∀ i, Tendsto (q i) (𝓝[&lt;] t₁) (𝓝 c)) (t : ℝ) (htt : t ∈ Ioo t₀ t₁)
+    (k l : Fin d) : angMom m q v k l t = 0 := by
+  by_contra hL
+  have hmpos := hM.mass_pos
+  -- at most one body: the center-of-mass condition puts it at the origin
+  by_cases hpair : ∃ i j : ι, i ≠ j
+  swap
+  · simp only [ne_eq, not_exists, not_not] at hpair
+    apply hL
+    have hq : ∀ i, q i t = 0 := by
+      intro i
+      have h := hcm t htt
+      rw [Finset.sum_eq_single i (fun j _ hj =&gt; absurd (hpair j i) hj)
+        (fun h =&gt; absurd (Finset.mem_univ i) h)] at h
+      exact (smul_eq_zero.mp h).resolve_left (hmpos i).ne'
+    simp [angMom, hq]
+  obtain ⟨i₀, j₀, hij⟩ := hpair
+  have hS : Ioo t₀ t₁ ∈ 𝓝[&lt;] t₁ := Ioo_mem_nhdsLT ht
+  -- the collision point is the origin
+  obtain ⟨c, hc⟩ := hcollapse
+  have hc0 : c = 0 := by
+    have h1 : Tendsto (fun s =&gt; ∑ i, m i • q i s) (𝓝[&lt;] t₁) (𝓝 (∑ i, m i • c)) :=
+      tendsto_finsetSum _ fun i _ =&gt; (hc i).const_smul (m i)
+    have h2 : Tendsto (fun s =&gt; ∑ i, m i • q i s) (𝓝[&lt;] t₁) (𝓝 0) :=
+      tendsto_const_nhds.congr' (eventually_of_mem hS fun s hs =&gt; (hcm s hs).symm)
+    have h3 := tendsto_nhds_unique h1 h2
+    rw [← Finset.sum_smul] at h3
+    have hpos : 0 &lt; ∑ i, m i := Finset.sum_pos (fun i _ =&gt; hmpos i) ⟨i₀, Finset.mem_univ _⟩
+    exact (smul_eq_zero.mp h3).resolve_left hpos.ne'
+  subst hc0
+  -- `I &gt; 0` and `I → 0`
+  have hIpos : ∀ s ∈ Ioo t₀ t₁, 0 &lt; inertia m q s := by
+    intro s hs
+    have hne := hM.no_collision s hs i₀ j₀ hij
+    have hnn : ∀ i ∈ Finset.univ, 0 ≤ m i * ‖q i s‖ ^ 2 := fun i _ =&gt;
+      mul_nonneg (hmpos i).le (sq_nonneg _)
+    by_cases h0 : q i₀ s = 0
+    · have h1 : q j₀ s ≠ 0 := fun h1 =&gt; hne (h0.trans h1.symm)
+      exact (mul_pos (hmpos j₀) (pow_pos (norm_pos_iff.mpr h1) 2)).trans_le
+        (Finset.single_le_sum hnn (Finset.mem_univ j₀))
+    · exact (mul_pos (hmpos i₀) (pow_pos (norm_pos_iff.mpr h0) 2)).trans_le
+        (Finset.single_le_sum hnn (Finset.mem_univ i₀))
+  have hIlim : Tendsto (inertia m q) (𝓝[&lt;] t₁) (𝓝 0) := by
+    have h := tendsto_finsetSum (Finset.univ : Finset ι) fun i _ =&gt;
+      ((hc i).norm.pow 2).const_mul (m i)
+    show Tendsto (fun s =&gt; ∑ i, m i * ‖q i s‖ ^ 2) _ _
+    simpa using h
+  have hIlim' : Tendsto (inertia m q) (𝓝[&lt;] t₁) (𝓝[&gt;] 0) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hIlim, eventually_of_mem hS hIpos⟩
+  -- `W → ∞`
+  have hWlim : Tendsto (potential m q) (𝓝[&lt;] t₁) atTop := by
+    have hr : Tendsto (fun s =&gt; ‖q i₀ s - q j₀ s‖) (𝓝[&lt;] t₁) (𝓝[&gt;] 0) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨?_, eventually_of_mem hS fun s hs =&gt; ?_⟩
+      · simpa using ((hc i₀).sub (hc j₀)).norm
+      · exact norm_pos_iff.mpr (sub_ne_zero.mpr (hM.no_collision s hs i₀ j₀ hij))
+    have h1 : Tendsto (fun s =&gt; m i₀ * m j₀ * ‖q i₀ s - q j₀ s‖⁻¹) (𝓝[&lt;] t₁) atTop :=
+      (tendsto_inv_nhdsGT_zero.comp hr).const_mul_atTop (mul_pos (hmpos i₀) (hmpos j₀))
+    have hev : ∀ᶠ s in 𝓝[&lt;] t₁, m i₀ * m j₀ * ‖q i₀ s - q j₀ s‖⁻¹ ≤ potential m q s :=
+      eventually_of_mem hS fun s _ =&gt; by
+        have hterm : ∀ i j, 0 ≤ m i * m j / ‖q i s - q j s‖ := fun i j =&gt;
+          div_nonneg (mul_nonneg (hmpos i).le (hmpos j).le) (norm_nonneg _)
+        calc m i₀ * m j₀ * ‖q i₀ s - q j₀ s‖⁻¹ = m i₀ * m j₀ / ‖q i₀ s - q j₀ s‖ :=
+              (div_eq_mul_inv _ _).symm
+          _ ≤ ∑ j, m i₀ * m j / ‖q i₀ s - q j s‖ :=
+              Finset.single_le_sum (f := fun j =&gt; m i₀ * m j / ‖q i₀ s - q j s‖)
+                (fun j _ =&gt; hterm i₀ j) (Finset.mem_univ j₀)
+          _ ≤ potential m q s :=
+              Finset.single_le_sum (f := fun i =&gt; ∑ j, m i * m j / ‖q i s - q j s‖)
+                (fun i _ =&gt; Finset.sum_nonneg fun j _ =&gt; hterm i j) (Finset.mem_univ i₀)
+    exact tendsto_atTop_mono' _ hev h1
+  -- conservation laws
+  have hdI := fun s (hs : s ∈ Ioo t₀ t₁) =&gt; hasDerivAt_inertia hM hs
+  have hdJ := fun s (hs : s ∈ Ioo t₀ t₁) =&gt; hasDerivAt_virial hM hs
+  obtain ⟨H₀, hH⟩ : ∃ H₀, ∀ s ∈ Ioo t₀ t₁, kinetic m v s - potential m q s = H₀ :=
+    ⟨_, fun s hs =&gt; eq_of_hasDerivAt_zero (f := fun s =&gt; kinetic m v s - potential m q s)
+      (fun u hu =&gt; hasDerivAt_energy hM hu) hs htt⟩
+  obtain ⟨L₀, hLc, hL0⟩ : ∃ L₀, (∀ s ∈ Ioo t₀ t₁, angMom m q v k l s = L₀) ∧ L₀ ≠ 0 :=
+    ⟨_, fun s hs =&gt; eq_of_hasDerivAt_zero (fun u hu =&gt; hasDerivAt_angMom hM hu k l) hs htt, hL⟩
+  -- `J' = K - W / 2 → ∞`
+  have hJ'lim : Tendsto (fun s =&gt; kinetic m v s - potential m q s / 2) (𝓝[&lt;] t₁) atTop := by
+    have h : Tendsto (fun s =&gt; H₀ + potential m q s / 2) (𝓝[&lt;] t₁) atTop :=
+      tendsto_atTop_add_const_left _ H₀ (hWlim.atTop_div_const (by norm_num))
+    refine h.congr' (eventually_of_mem hS fun s hs =&gt; ?_)
+    have := hH s hs
+    show H₀ + potential m q s / 2 = kinetic m v s - potential m q s / 2
+    linarith
+  obtain ⟨t₂, ht₂, hJ'pos⟩ : ∃ t₂ ∈ Ioo t₀ t₁, ∀ s ∈ Ioo t₂ t₁,
+      0 &lt; kinetic m v s - potential m q s / 2 := by
+    obtain ⟨a, ha, hsub⟩ :=
+      mem_nhdsLT_iff_exists_Ioo_subset.mp (hJ'lim.eventually (eventually_gt_atTop 0))
+    refine ⟨max a ((t₀ + t₁) / 2), ⟨lt_max_of_lt_right (by linarith),
+      max_lt ha (by linarith)⟩, fun s hs =&gt; hsub ⟨(le_max_left _ _).trans_lt hs.1, hs.2⟩⟩
+  have hSub : Ioo t₂ t₁ ⊆ Ioo t₀ t₁ := Ioo_subset_Ioo_left ht₂.1.le
+  -- `J &lt; 0` near `t₁`
+  have hJmono : MonotoneOn (virial m q v) (Ioo t₂ t₁) :=
+    monotoneOn_Ioo (fun s hs =&gt; hdJ s (hSub hs)) fun s hs =&gt; (hJ'pos s hs).le
+  have hJneg : ∀ s ∈ Ioo t₂ t₁, virial m q v s &lt; 0 := by
+    intro s hs
+    by_contra hJs'
+    have hJs := not_lt.mp hJs'
+    have hsub2 : Ioo s t₁ ⊆ Ioo t₂ t₁ := Ioo_subset_Ioo_left hs.1.le
+    have hImono : MonotoneOn (inertia m q) (Ioo s t₁) :=
+      monotoneOn_Ioo (f' := fun u =&gt; 2 * virial m q v u) (fun u hu =&gt; hdI u (hSub (hsub2 hu)))
+        fun u hu =&gt; by
+          have := hJmono hs (hsub2 hu) hu.1.le
+          show 0 ≤ 2 * virial m q v u
+          linarith
+    obtain ⟨p, hp1, hp2⟩ := exists_between hs.2
+    have hev : ∀ᶠ u in 𝓝[&lt;] t₁, inertia m q p ≤ inertia m q u :=
+      eventually_of_mem (Ioo_mem_nhdsLT hp2) fun u hu =&gt;
+        hImono ⟨hp1, hp2⟩ ⟨hp1.trans hu.1, hu.2⟩ hu.1.le
+    have h1 := ge_of_tendsto hIlim hev
+    have h2 := hIpos p (hSub (hsub2 ⟨hp1, hp2⟩))
+    linarith
+  -- Sundman's inequality
+  have hSund : ∀ s ∈ Ioo t₀ t₁, L₀ ^ 2 ≤ inertia m q s * kinetic m v s := by
+    intro s hs
+    rw [← hLc s hs]
+    exact angMom_sq_le m (fun i =&gt; (hmpos i).le) (fun i =&gt; q i s) (fun i =&gt; v i s) k l
+  -- the Lyapunov function is nonincreasing
+  have hdG : ∀ s ∈ Ioo t₂ t₁, HasDerivAt (lyap m q v L₀ H₀)
+      (2 * virial m q v s * (kinetic m v s - L₀ ^ 2 / inertia m q s)) s := by
+    intro s hs
+    have hs' := hSub hs
+    have h := ((((hdI s hs').log (hIpos s hs').ne').const_mul (-L₀ ^ 2)).fun_add
+      (((hdJ s hs').fun_mul (hdJ s hs')).const_mul 2)).fun_sub ((hdI s hs').const_mul H₀)
+    refine h.congr_deriv ?_
+    rw [← hH s hs']
+    ring
+  have hGanti : AntitoneOn (lyap m q v L₀ H₀) (Ioo t₂ t₁) :=
+    antitoneOn_Ioo hdG fun s hs =&gt; by
+      have hs' := hSub hs
+      have h1 : L₀ ^ 2 / inertia m q s ≤ kinetic m v s := by
+        rw [div_le_iff₀ (hIpos s hs')]
+        have := hSund s hs'
+        linarith
+      have h2 := hJneg s hs
+      nlinarith
+  -- but it tends to `+∞` because `L₀ ≠ 0`
+  obtain ⟨p, hp1, hp2⟩ := exists_between ht₂.2
+  have hev1 : ∀ᶠ u in 𝓝[&lt;] t₁,
+      -L₀ ^ 2 * Real.log (inertia m q u) + -(H₀ * inertia m q u) ≤ lyap m q v L₀ H₀ p :=
+    eventually_of_mem (Ioo_mem_nhdsLT hp2) fun u hu =&gt; by
+      have h := hGanti ⟨hp1, hp2⟩ ⟨hp1.trans hu.1, hu.2⟩ hu.1.le
+      have h' : lyap m q v L₀ H₀ u = -L₀ ^ 2 * Real.log (inertia m q u) +
+          2 * (virial m q v u * virial m q v u) - H₀ * inertia m q u := rfl
+      have h2 := mul_self_nonneg (virial m q v u)
+      linarith
+  have hL2 : 0 &lt; L₀ ^ 2 := lt_of_le_of_ne (sq_nonneg L₀) (Ne.symm (pow_ne_zero 2 hL0))
+  have hlog : Tendsto (fun u =&gt; -L₀ ^ 2 * Real.log (inertia m q u)) (𝓝[&lt;] t₁) atTop :=
+    (Real.tendsto_log_nhdsGT_zero.comp hIlim').const_mul_atBot_of_neg (by linarith)
+  have hlim : Tendsto (fun u =&gt; -L₀ ^ 2 * Real.log (inertia m q u) + -(H₀ * inertia m q u))
+      (𝓝[&lt;] t₁) atTop :=
+    hlog.atTop_add (hIlim.const_mul H₀).neg
+  obtain ⟨u, hu1, hu2⟩ :=
+    ((hlim.eventually (eventually_gt_atTop (lyap m q v L₀ H₀ p))).and hev1).exists
+  linarith
+
+/-! ### An explicit total collapse -/
+
+/-- The unit vector along the first axis of `ℝ³`. -/
+noncomputable def e₁ : EuclideanSpace ℝ (Fin 3) := EuclideanSpace.single 0 1
+
+/-- The constant `c = (9/8)^(1/3)`. -/
+noncomputable def cc : ℝ := (9 / 8 : ℝ) ^ (1 / 3 : ℝ)
+
+/-- Sign of body `i`. -/
+def sgn : Fin 2 → ℝ := ![1, -1]
+
+/-- Distance of each body from the origin, `c (1 - t)^(2/3)`. -/
+noncomputable def xpos (t : ℝ) : ℝ := cc * (1 - t) ^ (2 / 3 : ℝ)
+
+/-- Its derivative. -/
+noncomputable def xvel (t : ℝ) : ℝ := -(2 / 3) * cc * (1 - t) ^ (-1 / 3 : ℝ)
+
+/-- Its second derivative. -/
+noncomputable def xacc (t : ℝ) : ℝ := -(2 / 9) * cc * (1 - t) ^ (-4 / 3 : ℝ)
+
+/-- Positions of the two bodies. -/
+noncomputable def qq (i : Fin 2) (t : ℝ) : EuclideanSpace ℝ (Fin 3) := (sgn i * xpos t) • e₁
+
+/-- Velocities of the two bodies. -/
+noncomputable def vv (i : Fin 2) (t : ℝ) : EuclideanSpace ℝ (Fin 3) := (sgn i * xvel t) • e₁
+
+lemma cc_pos : 0 &lt; cc := Real.rpow_pos_of_pos (by norm_num) _
+
+lemma cc_cube : cc ^ 3 = 9 / 8 := by
+  rw [cc, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+  norm_num
+
+lemma xpos_pos {t : ℝ} (ht : t &lt; 1) : 0 &lt; xpos t :=
+  mul_pos cc_pos (Real.rpow_pos_of_pos (by linarith) _)
+
+lemma hasDerivAt_xpos {t : ℝ} (ht : t &lt; 1) : HasDerivAt xpos (xvel t) t := by
+  have h1 : HasDerivAt (fun s =&gt; 1 - s) (-1) t := by
+    simpa using (hasDerivAt_id t).const_sub 1
+  have h2 := (h1.rpow_const (p := 2 / 3) (Or.inl (by linarith : (0 : ℝ) &lt; 1 - t).ne')).const_mul cc
+  refine h2.congr_deriv ?_
+  rw [xvel, show (2 / 3 : ℝ) - 1 = -1 / 3 by norm_num]
+  ring
+
+lemma hasDerivAt_xvel {t : ℝ} (ht : t &lt; 1) : HasDerivAt xvel (xacc t) t := by
+  have h1 : HasDerivAt (fun s =&gt; 1 - s) (-1) t := by
+    simpa using (hasDerivAt_id t).const_sub 1
+  have h2 := (h1.rpow_const (p := -1 / 3) (Or.inl (by linarith : (0 : ℝ) &lt; 1 - t).ne')).const_mul
+    (-(2 / 3) * cc)
+  refine h2.congr_deriv ?_
+  rw [xacc, show (-1 / 3 : ℝ) - 1 = -4 / 3 by norm_num]
+  ring
+
+lemma xacc_alg {P : ℝ} (hP : 0 &lt; P) : -(2 / 9) * cc * (P * P)⁻¹ = -(1 / (4 * (cc * P) ^ 2)) := by
+  have hc := cc_pos
+  have e1 : 1 / (4 * (cc * P) ^ 2) = cc / (4 * cc ^ 3 * P ^ 2) := by
+    rw [div_eq_div_iff (mul_pos (by norm_num) (pow_pos (mul_pos hc hP) 2)).ne'
+      (mul_pos (mul_pos (by norm_num) (pow_pos hc 3)) (pow_pos hP 2)).ne']
+    ring
+  rw [e1, cc_cube]
+  ring
+
+/-- Newton's law for the explicit solution: `x'' = -1 / (2x)²`. -/
+lemma xacc_eq {t : ℝ} (ht : t &lt; 1) : xacc t = -(1 / (4 * xpos t ^ 2)) := by
+  have hy : 0 &lt; 1 - t := by linarith
+  have h4 : (1 - t) ^ (-4 / 3 : ℝ) = ((1 - t) ^ (2 / 3 : ℝ) * (1 - t) ^ (2 / 3 : ℝ))⁻¹ := by
+    rw [← Real.rpow_add hy, ← Real.rpow_neg hy.le]
+    congr 1
+    norm_num
+  rw [xacc, xpos, h4]
+  exact xacc_alg (Real.rpow_pos_of_pos hy _)
+
+lemma pull (a b : ℝ) :
+    (1 / ‖b • e₁ - a • e₁‖ ^ 3) • (b • e₁ - a • e₁) = ((b - a) / |b - a| ^ 3) • e₁ := by
+  have he : ‖e₁‖ = 1 := by simp [e₁]
+  rw [← sub_smul, norm_smul, he, mul_one, smul_smul, Real.norm_eq_abs]
+  congr 1
+  ring
+
+lemma newton_eq {t : ℝ} (ht : t &lt; 1) (i : Fin 2) :
+    ∑ j, (1 / ‖qq j t - qq i t‖ ^ 3) • (qq j t - qq i t) = (sgn i * xacc t) • e₁ := by
+  have hx := xpos_pos ht
+  have hx0 : xpos t ≠ 0 := hx.ne'
+  have hs0 : sgn 0 = 1 := by simp [sgn]
+  have hs1 : sgn 1 = -1 := by simp [sgn]
+  rw [Fin.sum_univ_two]
+  fin_cases i
+  · show (1 / ‖qq 0 t - qq 0 t‖ ^ 3) • (qq 0 t - qq 0 t) +
+      (1 / ‖qq 1 t - qq 0 t‖ ^ 3) • (qq 1 t - qq 0 t) = (sgn 0 * xacc t) • e₁
+    rw [sub_self, smul_zero, zero_add, qq, qq, pull, hs0, hs1]
+    congr 1
+    rw [show -1 * xpos t - 1 * xpos t = -(2 * xpos t) by ring, abs_neg,
+      abs_of_pos (by linarith : (0 : ℝ) &lt; 2 * xpos t), xacc_eq ht]
+    field_simp
+    ring
+  · show (1 / ‖qq 0 t - qq 1 t‖ ^ 3) • (qq 0 t - qq 1 t) +
+      (1 / ‖qq 1 t - qq 1 t‖ ^ 3) • (qq 1 t - qq 1 t) = (sgn 1 * xacc t) • e₁
+    rw [sub_self, smul_zero, add_zero, qq, qq, pull, hs0, hs1]
+    congr 1
+    rw [show 1 * xpos t - -1 * xpos t = 2 * xpos t by ring,
+      abs_of_pos (by linarith : (0 : ℝ) &lt; 2 * xpos t), xacc_eq ht]
+    field_simp
+    ring
+
+lemma qq_ne {t : ℝ} (ht : t &lt; 1) : qq 0 t ≠ qq 1 t := by
+  intro h
+  have h0 := congrArg (fun z : EuclideanSpace ℝ (Fin 3) =&gt; z 0) h
+  have hx := xpos_pos ht
+  simp [qq, e₁, sgn] at h0
+  linarith
+
+lemma collapse_motion : IsNBodyMotion (fun _ : Fin 2 =&gt; (1 : ℝ)) qq vv 0 1 := by
+  refine ⟨fun _ =&gt; one_pos, ?_, ?_, ?_⟩
+  · intro t ht i j hij
+    fin_cases i &lt;;&gt; fin_cases j
+    · exact absurd rfl hij
+    · exact qq_ne ht.2
+    · exact (qq_ne ht.2).symm
+    · exact absurd rfl hij
+  · intro i t ht
+    exact ((hasDerivAt_xpos ht.2).const_mul (sgn i)).smul_const e₁
+  · intro i t ht
+    have h := ((hasDerivAt_xvel ht.2).const_mul (sgn i)).smul_const e₁
+    rw [← newton_eq ht.2 i] at h
+    exact h
+
+lemma collapse_cm : ∀ t ∈ Ioo (0 : ℝ) 1, ∑ i, (fun _ : Fin 2 =&gt; (1 : ℝ)) i • qq i t = 0 := by
+  intro t _
+  simp [Fin.sum_univ_two, qq, sgn]
+
+lemma collapse_tendsto (i : Fin 2) : Tendsto (qq i) (𝓝[&lt;] (1 : ℝ)) (𝓝 0) := by
+  have hcont : Continuous (qq i) := by
+    have h1 : Continuous fun t : ℝ =&gt; (1 - t) ^ (2 / 3 : ℝ) :=
+      (continuous_const.sub continuous_id).rpow_const fun _ =&gt; Or.inr (by norm_num)
+    show Continuous fun t =&gt; (sgn i * (cc * (1 - t) ^ (2 / 3 : ℝ))) • e₁
+    exact (continuous_const.mul (continuous_const.mul h1)).smul continuous_const
+  have h : Tendsto (qq i) (𝓝[&lt;] (1 : ℝ)) (𝓝 (qq i 1)) :=
+    (hcont.tendsto 1).mono_left nhdsWithin_le_nhds
+  have h1 : qq i 1 = 0 := by
+    simp [qq, xpos, Real.zero_rpow (by norm_num : (2 / 3 : ℝ) ≠ 0)]
+  rwa [h1] at h
+
+end SundmanAux
+
+/-- **Sundman's theorem (1912).** In the center-of-mass frame, if all the bodies collide at one
+point at time `t₁`, the total angular momentum is zero. -/
+theorem sundman {ι : Type*} [Fintype ι] {d : ℕ} (m : ι → ℝ)
+    (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t₀ t₁ : ℝ) (ht : t₀ &lt; t₁)
+    (hM : IsNBodyMotion m q v t₀ t₁)
+    (hcm : ∀ t ∈ Set.Ioo t₀ t₁, ∑ i, m i • q i t = 0)
+    (hcollapse : ∃ c, ∀ i, Tendsto (q i) (𝓝[&lt;] t₁) (𝓝 c)) :
+    ∀ t ∈ Set.Ioo t₀ t₁, ∀ k l : Fin d,
+      ∑ i, m i * (q i t k * v i t l - q i t l * v i t k) = 0 := by
+  intro t htt k l
+  exact SundmanAux.sundman_main m q v t₀ t₁ ht hM hcm hcollapse t htt k l
+
+/-- The hypotheses are not vacuous: two equal masses falling straight at each other collapse
+(the explicit solution `q = ± (9/8)^(1/3) (t₁ - t)^(2/3) e₁`). -/
+theorem sundman_collapse_exists :
+    ∃ (m : Fin 2 → ℝ) (q v : Fin 2 → ℝ → EuclideanSpace ℝ (Fin 3)),
+      IsNBodyMotion m q v 0 1 ∧ (∀ t ∈ Set.Ioo (0 : ℝ) 1, ∑ i, m i • q i t = 0) ∧
+      ∃ c, ∀ i, Tendsto (q i) (𝓝[&lt;] (1 : ℝ)) (𝓝 c) :=
+  ⟨fun _ =&gt; 1, SundmanAux.qq, SundmanAux.vv, SundmanAux.collapse_motion, SundmanAux.collapse_cm,
+    0, SundmanAux.collapse_tendsto⟩
+
+end Physics
+
+#print axioms Physics.sundman
+#print axioms Physics.sundman_collapse_exists
+</pre></details></section>
+<section class="file"><h3>Fine's theorem <span class="fn">Fine.lean</span></h3>
+<p>483 lines. For CHSH data, a joint distribution exists exactly when the CHSH inequalities hold (<code>fine</code>), and likewise a local hidden-variable model (<code>fine_local</code>). Accompanies <a href="../fine-bell-inequalities.html">When Bell's inequalities are enough</a>. <a href="files/Fine.lean" download>Download</a></p>
+<details><summary>Show the file</summary><pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:12px/1.45 ui-monospace,Consolas,monospace">-- Copyright 2026 luppiter Group LLC. Prepared with Claude.
+-- Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+import Mathlib
+
+/-!
+# Fine's theorem
+
+A. Fine, *Hidden variables, joint probability, and the Bell inequalities*, Phys. Rev. Lett. 48
+(1982) 291, and *Joint distributions, quantum correlations, and commuting observables*,
+J. Math. Phys. 23 (1982) 1306.
+
+For non-signaling CHSH data `p x y a b` the following are equivalent:
+
+* the four tables are the marginals of one joint distribution of `(A₀, A₁, B₀, B₁)`;
+* the eight CHSH inequalities hold;
+* there is a local hidden-variable model.
+
+The definitions and the two main statements are copied from `Physics/Spec/FineSpec.lean`.
+
+## Proof
+
+* Joint distribution ⇒ local model: take the hidden state to be the four values themselves,
+  distributed by the joint law, with deterministic responses (`FineAux.local_of_joint`).
+* Local model ⇒ CHSH: each correlation is `∫ A_x B_y`, with `A_x, B_y ∈ [-1, 1]` the response
+  biases, and `|Σ ± A_x B_y| ≤ 2` pointwise (`FineAux.chsh_of_local`).
+* CHSH ⇒ joint distribution (by gluing): for each Alice setting build a joint table of
+  `(A_x, B₀, B₁)` with the right pair marginals, both sharing the same `(B₀, B₁)` table; the CHSH
+  inequalities are exactly what makes the free cells fit (`FineAux.key`). Glue the two tables
+  along the common `(B₀, B₁)` marginal (`FineAux.joint_of_chsh`).
+-/
+
+namespace Physics
+
+open MeasureTheory
+
+/-- The `±1` value of an outcome. -/
+def pmValue (b : Bool) : ℝ := if b then 1 else -1
+
+/-- Four probability tables `p x y a b` for the CHSH experiment: nonnegative, normalized and
+non-signaling. -/
+structure IsCHSHBehavior (p : Bool → Bool → Bool → Bool → ℝ) : Prop where
+  nonneg : ∀ x y a b, 0 ≤ p x y a b
+  normalized : ∀ x y, ∑ a, ∑ b, p x y a b = 1
+  no_signal_alice : ∀ x a, ∑ b, p x false a b = ∑ b, p x true a b
+  no_signal_bob : ∀ y b, ∑ a, p false y a b = ∑ a, p true y a b
+
+/-- The correlation `⟨A_x B_y⟩` of the table for settings `(x, y)`. -/
+noncomputable def chshCorrelation (p : Bool → Bool → Bool → Bool → ℝ) (x y : Bool) : ℝ :=
+  ∑ a, ∑ b, pmValue a * pmValue b * p x y a b
+
+/-- The eight CHSH inequalities `|E₀₀ + E₀₁ + E₁₀ + E₁₁ - 2 E_{x₀y₀}| ≤ 2`: each of the four
+setting pairs in turn gets the minus sign. -/
+def CHSHInequalities (p : Bool → Bool → Bool → Bool → ℝ) : Prop :=
+  ∀ x₀ y₀ : Bool,
+    |∑ x, ∑ y, (if x = x₀ ∧ y = y₀ then (-1 : ℝ) else 1) * chshCorrelation p x y| ≤ 2
+
+/-- The four tables are marginals of one joint distribution `P α β` of all four quantities, where
+`α x` is the value of `A_x` and `β y` the value of `B_y`. -/
+def HasJointDistribution (p : Bool → Bool → Bool → Bool → ℝ) : Prop :=
+  ∃ P : (Bool → Bool) → (Bool → Bool) → ℝ, (∀ α β, 0 ≤ P α β) ∧
+    ∀ x y a b, ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α x = a),
+      ∑ β ∈ Finset.univ.filter (fun β : Bool → Bool =&gt; β y = b), P α β = p x y a b
+
+/-- A local hidden-variable model (Bell's local causality): a hidden state `ω` with probability
+law `μ`, and outcome probabilities `qa ω x a` for Alice and `qb ω y b` for Bob, each depending only
+on the hidden state and that party's own setting. -/
+def HasLocalModel (p : Bool → Bool → Bool → Bool → ℝ) : Prop :=
+  ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω), IsProbabilityMeasure μ ∧
+    ∃ qa qb : Ω → Bool → Bool → ℝ,
+      (∀ x a, Measurable fun ω =&gt; qa ω x a) ∧ (∀ y b, Measurable fun ω =&gt; qb ω y b) ∧
+      (∀ ω x a, 0 ≤ qa ω x a) ∧ (∀ ω x, ∑ a, qa ω x a = 1) ∧
+      (∀ ω y b, 0 ≤ qb ω y b) ∧ (∀ ω y, ∑ b, qb ω y b = 1) ∧
+      ∀ x y a b, p x y a b = ∫ ω, qa ω x a * qb ω y b ∂μ
+
+namespace FineAux
+
+/-! ## Bookkeeping: `±1` values, CHSH sums, sums over `Bool → Bool` -/
+
+lemma pmValue_true : pmValue true = 1 := by simp [pmValue]
+
+lemma pmValue_false : pmValue false = -1 := by simp [pmValue]
+
+lemma chsh_eq (p : Bool → Bool → Bool → Bool → ℝ) (x y : Bool) :
+    chshCorrelation p x y =
+      p x y true true - p x y true false - p x y false true + p x y false false := by
+  simp only [chshCorrelation, Fintype.sum_bool, pmValue_true, pmValue_false]
+  ring
+
+/-- The signed CHSH sum with the minus sign at `(x₀, y₀)`, written out. -/
+lemma sgn_sum (E : Bool → Bool → ℝ) (x₀ y₀ : Bool) :
+    ∑ x, ∑ y, (if x = x₀ ∧ y = y₀ then (-1 : ℝ) else 1) * E x y =
+      E true true + E true false + E false true + E false false - 2 * E x₀ y₀ := by
+  cases x₀ &lt;;&gt; cases y₀ &lt;;&gt;
+    simp only [Fintype.sum_bool, Bool.true_eq_false, Bool.false_eq_true, and_false, false_and,
+      and_self, ↓reduceIte] &lt;;&gt; ring
+
+/-- `Bool → Bool` is a pair of Booleans `(α true, α false)`. -/
+def boolFunEquiv : (Bool → Bool) ≃ Bool × Bool where
+  toFun α := (α true, α false)
+  invFun u := fun b =&gt; cond b u.1 u.2
+  left_inv α := by funext b; cases b &lt;;&gt; rfl
+  right_inv u := rfl
+
+lemma sum_boolFun (g : (Bool → Bool) → ℝ) :
+    ∑ α, g α = ∑ u, ∑ v, g (fun b =&gt; cond b u v) :=
+  (Equiv.sum_comp boolFunEquiv.symm g).symm.trans (Fintype.sum_prod_type _)
+
+lemma sum_filter_false (g : (Bool → Bool) → ℝ) (a : Bool) :
+    ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α false = a), g α =
+      g (fun b =&gt; cond b true a) + g (fun b =&gt; cond b false a) := by
+  rw [Finset.sum_filter, sum_boolFun]
+  cases a &lt;;&gt; simp
+
+lemma sum_filter_true (g : (Bool → Bool) → ℝ) (a : Bool) :
+    ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α true = a), g α =
+      g (fun b =&gt; cond b a true) + g (fun b =&gt; cond b a false) := by
+  rw [Finset.sum_filter, sum_boolFun]
+  cases a &lt;;&gt; simp
+
+/-! ## Local model ⇒ CHSH -/
+
+lemma chsh_two (a₀ a₁ b₀ b₁ : ℝ) (ha₀ : |a₀| ≤ 1) (ha₁ : |a₁| ≤ 1) (hb₀ : |b₀| ≤ 1)
+    (hb₁ : |b₁| ≤ 1) : |a₀ * (b₀ + b₁) + a₁ * (b₀ - b₁)| ≤ 2 := by
+  have h1 : |a₀ * (b₀ + b₁)| ≤ |b₀ + b₁| := by
+    rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) ha₀
+  have h2 : |a₁ * (b₀ - b₁)| ≤ |b₀ - b₁| := by
+    rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) ha₁
+  have h3 : |b₀ + b₁| + |b₀ - b₁| ≤ 2 := by
+    rw [abs_le] at hb₀ hb₁
+    obtain ⟨hb₀', hb₀''⟩ := hb₀
+    obtain ⟨hb₁', hb₁''⟩ := hb₁
+    rcases abs_cases (b₀ + b₁) with ⟨e1, -⟩ | ⟨e1, -⟩ &lt;;&gt;
+      rcases abs_cases (b₀ - b₁) with ⟨e2, -⟩ | ⟨e2, -⟩ &lt;;&gt; linarith
+  calc _ ≤ |a₀ * (b₀ + b₁)| + |a₁ * (b₀ - b₁)| := abs_add_le _ _
+    _ ≤ 2 := by linarith
+
+/-- The bilinear CHSH bound on `[-1, 1]⁴`, for each position of the minus sign. -/
+lemma chsh_bilinear (A B : Bool → ℝ) (hA : ∀ x, |A x| ≤ 1) (hB : ∀ y, |B y| ≤ 1)
+    (x₀ y₀ : Bool) :
+    |A true * B true + A true * B false + A false * B true + A false * B false -
+      2 * (A x₀ * B y₀)| ≤ 2 := by
+  cases x₀ &lt;;&gt; cases y₀
+  · have k := chsh_two (A true) (A false) (B true) (B false) (hA _) (hA _) (hB _) (hB _)
+    rw [abs_le] at k ⊢; constructor &lt;;&gt; linarith [k.1, k.2]
+  · have k := chsh_two (A true) (A false) (B false) (B true) (hA _) (hA _) (hB _) (hB _)
+    rw [abs_le] at k ⊢; constructor &lt;;&gt; linarith [k.1, k.2]
+  · have k := chsh_two (A false) (A true) (B true) (B false) (hA _) (hA _) (hB _) (hB _)
+    rw [abs_le] at k ⊢; constructor &lt;;&gt; linarith [k.1, k.2]
+  · have k := chsh_two (A false) (A true) (B false) (B true) (hA _) (hA _) (hB _) (hB _)
+    rw [abs_le] at k ⊢; constructor &lt;;&gt; linarith [k.1, k.2]
+
+/-- Linearity of the integral for a double sum over Booleans. -/
+lemma sum_sum_integral {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (c : Bool → Bool → ℝ)
+    (g : Bool → Bool → Ω → ℝ) (hg : ∀ i j, Integrable (g i j) μ) :
+    ∑ i, ∑ j, c i j * ∫ ω, g i j ω ∂μ = ∫ ω, ∑ i, ∑ j, c i j * g i j ω ∂μ := by
+  rw [integral_finsetSum _
+    (fun i _ =&gt; integrable_finsetSum _ (fun j _ =&gt; (hg i j).const_mul (c i j)))]
+  refine Finset.sum_congr rfl (fun i _ =&gt; ?_)
+  rw [integral_finsetSum _ (fun j _ =&gt; (hg i j).const_mul (c i j))]
+  refine Finset.sum_congr rfl (fun j _ =&gt; ?_)
+  rw [integral_const_mul]
+
+theorem chsh_of_local (p : Bool → Bool → Bool → Bool → ℝ) (h : HasLocalModel p) :
+    CHSHInequalities p := by
+  obtain ⟨Ω, mΩ, μ, hμ, qa, qb, hqa, hqb, hqa0, hqa1, hqb0, hqb1, hrep⟩ := h
+  have hsa : ∀ ω x, qa ω x true + qa ω x false = 1 := fun ω x =&gt; by
+    simpa [Fintype.sum_bool] using hqa1 ω x
+  have hsb : ∀ ω y, qb ω y true + qb ω y false = 1 := fun ω y =&gt; by
+    simpa [Fintype.sum_bool] using hqb1 ω y
+  have hint : ∀ x y a b, Integrable (fun ω =&gt; qa ω x a * qb ω y b) μ := by
+    intro x y a b
+    refine Integrable.of_bound (C := 1) ((hqa x a).mul (hqb y b)).aestronglyMeasurable
+      (ae_of_all _ fun ω =&gt; ?_)
+    have h1 := hqa0 ω x a
+    have h2 := hqb0 ω y b
+    have h3 : qa ω x a ≤ 1 := by
+      cases a &lt;;&gt; linarith [hsa ω x, hqa0 ω x true, hqa0 ω x false]
+    have h4 : qb ω y b ≤ 1 := by
+      cases b &lt;;&gt; linarith [hsb ω y, hqb0 ω y true, hqb0 ω y false]
+    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg h1 h2)]
+    linarith [mul_nonneg (sub_nonneg.2 h3) h2]
+  have hE : ∀ x y, chshCorrelation p x y =
+      ∫ ω, ∑ a, ∑ b, pmValue a * pmValue b * (qa ω x a * qb ω y b) ∂μ := by
+    intro x y
+    simp only [chshCorrelation, hrep]
+    exact sum_sum_integral μ (fun a b =&gt; pmValue a * pmValue b)
+      (fun a b ω =&gt; qa ω x a * qb ω y b) (fun a b =&gt; hint x y a b)
+  have hEint : ∀ x y, Integrable
+      (fun ω =&gt; ∑ a, ∑ b, pmValue a * pmValue b * (qa ω x a * qb ω y b)) μ :=
+    fun x y =&gt; integrable_finsetSum _ (fun a _ =&gt; integrable_finsetSum _
+      (fun b _ =&gt; (hint x y a b).const_mul (pmValue a * pmValue b)))
+  intro x₀ y₀
+  simp only [hE]
+  rw [sum_sum_integral μ _ _ hEint, ← Real.norm_eq_abs]
+  refine (norm_integral_le_of_norm_le_const (C := 2) (ae_of_all _ fun ω =&gt; ?_)).trans (by simp)
+  have hAB : ∀ x y, ∑ a, ∑ b, pmValue a * pmValue b * (qa ω x a * qb ω y b) =
+      (qa ω x true - qa ω x false) * (qb ω y true - qb ω y false) := by
+    intro x y
+    simp only [Fintype.sum_bool, pmValue_true, pmValue_false]
+    ring
+  rw [Real.norm_eq_abs, sgn_sum]
+  simp only [hAB]
+  exact chsh_bilinear (fun x =&gt; qa ω x true - qa ω x false) (fun y =&gt; qb ω y true - qb ω y false)
+    (fun x =&gt; abs_le.mpr ⟨by linarith [hsa ω x, hqa0 ω x true, hqa0 ω x false],
+      by linarith [hsa ω x, hqa0 ω x true, hqa0 ω x false]⟩)
+    (fun y =&gt; abs_le.mpr ⟨by linarith [hsb ω y, hqb0 ω y true, hqb0 ω y false],
+      by linarith [hsb ω y, hqb0 ω y true, hqb0 ω y false]⟩) x₀ y₀
+
+/-! ## Joint distribution ⇒ local model -/
+
+theorem local_of_joint (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p)
+    (h : HasJointDistribution p) : HasLocalModel p := by
+  obtain ⟨P, hP, hmarg⟩ := h
+  have htot : ∑ α, ∑ β, P α β = 1 := by
+    refine Eq.trans ?_ (hp.normalized false false)
+    simp only [← hmarg false false]
+    rw [← Finset.sum_fiberwise Finset.univ (fun α : Bool → Bool =&gt; α false)
+      (fun α =&gt; ∑ β, P α β)]
+    refine Finset.sum_congr rfl (fun a _ =&gt; ?_)
+    calc ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α false = a), ∑ β, P α β
+        = ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α false = a), ∑ b,
+            ∑ β ∈ Finset.univ.filter (fun β : Bool → Bool =&gt; β false = b), P α β :=
+          Finset.sum_congr rfl (fun α _ =&gt;
+            (Finset.sum_fiberwise Finset.univ (fun β : Bool → Bool =&gt; β false) (P α)).symm)
+      _ = _ := Finset.sum_comm
+  have hsum : ∑ ω : (Bool → Bool) × (Bool → Bool), ENNReal.ofReal (P ω.1 ω.2) = 1 := by
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun ω _ =&gt; hP ω.1 ω.2), Fintype.sum_prod_type', htot,
+      ENNReal.ofReal_one]
+  obtain ⟨ρ, hρ⟩ : ∃ ρ : PMF ((Bool → Bool) × (Bool → Bool)),
+      ∀ ω, ρ ω = ENNReal.ofReal (P ω.1 ω.2) := ⟨PMF.ofFintype _ hsum, fun ω =&gt; rfl⟩
+  refine ⟨(Bool → Bool) × (Bool → Bool), inferInstance, ρ.toMeasure, inferInstance,
+    fun ω x a =&gt; if ω.1 x = a then 1 else 0, fun ω y b =&gt; if ω.2 y = b then 1 else 0,
+    fun x a =&gt; measurable_of_finite _, fun y b =&gt; measurable_of_finite _,
+    fun ω x a =&gt; ite_nonneg zero_le_one le_rfl, fun ω x =&gt; by simp,
+    fun ω y b =&gt; ite_nonneg zero_le_one le_rfl, fun ω y =&gt; by simp, ?_⟩
+  intro x y a b
+  rw [PMF.integral_eq_sum, ← hmarg x y a b]
+  simp only [hρ, ENNReal.toReal_ofReal, hP, smul_eq_mul, Fintype.sum_prod_type,
+    Finset.sum_filter]
+  refine Finset.sum_congr rfl (fun α _ =&gt; ?_)
+  by_cases h1 : α x = a &lt;;&gt; simp [h1]
+
+/-! ## CHSH ⇒ joint distribution -/
+
+/-- Lower end of the allowed range for the `(true, true)` cell of the `(A_x, B₀, B₁)` table at
+`A_x = a`. -/
+noncomputable def lo (p : Bool → Bool → Bool → Bool → ℝ) (x a : Bool) : ℝ :=
+  max 0 (p x true a true - p x false a false)
+
+/-- Upper end of the same range. -/
+noncomputable def up (p : Bool → Bool → Bool → Bool → ℝ) (x a : Bool) : ℝ :=
+  min (p x false a true) (p x true a true)
+
+lemma lo_cases (p : Bool → Bool → Bool → Bool → ℝ) (x a : Bool) :
+    lo p x a = 0 ∨ lo p x a = p x true a true - p x false a false := by
+  unfold lo
+  rcases max_cases (0 : ℝ) (p x true a true - p x false a false) with ⟨e, -⟩ | ⟨e, -⟩
+  exacts [Or.inl e, Or.inr e]
+
+lemma up_cases (p : Bool → Bool → Bool → Bool → ℝ) (x a : Bool) :
+    up p x a = p x false a true ∨ up p x a = p x true a true := by
+  unfold up
+  rcases min_cases (p x false a true) (p x true a true) with ⟨e, -⟩ | ⟨e, -⟩
+  exacts [Or.inl e, Or.inr e]
+
+lemma lo_le_up (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p) (x a : Bool) :
+    lo p x a ≤ up p x a := by
+  have h1 := hp.nonneg x false a true
+  have h2 := hp.nonneg x true a true
+  have h3 := hp.nonneg x false a false
+  have h4 := hp.nonneg x true a false
+  have h5 := hp.no_signal_alice x a
+  simp only [Fintype.sum_bool] at h5
+  unfold lo up
+  exact max_le (le_min h1 h2) (le_min (by linarith) (by linarith))
+
+/-- The CHSH inequalities make the two ranges for the common `(true, true)` cell of the
+`(B₀, B₁)` table overlap. -/
+lemma key (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p)
+    (h : CHSHInequalities p) :
+    lo p false true + lo p false false ≤ up p true true + up p true false ∧
+      lo p true true + lo p true false ≤ up p false true + up p false false := by
+  have n1 := hp.nonneg false false false false
+  have n2 := hp.nonneg false false false true
+  have n3 := hp.nonneg false false true false
+  have n4 := hp.nonneg false false true true
+  have n5 := hp.nonneg false true false false
+  have n6 := hp.nonneg false true false true
+  have n7 := hp.nonneg false true true false
+  have n8 := hp.nonneg false true true true
+  have n9 := hp.nonneg true false false false
+  have n10 := hp.nonneg true false false true
+  have n11 := hp.nonneg true false true false
+  have n12 := hp.nonneg true false true true
+  have n13 := hp.nonneg true true false false
+  have n14 := hp.nonneg true true false true
+  have n15 := hp.nonneg true true true false
+  have n16 := hp.nonneg true true true true
+  have m1 := hp.normalized false false
+  have m2 := hp.normalized false true
+  have m3 := hp.normalized true false
+  have m4 := hp.normalized true true
+  have a1 := hp.no_signal_alice false false
+  have a2 := hp.no_signal_alice false true
+  have a3 := hp.no_signal_alice true false
+  have a4 := hp.no_signal_alice true true
+  have b1 := hp.no_signal_bob false false
+  have b2 := hp.no_signal_bob false true
+  have b3 := hp.no_signal_bob true false
+  have b4 := hp.no_signal_bob true true
+  simp only [Fintype.sum_bool] at m1 m2 m3 m4 a1 a2 a3 a4 b1 b2 b3 b4
+  have c1 := h false false
+  have c2 := h false true
+  have c3 := h true false
+  have c4 := h true true
+  rw [sgn_sum, abs_le] at c1 c2 c3 c4
+  simp only [chsh_eq] at c1 c2 c3 c4
+  obtain ⟨c1, c1'⟩ := c1
+  obtain ⟨c2, c2'⟩ := c2
+  obtain ⟨c3, c3'⟩ := c3
+  obtain ⟨c4, c4'⟩ := c4
+  constructor
+  · rcases lo_cases p false true with e1 | e1 &lt;;&gt; rcases lo_cases p false false with e2 | e2 &lt;;&gt;
+      rcases up_cases p true true with e3 | e3 &lt;;&gt; rcases up_cases p true false with e4 | e4 &lt;;&gt;
+      linarith
+  · rcases lo_cases p true true with e1 | e1 &lt;;&gt; rcases lo_cases p true false with e2 | e2 &lt;;&gt;
+      rcases up_cases p false true with e3 | e3 &lt;;&gt; rcases up_cases p false false with e4 | e4 &lt;;&gt;
+      linarith
+
+/-- Two pairs of intervals whose sums overlap: pick points with equal sums. -/
+lemma exists_split (l u : Bool → Bool → ℝ) (hlu : ∀ x a, l x a ≤ u x a)
+    (h1 : l false true + l false false ≤ u true true + u true false)
+    (h2 : l true true + l true false ≤ u false true + u false false) :
+    ∃ s : Bool → Bool → ℝ, (∀ x a, l x a ≤ s x a ∧ s x a ≤ u x a) ∧
+      s false true + s false false = s true true + s true false := by
+  obtain ⟨r, hr1, hr2, hr3, hr4⟩ : ∃ r, l false true + l false false ≤ r ∧
+      l true true + l true false ≤ r ∧ r ≤ u false true + u false false ∧
+      r ≤ u true true + u true false :=
+    ⟨max (l false true + l false false) (l true true + l true false), le_max_left _ _,
+      le_max_right _ _, max_le (by linarith [hlu false true, hlu false false]) h2,
+      max_le h1 (by linarith [hlu true true, hlu true false])⟩
+  have hrx : ∀ x, l x true + l x false ≤ r ∧ r ≤ u x true + u x false := by
+    intro x
+    cases x
+    · exact ⟨hr1, hr3⟩
+    · exact ⟨hr2, hr4⟩
+  refine ⟨fun x a =&gt; cond a (max (l x true) (r - u x false))
+    (r - max (l x true) (r - u x false)), ?_, ?_⟩
+  · intro x a
+    obtain ⟨hx1, hx2⟩ := hrx x
+    have e1 : l x true ≤ max (l x true) (r - u x false) := le_max_left _ _
+    have e2 : r - u x false ≤ max (l x true) (r - u x false) := le_max_right _ _
+    have e3 : max (l x true) (r - u x false) ≤ u x true := max_le (hlu x true) (by linarith)
+    have e4 : max (l x true) (r - u x false) ≤ r - l x false :=
+      max_le (by linarith) (by linarith [hlu x false])
+    cases a
+    · simp only [Bool.cond_false]
+      constructor &lt;;&gt; linarith
+    · simp only [Bool.cond_true]
+      constructor &lt;;&gt; linarith
+  · simp only [Bool.cond_true, Bool.cond_false]
+    ring
+
+/-- The joint table of `(A_x, B₀, B₁)` at `A_x = a`, with `s x a` in the `(true, true)` cell and
+the other cells fixed by the pair tables. -/
+noncomputable def tab (p : Bool → Bool → Bool → Bool → ℝ) (s : Bool → Bool → ℝ) (x a : Bool) :
+    Bool → Bool → ℝ
+  | true, true =&gt; s x a
+  | true, false =&gt; p x false a true - s x a
+  | false, true =&gt; p x true a true - s x a
+  | false, false =&gt; p x false a false - p x true a true + s x a
+
+lemma tab_nonneg (p : Bool → Bool → Bool → Bool → ℝ) (s : Bool → Bool → ℝ)
+    (hs : ∀ x a, lo p x a ≤ s x a ∧ s x a ≤ up p x a) (x a b c : Bool) :
+    0 ≤ tab p s x a b c := by
+  obtain ⟨h1, h2⟩ := hs x a
+  have h3 : 0 ≤ lo p x a := le_max_left _ _
+  have h4 : p x true a true - p x false a false ≤ lo p x a := le_max_right _ _
+  have h5 : up p x a ≤ p x false a true := min_le_left _ _
+  have h6 : up p x a ≤ p x true a true := min_le_right _ _
+  cases b &lt;;&gt; cases c &lt;;&gt; simp only [tab] &lt;;&gt; linarith
+
+lemma tab_common (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p)
+    (s : Bool → Bool → ℝ) (hsum : s false true + s false false = s true true + s true false)
+    (b c : Bool) :
+    tab p s false true b c + tab p s false false b c =
+      tab p s true true b c + tab p s true false b c := by
+  have b1 := hp.no_signal_bob false true
+  have b2 := hp.no_signal_bob false false
+  have b3 := hp.no_signal_bob true true
+  have b4 := hp.no_signal_bob true false
+  simp only [Fintype.sum_bool] at b1 b2 b3 b4
+  cases b &lt;;&gt; cases c &lt;;&gt; simp only [tab] &lt;;&gt; linarith
+
+lemma tab_marg (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p)
+    (s : Bool → Bool → ℝ) (x a b : Bool) :
+    tab p s x a b true + tab p s x a b false = p x false a b ∧
+      tab p s x a true b + tab p s x a false b = p x true a b := by
+  have h := hp.no_signal_alice x a
+  simp only [Fintype.sum_bool] at h
+  cases b &lt;;&gt; simp only [tab] &lt;;&gt; constructor &lt;;&gt; linarith
+
+/-- Glue two tables of `(A, B₀, B₁)` along their common `(B₀, B₁)` marginal. -/
+noncomputable def glueP (q0 q1 : Bool → Bool → Bool → ℝ) (α β : Bool → Bool) : ℝ :=
+  q0 (α false) (β false) (β true) * q1 (α true) (β false) (β true) /
+    (q0 true (β false) (β true) + q0 false (β false) (β true))
+
+lemma glueP_nonneg (q0 q1 : Bool → Bool → Bool → ℝ) (h0 : ∀ a b c, 0 ≤ q0 a b c)
+    (h1 : ∀ a b c, 0 ≤ q1 a b c) (α β : Bool → Bool) : 0 ≤ glueP q0 q1 α β :=
+  div_nonneg (mul_nonneg (h0 _ _ _) (h1 _ _ _)) (add_nonneg (h0 _ _ _) (h0 _ _ _))
+
+lemma glueP_marg_false (q0 q1 : Bool → Bool → Bool → ℝ) (h0 : ∀ a b c, 0 ≤ q0 a b c)
+    (hR : ∀ b c, q0 true b c + q0 false b c = q1 true b c + q1 false b c)
+    (a : Bool) (β : Bool → Bool) :
+    ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α false = a), glueP q0 q1 α β =
+      q0 a (β false) (β true) := by
+  rw [sum_filter_false]
+  simp only [glueP, Bool.cond_true, Bool.cond_false]
+  rw [← add_div, ← mul_add, ← hR]
+  by_cases hz : q0 true (β false) (β true) + q0 false (β false) (β true) = 0
+  · have ht := h0 true (β false) (β true)
+    have hf := h0 false (β false) (β true)
+    have hzero : q0 a (β false) (β true) = 0 := by cases a &lt;;&gt; linarith
+    rw [hzero, zero_mul, zero_div]
+  · rw [mul_div_assoc, div_self hz, mul_one]
+
+lemma glueP_marg_true (q0 q1 : Bool → Bool → Bool → ℝ) (h1 : ∀ a b c, 0 ≤ q1 a b c)
+    (hR : ∀ b c, q0 true b c + q0 false b c = q1 true b c + q1 false b c)
+    (a : Bool) (β : Bool → Bool) :
+    ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α true = a), glueP q0 q1 α β =
+      q1 a (β false) (β true) := by
+  rw [sum_filter_true]
+  simp only [glueP, Bool.cond_true, Bool.cond_false]
+  rw [← add_div, ← add_mul]
+  by_cases hz : q0 true (β false) (β true) + q0 false (β false) (β true) = 0
+  · have ht := h1 true (β false) (β true)
+    have hf := h1 false (β false) (β true)
+    have hRb := hR (β false) (β true)
+    have hzero : q1 a (β false) (β true) = 0 := by cases a &lt;;&gt; linarith
+    rw [hzero, mul_zero, zero_div]
+  · rw [mul_div_right_comm, div_self hz, one_mul]
+
+theorem joint_of_chsh (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p)
+    (h : CHSHInequalities p) : HasJointDistribution p := by
+  obtain ⟨k1, k2⟩ := key p hp h
+  obtain ⟨s, hs, hsum⟩ := exists_split (lo p) (up p) (lo_le_up p hp) k1 k2
+  have h0 := tab_nonneg p s hs
+  have hc := tab_common p hp s hsum
+  have hm := tab_marg p hp s
+  refine ⟨glueP (tab p s false) (tab p s true),
+    fun α β =&gt; glueP_nonneg _ _ (h0 false) (h0 true) α β, ?_⟩
+  intro x y a b
+  rw [Finset.sum_comm]
+  cases x
+  · simp only [glueP_marg_false _ _ (h0 false) hc]
+    cases y
+    · rw [sum_filter_false]; simp only [Bool.cond_true, Bool.cond_false]; exact (hm false a b).1
+    · rw [sum_filter_true]; simp only [Bool.cond_true, Bool.cond_false]; exact (hm false a b).2
+  · simp only [glueP_marg_true _ _ (h0 true) hc]
+    cases y
+    · rw [sum_filter_false]; simp only [Bool.cond_true, Bool.cond_false]; exact (hm true a b).1
+    · rw [sum_filter_true]; simp only [Bool.cond_true, Bool.cond_false]; exact (hm true a b).2
+
+end FineAux
+
+open FineAux in
+/-- **Fine's theorem (1982).** For non-signaling CHSH data, a joint distribution of all four
+quantities exists if and only if the eight CHSH inequalities hold. -/
+theorem fine (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p) :
+    HasJointDistribution p ↔ CHSHInequalities p :=
+  ⟨fun h =&gt; chsh_of_local p (local_of_joint p hp h), joint_of_chsh p hp⟩
+
+open FineAux in
+/-- **Fine's theorem, local-model form.** For non-signaling CHSH data, a local hidden-variable
+model exists if and only if the eight CHSH inequalities hold. -/
+theorem fine_local (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p) :
+    HasLocalModel p ↔ CHSHInequalities p :=
+  ⟨chsh_of_local p, fun h =&gt; local_of_joint p hp (joint_of_chsh p hp h)⟩
+
+end Physics
+
+#print axioms Physics.fine
+#print axioms Physics.fine_local
 </pre></details></section>
 <footer><p style="margin:0"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC</b>. Lean code under the Apache License 2.0. Prepared with Claude.</p></footer>
 </main>

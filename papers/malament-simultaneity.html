@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simultaneity from causal structure: a machine-checked proof of Malament's theorem · luppiter Group</title>
+<meta name="claude:search" content="A research note: a Lean 4 proof of Malament&#x27;s 1977 theorem that, given the causal structure of Minkowski spacetime and one inertial observer, the only nontrivial definable simultaneity relation is Einstein&#x27;s standard simultaneity, with a proof that the result depends on counting time reversal as a symmetry (the Sarkar-Stachel point).">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>Simultaneity from causal structure: a machine-checked proof of Malament's theorem</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 19, 2026, prepared with Claude. Built on Mathlib.</p>
+<nav><a href="#result">1. The result</a><a href="#why">2. Why it matters</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+<div class="abstract">
+<p><b>Abstract.</b> Is simultaneity at a distance a convention? Reichenbach and Gr&uuml;nbaum said yes. In 1977 David Malament answered that, given the causal structure of Minkowski spacetime and one inertial observer, the only simultaneity relation that can be defined (other than trivial ones) is Einstein's standard simultaneity. Sarkar and Stachel (1999) replied that the argument counts time reversal as a symmetry. We give a Lean 4 proof of Malament's theorem in every dimension, under invariance by a smaller group of observer symmetries than Malament used, so his own form follows at once. We also prove that standard simultaneity meets every hypothesis, and that if time reversal is not allowed the uniqueness fails: simultaneity by received light signals, the counterexample of Sarkar and Stachel, then meets all the other conditions. The proof is 713 lines on top of Mathlib and our earlier proof of Zeeman's theorem, and uses only Lean's three standard axioms. We found no earlier formal proof of Malament's theorem.</p>
+</div>
+
+<h2 id="result">1. The result</h2>
+<p>Spacetime is \(\mathbb R\times\mathbb R^n\) (time, space) with the speed of light 1. An inertial observer has the straight worldline \(\{a+su\}\) with \(u\) timelike. Standard simultaneity for this observer relates \(x\) and \(y\) when \(y-x\) is Minkowski-orthogonal to \(u\). Two events are causally connectible when a signal no faster than light can join them, in either time direction. In <code>Malament.lean</code>:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">variable {n : ℕ}
+
+noncomputable def minkowskiInner (v w : Spacetime n) : ℝ := v.1 * w.1 - inner ℝ v.2 w.2
+
+def CausallyConnectible (x y : Spacetime n) : Prop := 0 ≤ minkowskiQuad (y - x)
+
+def worldline (a u : Spacetime n) : Set (Spacetime n) := Set.range fun s : ℝ =&gt; a + s • u
+
+def StdSimul (u x y : Spacetime n) : Prop := minkowskiInner (y - x) u = 0
+
+def IsObserverSimilarity (a u : Spacetime n) (f : Spacetime n → Spacetime n) : Prop :=
+  (∃ c : ℝ, 0 &lt; c ∧ ∃ L : Spacetime n →ₗ[ℝ] Spacetime n, (∀ w, minkowskiQuad (L w) = minkowskiQuad w) ∧
+    ∃ b : Spacetime n, ∀ x, f x = b + c • L x) ∧
+  f '' worldline a u = worldline a u
+
+def IsObserverAut (a u : Spacetime n) (f : Spacetime n → Spacetime n) : Prop :=
+  Function.Bijective f ∧ (∀ x y, CausallyConnectible x y ↔ CausallyConnectible (f x) (f y)) ∧
+    f '' worldline a u = worldline a u
+
+theorem malament (a u : Spacetime n) (hu : 0 &lt; minkowskiQuad u)
+    (S : Spacetime n → Spacetime n → Prop) (hS : Equivalence S)
+    (hinv : ∀ f, IsObserverSimilarity a u f → ∀ x y, S x y ↔ S (f x) (f y))
+    (hnontriv : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    (hnotuniv : ∃ x y, ¬ S x y) :
+    ∀ x y, S x y ↔ StdSimul u x y
+
+theorem malament_causal (a u : Spacetime n) (hu : 0 &lt; minkowskiQuad u)
+    (S : Spacetime n → Spacetime n → Prop) (hS : Equivalence S)
+    (hinv : ∀ f, IsObserverAut a u f → ∀ x y, S x y ↔ S (f x) (f y))
+    (hnontriv : ∃ x ∈ worldline a u, ∃ y ∉ worldline a u, S x y)
+    (hnotuniv : ∃ x y, ¬ S x y) :
+    ∀ x y, S x y ↔ StdSimul u x y
+
+theorem stdSimul_properties (hn : 1 ≤ n) (a u : Spacetime n) (hu : 0 &lt; minkowskiQuad u) :
+    Equivalence (StdSimul u) ∧
+    (∀ f, IsObserverSimilarity a u f → ∀ x y, StdSimul u x y ↔ StdSimul u (f x) (f y)) ∧
+    (∃ x ∈ worldline a u, ∃ y ∉ worldline a u, StdSimul u x y) ∧
+    (∃ x y, ¬ StdSimul u x y)
+
+def LightReaches (x z : Spacetime n) : Prop := CausalLE x z ∧ minkowskiQuad (z - x) = 0
+
+def SignalSimul (a u : Spacetime n) (x y : Spacetime n) : Prop :=
+  ∃ s : ℝ, LightReaches x (a + s • u) ∧ LightReaches y (a + s • u)
+
+def IsOrientedObserverAut (a u : Spacetime n) (f : Spacetime n → Spacetime n) : Prop :=
+  Function.Bijective f ∧ (∀ x y, CausalLE x y ↔ CausalLE (f x) (f y)) ∧
+    f '' worldline a u = worldline a u
+
+theorem malament_needs_time_reversal (hn : 2 ≤ n) (a u : Spacetime n) (hu : ‖u.2‖ &lt; u.1) :
+    Equivalence (SignalSimul a u) ∧
+    (∀ f, IsOrientedObserverAut a u f →
+      ∀ x y, SignalSimul a u x y ↔ SignalSimul a u (f x) (f y)) ∧
+    (∃ x ∈ worldline a u, ∃ y ∉ worldline a u, SignalSimul a u x y) ∧
+    (∃ x y, ¬ SignalSimul a u x y) ∧
+    ∃ x y, SignalSimul a u x y ∧ ¬ StdSimul u x y</pre>
+<ul>
+<li><code>malament</code>: an equivalence relation that is unchanged by every similarity keeping the worldline (a Minkowski isometry, possibly reversing time or space, then a positive rescaling and a shift), relates some event on the worldline to some event off it, and is not universal, is standard simultaneity.</li>
+<li><code>malament_causal</code>: the same conclusion under Malament's own hypothesis, invariance under every causal automorphism (a bijection preserving causal connectibility both ways) that keeps the worldline. It follows from <code>malament</code> because each similarity used there is such an automorphism.</li>
+<li><code>stdSimul_properties</code>: standard simultaneity has every property in the hypotheses, so the theorem is not vacuous.</li>
+<li><code>malament_needs_time_reversal</code>: with the time-oriented causal order instead, uniqueness fails. Call \(x\) and \(y\) simultaneous when light from both reaches the observer at the same event. This relation is an equivalence relation, unchanged by every symmetry of the time-oriented causal order that keeps the worldline, nontrivial and not universal, yet it is not standard simultaneity. This is Sarkar and Stachel's backward light cone relation. This part uses Zeeman's theorem and needs at least two space dimensions.</li>
+</ul>
+
+<h2 id="why">2. Why it matters</h2>
+<p>Einstein defined distant simultaneity by light signals, assuming that light takes equal times out and back. Reichenbach and Gr&uuml;nbaum argued that this equality is a convention. Malament's theorem is the main argument on the other side: from the causal structure and the observer alone, standard simultaneity is the only nontrivial relation that can be defined. The result has been disputed. Anderson, Vetharaniam and Stedman (1998) called the proof erroneous, and Sarkar and Stachel (1999) argued that allowing time reversal as a symmetry is physically unwarranted. The Lean file checks the mathematics of the statements above, and the last statement shows formally that the conclusion depends on allowing time reversal. Which hypotheses are physically right is a question for physics and philosophy that Lean does not decide.</p>
+
+<h2 id="route">3. The proof</h2>
+<p>Write each event as the observer's position at some time plus a vector orthogonal to the worldline. The symmetries used are shifts along the worldline, dilations about a point on it, the time reflection about a point on it, and reflections in hyperplanes containing the worldline's direction.</p>
+<ol>
+<li><b>Two moments of the observer are never related.</b> If two different points of the worldline were related, dilations and the time reflection would put the whole worldline in one class, and shifts, dilations and reflections would then spread that class over all of spacetime. That makes the relation universal, which is excluded.</li>
+<li><b>Partners off the worldline are orthogonal.</b> If a point \(p\) on the worldline is related to an event \(q\) off it that is not orthogonal to the worldline, reflect \(q\) in time about \(p\) and shift it along the worldline. This shows \(p\) related to a later point of the worldline, contradicting step 1. This is the step that uses time reversal.</li>
+<li><b>The whole orthogonal hyperplane.</b> One orthogonal partner, moved by dilations and reflections, gives every point of the hyperplane through \(p\) orthogonal to the worldline.</li>
+<li><b>Conclusion.</b> Every class is such a hyperplane, which is standard simultaneity.</li>
+</ol>
+<p>For the last theorem, light from each event reaches the worldline at exactly one event. Zeeman's theorem says every symmetry of the time-oriented causal order is a Lorentz transformation followed by a rescaling and a shift, and such maps carry light signals to light signals.</p>
+
+<h2 id="scope">4. What it establishes</h2>
+<ul>
+<li><b>Trust base.</b> The theorems are checked by Lean's kernel, using only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library and on our file <code>Zeeman.lean</code>. The work is not peer reviewed.</li>
+<li><b>Statements fixed in advance.</b> The definitions and statements were written before the proof, in a separate statement file, and the proof file copies them unchanged. An audit file restates the main theorem with every definition written out and closes it with the proof.</li>
+<li><b>Scope.</b> Flat Minkowski spacetime and one inertial observer, as in Malament's paper. "Definable from the causal structure and the observer" is modeled, as Malament did, by invariance under the symmetries that keep both. His first-order logic reading is not formalized. The file proves the statements shown above; it does not examine the text of Malament's published proof.</li>
+<li><b>Prior work.</b> We found no earlier formal proof of Malament's theorem. On December 19, 2026 we searched the file lists of Meta's atlas-lean, Tau Ceti and its roadmap, Physlib, FormalCommons, EpsilonEridani, LionSR's TNLean, LeanCondensedMatter, xiyin137/physicslogic and the Reservoir package index, pull requests in eleven Lean libraries and across GitHub (for "Malament", "simultaneity", "conventionality of simultaneity", "standard simultaneity"), and the web, including Isabelle and Coq.
+<ul>
+<li>atlas-lean has a planned roadmap page titled "Malament's theorem" (pull request 41963, open since December 12, 2026). It concerns a different result, that the chronological order determines the conformal metric, and has no Lean proof.</li>
+<li>atlas-lean has pull requests on Einstein's 1905 kinematics, including the relativity of simultaneity (16517 and 23529). They concern a different result.</li>
+</ul>
+Corrections are welcome if we missed something.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The files are at <a href="https://jupitergroup.org/papers/lean-physics/">jupitergroup.org/papers/lean-physics</a>, Apache-2.0: <code>Physics/Malament.lean</code>, which imports Mathlib and <code>Physics/Zeeman.lean</code>.</li>
+<li>Use Lean v4.34.1 with Mathlib at commit <code>d13f23b</code> (September 24, 2026). Put the <code>Physics</code> folder at the root of a Lake project that requires that Mathlib and declares a library <code>Physics</code>, then run <code>lake build Physics.Malament</code>.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>D. Malament, "Causal theories of time and the conventionality of simultaneity", No&ucirc;s 11 (1977) 293-300. S. Sarkar and J. Stachel, "Did Malament prove the non-conventionality of simultaneity in the special theory of relativity?", Philosophy of Science 66 (1999) 208-220. R. Anderson, I. Vetharaniam and G. E. Stedman, "Conventionality of synchronisation, gauge dependence and test theories of relativity", Physics Reports 295 (1998) 93-180. A. Janis, "Conventionality of simultaneity", Stanford Encyclopedia of Philosophy.</li>
+<li>E. C. Zeeman, "Causality implies the Lorentz group", J. Math. Phys. 5 (1964) 490; our Lean proof is described in <a href="zeeman-causality-lorentz.html">Causality implies the Lorentz group</a>.</li>
+<li>Mathlib: linear algebra and inner product spaces.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>

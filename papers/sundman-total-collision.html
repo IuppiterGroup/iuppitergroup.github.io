@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No collapse with spin: a machine-checked proof of Sundman's total-collision theorem · luppiter Group</title>
+<meta name="claude:search" content="A research note: a Lean 4 proof of Sundman&#x27;s 1912 theorem that a total collision of N bodies under Newtonian gravity requires zero angular momentum, for any number of bodies in any dimension, with an explicit collapsing solution. It builds on Tau Ceti&#x27;s Lean proofs of the N-body conservation laws.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>No collapse with spin: a machine-checked proof of Sundman's total-collision theorem</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 19, 2026, prepared with Claude. Built on Mathlib.</p>
+<nav><a href="#result">1. The result</a><a href="#why">2. Why it matters</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+<div class="abstract">
+<p><b>Abstract.</b> Can a group of stars or planets, moving under Newtonian gravity, all crash together at a single point? Sundman (1912), following Weierstrass, proved that this requires the total angular momentum to be exactly zero: any rotation at all prevents a total collapse. We give a Lean 4 proof of this theorem for any number of bodies in any number of space dimensions, together with an explicit collapsing solution showing that the hypotheses can be met. The proof uses the Lagrange-Jacobi identity, Sundman's inequality and a monotone quantity, with no integrals. It is 656 lines on top of Mathlib and uses only Lean's three standard axioms. The three-body case was already proved in Lean in flyryan/three-body-lean (December 12, 2026), which also allows earlier binary collisions; the Tau Ceti library has proved the conservation laws and the Lagrange-Jacobi identity our proof rests on.</p>
+</div>
+
+<h2 id="result">1. The result</h2>
+<p>Body \(i\) has mass \(m_i&gt;0\), position \(q_i(t)\) and velocity \(v_i(t)\), with Newton's law of gravitation in units \(G=1\): the acceleration of body \(i\) is \(\sum_j m_j (q_j-q_i)/|q_j-q_i|^3\). In <code>Sundman.lean</code>:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">open Filter Topology
+
+structure IsNBodyMotion {ι : Type*} [Fintype ι] {d : ℕ} (m : ι → ℝ)
+    (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t₀ t₁ : ℝ) : Prop where
+  mass_pos : ∀ i, 0 &lt; m i
+  no_collision : ∀ t ∈ Set.Ioo t₀ t₁, ∀ i j, i ≠ j → q i t ≠ q j t
+  velocity : ∀ i, ∀ t ∈ Set.Ioo t₀ t₁, HasDerivAt (q i) (v i t) t
+  newton : ∀ i, ∀ t ∈ Set.Ioo t₀ t₁,
+    HasDerivAt (v i) (∑ j, (m j / ‖q j t - q i t‖ ^ 3) • (q j t - q i t)) t
+
+theorem sundman {ι : Type*} [Fintype ι] {d : ℕ} (m : ι → ℝ)
+    (q v : ι → ℝ → EuclideanSpace ℝ (Fin d)) (t₀ t₁ : ℝ) (ht : t₀ &lt; t₁)
+    (hM : IsNBodyMotion m q v t₀ t₁)
+    (hcm : ∀ t ∈ Set.Ioo t₀ t₁, ∑ i, m i • q i t = 0)
+    (hcollapse : ∃ c, ∀ i, Tendsto (q i) (𝓝[&lt;] t₁) (𝓝 c)) :
+    ∀ t ∈ Set.Ioo t₀ t₁, ∀ k l : Fin d,
+      ∑ i, m i * (q i t k * v i t l - q i t l * v i t k) = 0
+
+theorem sundman_collapse_exists :
+    ∃ (m : Fin 2 → ℝ) (q v : Fin 2 → ℝ → EuclideanSpace ℝ (Fin 3)),
+      IsNBodyMotion m q v 0 1 ∧ (∀ t ∈ Set.Ioo (0 : ℝ) 1, ∑ i, m i • q i t = 0) ∧
+      ∃ c, ∀ i, Tendsto (q i) (𝓝[&lt;] (1 : ℝ)) (𝓝 c)</pre>
+<ul>
+<li><code>sundman</code>: in the center-of-mass frame, if no two bodies meet before time \(t_1\) and all of them tend to one common point as \(t\to t_1\), then every component of the total angular momentum \(\sum_i m_i\,(q_{i,k}v_{i,l}-q_{i,l}v_{i,k})\) is zero, at every time. In three dimensions these are the components of the usual \(\sum_i m_i\, q_i\times v_i\).</li>
+<li><code>sundman_collapse_exists</code>: the hypotheses can be met. Two unit masses fall straight at each other with zero total energy; each is at distance \((9/8)^{1/3}(1-t)^{2/3}\) from the center, and they collide at \(t=1\).</li>
+</ul>
+
+<h2 id="why">2. Why it matters</h2>
+<p>Collisions are the basic singularities of the gravitational N-body problem. Sundman used this theorem to rule out triple collisions in the three-body problem whenever the angular momentum is not zero, the first step of his convergent series solution of that problem. Arguments of this kind remain the starting point for the study of collision singularities.</p>
+
+<h2 id="route">3. The proof</h2>
+<ol>
+<li><b>Conservation laws.</b> Before the collision everything is differentiable. The energy \(h=T-U\) (kinetic minus potential) and the angular momentum are constant.</li>
+<li><b>Lagrange-Jacobi identity.</b> The moment of inertia \(I=\sum m_i|q_i|^2\) satisfies \(\ddot I=2U+4h\). This uses Euler's identity \(\sum m_i\, q_i\cdot a_i=-U\), which holds because the potential has degree \(-1\).</li>
+<li><b>Sundman's inequality.</b> By Cauchy-Schwarz, each angular momentum component \(L\) satisfies \(L^2\le 2IT=I(\ddot I-2h)\).</li>
+<li><b>Near the collision.</b> In the center-of-mass frame the collision point is the origin, so \(I\to0\). Two bodies come together, so \(U\to\infty\) and \(\ddot I\to\infty\). So \(I\) is convex near \(t_1\), and since it tends to 0 it is decreasing there.</li>
+<li><b>A monotone quantity.</b> \(G=-L^2\log I+\dot I^2/2-2hI\) has derivative \(\dot I\,(\ddot I-2h-L^2/I)\le0\), so \(G\) stays bounded above as \(t\to t_1\). If \(L\ne0\), the term \(-L^2\log I\) tends to \(+\infty\). So \(L=0\).</li>
+</ol>
+
+<h2 id="scope">4. What it establishes</h2>
+<ul>
+<li><b>Trust base.</b> The theorems are checked by Lean's kernel, using only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library. The work is not peer reviewed.</li>
+<li><b>Statements fixed in advance.</b> The definitions and statements were written before the proof, in a separate statement file, and the proof file copies them unchanged. An audit file restates both theorems with the N-body hypotheses written out and closes them with the proof.</li>
+<li><b>Scope.</b> Newton's equations are taken as given; the theorem is about their solutions, not their existence. The statement is in the center-of-mass frame, as is standard; the reduction from a general frame is not formalized. Sundman's series solution of the three-body problem is not formalized.</li>
+<li><b>Prior work.</b> On December 19, 2026 we searched the file lists and pull requests of Meta's atlas-lean, Tau Ceti and its roadmap, Physlib, FormalCommons, EpsilonEridani, LionSR's libraries, LeanCondensedMatter, xiyin137/physicslogic and the Reservoir package index, GitHub by name ("Sundman", "total collapse", "total collision"), and the web, including Isabelle and Coq.
+<ul>
+<li>flyryan/three-body-lean proves the three-body case (ThreeBody/Sundman.lean, theorem ThreeBody.Sundman.Total.zero_angular, December 12, 2026): if three bodies end in a total collision, their angular momentum is zero, with earlier binary collisions allowed. The theorem here covers any number of bodies but assumes no earlier collisions.</li>
+<li>Tau Ceti has proved conservation of momentum, energy and angular momentum and Euler's identity for the N-body problem (<code>Dynamics/NBody/Basic.lean</code>), and the Lagrange-Jacobi identity and virial theorem (<code>Dynamics/NBody/LagrangeJacobi.lean</code>, <code>Virial.lean</code>, pull request 57971, December 11, 2026). Its roadmap lists the total-collision theorem as a planned item.</li>
+<li>Meta's atlas-lean states Sundman's three-body series theorem, without proof (pull request 42696, open since December 12, 2026). Its first part, no triple collision when the angular momentum is not zero, is the three-body case of the theorem here.</li>
+</ul>
+Corrections are welcome if we missed something.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The file is at <a href="https://jupitergroup.org/papers/lean-physics/">jupitergroup.org/papers/lean-physics</a>, Apache-2.0: <code>Sundman.lean</code>, importing only Mathlib.</li>
+<li>Use Lean v4.34.1 with Mathlib at commit <code>d13f23b</code> (September 24, 2026). Copy the file into a Lake project that requires that Mathlib and run <code>lake env lean Sundman.lean</code>.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>K. F. Sundman, "M&eacute;moire sur le probl&egrave;me des trois corps", Acta Math. 36 (1912) 105-179. H. Pollard, <i>Mathematical Introduction to Celestial Mechanics</i>, Prentice-Hall, 1966. S. B. Volchan, "Some insights from total collapse", arXiv:0803.2258 (2008).</li>
+<li>Tau Ceti (TauCetiProject), for the N-body conservation laws and the Lagrange-Jacobi identity in Lean.</li>
+<li>flyryan, three-body-lean (GitHub), for the three-body case in Lean.</li>
+<li>Mathlib: real analysis and inner product spaces.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>

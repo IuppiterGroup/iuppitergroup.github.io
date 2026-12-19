@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Bell's inequalities are enough: a machine-checked proof of Fine's theorem · luppiter Group</title>
+<meta name="claude:search" content="A research note: a Lean 4 proof of Fine&#x27;s 1982 theorem that in the CHSH experiment the eight CHSH inequalities hold exactly when one joint distribution of all four quantities, or a local hidden-variable model, reproduces the data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#555b66,#a3a9b5);--line:light-dark(#dcdfe6,#2c313b);--acc:light-dark(#b3261e,#ff8a7a);--tint:light-dark(#f4f5f8,#1a1d24);--ok:light-dark(#1f6f43,#7fd6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:20px}
+main{max-width:860px;margin:0 auto;padding:44px 20px 70px}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:0 0 .3em}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.15;margin:2.2em 0 .6em}
+h3{font-size:19px;margin:1.6em 0 .4em}
+p,li{max-width:72ch}
+.by{font:15px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.abstract{border-left:4px solid var(--acc);background:var(--tint);padding:14px 18px;margin:22px 0}
+.abstract p{margin:.4em 0}
+nav{font:15px "Source Sans 3",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0}
+nav a{color:var(--acc);text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;margin:12px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.rh{color:var(--mut)}.dg{color:#2a62c9}.t11{color:var(--acc)}.no{color:var(--mut)}
+.status{font:16px/1.5 "Source Sans 3",sans-serif;background:var(--tint);border-radius:8px;padding:12px 14px}
+.status b{color:var(--ok)}
+.fig{font:14px "Source Sans 3",sans-serif;color:var(--mut)}
+.bars{display:grid;gap:5px;margin:10px 0;font:14px "Source Sans 3",sans-serif}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 9.5em;gap:8px;align-items:center}
+.track{position:relative;height:14px;background:var(--tint);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px}
+footer{font:14px "Source Sans 3",sans-serif;color:var(--mut);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.brand-l{font-family:Arial,Helvetica,sans-serif;font-style:normal}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap">
+<style>
+.ig-nav{display:block;margin:0;padding:0;background:#0b0d14;border-bottom:1px solid #2a2a33;font-family:'Cinzel',serif}
+.ig-nav .ig-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ig-nav a{text-decoration:none}
+.ig-logo{font-size:1.05rem;font-weight:700;color:#c9a84c;letter-spacing:.12em}
+.ig-logo span:not(.ig-l){color:#9a9aa6;font-weight:400}
+.ig-l{font-family:Arial,Helvetica,sans-serif}
+.ig-back{font-size:.78rem;color:#9a9aa6;letter-spacing:.08em}
+.ig-back:hover{color:#c9a84c}
+</style>
+</head>
+<body>
+<nav class="ig-nav"><div class="ig-in">
+<a href="../index.html" class="ig-logo"><span class="ig-l">l</span>UPPITER <span>GROUP</span></a>
+<a href="../research.html" class="ig-back">&larr; Research</a>
+</div></nav>
+<main>
+<h1>When Bell's inequalities are enough: a machine-checked proof of Fine's theorem</h1>
+<p class="by"><b><span class="brand-l">l</span>uppiter Group LLC</b>. Research note, December 19, 2026, prepared with Claude. Built on Mathlib.</p>
+<nav><a href="#result">1. The result</a><a href="#why">2. Why it matters</a><a href="#route">3. The proof</a><a href="#scope">4. What it establishes</a><a href="#repro">5. Reproducing</a><a href="#credits">6. Credits</a></nav>
+<div class="abstract">
+<p><b>Abstract.</b> Bell's theorem says that any local hidden-variable account of a two-party experiment must satisfy the CHSH inequalities, which quantum mechanics violates. Arthur Fine (1982) proved the converse for the CHSH experiment: if the four probability tables satisfy the eight CHSH inequalities (and Alice's and Bob's outcomes do not signal), then one joint distribution of all four measured quantities, and so a local hidden-variable model, reproduces them. We give a Lean 4 proof of both forms, by gluing together two joint distributions of three of the four quantities. It is 483 lines on top of Mathlib and uses only Lean's three standard axioms. We found no earlier formal proof of Fine's theorem.</p>
+</div>
+
+<h2 id="result">1. The result</h2>
+<p>Alice measures one of two \(\pm1\) quantities \(A_0,A_1\) and Bob one of \(B_0,B_1\). The data are four tables \(p(a,b\mid x,y)\), one per pair of settings, with outcomes coded <code>true</code> \(=+1\) and <code>false</code> \(=-1\). The correlation \(E_{xy}\) is the average of the product of the outcomes. In <code>Fine.lean</code>:</p>
+<pre class="scroll" style="background:var(--tint);padding:12px 14px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace">open MeasureTheory
+
+def pmValue (b : Bool) : ℝ := if b then 1 else -1
+
+structure IsCHSHBehavior (p : Bool → Bool → Bool → Bool → ℝ) : Prop where
+  nonneg : ∀ x y a b, 0 ≤ p x y a b
+  normalized : ∀ x y, ∑ a, ∑ b, p x y a b = 1
+  no_signal_alice : ∀ x a, ∑ b, p x false a b = ∑ b, p x true a b
+  no_signal_bob : ∀ y b, ∑ a, p false y a b = ∑ a, p true y a b
+
+noncomputable def chshCorrelation (p : Bool → Bool → Bool → Bool → ℝ) (x y : Bool) : ℝ :=
+  ∑ a, ∑ b, pmValue a * pmValue b * p x y a b
+
+def CHSHInequalities (p : Bool → Bool → Bool → Bool → ℝ) : Prop :=
+  ∀ x₀ y₀ : Bool,
+    |∑ x, ∑ y, (if x = x₀ ∧ y = y₀ then (-1 : ℝ) else 1) * chshCorrelation p x y| ≤ 2
+
+def HasJointDistribution (p : Bool → Bool → Bool → Bool → ℝ) : Prop :=
+  ∃ P : (Bool → Bool) → (Bool → Bool) → ℝ, (∀ α β, 0 ≤ P α β) ∧
+    ∀ x y a b, ∑ α ∈ Finset.univ.filter (fun α : Bool → Bool =&gt; α x = a),
+      ∑ β ∈ Finset.univ.filter (fun β : Bool → Bool =&gt; β y = b), P α β = p x y a b
+
+def HasLocalModel (p : Bool → Bool → Bool → Bool → ℝ) : Prop :=
+  ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω), IsProbabilityMeasure μ ∧
+    ∃ qa qb : Ω → Bool → Bool → ℝ,
+      (∀ x a, Measurable fun ω =&gt; qa ω x a) ∧ (∀ y b, Measurable fun ω =&gt; qb ω y b) ∧
+      (∀ ω x a, 0 ≤ qa ω x a) ∧ (∀ ω x, ∑ a, qa ω x a = 1) ∧
+      (∀ ω y b, 0 ≤ qb ω y b) ∧ (∀ ω y, ∑ b, qb ω y b = 1) ∧
+      ∀ x y a b, p x y a b = ∫ ω, qa ω x a * qb ω y b ∂μ
+
+theorem fine (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p) :
+    HasJointDistribution p ↔ CHSHInequalities p
+
+theorem fine_local (p : Bool → Bool → Bool → Bool → ℝ) (hp : IsCHSHBehavior p) :
+    HasLocalModel p ↔ CHSHInequalities p</pre>
+<ul>
+<li><code>fine</code>: for nonnegative, normalized, non-signaling tables, a joint distribution of all four quantities with these tables as marginals exists if and only if the eight CHSH inequalities \(|E_{00}+E_{01}+E_{10}+E_{11}-2E_{x_0y_0}|\le2\) hold.</li>
+<li><code>fine_local</code>: for the same tables, a local hidden-variable model exists if and only if the CHSH inequalities hold. In such a model a hidden state is drawn from a probability law on any measurable space, and each party's outcome probabilities depend only on the hidden state and that party's own setting.</li>
+</ul>
+
+<h2 id="why">2. Why it matters</h2>
+<p>Fine's theorem shows that, in the CHSH experiment, three statements are the same: the data satisfy the CHSH inequalities; a local hidden-variable model exists; all four quantities can be given values together by one probability distribution. So a measured CHSH violation rules out exactly the classical accounts in which \(A_0\), \(A_1\), \(B_0\) and \(B_1\) have joint values, and no more. This is a standard step in discussions of what Bell experiments show.</p>
+
+<h2 id="route">3. The proof</h2>
+<ol>
+<li><b>Joint distribution to local model.</b> Let the hidden state be the four outcome values themselves, weighted by the joint distribution, with deterministic responses.</li>
+<li><b>Local model to CHSH.</b> For each hidden state, each party's average outcome lies in \([-1,1]\), and the CHSH combination of four such numbers is at most 2 in size. Averaging over hidden states keeps the bound.</li>
+<li><b>CHSH to joint distribution</b>, by gluing.
+<ul>
+<li>For each of Alice's settings, build a joint distribution of \((A_x,B_0,B_1)\) with the two given tables as marginals. Given the value of \(A_x\), this is a 2&times;2 table with fixed row and column sums, and its free entry must lie between explicit (Fr&eacute;chet) bounds.</li>
+<li>The two constructions must agree on the joint table of \((B_0,B_1)\), which is fixed by one number. Each of Alice's settings allows an interval of values for it, and the two intervals overlap exactly when the CHSH inequalities hold. Lean checks this through 32 linear cases.</li>
+<li>Glue the two constructions, treating \(A_0\) and \(A_1\) as independent given \((B_0,B_1)\).</li>
+</ul></li>
+</ol>
+
+<h2 id="scope">4. What it establishes</h2>
+<ul>
+<li><b>Trust base.</b> The theorems are checked by Lean's kernel, using only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They rely on Mathlib as a library. The work is not peer reviewed.</li>
+<li><b>Statements fixed in advance.</b> The definitions and statements were written before the proof, in a separate statement file, and the proof file copies them unchanged. An audit file restates both theorems with the definitions written out and closes them with the proof.</li>
+<li><b>Scope.</b> The CHSH case: two settings and two outcomes per party, as in Fine's paper. With more settings or outcomes the CHSH inequalities are no longer enough. No signaling is assumed, as Fine did; without it no joint distribution can exist.</li>
+<li><b>Prior work.</b> We found no earlier formal proof of Fine's theorem. On December 19, 2026 we searched the file lists of Meta's atlas-lean, Tau Ceti, Physlib, FormalCommons, EpsilonEridani, LionSR's libraries, LeanCondensedMatter, xiyin137/physicslogic, the Lean4Human repositories and the Reservoir package index, pull requests in eleven Lean libraries and across GitHub (for "Fine's theorem", "CHSH", "local polytope", "Bell polytope", "joint distribution", "local hidden variable"), and the web, including Isabelle and Coq. Related formal work:
+<ul>
+<li>Mathlib has the CHSH inequality and Tsirelson's bound for operators. Echenim and Mhalla formalized the CHSH inequality and Tsirelson's bound in Isabelle/HOL (J. Automated Reasoning, 2023). A 2026 paper formalizes CHSH rigidity in Lean (arXiv:2604.03884).</li>
+<li>Several projects treat the direction from local models to the inequalities: xiyin137/physicslogic has Lean formalizations of Bell's 1964 paper and the CHSH 1969 paper; a Mathlib pull request (46303, closed without merging in November 2026) proved the CHSH inequality for bounded random variables; and Meta's atlas-lean has an open pull request (16384) on Bell's 1964 inequality and its violation by the singlet state.</li>
+<li>The Lean4Human project has published many CHSH-related Lean results. We found none on Fine's criterion.</li>
+<li>open-math-agents (lefttosolve2), for MathOverflow question 325603, states that local correlations are exactly the convex hull of the deterministic ones. That is a different description, not the CHSH criterion.</li>
+<li>L. Eriksson's all-chsh-polytopes (December 18, 2026) proves in Lean, for rational data, that the lifted CHSH inequalities are exactly the condition for a coupling that its accompanying paper relates to locality, in a setting that includes the CHSH case. The step from that coupling to a joint distribution or a local model is not in its Lean file.</li>
+</ul>
+Corrections are welcome if we missed something.</li>
+</ul>
+
+<h2 id="repro">5. Reproducing</h2>
+<ul>
+<li>The file is at <a href="https://jupitergroup.org/papers/lean-physics/">jupitergroup.org/papers/lean-physics</a>, Apache-2.0: <code>Fine.lean</code>, importing only Mathlib.</li>
+<li>Use Lean v4.34.1 with Mathlib at commit <code>d13f23b</code> (September 24, 2026). Copy the file into a Lake project that requires that Mathlib and run <code>lake env lean Fine.lean</code>.</li>
+</ul>
+
+<h2 id="credits">6. Credits</h2>
+<ul>
+<li>A. Fine, "Hidden variables, joint probability, and the Bell inequalities", Phys. Rev. Lett. 48 (1982) 291-295, and "Joint distributions, quantum correlations, and commuting observables", J. Math. Phys. 23 (1982) 1306-1310. J. J. Halliwell, "Two proofs of Fine's theorem", arXiv:1403.7136 (2014). J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Phys. Rev. Lett. 23 (1969) 880.</li>
+<li>L. Eriksson, all-chsh-polytopes (GitHub, MIT).</li>
+<li>Mathlib: finite sums and measure theory.</li>
+</ul>
+<footer><p style="margin:0 0 .6em"><b>&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></b>. Research by <span class="brand-l">l</span>uppiter Group LLC, prepared with Claude. The Lean code is under the Apache License 2.0.</p>Corrections are welcome.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+</script>
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
