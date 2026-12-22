@@ -19,17 +19,38 @@
     <a href="index.html" class="nav-logo"><span class="l-as-i">l</span>uppiter <span>GROUP</span></a>
     <button class="nav-toggle" aria-label="Menu">&#9776;</button>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="research.html" class="active">Research</a></li>
-      <li><a href="software.html">Software</a></li>
-      <li><a href="tools.html">Tools</a></li>
-      <li><a href="chrome-extensions.html">Extensions</a></li>
-      <li><a href="games.html">Games</a></li>
-      <li><a href="roma.html">Roma</a></li>
+      <li class="nav-group"><a href="research.html" class="active">Research</a>
+        <ul class="nav-sub">
+          <li><a href="research.html#all">All papers</a></li>
+          <li><a href="research.html#math">Math</a></li>
+          <li><a href="research.html#physics">Physics</a></li>
+          <li><a href="research.html#history">History</a></li>
+          <li><a href="research.html#finance">Finance</a></li>
+          <li><a href="research.html#policy">Policy</a></li>
+          <li><a href="research.html#philosophy">Philosophy</a></li>
+        </ul>
+      </li>
+      <li class="nav-group"><a href="software.html">Software</a>
+        <ul class="nav-sub">
+          <li><a href="software.html">Software</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="chrome-extensions.html">Extensions</a></li>
+        </ul>
+      </li>
+      <li class="nav-group"><a href="games.html">Games</a>
+        <ul class="nav-sub">
+          <li><a href="games.html">Games</a></li>
+          <li><a href="roma.html">Roma</a></li>
+        </ul>
+      </li>
       <li><a href="atlas.html">Atlas</a></li>
       <li><a href="quotes.html">Wisdom</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-group"><a href="about.html">About</a>
+        <ul class="nav-sub">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </li>
     </ul>
   </div>
 </nav>
@@ -58,9 +79,12 @@
 
     <div class="filter-bar">
       <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="math">Math</button>
+      <button class="filter-btn" data-cat="physics">Physics</button>
+      <button class="filter-btn" data-cat="history">History</button>
       <button class="filter-btn" data-cat="finance">Finance</button>
-      <button class="filter-btn" data-cat="science">Science</button>
       <button class="filter-btn" data-cat="policy">Policy</button>
+      <button class="filter-btn" data-cat="philosophy">Philosophy</button>
     </div>
     <div class="card-grid">
 
@@ -90,7 +114,7 @@
         <a href="papers/rsi-study.pdf" target="_blank" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">&#x2193; PDF</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="math">
         <div class="card-category">Mathematics &middot; Research Note</div>
         <h3>The Extended Riemann Hypothesis: An Independent Check</h3>
         <p>OpenAI's December 2026 preprint claims the Riemann hypothesis for every number field, and ships a public Lean proof. We compiled that proof from source and replayed every step through Lean's kernel: it passes, on the standard axioms only. Also: which classical conditional theorems it makes unconditional, Hooley's Artin densities tested to ten million, and where the method stops. With an interactive reader's guide to the 145-page paper.</p>
@@ -100,7 +124,7 @@
         <a href="papers/lean/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="math">
         <div class="card-category">Mathematics &middot; Research Note</div>
         <h3>Matrix Multiplication at Nine Fourths</h3>
         <p>OpenAI claims the matrix multiplication exponent is exactly 9/4, with a Lean proof that we rebuilt and checked. What follows from it: a closed form for every rectangular exponent tied to triangle geometry, lower bounds above N&sup2; for the determinant and matrix inversion, exact running-time exponents for shortest paths, clique detection and linear programming, and two conjectures it refutes.</p>
@@ -110,7 +134,7 @@
         <a href="papers/lean/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="math">
         <div class="card-category">Mathematics &middot; Research Note</div>
         <h3>A Machine-Checked Lower Bound for the Determinant</h3>
         <p>A Lean proof that no division-free arithmetic circuit computes an N&times;N determinant in O(N^&tau;) operations for any &tau; below 9/4. It formalizes the Baur&ndash;Strassen derivative theorem for circuits and the reduction from matrix multiplication, on top of OpenAI's formalized exponent. 892 lines, standard axioms only.</p>
@@ -120,7 +144,7 @@
         <a href="papers/lean/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="math">
         <div class="card-category">Mathematics &middot; Research Note</div>
         <h3>Miller's Primality Test from GRH, Machine-Checked</h3>
         <p>A Lean proof that, under the generalized Riemann hypothesis, every odd composite number fails Miller's primality test for some base below C(log n &middot; log log n)&sup2;, so the test becomes deterministic and polynomial-time. Built on the PNT+ project and connected to OpenAI's formal proof of GRH, so the whole chain is machine-checked. About 2,400 lines, standard axioms only.</p>
@@ -130,7 +154,7 @@
         <a href="papers/lean/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="math">
         <div class="card-category">Mathematics &middot; Research Note</div>
         <h3>Four Checks on the December 2026 Releases</h3>
         <p>Four pieces of Lean work built on OpenAI's December 2026 formalizations: Strassen's asymptotic rank conjecture refuted in Lean, given OpenAI's exponent 9/4; the GRH hypotheses of effective Chebotarev and discriminant-bound theorems discharged for every number field; an audit finding no sign that the abc and Vojta statements are vacuous; and independent rebuilds of the Hirsch, linear programming and VP &ne; VNP proofs, which pass, with the linear programming proof covering rational data only.</p>
@@ -139,7 +163,7 @@
         <a href="papers/lean/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Physics &middot; Research Note</div>
         <h3>Causality Implies the Lorentz Group, Machine-Checked</h3>
         <p>A Lean proof of Zeeman's 1964 theorem: keep only which events can signal which, assume nothing about clocks, rulers or linearity, and every causal symmetry of spacetime is a Lorentz transformation up to scale and shift, once space has at least two dimensions. With the converse and the counterexample in one space dimension. 977 lines, standard axioms only.</p>
@@ -148,7 +172,7 @@
         <a href="papers/lean-physics/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Physics &middot; Research Note</div>
         <h3>Why Orbits Close: Bertrand's Theorem, Machine-Checked</h3>
         <p>A Lean proof of Bertrand's 1873 theorem: among smooth attractive central forces with stable circular orbits, only the inverse-square law and Hooke's law make every bounded orbit close. Closure freezes the orbital period, and a second-order computation of the period leaves only the two laws. 1,594 lines, standard axioms only.</p>
@@ -157,7 +181,7 @@
         <a href="papers/lean-physics/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Physics &middot; Research Note</div>
         <h3>Wigner's Symmetry Theorem and Kramers Degeneracy: An Independent Check</h3>
         <p>Why every quantum symmetry is a unitary or antiunitary operator: an independent Lean proof of Wigner's theorem, in vector and ray form with no linearity or onto-ness assumed. Also an independent proof of Kramers degeneracy: with time reversal squaring to -1, every energy level is evenly degenerate. Both credit the earlier Lean proofs. 656 lines, standard axioms only.</p>
@@ -166,7 +190,7 @@
         <a href="papers/lean-physics/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Physics &middot; Research Note</div>
         <h3>Liouville's Theorem and Poincar&eacute; Recurrence: An Independent Check</h3>
         <p>Hamilton's equations never change phase-space volume, and a confined system returns arbitrarily close to almost every starting state. An independent Lean proof on n degrees of freedom, with the flow's existence for all times, crediting the earlier Tau Ceti and FormalCommons formalizations of its main ingredients. 565 lines, standard axioms only.</p>
@@ -175,7 +199,7 @@
         <a href="papers/lean-physics/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Physics &middot; Research Note</div>
         <h3>Simultaneity from Causal Structure: Malament's Theorem, Machine-Checked</h3>
         <p>A Lean proof of Malament's 1977 theorem: given the causal structure of spacetime and one inertial observer, the only nontrivial simultaneity relation that can be defined is Einstein's standard simultaneity. A second theorem formalizes Sarkar and Stachel's counterexample: without time reversal, simultaneity by received light signals meets all the other conditions. 713 lines, standard axioms only.</p>
@@ -184,7 +208,7 @@
         <a href="papers/lean-physics/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Physics &middot; Research Note</div>
         <h3>No Collapse with Spin: Sundman's Theorem, Machine-Checked</h3>
         <p>A Lean proof of Sundman's 1912 theorem: if N bodies moving under Newtonian gravity all collide at one point, their total angular momentum is zero. Any number of bodies, any dimension, with an explicit collapsing example. Builds on Tau Ceti's Lean proofs of the N-body conservation laws. 656 lines, standard axioms only.</p>
@@ -193,7 +217,7 @@
         <a href="papers/lean-physics/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Physics &middot; Research Note</div>
         <h3>When Bell's Inequalities Are Enough: Fine's Theorem, Machine-Checked</h3>
         <p>A Lean proof of Fine's 1982 theorem: in the CHSH experiment, the eight CHSH inequalities hold exactly when one joint distribution of all four quantities, or a local hidden-variable model, reproduces the data. 483 lines, standard axioms only.</p>
@@ -202,7 +226,7 @@
         <a href="papers/lean-physics/" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">Lean Files &rarr;</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Science Preprint</div>
         <h3>Antimatter Report</h3>
         <p>Asks whether antimatter could carry negative gravitational mass and explain the baryon asymmetry, and finds that route effectively excluded by the 2023 ALPHA-g result. The CPT-symmetric universe of Boyle, Finn, and Turok is treated as a separate idea. 64 citations.</p>
@@ -212,7 +236,7 @@
         <a href="https://doi.org/10.5281/zenodo.19445820" target="_blank" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">DOI: 10.5281/zenodo.19445820</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="physics">
         <div class="card-category">Science Preprint</div>
         <h3>Gravitational Centrifuge Power Generation</h3>
         <p>Can the gravitational pull between the Earth, Moon, and Sun drive rotating machinery to make electricity? Derives tidal forces, gravity-gradient torques, and tether dynamics, and finds that only tidal power plants tap a sustained flow, while orbital schemes yield only one-time energy or recover orbital energy supplied at launch. 54 citations.</p>
@@ -222,7 +246,7 @@
         <a href="https://doi.org/10.5281/zenodo.19445822" target="_blank" style="font-size:0.8em;color:var(--gold-muted,#8a7135);margin-left:10px;text-decoration:none;">DOI: 10.5281/zenodo.19445822</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="history">
         <div class="card-category">Cosmology &amp; History &middot; Working Draft</div>
         <h3>The Historical Filter</h3>
         <p>Technological civilization may be rare because history is. Humanity invented farming, cities, and writing again and again, but science and industry only once. Covers Attila and Hannibal at the gates of Rome, the arithmetic of solitude, and why at the infinite limit no universe is big enough. Work in progress.</p>
@@ -230,7 +254,7 @@
         <a href="papers/historical-filter.html" class="btn">Read Paper</a>
       </div>
 
-      <div class="card" data-cat="science">
+      <div class="card" data-cat="philosophy">
         <div class="card-category">Philosophy &amp; Theology</div>
         <h3>The Motion of the Whole</h3>
         <p>Destiny and free will are one thing seen from two positions: free will is the motion of the whole seen from inside a part, and destiny is the choices of the parts seen from the whole. Draws on quantum physics, the Dao De Jing and Zhuangzi, the Book of Job, and the Stoics and Virgil, with a live decay simulation.</p>
@@ -238,7 +262,7 @@
         <a href="papers/the-motion-of-the-whole.html" class="btn">Read Paper</a>
       </div>
 
-      <div class="card" data-cat="policy">
+      <div class="card" data-cat="history">
         <div class="card-category">History &amp; Society</div>
         <h3>The Lost Bonds of Rome</h3>
         <p>Rome bound its people together through patronage, adult adoption, guest-friendship, and formal friendship. Drawing on modern evidence on loneliness, cross-class friendship, and adopted heirs in Japanese family firms, this essay argues that reviving these bonds would strengthen society, the economy, and the individual.</p>
@@ -246,7 +270,7 @@
         <a href="papers/lost-bonds-of-rome.html" class="btn">Read Paper</a>
       </div>
 
-      <div class="card" data-cat="policy">
+      <div class="card" data-cat="history">
         <div class="card-category">History &amp; Society</div>
         <h3>Purpose and the Nation</h3>
         <p>After Cannae, Rome did not ask for terms; every Roman knew what his country asked of him. A short essay on what the modern West has lost, and why a man and a nation both need something larger than themselves to serve.</p>
@@ -254,7 +278,7 @@
         <a href="papers/purpose-and-the-nation.html" class="btn">Read Essay</a>
       </div>
 
-      <div class="card" data-cat="policy">
+      <div class="card" data-cat="history">
         <div class="card-category">History</div>
         <h3>Isabella of Castile: The Architect of an Empire</h3>
         <p>Isabella rarely makes the lists of history's greatest rulers, but she belongs near the top. In one reign she united Spain, finished the Reconquista, opened the New World, and laid the foundations of Plus Ultra and the Golden Century. Why she outranks Napoleon and Alexander, and stands with Caesar and Genghis Khan.</p>

@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (toggle && links) {
     toggle.addEventListener('click', () => links.classList.toggle('open'));
     links.querySelectorAll('a').forEach(a =>
-      a.addEventListener('click', () => links.classList.remove('open'))
+      a.addEventListener('click', () => { links.classList.remove('open'); a.blur(); })
     );
   }
 
@@ -33,17 +33,30 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(spawnParticle, 200);
   }
 
-  // Category filter (research page)
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.cat;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  // Subject filter (research page): buttons, and research.html#physics from the menu
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  if (filterBtns.length) {
+    const cats = Array.from(filterBtns, b => b.dataset.cat);
+    const applyCat = cat => {
+      if (!cats.includes(cat)) cat = 'all';
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
       document.querySelectorAll('.card[data-cat]').forEach(card => {
         card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
       });
-    });
-  });
+    };
+    const fromHash = scroll => {
+      const cat = location.hash.replace('#', '');
+      applyCat(cat);
+      const bar = document.querySelector('.filter-bar');
+      if (scroll && cats.includes(cat) && bar) bar.scrollIntoView({ block: 'start' });
+    };
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      history.replaceState(null, '', '#' + btn.dataset.cat);
+      applyCat(btn.dataset.cat);
+    }));
+    window.addEventListener('hashchange', () => fromHash(true));
+    fromHash(!!location.hash);
+  }
 });
 
 // Quote widget
