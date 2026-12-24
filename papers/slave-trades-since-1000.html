@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slave Trades since AD 1000 | luppiter Group</title>
+  <meta name="description" content="A chart of the slave trades since AD 1000: about 16.6 million people taken into the Islamic world on published totals, 18.2 million with our estimates, against 16.9 million into European colonies and the Americas.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:     #0a0f1a;
+      --bg-card:     #0f1623;
+      --bg-raised:   #141d2e;
+      --gold:        #c4a44a;
+      --gold-dim:    #8a7135;
+      --gold-light:  #e8c97a;
+      --text:        #d4cfc5;
+      --text-dim:    #8a8880;
+      --text-bright: #f0ece0;
+      --accent-red:  #8b2020;
+      --border:      rgba(196,164,74,0.18);
+      --border-dim:  rgba(196,164,74,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,15,26,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); text-decoration: none; letter-spacing: 0.12em; }
+    .nav-logo span { color: var(--text-dim); font-weight: 400; }
+    .nav-back { font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--text-dim); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+    .paper-hero {
+      overflow: hidden;
+      padding: 120px 24px 64px; text-align: center;
+      max-width: 900px; margin: 0 auto; position: relative;
+    }
+    .paper-hero::before {
+      content: ''; position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(196,164,74,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .paper-label {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: 0.7rem;
+      letter-spacing: 0.28em; color: var(--gold-dim); text-transform: uppercase;
+      border: 1px solid var(--border); padding: 5px 18px; margin-bottom: 28px;
+    }
+    .paper-title {
+      font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700; color: var(--gold-light); line-height: 1.2;
+      letter-spacing: 0.02em; margin-bottom: 16px;
+    }
+    .paper-subtitle {
+      font-family: 'Crimson Text', serif; font-size: 1.25rem;
+      color: var(--text-dim); font-style: italic; margin-bottom: 40px;
+    }
+    .paper-meta {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.1em;
+      color: var(--text-dim); border-top: 1px solid var(--border-dim); padding-top: 24px;
+    }
+    .paper-meta span { color: var(--gold-dim); }
+    .gold-rule {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+    }
+    .paper-wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .abstract-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); padding: 36px 40px;
+      margin-bottom: 60px; position: relative;
+    }
+    .abstract-box::before {
+      content: 'EXECUTIVE SUMMARY'; position: absolute; top: -10px; left: 20px;
+      font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em;
+      background: var(--bg-card); padding: 0 10px; color: var(--gold);
+    }
+    .section-header { margin: 64px 0 28px; }
+    .section-number { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.3em; color: var(--gold-dim); display: block; margin-bottom: 8px; }
+    h2.section-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.04em; line-height: 1.3; border-bottom: 1px solid var(--border-dim); padding-bottom: 12px; }
+    h3.sub-title { font-family: 'Cinzel', serif; font-size: 1.0rem; font-weight: 600; color: var(--gold); margin: 36px 0 14px; letter-spacing: 0.06em; }
+    h4.sub-sub-title { font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600; color: var(--gold-dim); margin: 28px 0 10px; letter-spacing: 0.05em; }
+    p { margin-bottom: 1.3em; color: var(--text); }
+    p strong { color: var(--text-bright); font-weight: 600; }
+    em { color: var(--text-dim); }
+    table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 0.9rem; overflow-x: auto; display: block; }
+    th { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--gold); border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border-dim); color: var(--text); }
+    tr:hover td { background: var(--bg-card); }
+    ul, ol { margin: 0 0 1.3em 1.6em; }
+    li { margin-bottom: 0.5em; color: var(--text); }
+    .references-section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .references-section h2 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold-dim); letter-spacing: 0.15em; margin-bottom: 28px; }
+    .ref-list { list-style: none; counter-reset: ref-counter; margin-left: 0; }
+    .ref-list li { counter-increment: ref-counter; position: relative; padding: 10px 0 10px 42px; border-bottom: 1px solid var(--border-dim); font-size: 0.9rem; line-height: 1.6; color: var(--text-dim); }
+    .ref-list li::before { content: '[' counter(ref-counter) ']'; position: absolute; left: 0; font-family: 'Cinzel', serif; font-size: 0.72rem; color: var(--gold-dim); top: 12px; }
+    .paper-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-dim); }
+    .paper-footer a { color: var(--gold-dim); text-decoration: none; margin: 0 12px; }
+    .paper-footer a:hover { color: var(--gold); }
+    sup { font-size: 0.7em; vertical-align: super; color: var(--gold-dim); }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .paper-hero { padding: 100px 20px 48px; }
+      .paper-wrap { padding: 0 20px 60px; }
+      .abstract-box { padding: 28px 22px; }
+      h2.section-title { font-size: 1.3rem; }
+      table { font-size: 0.78rem; }
+    }
+    .brand-l { font-family: Arial, Helvetica, sans-serif; font-style: normal; letter-spacing: inherit; }
+    .paper-wrap a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .paper-wrap a:hover { color: var(--gold-light); }
+    .toc { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 26px 32px 18px; margin-bottom: 20px; }
+    .toc .toc-label { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 14px; }
+    .toc ol { margin: 0 0 0 1.4em; }
+    .toc li { margin-bottom: 0.35em; font-size: 0.98rem; }
+    .toc a { border-bottom: none; color: var(--text); }
+    .toc a:hover { color: var(--gold-light); }
+    .pull-quote { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; margin: 40px 0; text-align: center; }
+    .pull-quote p { font-family: 'Crimson Text', serif; font-size: 1.4rem; font-style: italic; color: var(--gold-light); line-height: 1.5; margin: 0; }
+    .note-box { background: var(--bg-raised); border-left: 3px solid var(--gold-dim); padding: 20px 26px; margin: 30px 0; }
+    .note-box p { margin: 0; font-size: 0.96rem; color: var(--text); }
+    .note-box p strong { color: var(--gold-light); }
+    .figure { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 22px 22px 16px; margin: 36px 0; }
+    .figure .fig-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; line-height: 1.6; }
+    .figure svg { width: 100%; max-width: 660px; height: auto; display: block; margin: 0 auto; }
+    .figure svg text { font-family: 'Crimson Text', Georgia, serif; }
+    .figure figcaption { font-size: 0.88rem; color: var(--text-dim); margin-top: 12px; line-height: 1.55; }
+    table.dt { display: table; width: 100%; margin-top: 14px; }
+    .table-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-top: 40px; line-height: 1.6; }
+    .table-note { font-size: 0.88rem; color: var(--text-dim); margin-top: -12px; line-height: 1.55; }
+    h2.section-title { scroll-margin-top: 110px; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.per { white-space: nowrap; }
+    td.neg { color: #d9604d; }
+    td.pos { color: var(--gold-light); }
+    .var { font-style: italic; color: var(--text-bright); }
+    .steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 1.1em; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border: 1px solid var(--border); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) {
+      .figure { padding: 14px 10px 10px; margin: 28px -8px; }
+      .toc { padding: 22px 20px 14px; }
+      .pull-quote p { font-size: 1.2rem; }
+      .paper-meta { gap: 14px 24px; }
+      table.dt th, table.dt td { padding: 9px 8px; }
+    }
+    .epigraph { margin: 0 auto 36px; max-width: 620px; }
+    .epigraph .latin { display: block; font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; }
+    .epigraph .gloss { display: block; font-style: italic; color: var(--text-dim); font-size: 1.02rem; }
+    .essay p { font-size: 1.12rem; }
+    .essay p.closing { color: var(--text-bright); }
+    .ref-list.plain li::before { content: ''; }
+    .ref-list.plain li { padding-left: 0; }
+
+    .figure img { width: 100%; height: auto; display: block; background: #fff; }
+    .figure .fig-links { font-size: 0.86rem; color: var(--text-dim); margin-top: 10px; }
+    table.est { display: table; }
+    .lede p { font-size: 1.12rem; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="brand-l">l</span>UPPITER <span>GROUP</span></a>
+    <a href="../research.html#history" class="nav-back">&larr; Research</a>
+  </div>
+</nav>
+
+<header class="paper-hero">
+  <div class="paper-label">Chart &middot; History</div>
+  <h1 class="paper-title">Slave Trades since AD 1000</h1>
+  <p class="paper-subtitle">Into the Islamic world, and into European colonies and the Americas</p>
+  <div class="gold-rule"></div>
+  <div class="paper-meta">
+    <div>Author <span><span class="brand-l">l</span>uppiter Group LLC</span></div>
+    <div>Published <span>December 2026</span></div>
+    <div>Prepared <span>with Claude</span></div>
+  </div>
+</header>
+
+<main class="paper-wrap">
+
+<div class="lede">
+  <p>The Atlantic slave trade is the one most people know. Over the same centuries, and for centuries before and after, slave trades ran into the Islamic world on a comparable scale: across the Sahara, by sea from East Africa, in raids on Eastern Europe, by the Barbary corsairs, and through the Ottoman levy of Christian boys. This chart sets the two sides next to each other, counting only the years from AD 1000 on.</p>
+</div>
+
+<figure class="figure">
+  <div class="fig-title">People taken by slave trades since AD 1000, with the years each trade ran</div>
+  <a href="figures/slave-trades-since-1000.png" style="border-bottom:none;"><img src="figures/slave-trades-since-1000.png" alt="Chart of slave trades since AD 1000. Into the Islamic world: about 16.6 million people on published totals (range 10.9 to 21.5 million), or 18.2 million with our estimates for four trades with no firm published total. Into European colonies and the Americas: about 16.9 million (range 14.8 to 18.3 million). Rows: across the Sahara 7.4 million; East Africa by sea 3.1 million; raids on Eastern Europe 5.2 million; Barbary corsairs 1.0 million; our estimates for the Black Sea to Mamluk Egypt 260,000, the Ottoman devshirme 175,000, Khiva and Bukhara 500,000, and India to Central Asia 700,000; the Atlantic 12.5 million; Native Americans enslaved 3.8 million; the European Indian Ocean trade 650,000. Last abolitions: Brazil 1888, Saudi Arabia 1962, Mauritania 1981."></a>
+  <figcaption>Click the chart for full size. Also available as an <a href="figures/slave-trades-since-1000.svg">SVG</a>.</figcaption>
+</figure>
+
+<section>
+  <div class="section-header">
+    <span class="section-number">I</span>
+    <h2 class="section-title">What it shows</h2>
+  </div>
+  <ul>
+    <li><strong>About the same size.</strong> Since AD 1000, the trades into the Islamic world took about 16.6 million people on published totals, or 18.2 million with our estimates for the four trades with no firm published total that we found. The trades into European colonies and the Americas took about 16.9 million.</li>
+    <li><strong>More than twice as long.</strong> The trades into the Islamic world ran from before AD 1000 into the twentieth century; the Red Sea traffic to Arabia lasted into the 1950s. The trades into European colonies and the Americas ran from the fifteenth century, when the Portuguese began shipping Africans to their Atlantic islands, to about 1900.</li>
+    <li><strong>Later abolition.</strong> Brazil, the last country in the Americas, abolished slavery in 1888. Saudi Arabia abolished it in 1962, and Mauritania in 1981.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-header">
+    <span class="section-number">II</span>
+    <h2 class="section-title">How to read it</h2>
+  </div>
+  <ul>
+    <li><strong>People taken</strong> means people put on ships, marched across the desert, or seized in raids and levies. Only the years from AD 1000 on are counted, so trades that began earlier are cut at that year.</li>
+    <li><strong>Bars</strong> show the estimate we judge best, or the middle where a source gives only a range. <strong>Black lines</strong> show the range of published estimates, or of our own estimates for the lighter rows.</li>
+    <li><strong>Lighter bars</strong> are our own estimates, for trades that were real but have no firm published total that we found. They are explained below, and the top total leaves them out.</li>
+    <li><strong>Precision differs.</strong> The Atlantic figure rests on ship records and is the firmest. Most of the others are informed estimates; Austen called his own figures a "tentative census".</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-header">
+    <span class="section-number">III</span>
+    <h2 class="section-title">Our estimates</h2>
+  </div>
+  <p>For four trades into the Islamic world we found no firm published total. For each, we multiplied documented yearly rates, or the size of a documented levy, by the years the trade ran.</p>
+  <table class="est">
+    <thead><tr><th>Trade</th><th class="num">Low</th><th class="num">Central</th><th class="num">High</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Black Sea to Mamluk Egypt, 1260 to 1517</td><td class="num">100,000</td><td class="num">260,000</td><td class="num">510,000</td><td>400 to 2,000 a year. The low is above the sultan's documented purchases (Levanoni); the high is Piloti's figure of about 2,000 a year, around 1420.</td></tr>
+      <tr><td>Ottoman devshirme, 1380s to 1650s</td><td class="num">40,000</td><td class="num">175,000</td><td class="num">270,000</td><td>About 2,600 boys a levy, the size of the levy of 1603-4 (Y&#305;lmaz), every 3 to 7 years. The levy was largely given up by the 1650s (Kunt).</td></tr>
+      <tr><td>Khiva and Bukhara, 1500 to 1873</td><td class="num">300,000</td><td class="num">500,000</td><td class="num">1,000,000</td><td>Eden: "hundreds of thousands" in the 1800s alone, and "up to one million" in the 1700s and 1800s. Tens of thousands were held at once in each khanate.</td></tr>
+      <tr><td>India to Central Asia, 1000 to 1700</td><td class="num">300,000</td><td class="num">700,000</td><td class="num">1,400,000</td><td>Levi: Mughal expansion alone meant "the enslavement and exportation of hundreds of thousands". 1,000 a year over seven centuries is the central case.</td></tr>
+    </tbody>
+  </table>
+  <p>Together these add about 1.6 million, which brings the Islamic-world total from 16.6 million to 18.2 million.</p>
+</section>
+
+<section>
+  <div class="section-header">
+    <span class="section-number">IV</span>
+    <h2 class="section-title">Not shown</h2>
+  </div>
+  <p>Slavery that did not move people between regions, including slavery inside Africa and Asia; Muslims enslaved in Christian Spain, Italy and Malta; Ottoman war captives; captives sold into Christian Europe, such as Black Sea slaves in Italian cities; Sulu raiding in Southeast Asia; and the Portuguese trade before 1501.</p>
+</section>
+
+<div class="references-section">
+<h2>SOURCES</h2>
+<ul class="ref-list plain">
+<li>SlaveVoyages. Trans-Atlantic Slave Trade Estimates. <a href="https://www.slavevoyages.org/">slavevoyages.org</a>.</li>
+<li>Eltis, D., and D. Richardson. <em>Atlas of the Transatlantic Slave Trade</em>. Yale University Press, 2010.</li>
+<li>Lovejoy, P. E. "The Volume of the Atlantic Slave Trade: A Synthesis." <em>Journal of African History</em> 23, no. 4 (1982): 473-501. <a href="https://doi.org/10.1017/S0021853700021319">doi:10.1017/S0021853700021319</a>.</li>
+<li>Res&eacute;ndez, A. <em>The Other Slavery: The Uncovered Story of Indian Enslavement in America</em>. Houghton Mifflin Harcourt, 2016.</li>
+<li>Allen, R. B. <em>European Slave Trading in the Indian Ocean, 1500-1850</em>. Ohio University Press, 2014.</li>
+<li>Austen, R. A. "The Trans-Saharan Slave Trade: A Tentative Census." In H. A. Gemery and J. S. Hogendorn, eds., <em>The Uncommon Market: Essays in the Economic History of the Atlantic Slave Trade</em>, 23-76. Academic Press, 1979.</li>
+<li>Austen, R. A. "The 19th Century Islamic Slave Trade from East Africa (Swahili and Red Sea Coasts): A Tentative Census." <em>Slavery and Abolition</em> 9, no. 3 (1988): 21-44. <a href="https://doi.org/10.1080/01440398808574960">doi:10.1080/01440398808574960</a>.</li>
+<li>Lovejoy, P. E. <em>Transformations in Slavery: A History of Slavery in Africa</em>. 3rd ed. Cambridge University Press, 2011.</li>
+<li>Mauny, R. <em>Les si&egrave;cles obscurs de l'Afrique noire</em>. Fayard, 1970. Cited as given by Prange (below).</li>
+<li>Prange, S. R. "'Trust in God, But Tie Your Camel First': The Economic Organization of the Trans-Saharan Slave Trade Between the Fourteenth and Nineteenth Centuries." LSE Global Economic History Network Working Paper 11/05.</li>
+<li>Charnysh, V., and R. Lall. "Consequences of the Black Sea Slave Trade: Long-Run Development in Eastern Europe." <em>American Political Science Review</em> 120, no. 3 (2026). <a href="https://doi.org/10.1017/S0003055426101439">doi:10.1017/S0003055426101439</a>.</li>
+<li>Ko&#322;odziejczyk, D. "Slave Hunting and Slave Redemption as a Business Enterprise: The Northern Black Sea Region in the Sixteenth to Seventeenth Centuries." <em>Oriente Moderno</em> 86 (2006): 149-159.</li>
+<li>Davis, R. C. "Counting European Slaves on the Barbary Coast." <em>Past &amp; Present</em> 172 (2001): 87-124. <a href="https://doi.org/10.1093/past/172.1.87">doi:10.1093/past/172.1.87</a>.</li>
+<li>Davis, R. C. <em>Christian Slaves, Muslim Masters: White Slavery in the Mediterranean, the Barbary Coast, and Italy, 1500-1800</em>. Palgrave Macmillan, 2003.</li>
+<li>Barker, H. <em>That Most Precious Merchandise: The Mediterranean Trade in Black Sea Slaves, 1260-1500</em>. University of Pennsylvania Press, 2019. <a href="https://doi.org/10.9783/9780812296488">doi:10.9783/9780812296488</a>.</li>
+<li>Stello, A. "La traite d'esclaves en mer Noire." In F. P. Guill&eacute;n and S. Trabelsi, eds., <em>Les esclavages en M&eacute;diterran&eacute;e</em>. Casa de Vel&aacute;zquez, 2012.</li>
+<li>Piloti, E. <em>Trait&eacute; d'Emmanuel Piloti sur le passage en Terre Sainte (1420)</em>. Edited by P.-H. Dopp. 1958.</li>
+<li>Levanoni, A. <em>A Turning Point in Mamluk History: The Third Reign of al-N&#257;&#7779;ir Mu&#7717;ammad ibn Qal&#257;w&#363;n (1310-1341)</em>. Brill, 1995.</li>
+<li>Y&#305;lmaz, G. "The Devshirme System and the Levied Children of Bursa in 1603-4." <em>Belleten</em> 79, no. 286 (2015): 901-930. <a href="https://doi.org/10.37879/belleten.2015.901">doi:10.37879/belleten.2015.901</a>.</li>
+<li>Kunt, M. <em>The Sultan's Servants: The Transformation of Ottoman Provincial Government, 1550-1650</em>. Columbia University Press, 1983.</li>
+<li>Eden, J. "Beyond the Bazaars: Geographies of the Slave Trade in Central Asia." <em>Modern Asian Studies</em> 51, no. 4 (2017): 919-955. <a href="https://doi.org/10.1017/S0026749X15000505">doi:10.1017/S0026749X15000505</a>.</li>
+<li>Eden, J. <em>Slavery and Empire in Central Asia</em>. Cambridge University Press, 2018. <a href="https://doi.org/10.1017/9781108637329">doi:10.1017/9781108637329</a>. Also his Harvard PhD thesis of the same title, 2016.</li>
+<li>Levi, S. C. "Hindus Beyond the Hindu Kush: Indians in the Central Asian Slave Trade." <em>Journal of the Royal Asiatic Society</em> 12, no. 3 (2002): 277-288. <a href="https://doi.org/10.1017/S1356186302000329">doi:10.1017/S1356186302000329</a>.</li>
+<li>al-Utbi. <em>The Kitab-i-Yamini</em>. Translated by J. Reynolds, 1858; and in H. M. Elliot and J. Dowson, <em>The History of India as Told by Its Own Historians</em>, vol. 2, 1869.</li>
+<li>Miers, S. <em>Slavery in the Twentieth Century: The Evolution of a Global Problem</em>. AltaMira Press, 2003.</li>
+</ul>
+</div>
+
+</main>
+
+<footer class="paper-footer">
+  <div>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../roma.html">Roma</a>
+    <a href="../about.html">About</a>
+  </div>
+  <div style="margin-top:16px;">&copy; 2026 <span class="brand-l">l</span>uppiter Group LLC &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></div>
+  <div style="margin-top:8px; font-size:0.62rem; color:var(--text-dim);">Prepared with Claude. Corrections are welcome.</div>
+</footer>
+
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
