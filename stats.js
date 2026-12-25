@@ -15,6 +15,7 @@
     ['/papers/stellar-centrifuge-study', 'Gravitational Centrifuge', 'Research'],
     ['/papers/housewife-tax-policy', 'The Maternal Investment Act', 'Research'],
     ['/papers/the-smaller-slice', 'The Smaller Slice', 'Research'],
+    ['/papers/the-socialized-share', 'The Socialized Share', 'Research'],
     ['/papers/purpose-and-the-nation', 'Purpose and the Nation', 'Research'],
     ['/papers/the-motion-of-the-whole', 'The Motion of the Whole', 'Research'],
     ['/papers/isabella-of-castile', 'Isabella of Castile', 'Research'],

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Private Product and the Socialized Share | luppiter Group</title>
+  <meta name="description" content="GDP without government purchases is the private product. Government purchases plus transfers, divided by GDP, is the socialized share: a working measure of the amount of socialism in an economy, from 10.0% in 1929 to 33.0% in 2025.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:     #0a0f1a;
+      --bg-card:     #0f1623;
+      --bg-raised:   #141d2e;
+      --gold:        #c4a44a;
+      --gold-dim:    #8a7135;
+      --gold-light:  #e8c97a;
+      --text:        #d4cfc5;
+      --text-dim:    #8a8880;
+      --text-bright: #f0ece0;
+      --accent-red:  #8b2020;
+      --border:      rgba(196,164,74,0.18);
+      --border-dim:  rgba(196,164,74,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,15,26,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); text-decoration: none; letter-spacing: 0.12em; }
+    .nav-logo span { color: var(--text-dim); font-weight: 400; }
+    .nav-back { font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--text-dim); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+    .paper-hero {
+      overflow: hidden;
+      padding: 120px 24px 64px; text-align: center;
+      max-width: 900px; margin: 0 auto; position: relative;
+    }
+    .paper-hero::before {
+      content: ''; position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(196,164,74,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .paper-label {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: 0.7rem;
+      letter-spacing: 0.28em; color: var(--gold-dim); text-transform: uppercase;
+      border: 1px solid var(--border); padding: 5px 18px; margin-bottom: 28px;
+    }
+    .paper-title {
+      font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700; color: var(--gold-light); line-height: 1.2;
+      letter-spacing: 0.02em; margin-bottom: 16px;
+    }
+    .paper-subtitle {
+      font-family: 'Crimson Text', serif; font-size: 1.25rem;
+      color: var(--text-dim); font-style: italic; margin-bottom: 40px;
+    }
+    .paper-meta {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.1em;
+      color: var(--text-dim); border-top: 1px solid var(--border-dim); padding-top: 24px;
+    }
+    .paper-meta span { color: var(--gold-dim); }
+    .gold-rule {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+    }
+    .paper-wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+    .abstract-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); padding: 36px 40px;
+      margin-bottom: 60px; position: relative;
+    }
+    .abstract-box::before {
+      content: 'EXECUTIVE SUMMARY'; position: absolute; top: -10px; left: 20px;
+      font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em;
+      background: var(--bg-card); padding: 0 10px; color: var(--gold);
+    }
+    .section-header { margin: 64px 0 28px; }
+    .section-number { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.3em; color: var(--gold-dim); display: block; margin-bottom: 8px; }
+    h2.section-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.04em; line-height: 1.3; border-bottom: 1px solid var(--border-dim); padding-bottom: 12px; }
+    h3.sub-title { font-family: 'Cinzel', serif; font-size: 1.0rem; font-weight: 600; color: var(--gold); margin: 36px 0 14px; letter-spacing: 0.06em; }
+    h4.sub-sub-title { font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 600; color: var(--gold-dim); margin: 28px 0 10px; letter-spacing: 0.05em; }
+    p { margin-bottom: 1.3em; color: var(--text); }
+    p strong { color: var(--text-bright); font-weight: 600; }
+    em { color: var(--text-dim); }
+    table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 0.9rem; overflow-x: auto; display: block; }
+    th { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--gold); border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border-dim); color: var(--text); }
+    tr:hover td { background: var(--bg-card); }
+    ul, ol { margin: 0 0 1.3em 1.6em; }
+    li { margin-bottom: 0.5em; color: var(--text); }
+    .references-section { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .references-section h2 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold-dim); letter-spacing: 0.15em; margin-bottom: 28px; }
+    .ref-list { list-style: none; counter-reset: ref-counter; margin-left: 0; }
+    .ref-list li { counter-increment: ref-counter; position: relative; padding: 10px 0 10px 42px; border-bottom: 1px solid var(--border-dim); font-size: 0.9rem; line-height: 1.6; color: var(--text-dim); }
+    .ref-list li::before { content: '[' counter(ref-counter) ']'; position: absolute; left: 0; font-family: 'Cinzel', serif; font-size: 0.72rem; color: var(--gold-dim); top: 12px; }
+    .paper-footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border-dim); font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-dim); }
+    .paper-footer a { color: var(--gold-dim); text-decoration: none; margin: 0 12px; }
+    .paper-footer a:hover { color: var(--gold); }
+    sup { font-size: 0.7em; vertical-align: super; color: var(--gold-dim); }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .paper-hero { padding: 100px 20px 48px; }
+      .paper-wrap { padding: 0 20px 60px; }
+      .abstract-box { padding: 28px 22px; }
+      h2.section-title { font-size: 1.3rem; }
+      table { font-size: 0.78rem; }
+    }
+    .brand-l { font-family: Arial, Helvetica, sans-serif; font-style: normal; letter-spacing: inherit; }
+    .paper-wrap a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .paper-wrap a:hover { color: var(--gold-light); }
+    .toc { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 26px 32px 18px; margin-bottom: 20px; }
+    .toc .toc-label { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 14px; }
+    .toc ol { margin: 0 0 0 1.4em; }
+    .toc li { margin-bottom: 0.35em; font-size: 0.98rem; }
+    .toc a { border-bottom: none; color: var(--text); }
+    .toc a:hover { color: var(--gold-light); }
+    .pull-quote { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; margin: 40px 0; text-align: center; }
+    .pull-quote p { font-family: 'Crimson Text', serif; font-size: 1.4rem; font-style: italic; color: var(--gold-light); line-height: 1.5; margin: 0; }
+    .note-box { background: var(--bg-raised); border-left: 3px solid var(--gold-dim); padding: 20px 26px; margin: 30px 0; }
+    .note-box p { margin: 0; font-size: 0.96rem; color: var(--text); }
+    .note-box p strong { color: var(--gold-light); }
+    .figure { background: var(--bg-card); border: 1px solid var(--border-dim); padding: 22px 22px 16px; margin: 36px 0; }
+    .figure .fig-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; line-height: 1.6; }
+    .figure svg { width: 100%; max-width: 660px; height: auto; display: block; margin: 0 auto; }
+    .figure svg text { font-family: 'Crimson Text', Georgia, serif; }
+    .figure figcaption { font-size: 0.88rem; color: var(--text-dim); margin-top: 12px; line-height: 1.55; }
+    table.dt { display: table; width: 100%; margin-top: 14px; }
+    .table-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-top: 40px; line-height: 1.6; }
+    .table-note { font-size: 0.88rem; color: var(--text-dim); margin-top: -12px; line-height: 1.55; }
+    h2.section-title { scroll-margin-top: 110px; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.per { white-space: nowrap; }
+    td.neg { color: #d9604d; }
+    td.pos { color: var(--gold-light); }
+    .var { font-style: italic; color: var(--text-bright); }
+    .steps { list-style: none; margin-left: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding-left: 46px; margin-bottom: 1.1em; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border: 1px solid var(--border); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) {
+      .figure { padding: 14px 10px 10px; margin: 28px -8px; }
+      .toc { padding: 22px 20px 14px; }
+      .pull-quote p { font-size: 1.2rem; }
+      .paper-meta { gap: 14px 24px; }
+      table.dt th, table.dt td { padding: 9px 8px; }
+    }
+
+      .formula { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 1.2rem; color: var(--gold-light); background: var(--bg-raised); padding: 18px 16px; margin: 20px 0; }
+    .formula .frac { display: inline-flex; flex-direction: column; text-align: center; line-height: 1.45; }
+    .formula .frac span:first-child { border-bottom: 1px solid var(--gold-dim); padding: 0 10px; }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="brand-l">l</span>UPPITER <span>GROUP</span></a>
+    <a href="../research.html" class="nav-back">&larr; Research</a>
+  </div>
+</nav>
+
+<header class="paper-hero">
+  <div class="paper-label">Policy Paper &middot; Economics</div>
+  <h1 class="paper-title">The Private Product and the Socialized Share</h1>
+  <p class="paper-subtitle">Measuring the Amount of Socialism in an Economy</p>
+  <div class="gold-rule"></div>
+  <div class="paper-meta">
+    <div>Author <span>John &amp; <span class="brand-l">l</span>uppiter Group</span></div>
+    <div>Published <span>December 2026</span></div>
+    <div>Category <span>Policy &middot; Economics</span></div>
+    <div>References <span>9 Citations</span></div>
+  </div>
+</header>
+
+<main class="paper-wrap">
+
+  <div class="abstract-box" id="executive-summary">
+<p>Gross domestic product adds private and government spending into one total. That hides how much of the economy answers to buyers and how much answers to the state. Two figures separate them.</p>
+<p>The <strong>private product</strong> is GDP minus government purchases (G). In 2025 it was $25.5 trillion of a $30.9 trillion economy.&#8288;<sup>[1]</sup></p>
+<p style="margin-bottom:0;">The <strong>socialized share</strong> is government purchases plus transfer payments, divided by GDP. It stood at 33.0% in 2025, against 10.0% in 1929. This paper treats it as a working measure of the amount of socialism in the economy: the part of the nation&#x27;s income that is spent or redirected by political decision instead of voluntary exchange.</p>
+  </div>
+
+  <div class="toc">
+    <div class="toc-label">CONTENTS</div>
+    <ol>
+      <li><a href="#gdp">What GDP Counts</a></li>
+      <li><a href="#private">The Private Product</a></li>
+      <li><a href="#transfers">Why Transfers Must Be Added</a></li>
+      <li><a href="#share">The Socialized Share, 1929 to 2025</a></li>
+      <li><a href="#objections">Objections</a></li>
+      <li><a href="#method">Method</a></li>
+    </ol>
+  </div>
+
+  <div class="section-header"><span class="section-number">SECTION I</span><h2 class="section-title" id="gdp">What GDP Counts</h2></div>
+<p>GDP is the sum of four kinds of spending: consumption (C), private investment (I), government purchases (G), and net exports (NX). Three of the four are valued at prices that buyers chose to pay. G is not.</p>
+<p>Most government output is never sold, so it has no market price. The Bureau of Economic Analysis values it at the cost of its inputs: employee pay, purchased goods and services, and depreciation.&#8288;<sup>[2]</sup> A dollar of G therefore adds a dollar to GDP whatever it buys, and whether or not anyone would have paid for the result.</p>
+<p>The objection is as old as the accounts. Simon Kuznets, the leading American architect of national income accounting, argued in the 1940s that much government activity is an intermediate cost of running a society, not final output.&#8288;<sup>[3]</sup> The Commerce Department counted all of it as final product, and that convention stuck.</p>
+
+  <div class="section-header"><span class="section-number">SECTION II</span><h2 class="section-title" id="private">The Private Product</h2></div>
+<p>Subtract G from GDP and what remains is C + I + NX: the output bought by households, firms, and foreign customers. In 2025 that was $25.5 trillion, or 82.6% of GDP. It was 90.8% in 1929 and fell to 51.6% at the wartime peak in 1944.&#8288;<sup>[1]</sup></p>
+<p>The measure sorts output by who chose to buy it, not by who made it. A missile built by a private contractor is still in G. The test is whether the purchase passed through a market in which the buyer could have said no.</p>
+<p>The idea has a lineage. Murray Rothbard built a &quot;gross private product&quot; in the early 1960s by removing the income originating in government from national product.&#8288;<sup>[4]</sup> Robert Higgs later proposed &quot;gross domestic private product,&quot; which removes all government purchases.&#8288;<sup>[5]</sup> This paper uses the Higgs definition.</p>
+
+  <div class="section-header"><span class="section-number">SECTION III</span><h2 class="section-title" id="transfers">Why Transfers Must Be Added</h2></div>
+<p>G misses most of what modern government does with money. A Social Security check, a Medicaid payment, or an unemployment benefit is a transfer: the state moves income to a household and buys nothing itself. Transfers are therefore left out of G.</p>
+<p>They reappear inside the private product. When a retiree spends a benefit check, the purchase is counted as consumption. BEA records Medicare and Medicaid the same way: the programs are benefits to persons, and the care they pay for is personal consumption.&#8288;<sup>[6]</sup></p>
+<p>So G alone understates the state&#x27;s hand, and by more each decade. G was 16.8% of GDP in 1950 and 17.4% in 2025, almost unchanged. Transfers to persons rose from 4.5% of GDP to 15.6% over the same years, reaching $4.8 trillion.&#8288;<sup>[1]</sup></p>
+
+  <div class="section-header"><span class="section-number">SECTION IV</span><h2 class="section-title" id="share">The Socialized Share, 1929 to 2025</h2></div>
+
+<figure class="figure"><div class="fig-title">Figure 1. The Socialized Share, 1929 to 2025</div><svg viewBox="0 0 520 362" role="img" aria-label="Government purchases plus transfers to persons as a share of GDP: 10.0% in 1929, 49.6% in 1944, 38.3% in 2020, 33.0% in 2025" xmlns="http://www.w3.org/2000/svg"><line x1="44" y1="330.0" x2="500" y2="330.0" stroke="#8a8880" stroke-width="1"/><text x="37.0" y="335.0" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">0%</text><line x1="44" y1="268.8" x2="500" y2="268.8" stroke="#1f2a3d" stroke-width="1"/><text x="37.0" y="273.8" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">10%</text><line x1="44" y1="207.6" x2="500" y2="207.6" stroke="#1f2a3d" stroke-width="1"/><text x="37.0" y="212.6" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">20%</text><line x1="44" y1="146.4" x2="500" y2="146.4" stroke="#1f2a3d" stroke-width="1"/><text x="37.0" y="151.4" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">30%</text><line x1="44" y1="85.2" x2="500" y2="85.2" stroke="#1f2a3d" stroke-width="1"/><text x="37.0" y="90.2" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">40%</text><line x1="44" y1="24.0" x2="500" y2="24.0" stroke="#1f2a3d" stroke-width="1"/><text x="37.0" y="29.0" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="end">50%</text><text x="48.8" y="352.0" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="middle">1930</text><text x="143.8" y="352.0" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="middle">1950</text><text x="238.8" y="352.0" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="middle">1970</text><text x="333.8" y="352.0" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="middle">1990</text><text x="428.8" y="352.0" font-family="'Crimson Text', Georgia, serif" font-size="16" fill="#8a8880" text-anchor="middle">2010</text><polygon points="44,330 44.0,273.7 48.8,261.8 53.5,249.6 58.2,238.0 63.0,235.0 67.8,231.8 72.5,238.1 77.2,233.3 82.0,243.7 86.8,230.7 91.5,230.7 96.2,237.4 101.0,198.3 105.8,88.7 110.5,34.6 115.2,33.8 120.0,71.3 124.8,214.3 129.5,232.4 134.2,232.4 139.0,218.1 143.8,226.9 148.5,200.7 153.2,180.8 158.0,177.8 162.8,185.1 167.5,196.3 172.2,196.3 177.0,191.6 181.8,184.8 186.5,191.0 191.2,194.0 196.0,189.3 200.8,187.8 205.5,188.7 210.2,191.6 215.0,194.7 219.8,190.5 224.5,182.7 229.2,183.3 234.0,186.3 238.8,186.0 243.5,189.5 248.2,193.1 253.0,199.1 257.8,194.8 262.5,191.6 267.2,198.0 272.0,202.3 276.8,206.0 281.5,207.8 286.2,203.7 291.0,205.1 295.8,199.8 300.5,200.9 305.2,204.5 310.0,201.6 314.8,199.6 319.5,200.0 324.2,203.9 329.0,205.0 333.8,202.9 338.5,200.9 343.2,203.8 348.0,208.2 352.8,212.2 357.5,213.9 362.2,216.8 367.0,219.6 371.8,221.2 376.5,220.7 381.2,221.0 386.0,217.2 390.8,213.0 395.5,211.9 400.2,212.9 405.0,213.8 409.8,213.8 414.5,212.0 419.2,206.4 424.0,200.0 428.8,201.7 433.5,206.5 438.2,211.9 443.0,216.4 447.8,219.9 452.5,221.8 457.2,222.5 462.0,224.0 466.8,223.6 471.5,222.4 476.2,215.5 481.0,221.1 485.8,225.2 490.5,224.7 495.2,223.1 500.0,223.8 500,330" fill="#33415c"/><polygon points="44.0,269.0 48.8,256.0 53.5,234.4 58.2,224.9 63.0,221.3 67.8,219.4 72.5,225.0 77.2,214.0 82.0,233.1 86.8,215.7 91.5,216.0 96.2,223.2 101.0,187.3 105.8,80.1 110.5,28.3 115.2,26.5 120.0,57.5 124.8,187.1 129.5,206.8 134.2,210.4 139.0,193.7 143.8,199.5 148.5,182.1 153.2,162.4 158.0,159.5 162.8,163.6 167.5,175.1 172.2,175.0 177.0,168.2 181.8,156.6 186.5,164.1 191.2,166.4 196.0,158.7 200.8,158.6 205.5,159.6 210.2,163.6 215.0,166.8 219.8,162.3 224.5,150.1 229.2,148.6 234.0,150.8 238.8,145.1 243.5,144.6 248.2,147.7 253.0,152.5 257.8,143.9 262.5,132.3 267.2,139.9 272.0,146.6 276.8,153.1 281.5,154.8 286.2,145.6 291.0,146.4 295.8,137.0 300.5,138.5 305.2,146.8 310.0,144.7 314.8,142.3 319.5,143.5 324.2,148.2 329.0,148.5 333.8,143.9 338.5,136.3 343.2,135.1 348.0,138.7 352.8,143.7 357.5,144.6 362.2,148.1 367.0,152.9 371.8,156.5 376.5,157.7 381.2,158.6 386.0,151.0 390.8,142.9 395.5,141.3 400.2,142.5 405.0,143.8 409.8,143.2 414.5,140.2 419.2,126.9 424.0,110.9 428.8,108.9 433.5,115.9 438.2,124.5 443.0,129.9 447.8,133.0 452.5,133.7 457.2,134.1 462.0,136.4 466.8,136.9 471.5,134.6 476.2,95.6 481.0,103.4 485.8,130.9 490.5,133.5 495.2,130.1 500.0,128.1 500.0,223.8 495.2,223.1 490.5,224.7 485.8,225.2 481.0,221.1 476.2,215.5 471.5,222.4 466.8,223.6 462.0,224.0 457.2,222.5 452.5,221.8 447.8,219.9 443.0,216.4 438.2,211.9 433.5,206.5 428.8,201.7 424.0,200.0 419.2,206.4 414.5,212.0 409.8,213.8 405.0,213.8 400.2,212.9 395.5,211.9 390.8,213.0 386.0,217.2 381.2,221.0 376.5,220.7 371.8,221.2 367.0,219.6 362.2,216.8 357.5,213.9 352.8,212.2 348.0,208.2 343.2,203.8 338.5,200.9 333.8,202.9 329.0,205.0 324.2,203.9 319.5,200.0 314.8,199.6 310.0,201.6 305.2,204.5 300.5,200.9 295.8,199.8 291.0,205.1 286.2,203.7 281.5,207.8 276.8,206.0 272.0,202.3 267.2,198.0 262.5,191.6 257.8,194.8 253.0,199.1 248.2,193.1 243.5,189.5 238.8,186.0 234.0,186.3 229.2,183.3 224.5,182.7 219.8,190.5 215.0,194.7 210.2,191.6 205.5,188.7 200.8,187.8 196.0,189.3 191.2,194.0 186.5,191.0 181.8,184.8 177.0,191.6 172.2,196.3 167.5,196.3 162.8,185.1 158.0,177.8 153.2,180.8 148.5,200.7 143.8,226.9 139.0,218.1 134.2,232.4 129.5,232.4 124.8,214.3 120.0,71.3 115.2,33.8 110.5,34.6 105.8,88.7 101.0,198.3 96.2,237.4 91.5,230.7 86.8,230.7 82.0,243.7 77.2,233.3 72.5,238.1 67.8,231.8 63.0,235.0 58.2,238.0 53.5,249.6 48.8,261.8 44.0,273.7" fill="#c4a44a" fill-opacity="0.55"/><polyline points="44.0,269.0 48.8,256.0 53.5,234.4 58.2,224.9 63.0,221.3 67.8,219.4 72.5,225.0 77.2,214.0 82.0,233.1 86.8,215.7 91.5,216.0 96.2,223.2 101.0,187.3 105.8,80.1 110.5,28.3 115.2,26.5 120.0,57.5 124.8,187.1 129.5,206.8 134.2,210.4 139.0,193.7 143.8,199.5 148.5,182.1 153.2,162.4 158.0,159.5 162.8,163.6 167.5,175.1 172.2,175.0 177.0,168.2 181.8,156.6 186.5,164.1 191.2,166.4 196.0,158.7 200.8,158.6 205.5,159.6 210.2,163.6 215.0,166.8 219.8,162.3 224.5,150.1 229.2,148.6 234.0,150.8 238.8,145.1 243.5,144.6 248.2,147.7 253.0,152.5 257.8,143.9 262.5,132.3 267.2,139.9 272.0,146.6 276.8,153.1 281.5,154.8 286.2,145.6 291.0,146.4 295.8,137.0 300.5,138.5 305.2,146.8 310.0,144.7 314.8,142.3 319.5,143.5 324.2,148.2 329.0,148.5 333.8,143.9 338.5,136.3 343.2,135.1 348.0,138.7 352.8,143.7 357.5,144.6 362.2,148.1 367.0,152.9 371.8,156.5 376.5,157.7 381.2,158.6 386.0,151.0 390.8,142.9 395.5,141.3 400.2,142.5 405.0,143.8 409.8,143.2 414.5,140.2 419.2,126.9 424.0,110.9 428.8,108.9 433.5,115.9 438.2,124.5 443.0,129.9 447.8,133.0 452.5,133.7 457.2,134.1 462.0,136.4 466.8,136.9 471.5,134.6 476.2,95.6 481.0,103.4 485.8,130.9 490.5,133.5 495.2,130.1 500.0,128.1" fill="none" stroke="#e8c97a" stroke-width="2.2" stroke-linejoin="round"/><text x="319.5" y="281.0" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#f0ece0" text-anchor="middle">Government purchases</text><text x="305.2" y="179.4" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#f0ece0" text-anchor="middle">Transfers to persons</text><circle cx="44.0" cy="269.0" r="3.6" fill="#e8c97a"/><text x="48.8" y="175.8" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#e8c97a" text-anchor="start">10.0%</text><text x="48.8" y="197.8" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#e8c97a" text-anchor="start">in 1929</text><circle cx="115.2" cy="26.5" r="3.6" fill="#e8c97a"/><text x="125.2" y="32.5" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#e8c97a" text-anchor="start">49.6% in 1944</text><circle cx="476.2" cy="95.6" r="3.6" fill="#e8c97a"/><text x="468.2" y="88.6" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#e8c97a" text-anchor="end">38.3% in 2020</text><circle cx="500.0" cy="128.1" r="3.6" fill="#e8c97a"/><text x="500.0" y="164.8" font-family="'Crimson Text', Georgia, serif" font-size="17" fill="#f0ece0" text-anchor="end">33.0% in 2025</text><rect x="41.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1929: purchases 9.2%, transfers 0.8%, total 10.0% of GDP</title></rect><rect x="46.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1930: purchases 11.1%, transfers 0.9%, total 12.1% of GDP</title></rect><rect x="51.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1931: purchases 13.1%, transfers 2.5%, total 15.6% of GDP</title></rect><rect x="55.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1932: purchases 15.0%, transfers 2.1%, total 17.2% of GDP</title></rect><rect x="60.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1933: purchases 15.5%, transfers 2.2%, total 17.8% of GDP</title></rect><rect x="65.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1934: purchases 16.0%, transfers 2.0%, total 18.1% of GDP</title></rect><rect x="70.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1935: purchases 15.0%, transfers 2.1%, total 17.2% of GDP</title></rect><rect x="74.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1936: purchases 15.8%, transfers 3.2%, total 19.0% of GDP</title></rect><rect x="79.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1937: purchases 14.1%, transfers 1.7%, total 15.8% of GDP</title></rect><rect x="84.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1938: purchases 16.2%, transfers 2.5%, total 18.7% of GDP</title></rect><rect x="89.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1939: purchases 16.2%, transfers 2.4%, total 18.6% of GDP</title></rect><rect x="93.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1940: purchases 15.1%, transfers 2.3%, total 17.5% of GDP</title></rect><rect x="98.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1941: purchases 21.5%, transfers 1.8%, total 23.3% of GDP</title></rect><rect x="103.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1942: purchases 39.4%, transfers 1.4%, total 40.8% of GDP</title></rect><rect x="108.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1943: purchases 48.3%, transfers 1.0%, total 49.3% of GDP</title></rect><rect x="112.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1944: purchases 48.4%, transfers 1.2%, total 49.6% of GDP</title></rect><rect x="117.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1945: purchases 42.3%, transfers 2.3%, total 44.5% of GDP</title></rect><rect x="122.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1946: purchases 18.9%, transfers 4.4%, total 23.4% of GDP</title></rect><rect x="127.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1947: purchases 16.0%, transfers 4.2%, total 20.1% of GDP</title></rect><rect x="131.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1948: purchases 15.9%, transfers 3.6%, total 19.5% of GDP</title></rect><rect x="136.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1949: purchases 18.3%, transfers 4.0%, total 22.3% of GDP</title></rect><rect x="141.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1950: purchases 16.8%, transfers 4.5%, total 21.3% of GDP</title></rect><rect x="146.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1951: purchases 21.1%, transfers 3.0%, total 24.2% of GDP</title></rect><rect x="150.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1952: purchases 24.4%, transfers 3.0%, total 27.4% of GDP</title></rect><rect x="155.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1953: purchases 24.9%, transfers 3.0%, total 27.9% of GDP</title></rect><rect x="160.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1954: purchases 23.7%, transfers 3.5%, total 27.2% of GDP</title></rect><rect x="165.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1955: purchases 21.8%, transfers 3.5%, total 25.3% of GDP</title></rect><rect x="169.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1956: purchases 21.8%, transfers 3.5%, total 25.3% of GDP</title></rect><rect x="174.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1957: purchases 22.6%, transfers 3.8%, total 26.4% of GDP</title></rect><rect x="179.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1958: purchases 23.7%, transfers 4.6%, total 28.3% of GDP</title></rect><rect x="184.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1959: purchases 22.7%, transfers 4.4%, total 27.1% of GDP</title></rect><rect x="188.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1960: purchases 22.2%, transfers 4.5%, total 26.7% of GDP</title></rect><rect x="193.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1961: purchases 23.0%, transfers 5.0%, total 28.0% of GDP</title></rect><rect x="198.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1962: purchases 23.2%, transfers 4.8%, total 28.0% of GDP</title></rect><rect x="203.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1963: purchases 23.1%, transfers 4.8%, total 27.9% of GDP</title></rect><rect x="207.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1964: purchases 22.6%, transfers 4.6%, total 27.2% of GDP</title></rect><rect x="212.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1965: purchases 22.1%, transfers 4.6%, total 26.7% of GDP</title></rect><rect x="217.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1966: purchases 22.8%, transfers 4.6%, total 27.4% of GDP</title></rect><rect x="222.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1967: purchases 24.1%, transfers 5.3%, total 29.4% of GDP</title></rect><rect x="226.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1968: purchases 24.0%, transfers 5.7%, total 29.6% of GDP</title></rect><rect x="231.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1969: purchases 23.5%, transfers 5.8%, total 29.3% of GDP</title></rect><rect x="236.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1970: purchases 23.5%, transfers 6.7%, total 30.2% of GDP</title></rect><rect x="241.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1971: purchases 23.0%, transfers 7.3%, total 30.3% of GDP</title></rect><rect x="245.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1972: purchases 22.4%, transfers 7.4%, total 29.8% of GDP</title></rect><rect x="250.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1973: purchases 21.4%, transfers 7.6%, total 29.0% of GDP</title></rect><rect x="255.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1974: purchases 22.1%, transfers 8.3%, total 30.4% of GDP</title></rect><rect x="260.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1975: purchases 22.6%, transfers 9.7%, total 32.3% of GDP</title></rect><rect x="264.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1976: purchases 21.6%, transfers 9.5%, total 31.1% of GDP</title></rect><rect x="269.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1977: purchases 20.9%, transfers 9.1%, total 30.0% of GDP</title></rect><rect x="274.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1978: purchases 20.3%, transfers 8.7%, total 28.9% of GDP</title></rect><rect x="279.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1979: purchases 20.0%, transfers 8.7%, total 28.6% of GDP</title></rect><rect x="283.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1980: purchases 20.6%, transfers 9.5%, total 30.1% of GDP</title></rect><rect x="288.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1981: purchases 20.4%, transfers 9.6%, total 30.0% of GDP</title></rect><rect x="293.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1982: purchases 21.3%, transfers 10.3%, total 31.5% of GDP</title></rect><rect x="298.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1983: purchases 21.1%, transfers 10.2%, total 31.3% of GDP</title></rect><rect x="302.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1984: purchases 20.5%, transfers 9.4%, total 29.9% of GDP</title></rect><rect x="307.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1985: purchases 21.0%, transfers 9.3%, total 30.3% of GDP</title></rect><rect x="312.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1986: purchases 21.3%, transfers 9.4%, total 30.7% of GDP</title></rect><rect x="317.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1987: purchases 21.2%, transfers 9.2%, total 30.5% of GDP</title></rect><rect x="321.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1988: purchases 20.6%, transfers 9.1%, total 29.7% of GDP</title></rect><rect x="326.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1989: purchases 20.4%, transfers 9.2%, total 29.7% of GDP</title></rect><rect x="331.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1990: purchases 20.8%, transfers 9.6%, total 30.4% of GDP</title></rect><rect x="336.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1991: purchases 21.1%, transfers 10.6%, total 31.7% of GDP</title></rect><rect x="340.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1992: purchases 20.6%, transfers 11.2%, total 31.8% of GDP</title></rect><rect x="345.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1993: purchases 19.9%, transfers 11.4%, total 31.3% of GDP</title></rect><rect x="350.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1994: purchases 19.2%, transfers 11.2%, total 30.4% of GDP</title></rect><rect x="355.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1995: purchases 19.0%, transfers 11.3%, total 30.3% of GDP</title></rect><rect x="359.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1996: purchases 18.5%, transfers 11.2%, total 29.7% of GDP</title></rect><rect x="364.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1997: purchases 18.0%, transfers 10.9%, total 28.9% of GDP</title></rect><rect x="369.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1998: purchases 17.8%, transfers 10.6%, total 28.4% of GDP</title></rect><rect x="374.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>1999: purchases 17.9%, transfers 10.3%, total 28.2% of GDP</title></rect><rect x="378.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2000: purchases 17.8%, transfers 10.2%, total 28.0% of GDP</title></rect><rect x="383.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2001: purchases 18.4%, transfers 10.8%, total 29.3% of GDP</title></rect><rect x="388.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2002: purchases 19.1%, transfers 11.4%, total 30.6% of GDP</title></rect><rect x="393.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2003: purchases 19.3%, transfers 11.5%, total 30.8% of GDP</title></rect><rect x="397.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2004: purchases 19.1%, transfers 11.5%, total 30.6% of GDP</title></rect><rect x="402.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2005: purchases 19.0%, transfers 11.4%, total 30.4% of GDP</title></rect><rect x="407.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2006: purchases 19.0%, transfers 11.5%, total 30.5% of GDP</title></rect><rect x="412.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2007: purchases 19.3%, transfers 11.7%, total 31.0% of GDP</title></rect><rect x="416.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2008: purchases 20.2%, transfers 13.0%, total 33.2% of GDP</title></rect><rect x="421.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2009: purchases 21.2%, transfers 14.6%, total 35.8% of GDP</title></rect><rect x="426.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2010: purchases 21.0%, transfers 15.2%, total 36.1% of GDP</title></rect><rect x="431.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2011: purchases 20.2%, transfers 14.8%, total 35.0% of GDP</title></rect><rect x="435.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2012: purchases 19.3%, transfers 14.3%, total 33.6% of GDP</title></rect><rect x="440.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2013: purchases 18.6%, transfers 14.1%, total 32.7% of GDP</title></rect><rect x="445.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2014: purchases 18.0%, transfers 14.2%, total 32.2% of GDP</title></rect><rect x="450.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2015: purchases 17.7%, transfers 14.4%, total 32.1% of GDP</title></rect><rect x="454.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2016: purchases 17.6%, transfers 14.4%, total 32.0% of GDP</title></rect><rect x="459.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2017: purchases 17.3%, transfers 14.3%, total 31.6% of GDP</title></rect><rect x="464.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2018: purchases 17.4%, transfers 14.2%, total 31.5% of GDP</title></rect><rect x="469.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2019: purchases 17.6%, transfers 14.3%, total 31.9% of GDP</title></rect><rect x="473.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2020: purchases 18.7%, transfers 19.6%, total 38.3% of GDP</title></rect><rect x="478.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2021: purchases 17.8%, transfers 19.2%, total 37.0% of GDP</title></rect><rect x="483.4" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2022: purchases 17.1%, transfers 15.4%, total 32.5% of GDP</title></rect><rect x="488.1" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2023: purchases 17.2%, transfers 14.9%, total 32.1% of GDP</title></rect><rect x="492.9" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2024: purchases 17.5%, transfers 15.2%, total 32.7% of GDP</title></rect><rect x="497.6" y="24" width="4.8" height="306" fill="#fff" fill-opacity="0"><title>2025: purchases 17.4%, transfers 15.6%, total 33.0% of GDP</title></rect></svg><figcaption>Government purchases plus transfers to persons, as a percent of GDP. Annual. Source: Bureau of Economic Analysis, NIPA Tables 1.1.5 and 2.1.&#8288;<sup>[1]</sup></figcaption></figure>
+
+<p>Purchases and transfers together claimed a tenth of the economy in 1929, a fifth after World War II, and a third today. War spending lifts G and then recedes; transfers ratchet upward and stay. In 2020 and 2021, transfers exceeded all government purchases for the first time.</p>
+
+  <div class="section-header"><span class="section-number">SECTION V</span><h2 class="section-title" id="objections">Objections</h2></div>
+<p>The strongest objection is that the ratio measures spending, not ownership. Socialism in the classical sense means state ownership of the means of production, and a spending ratio cannot see that. The IMF&#x27;s comparable measure of total government spending shows the problem.</p>
+
+<figure class="figure"><div class="fig-title">Figure 2. Government Spending as a Share of GDP</div><svg viewBox="0 0 480 408" style="max-width:560px" role="img" aria-label="Government spending as a share of GDP: France 57.2%, Germany 50.1%, Soviet Union 1989 50%, Sweden 48.9%, United Kingdom 43.5%, Russia 39.1%, United States 37.6%, Japan 37.0%, China 32.9%, Vietnam 21.0%, Singapore 15.5%" xmlns="http://www.w3.org/2000/svg"><rect x="166" y="8" width="258.0" height="23" fill="#e8c97a"/><text x="156.0" y="25.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="end" font-weight="600">France</text><text x="432.0" y="25.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="start" font-weight="600">57.2%</text><rect x="166" y="44" width="225.9" height="23" fill="#6b5c33"/><text x="156.0" y="61.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="end">Germany</text><text x="399.9" y="61.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="start">50.1%</text><rect x="166" y="80" width="225.4" height="23" fill="#e8c97a"/><text x="156.0" y="97.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="end" font-weight="600">Soviet Union, 1989</text><text x="399.4" y="97.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="start" font-weight="600">50%</text><rect x="166" y="116" width="220.6" height="23" fill="#6b5c33"/><text x="156.0" y="133.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="end">Sweden</text><text x="394.6" y="133.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="start">48.9%</text><rect x="166" y="152" width="195.9" height="23" fill="#6b5c33"/><text x="156.0" y="169.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="end">United Kingdom</text><text x="369.9" y="169.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="start">43.5%</text><rect x="166" y="188" width="176.5" height="23" fill="#6b5c33"/><text x="156.0" y="205.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="end">Russia</text><text x="350.5" y="205.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="start">39.1%</text><rect x="166" y="224" width="169.3" height="23" fill="#e8c97a"/><text x="156.0" y="241.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="end" font-weight="600">United States</text><text x="343.3" y="241.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="start" font-weight="600">37.6%</text><rect x="166" y="260" width="166.6" height="23" fill="#6b5c33"/><text x="156.0" y="277.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="end">Japan</text><text x="340.6" y="277.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="start">37.0%</text><rect x="166" y="296" width="148.2" height="23" fill="#e8c97a"/><text x="156.0" y="313.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="end" font-weight="600">China</text><text x="322.2" y="313.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#f0ece0" text-anchor="start" font-weight="600">32.9%</text><rect x="166" y="332" width="94.6" height="23" fill="#6b5c33"/><text x="156.0" y="349.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="end">Vietnam</text><text x="268.6" y="349.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="start">21.0%</text><rect x="166" y="368" width="69.9" height="23" fill="#6b5c33"/><text x="156.0" y="385.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="end">Singapore</text><text x="243.9" y="385.5" font-family="'Crimson Text', Georgia, serif" font-size="18" fill="#b5b0a4" text-anchor="start">15.5%</text><line x1="166" y1="2" x2="166" y2="402" stroke="#8a8880" stroke-width="1"/></svg><figcaption>All levels of government, 2025, except the Soviet Union, which is the state budget for 1989. Sources: IMF Fiscal Monitor&#8288;<sup>[7]</sup>; Fischer for the Soviet Union.&#8288;<sup>[8]</sup></figcaption></figure>
+
+<p>A measure that ranks France above China and Vietnam describes the fiscal reach of the state, not who owns the firms. Read the socialized share as socialism of income, and pair it with state ownership before comparing countries.</p>
+<p>The Soviet Union makes the same point from history. Its budget, counting every level of government, spent 50% of GDP in 1989,&#8288;<sup>[8]</sup> less than France spends today, in a planned economy that had put more than 90% of production under direct state control.&#8288;<sup>[9]</sup></p>
+<p>The ratio also misses control without spending. Regulation, mandates, price controls, tariffs, and credit guarantees direct private money without appearing in any budget.</p>
+<p>Transfers still pass through markets. A retiree decides what a benefit check buys, so the income is allocated politically and the goods are not. Transfers are also not part of GDP, which makes the figure a ratio and not a true share.</p>
+<p>Subtracting G does not mean G is worthless. Courts, roads, and defense have value, and much private output depends on them. The private product claims only that G is unpriced.</p>
+<p>Size is not merit. Supporters of social insurance see programs that pool risks most people would insure anyway. The ratio shows how much runs through the state, not whether that is good policy.</p>
+
+  <div class="section-header"><span class="section-number">SECTION VI</span><h2 class="section-title" id="method">Method</h2></div>
+<p>All US figures are annual, in current dollars, from the Bureau of Economic Analysis national income and product accounts as revised through September 30, 2026.&#8288;<sup>[1]</sup></p>
+<div class="formula"><span>Private product</span><span>=</span><span>GDP &minus; G</span></div>
+<div class="formula"><span>Socialized share</span><span>=</span><span class="frac"><span>G + transfers</span><span>GDP</span></span></div>
+
+<div class="table-title">Table 1. The Terms</div>
+<table class="dt">
+<thead><tr><th>Term</th><th>BEA series</th><th class="num">2025 ($ billions)</th></tr></thead>
+<tbody>
+<tr><td>GDP</td><td>Gross domestic product (NIPA 1.1.5)</td><td class="num">30,861.3</td></tr>
+<tr><td>G</td><td>Government consumption expenditures and gross investment, all levels of government (NIPA 1.1.5)</td><td class="num">5,355.1</td></tr>
+<tr><td>Transfers</td><td>Government social benefits to persons, all levels of government (NIPA 2.1)</td><td class="num">4,824.5</td></tr>
+</tbody>
+</table>
+<p>The transfer series covers benefits to persons only. It leaves out interest on the public debt, business subsidies, and payments abroad, so the 33.0% figure is a floor. The IMF&#x27;s broader measure puts US government spending at 37.6% of GDP in 2025.&#8288;<sup>[7]</sup></p>
+
+<div class="references-section">
+<h2>REFERENCES</h2>
+<ol class="ref-list">
+<li>U.S. Bureau of Economic Analysis. <a href="https://fred.stlouisfed.org/data/GDPA">Gross domestic product</a> (series GDPA), <a href="https://fred.stlouisfed.org/data/GCEA">government consumption expenditures and gross investment</a> (series GCEA), and <a href="https://fred.stlouisfed.org/data/A063RC1A027NBEA">government social benefits to persons</a> (series A063RC1A027NBEA). Retrieved from FRED, Federal Reserve Bank of St. Louis, November 22, 2026.</li>
+<li>U.S. Bureau of Economic Analysis. <a href="https://www.bea.gov/resources/methodologies/nipa-handbook/pdf/chapter-09.pdf">NIPA Handbook, Chapter 9</a>, on valuing government output at input cost.</li>
+<li>Kuznets, S. <a href="https://www.nber.org/chapters/c9340.pdf"><i>National Product, War and Prewar</i></a>. NBER Occasional Paper 17, 1944.</li>
+<li>Rothbard, M. <a href="https://mises.org/online-book/americas-great-depression/appendix-government-and-national-product-1929-1932"><i>America&#x27;s Great Depression</i></a>, appendix on government and the national product, 1929 to 1932.</li>
+<li>Higgs, R. <a href="https://law-journals-books.vlex.com/vid/real-gross-domestic-private-635724945">&quot;Real Gross Domestic Private Product, 2000-2012.&quot;</a> <i>The Independent Review</i>.</li>
+<li>U.S. Bureau of Economic Analysis. <a href="https://bea.gov/help/faq/1033">Answer on Medicare and Medicaid</a> as social benefits counted in personal consumption.</li>
+<li>International Monetary Fund. <a href="https://www.imf.org/external/datamapper/datasets/FM">Fiscal Monitor</a>, general government expenditure as a percent of GDP, 2025.</li>
+<li>Fischer, S. <a href="https://www.brookings.edu/wp-content/uploads/1992/01/1992a_bpea_fischer_summers_nordhaus.pdf">&quot;Stabilization and Economic Reform in Russia.&quot;</a> <i>Brookings Papers on Economic Activity</i>, 1:1992, Table 6. Soviet expenditure in 1989 of 480.1 billion rubles, 50 percent of GDP.</li>
+<li>International Monetary Fund, World Bank, OECD, and European Bank for Reconstruction and Development. <a href="https://www.elibrary.imf.org/display/book/9789264134683/ch002.xml"><i>A Study of the Soviet Economy</i></a>, Chapter II.1. 1991.</li>
+</ol>
+</div>
+
+</main>
+
+<footer class="paper-footer">
+  <div>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../about.html">About</a>
+  </div>
+  <div style="margin-top:16px;">
+    &copy; 2026 <span class="brand-l">l</span>UPPITER GROUP &middot; ALL RIGHTS RESERVED
+  </div>
+  <div style="margin-top:8px; font-size:0.62rem; color:var(--text-dim);">
+    The views expressed are those of the author and represent independent academic analysis.
+  </div>
+</footer>
+
+<script data-goatcounter="https://jupitergroup.goatcounter.com/count" async src="/gc.js"></script>
+</body>
+</html>
